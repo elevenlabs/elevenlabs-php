@@ -144,12 +144,12 @@ class ToolConfigsWireTest extends TestCase
       'dynamicVariable' => 'dynamic_variable',
       'valuePath' => 'value_path',
       'sanitize' => true,
-      'preserveNativeType' => false
+      'preserveNativeType' => true
     ]);
 
     $constantSchemaOverrideSource = \ElevenLabs\Types\ConstantSchemaOverrideSource::Constant->value;
 
-    $constantSchemaOverrideConstantValue = 'exercitatio';
+    $constantSchemaOverrideConstantValue = 'ea commodo occa';
 
     $constantSchemaOverride = new \ElevenLabs\Types\ConstantSchemaOverride([
       'source' => $constantSchemaOverrideSource,
@@ -178,7 +178,7 @@ class ToolConfigsWireTest extends TestCase
     $toolResponseMockConfigInput = new \ElevenLabs\Types\ToolResponseMockConfigInput([
       'parameterConditions' => [],
       'mockResult' => 'mock_result',
-      'isError' => true
+      'isError' => false
     ]);
 
     $request = new \ElevenLabs\Agents\McpServers\ToolConfigs\Requests\McpToolConfigOverrideCreateRequestModel(
@@ -191,7 +191,7 @@ class ToolConfigsWireTest extends TestCase
         'toolCallSound' => $mcpToolConfigOverrideCreateRequestModelToolCallSound,
         'toolCallSoundBehavior' => $toolCallSoundBehavior,
         'executionMode' => $toolExecutionMode,
-        'responseTimeoutSecs' => 266,
+        'responseTimeoutSecs' => 263,
         'assignments' => [],
         'inputOverrides' => [],
         'responseMocks' => [],
@@ -403,12 +403,12 @@ class ToolConfigsWireTest extends TestCase
       'dynamicVariable' => 'dynamic_variable',
       'valuePath' => 'value_path',
       'sanitize' => true,
-      'preserveNativeType' => false
+      'preserveNativeType' => true
     ]);
 
     $constantSchemaOverrideSource = \ElevenLabs\Types\ConstantSchemaOverrideSource::Constant->value;
 
-    $constantSchemaOverrideConstantValue = 'exercitatio';
+    $constantSchemaOverrideConstantValue = 'ea commodo occa';
 
     $constantSchemaOverride = new \ElevenLabs\Types\ConstantSchemaOverride([
       'source' => $constantSchemaOverrideSource,
@@ -437,20 +437,20 @@ class ToolConfigsWireTest extends TestCase
     $toolResponseMockConfigInput = new \ElevenLabs\Types\ToolResponseMockConfigInput([
       'parameterConditions' => [],
       'mockResult' => 'mock_result',
-      'isError' => true
+      'isError' => false
     ]);
 
     $request = new \ElevenLabs\Agents\McpServers\ToolConfigs\Requests\McpToolConfigOverrideUpdateRequestModel(
       [
         'environment' => 'production',
-        'forcePreToolSpeech' => true,
+        'forcePreToolSpeech' => false,
         'preToolSpeech' => $preToolSpeechMode,
         'disableInterruptions' => true,
         'interruptionMode' => $toolInterruptionMode,
         'toolCallSound' => $mcpToolConfigOverrideUpdateRequestModelToolCallSound,
         'toolCallSoundBehavior' => $toolCallSoundBehavior,
         'executionMode' => $toolExecutionMode,
-        'responseTimeoutSecs' => 49,
+        'responseTimeoutSecs' => 216,
         'assignments' => [],
         'inputOverrides' => [],
         'responseMocks' => []

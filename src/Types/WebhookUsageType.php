@@ -14,4 +14,5 @@ enum WebhookUsageType: string
   case ConvAiAlerting = 'ConvAI Alerting';
   case Flows = 'Flows';
   case Dubbing = 'Dubbing';
+  case SupportTickets = 'Support Tickets';
 }

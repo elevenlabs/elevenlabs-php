@@ -103,6 +103,7 @@ class ConversationalConfigTest extends TestCase
         "conversation": {
             "text_only": true,
             "max_duration_seconds": 1,
+            "max_duration_warning_seconds": 1,
             "client_events": [
                 "conversation_initiation_metadata"
             ],
@@ -282,6 +283,21 @@ class ConversationalConfigTest extends TestCase
                                         ]
                                     }
                                 ]
+                            },
+                            "additional_properties": {
+                                "type": "boolean",
+                                "description": "test-value",
+                                "enum": [
+                                    "test-value"
+                                ],
+                                "is_system_provided": true,
+                                "dynamic_variable": "test-value",
+                                "allowed_values": {
+                                    "dynamic_variable": "test-value"
+                                },
+                                "allowed_values_dynamic_variable": "test-value",
+                                "constant_value": "test-value",
+                                "is_omitted": true
                             }
                         }
                     }
@@ -651,6 +667,21 @@ class ConversationalConfigTest extends TestCase
                                             ]
                                         }
                                     ]
+                                },
+                                "additional_properties": {
+                                    "type": "boolean",
+                                    "description": "test-value",
+                                    "enum": [
+                                        "test-value"
+                                    ],
+                                    "is_system_provided": true,
+                                    "dynamic_variable": "test-value",
+                                    "allowed_values": {
+                                        "dynamic_variable": "test-value"
+                                    },
+                                    "allowed_values_dynamic_variable": "test-value",
+                                    "constant_value": "test-value",
+                                    "is_omitted": true
                                 }
                             },
                             "response_body_schema": {
@@ -696,6 +727,21 @@ class ConversationalConfigTest extends TestCase
                                             ]
                                         }
                                     ]
+                                },
+                                "additional_properties": {
+                                    "type": "boolean",
+                                    "description": "test-value",
+                                    "enum": [
+                                        "test-value"
+                                    ],
+                                    "is_system_provided": true,
+                                    "dynamic_variable": "test-value",
+                                    "allowed_values": {
+                                        "dynamic_variable": "test-value"
+                                    },
+                                    "allowed_values_dynamic_variable": "test-value",
+                                    "constant_value": "test-value",
+                                    "is_omitted": true
                                 }
                             },
                             "response_filter": {

@@ -28,6 +28,12 @@ class ResellerWorkspacesResponse extends JsonSerializableType
   ]
   public array $workspaces;
 
+  /**
+   * Workspaces matching the search, across every page.
+   */
+  #[JsonProperty('total', required: true)]
+  public int $total;
+
   #[JsonProperty('next_cursor')]
   public ?string $nextCursor;
 
@@ -37,6 +43,7 @@ class ResellerWorkspacesResponse extends JsonSerializableType
   /**
    * @param array{
    *   workspaces: \ElevenLabs\Types\ResellerWorkspaceSummary[],
+   *   total: int,
    *   nextCursor?: ?string,
    *   hasMore?: ?bool,
    * } $values
@@ -44,11 +51,13 @@ class ResellerWorkspacesResponse extends JsonSerializableType
   public function __construct(array $values)
   {
     $this->workspaces = $values['workspaces'];
+    $this->total = $values['total'];
     $this->nextCursor = $values['nextCursor'] ?? null;
     $this->hasMore = $values['hasMore'] ?? null;
 
     $this->_dirtyFields = [
-      'workspaces' => true
+      'workspaces' => true,
+      'total' => true
     ];
     if (array_key_exists('nextCursor', $values)) {
       $this->_dirtyFields['next_cursor'] = true;
@@ -65,6 +74,11 @@ class ResellerWorkspacesResponse extends JsonSerializableType
       'name' => 'workspaces',
       'contents' => json_encode($this->workspaces),
       'headers' => ['Content-Type' => 'application/json']
+    ];
+
+    $parts[] = [
+      'name' => 'total',
+      'contents' => (string) $this->total
     ];
 
     if ($this->nextCursor !== null) {

@@ -27,9 +27,10 @@ class GptImage25FlareRequestTest extends TestCase
             "generation_id": "test-value"
         },
         "quality": "low",
-        "model_id": "gpt-image-2.5-flare",
         "aspect_ratio": "auto",
-        "resolution": "1K"
+        "resolution": "1K",
+        "background": "transparent",
+        "model_id": "gpt-image-2.5-flare"
     }
     JSON;
 

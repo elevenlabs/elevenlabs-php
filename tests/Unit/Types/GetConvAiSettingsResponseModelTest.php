@@ -30,7 +30,10 @@ class GetConvAiSettingsResponseModelTest extends TestCase
         "can_use_mcp_servers": true,
         "rag_retention_period_days": 30,
         "conversation_embedding_retention_days": 365,
-        "default_livekit_stack": "standard"
+        "default_livekit_stack": "standard",
+        "user_memory": {
+            "retention_days": 3650
+        }
     }
     JSON;
 

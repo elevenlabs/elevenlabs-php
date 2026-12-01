@@ -603,6 +603,21 @@ class WorkflowOverrideAgentNodeModelInputTest extends TestCase
                                                 ]
                                             }
                                         ]
+                                    },
+                                    "additional_properties": {
+                                        "type": "boolean",
+                                        "description": "test-value",
+                                        "enum": [
+                                            "test-value"
+                                        ],
+                                        "is_system_provided": true,
+                                        "dynamic_variable": "test-value",
+                                        "allowed_values": {
+                                            "dynamic_variable": "test-value"
+                                        },
+                                        "allowed_values_dynamic_variable": "test-value",
+                                        "constant_value": "test-value",
+                                        "is_omitted": true
                                     }
                                 },
                                 "response_body_schema": {
@@ -649,6 +664,21 @@ class WorkflowOverrideAgentNodeModelInputTest extends TestCase
                                                 ]
                                             }
                                         ]
+                                    },
+                                    "additional_properties": {
+                                        "type": "boolean",
+                                        "description": "test-value",
+                                        "enum": [
+                                            "test-value"
+                                        ],
+                                        "is_system_provided": true,
+                                        "dynamic_variable": "test-value",
+                                        "allowed_values": {
+                                            "dynamic_variable": "test-value"
+                                        },
+                                        "allowed_values_dynamic_variable": "test-value",
+                                        "constant_value": "test-value",
+                                        "is_omitted": true
                                     }
                                 },
                                 "response_filter": {

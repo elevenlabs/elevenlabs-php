@@ -32,6 +32,7 @@ use ElevenLabs\Webhooks\WebhooksClient;
 use ElevenLabs\Music\MusicClient;
 use ElevenLabs\Tokens\TokensClient;
 use ElevenLabs\ForcedAlignment\ForcedAlignmentClient;
+use ElevenLabs\CustomerSupport\CustomerSupportClient;
 use ElevenLabs\SpeechEngine\SpeechEngineClient;
 use ElevenLabs\EnvironmentVariables\EnvironmentVariablesClient;
 use ElevenLabs\Environments\EnvironmentsClient;
@@ -81,6 +82,7 @@ class ElevenLabs
   public MusicClient $music;
   public TokensClient $tokens;
   public ForcedAlignmentClient $forcedAlignment;
+  public CustomerSupportClient $customerSupport;
   public SpeechEngineClient $speechEngine;
   public EnvironmentVariablesClient $environmentVariables;
   public EnvironmentsClient $environments;
@@ -142,6 +144,7 @@ class ElevenLabs
     $this->music = new MusicClient($this->client, $this->options);
     $this->tokens = new TokensClient($this->client, $this->options);
     $this->forcedAlignment = new ForcedAlignmentClient($this->client, $this->options);
+    $this->customerSupport = new CustomerSupportClient($this->client, $this->options);
     $this->speechEngine = new SpeechEngineClient($this->client, $this->options);
     $this->environmentVariables = new EnvironmentVariablesClient($this->client, $this->options);
     $this->environments = new EnvironmentsClient($this->client, $this->options);
@@ -256,6 +259,10 @@ class ElevenLabs
     $this->agents->outboundCampaigns->leads->setBaseUrl($url);
     $this->agents->outboundCampaigns->calls->setBaseUrl($url);
     $this->agents->outboundCampaigns->attention->setBaseUrl($url);
+    $this->agents->userMemory->setBaseUrl($url);
+    $this->agents->userMemory->facts->setBaseUrl($url);
+    $this->agents->userMemory->entities->setBaseUrl($url);
+    $this->agents->agentsUsers->setBaseUrl($url);
     $this->agents->realtime->setBaseUrl($url);
     $this->textToSpeech->setBaseUrl($url);
     $this->flows->textToSpeech->setBaseUrl($url);
@@ -295,6 +302,7 @@ class ElevenLabs
     $this->reception->products->setBaseUrl($url);
     $this->reception->products->stock->setBaseUrl($url);
     $this->reception->staff->setBaseUrl($url);
+    $this->reception->pronunciationRules->setBaseUrl($url);
     $this->reception->holidays->setBaseUrl($url);
     $this->reception->locations->setBaseUrl($url);
     $this->reception->businessProfile->setBaseUrl($url);
@@ -322,6 +330,10 @@ class ElevenLabs
     $this->music->finetunes->setBaseUrl($url);
     $this->tokens->singleUse->setBaseUrl($url);
     $this->forcedAlignment->setBaseUrl($url);
+    $this->customerSupport->tags->setBaseUrl($url);
+    $this->customerSupport->requesters->setBaseUrl($url);
+    $this->customerSupport->slaPolicies->setBaseUrl($url);
+    $this->customerSupport->tickets->setBaseUrl($url);
     $this->speechEngine->setBaseUrl($url);
     $this->environmentVariables->setBaseUrl($url);
     $this->environments->setBaseUrl($url);

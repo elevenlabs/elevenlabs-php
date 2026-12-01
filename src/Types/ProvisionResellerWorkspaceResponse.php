@@ -56,10 +56,23 @@ class ProvisionResellerWorkspaceResponse extends JsonSerializableType
   public ?bool $hasPaymentIssue;
 
   /**
+   * The customer's main contact: the email of the workspace's earliest admin that is a person. None until someone invited as admin joins.
+   */
+  #[JsonProperty('owner_email')]
+  public ?string $ownerEmail;
+
+  /**
    * When onboarding finished. Until then the onboarding wizard may replace or remove the workspace's business data.
    */
   #[JsonProperty('onboarding_completed_at_unix')]
   public ?int $onboardingCompletedAtUnix;
+
+  /**
+   * @var array<string, string>|null
+   * Your own key-value pairs for the workspace.
+   */
+  #[JsonProperty('metadata'), ArrayType(['string' => 'string'])]
+  public ?array $metadata;
 
   /**
    * @var \ElevenLabs\Types\TeamInviteResult[]|null
@@ -78,7 +91,9 @@ class ProvisionResellerWorkspaceResponse extends JsonSerializableType
    *   subscription?: ?\ElevenLabs\Types\ResellerWorkspaceSubscription,
    *   chargeCustomer?: ?bool,
    *   hasPaymentIssue?: ?bool,
+   *   ownerEmail?: ?string,
    *   onboardingCompletedAtUnix?: ?int,
+   *   metadata?: array<string, string>|null,
    *   memberResults?: \ElevenLabs\Types\TeamInviteResult[]|null,
    * } $values
    */
@@ -93,7 +108,9 @@ class ProvisionResellerWorkspaceResponse extends JsonSerializableType
     $this->subscription = $values['subscription'] ?? null;
     $this->chargeCustomer = $values['chargeCustomer'] ?? null;
     $this->hasPaymentIssue = $values['hasPaymentIssue'] ?? null;
+    $this->ownerEmail = $values['ownerEmail'] ?? null;
     $this->onboardingCompletedAtUnix = $values['onboardingCompletedAtUnix'] ?? null;
+    $this->metadata = $values['metadata'] ?? null;
     $this->memberResults = $values['memberResults'] ?? null;
 
     $this->_dirtyFields = [
@@ -113,8 +130,14 @@ class ProvisionResellerWorkspaceResponse extends JsonSerializableType
     if (array_key_exists('hasPaymentIssue', $values)) {
       $this->_dirtyFields['has_payment_issue'] = true;
     }
+    if (array_key_exists('ownerEmail', $values)) {
+      $this->_dirtyFields['owner_email'] = true;
+    }
     if (array_key_exists('onboardingCompletedAtUnix', $values)) {
       $this->_dirtyFields['onboarding_completed_at_unix'] = true;
+    }
+    if (array_key_exists('metadata', $values)) {
+      $this->_dirtyFields['metadata'] = true;
     }
     if (array_key_exists('memberResults', $values)) {
       $this->_dirtyFields['member_results'] = true;
@@ -176,10 +199,25 @@ class ProvisionResellerWorkspaceResponse extends JsonSerializableType
       ];
     }
 
+    if ($this->ownerEmail !== null) {
+      $parts[] = [
+        'name' => 'owner_email',
+        'contents' => $this->ownerEmail
+      ];
+    }
+
     if ($this->onboardingCompletedAtUnix !== null) {
       $parts[] = [
         'name' => 'onboarding_completed_at_unix',
         'contents' => (string) $this->onboardingCompletedAtUnix
+      ];
+    }
+
+    if ($this->metadata !== null) {
+      $parts[] = [
+        'name' => 'metadata',
+        'contents' => json_encode($this->metadata),
+        'headers' => ['Content-Type' => 'application/json']
       ];
     }
 

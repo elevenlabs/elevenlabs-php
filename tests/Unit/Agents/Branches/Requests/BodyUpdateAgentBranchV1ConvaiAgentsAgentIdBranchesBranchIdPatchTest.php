@@ -16,7 +16,8 @@ class BodyUpdateAgentBranchV1ConvaiAgentsAgentIdBranchesBranchIdPatchTest extend
         "description": "test-value",
         "is_archived": true,
         "protection_status": "writer_perms_required",
-        "auto_rebase": true
+        "auto_rebase": true,
+        "sync_branch_id": "test-value"
     }
     JSON;
 

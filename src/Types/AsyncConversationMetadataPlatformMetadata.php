@@ -24,7 +24,7 @@ class AsyncConversationMetadataPlatformMetadata extends JsonSerializableType
   public readonly string $conversationInitiationSource;
 
   /**
-   * @var \ElevenLabs\Types\PlainPlatformMetadata|\ElevenLabs\Types\ZendeskPlatformMetadata|array<string, mixed> The value, exactly one of the variant types
+   * @var \ElevenLabs\Types\PlainPlatformMetadata|\ElevenLabs\Types\ZendeskPlatformMetadata|\ElevenLabs\Types\SlackPlatformMetadata|array<string, mixed> The value, exactly one of the variant types
    */
   public readonly mixed $value;
 
@@ -69,7 +69,7 @@ class AsyncConversationMetadataPlatformMetadata extends JsonSerializableType
 
   /**
    * Private constructor - use factory methods to create instances
-   * @param \ElevenLabs\Types\PlainPlatformMetadata|\ElevenLabs\Types\ZendeskPlatformMetadata|array<string, mixed> $value
+   * @param \ElevenLabs\Types\PlainPlatformMetadata|\ElevenLabs\Types\ZendeskPlatformMetadata|\ElevenLabs\Types\SlackPlatformMetadata|array<string, mixed> $value
    */
   private function __construct($value, int $typeIndex)
   {
@@ -78,6 +78,7 @@ class AsyncConversationMetadataPlatformMetadata extends JsonSerializableType
     $this->conversationInitiationSource = match ($typeIndex) {
       0 => 'plain_integration',
       1 => 'zendesk_integration',
+      2 => 'slack_integration',
       self::UNKNOWN => '_unknown',
       default => throw new \UnexpectedValueException("Unknown type index: $typeIndex")
     };
@@ -102,6 +103,15 @@ class AsyncConversationMetadataPlatformMetadata extends JsonSerializableType
     return new self($zendeskIntegration, 1);
   }
 
+  /**
+   * Create a AsyncConversationMetadataPlatformMetadata instance containing a \ElevenLabs\Types\SlackPlatformMetadata
+   */
+  public static function slackIntegration(
+    \ElevenLabs\Types\SlackPlatformMetadata $slackIntegration
+  ): self {
+    return new self($slackIntegration, 2);
+  }
+
   // Type checking methods
   /**
    * Check if this AsyncConversationMetadataPlatformMetadata contains a \ElevenLabs\Types\PlainPlatformMetadata
@@ -117,6 +127,14 @@ class AsyncConversationMetadataPlatformMetadata extends JsonSerializableType
   public function isZendeskIntegration(): bool
   {
     return $this->typeIndex === 1;
+  }
+
+  /**
+   * Check if this AsyncConversationMetadataPlatformMetadata contains a \ElevenLabs\Types\SlackPlatformMetadata
+   */
+  public function isSlackIntegration(): bool
+  {
+    return $this->typeIndex === 2;
   }
 
   // Throwing getters (fail-fast)
@@ -148,6 +166,20 @@ class AsyncConversationMetadataPlatformMetadata extends JsonSerializableType
     return $this->value;
   }
 
+  /**
+   * Get the \ElevenLabs\Types\SlackPlatformMetadata value
+   * @throws \RuntimeException if this AsyncConversationMetadataPlatformMetadata does not contain a \ElevenLabs\Types\SlackPlatformMetadata
+   */
+  public function asSlackIntegration(): \ElevenLabs\Types\SlackPlatformMetadata
+  {
+    if (!$this->isSlackIntegration()) {
+      throw new \RuntimeException(
+        'AsyncConversationMetadataPlatformMetadata does not contain \ElevenLabs\Types\SlackPlatformMetadata'
+      );
+    }
+    return $this->value;
+  }
+
   // Safe getters (return null)
   /**
    * Try to get the \ElevenLabs\Types\PlainPlatformMetadata value
@@ -168,17 +200,31 @@ class AsyncConversationMetadataPlatformMetadata extends JsonSerializableType
   }
 
   /**
+   * Try to get the \ElevenLabs\Types\SlackPlatformMetadata value
+   * @return \ElevenLabs\Types\SlackPlatformMetadata|null Returns the value if this AsyncConversationMetadataPlatformMetadata contains a \ElevenLabs\Types\SlackPlatformMetadata, null otherwise
+   */
+  public function tryAsSlackIntegration(): ?\ElevenLabs\Types\SlackPlatformMetadata
+  {
+    return $this->isSlackIntegration() ? $this->value : null;
+  }
+
+  /**
    * Pattern matching for exhaustive type handling
    * @template T
    * @param callable(\ElevenLabs\Types\PlainPlatformMetadata): T $onPlainIntegration
    * @param callable(\ElevenLabs\Types\ZendeskPlatformMetadata): T $onZendeskIntegration
+   * @param callable(\ElevenLabs\Types\SlackPlatformMetadata): T $onSlackIntegration
    * @return T
    */
-  public function match(callable $onPlainIntegration, callable $onZendeskIntegration): mixed
-  {
+  public function match(
+    callable $onPlainIntegration,
+    callable $onZendeskIntegration,
+    callable $onSlackIntegration
+  ): mixed {
     return match ($this->typeIndex) {
       0 => $onPlainIntegration($this->value),
       1 => $onZendeskIntegration($this->value),
+      2 => $onSlackIntegration($this->value),
       default => throw new \UnexpectedValueException("Unknown type index: $this->typeIndex")
     };
   }
@@ -210,6 +256,8 @@ class AsyncConversationMetadataPlatformMetadata extends JsonSerializableType
       switch ($data['conversation_initiation_source']) {
         case 'plain_integration':
           return new self(\ElevenLabs\Types\PlainPlatformMetadata::fromArray($data), 0);
+        case 'slack_integration':
+          return new self(\ElevenLabs\Types\SlackPlatformMetadata::fromArray($data), 2);
         case 'zendesk_integration':
           return new self(\ElevenLabs\Types\ZendeskPlatformMetadata::fromArray($data), 1);
         default:
@@ -242,6 +290,18 @@ class AsyncConversationMetadataPlatformMetadata extends JsonSerializableType
       // the shared deserializer raises — a JsonException for a missing required field, not
       // just a TypeError. Narrowing it turns a non-matching variant into a fatal.
       // \ElevenLabs\Types\ZendeskPlatformMetadata didn't match, continue to next type
+    }
+
+    try {
+      $candidate = \ElevenLabs\Types\SlackPlatformMetadata::fromArray($data);
+      // Keys the variant actually mapped = input keys minus the ones it could not place.
+      $score = count($data) - count($candidate->getAdditionalProperties());
+      $candidates[] = ['instance' => $candidate, 'idx' => 2, 'score' => $score];
+    } catch (\Throwable $e) {
+      // Throwable, because under fernMode "this variant does not match" arrives as whatever
+      // the shared deserializer raises — a JsonException for a missing required field, not
+      // just a TypeError. Narrowing it turns a non-matching variant into a fatal.
+      // \ElevenLabs\Types\SlackPlatformMetadata didn't match, continue to next type
     }
 
     if (count($candidates) === 0) {

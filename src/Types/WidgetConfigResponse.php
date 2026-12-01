@@ -306,6 +306,12 @@ class WidgetConfigResponse extends JsonSerializableType
   #[JsonProperty('transcript_speech_sync_enabled')]
   public ?bool $transcriptSpeechSyncEnabled;
 
+  /**
+   * @var ?value-of<\ElevenLabs\Types\WidgetLayout>
+   */
+  #[JsonProperty('layout')]
+  public ?string $layout;
+
   #[JsonProperty('language', required: true)]
   public string $language;
 
@@ -400,6 +406,7 @@ class WidgetConfigResponse extends JsonSerializableType
    *   endConfirmationEnabled?: ?bool,
    *   mobileFullscreen?: ?bool,
    *   transcriptSpeechSyncEnabled?: ?bool,
+   *   layout?: ?value-of<\ElevenLabs\Types\WidgetLayout>,
    *   supportedLanguageOverrides?: string[]|null,
    *   languagePresets?: array<string, \ElevenLabs\Types\WidgetLanguagePresetResponse>|null,
    *   textOnly?: ?bool,
@@ -459,6 +466,7 @@ class WidgetConfigResponse extends JsonSerializableType
     $this->endConfirmationEnabled = $values['endConfirmationEnabled'] ?? null;
     $this->mobileFullscreen = $values['mobileFullscreen'] ?? null;
     $this->transcriptSpeechSyncEnabled = $values['transcriptSpeechSyncEnabled'] ?? null;
+    $this->layout = $values['layout'] ?? null;
     $this->language = $values['language'];
     $this->supportedLanguageOverrides = $values['supportedLanguageOverrides'] ?? null;
     $this->languagePresets = $values['languagePresets'] ?? null;
@@ -614,6 +622,9 @@ class WidgetConfigResponse extends JsonSerializableType
     }
     if (array_key_exists('transcriptSpeechSyncEnabled', $values)) {
       $this->_dirtyFields['transcript_speech_sync_enabled'] = true;
+    }
+    if (array_key_exists('layout', $values)) {
+      $this->_dirtyFields['layout'] = true;
     }
     if (array_key_exists('supportedLanguageOverrides', $values)) {
       $this->_dirtyFields['supported_language_overrides'] = true;
@@ -979,6 +990,13 @@ class WidgetConfigResponse extends JsonSerializableType
       $parts[] = [
         'name' => 'transcript_speech_sync_enabled',
         'contents' => $this->transcriptSpeechSyncEnabled ? 'true' : 'false'
+      ];
+    }
+
+    if ($this->layout !== null) {
+      $parts[] = [
+        'name' => 'layout',
+        'contents' => $this->layout
       ];
     }
 

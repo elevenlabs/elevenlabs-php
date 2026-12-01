@@ -7,7 +7,7 @@ namespace ElevenLabs\Agents;
 use ElevenLabs\Core\WebSocket\WebSocketSocket;
 
 /**
- * @extends WebSocketSocket<\ElevenLabs\Types\ConversationInitiationMetadata|\ElevenLabs\Types\AgentResponseComplete|\ElevenLabs\Types\ContextUsage|\ElevenLabs\Types\McpToolCall|\ElevenLabs\Types\ClientError|\ElevenLabs\Types\GuardrailTriggered|\ElevenLabs\Types\ConversationUserTranscript|\ElevenLabs\Types\ConversationAgentResponse|\ElevenLabs\Types\QueueStatus|\ElevenLabs\Types\AgentResponseCorrection|\ElevenLabs\Types\AgentResponseMetadata|\ElevenLabs\Types\AudioResponse|\ElevenLabs\Types\Interruption|\ElevenLabs\Types\VadScore|\ElevenLabs\Types\AgentChatResponsePart|\ElevenLabs\Types\ClientToolCall|\ElevenLabs\Types\AgentToolResponse|\ElevenLabs\Types\AgentToolResponseFullPayload|\ElevenLabs\Types\AgentToolRequest|\ElevenLabs\Types\ConversationPing|\ElevenLabs\Types\McpConnectionStatus|array<mixed>|string>
+ * @extends WebSocketSocket<\ElevenLabs\Types\ConversationInitiationMetadata|\ElevenLabs\Types\AgentResponseComplete|\ElevenLabs\Types\ContextUsage|\ElevenLabs\Types\AgentSpeaker|\ElevenLabs\Types\McpToolCall|\ElevenLabs\Types\ClientError|\ElevenLabs\Types\GuardrailTriggered|\ElevenLabs\Types\ConversationUserTranscript|\ElevenLabs\Types\ConversationAgentResponse|\ElevenLabs\Types\QueueStatus|\ElevenLabs\Types\AgentResponseCorrection|\ElevenLabs\Types\AgentResponseMetadata|\ElevenLabs\Types\AudioResponse|\ElevenLabs\Types\Interruption|\ElevenLabs\Types\VadScore|\ElevenLabs\Types\AgentChatResponsePart|\ElevenLabs\Types\ClientToolCall|\ElevenLabs\Types\AgentToolResponse|\ElevenLabs\Types\AgentToolResponseFullPayload|\ElevenLabs\Types\AgentToolRequest|\ElevenLabs\Types\ConversationPing|\ElevenLabs\Types\McpConnectionStatus|array<mixed>|string>
  */
 final class V1ConvaiConversationSocket extends WebSocketSocket
 {
@@ -17,7 +17,7 @@ final class V1ConvaiConversationSocket extends WebSocketSocket
   }
 
   /**
-   * @return \ElevenLabs\Types\ConversationInitiationMetadata|\ElevenLabs\Types\AgentResponseComplete|\ElevenLabs\Types\ContextUsage|\ElevenLabs\Types\McpToolCall|\ElevenLabs\Types\ClientError|\ElevenLabs\Types\GuardrailTriggered|\ElevenLabs\Types\ConversationUserTranscript|\ElevenLabs\Types\ConversationAgentResponse|\ElevenLabs\Types\QueueStatus|\ElevenLabs\Types\AgentResponseCorrection|\ElevenLabs\Types\AgentResponseMetadata|\ElevenLabs\Types\AudioResponse|\ElevenLabs\Types\Interruption|\ElevenLabs\Types\VadScore|\ElevenLabs\Types\AgentChatResponsePart|\ElevenLabs\Types\ClientToolCall|\ElevenLabs\Types\AgentToolResponse|\ElevenLabs\Types\AgentToolResponseFullPayload|\ElevenLabs\Types\AgentToolRequest|\ElevenLabs\Types\ConversationPing|\ElevenLabs\Types\McpConnectionStatus|array<mixed>|string
+   * @return \ElevenLabs\Types\ConversationInitiationMetadata|\ElevenLabs\Types\AgentResponseComplete|\ElevenLabs\Types\ContextUsage|\ElevenLabs\Types\AgentSpeaker|\ElevenLabs\Types\McpToolCall|\ElevenLabs\Types\ClientError|\ElevenLabs\Types\GuardrailTriggered|\ElevenLabs\Types\ConversationUserTranscript|\ElevenLabs\Types\ConversationAgentResponse|\ElevenLabs\Types\QueueStatus|\ElevenLabs\Types\AgentResponseCorrection|\ElevenLabs\Types\AgentResponseMetadata|\ElevenLabs\Types\AudioResponse|\ElevenLabs\Types\Interruption|\ElevenLabs\Types\VadScore|\ElevenLabs\Types\AgentChatResponsePart|\ElevenLabs\Types\ClientToolCall|\ElevenLabs\Types\AgentToolResponse|\ElevenLabs\Types\AgentToolResponseFullPayload|\ElevenLabs\Types\AgentToolRequest|\ElevenLabs\Types\ConversationPing|\ElevenLabs\Types\McpConnectionStatus|array<mixed>|string
    */
   protected function parse(string $text): mixed
   {
@@ -34,6 +34,9 @@ final class V1ConvaiConversationSocket extends WebSocketSocket
     }
     if (($data['type'] ?? null) === 'context_usage') {
       return self::tryDeserialize(\ElevenLabs\Types\ContextUsage::class, $data) ?? $data;
+    }
+    if (($data['type'] ?? null) === 'agent_speaker') {
+      return self::tryDeserialize(\ElevenLabs\Types\AgentSpeaker::class, $data) ?? $data;
     }
     if (($data['type'] ?? null) === 'mcp_tool_call') {
       return self::tryDeserialize(\ElevenLabs\Types\McpToolCall::class, $data) ?? $data;

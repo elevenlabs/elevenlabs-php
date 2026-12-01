@@ -29,7 +29,9 @@ class TextToDialogueClientMessageTest extends TestCase
             "test-value"
         ],
         "voice_settings": {
-            "stability": 0
+            "stability": 0,
+            "similarity": 0,
+            "clone_strength": 0
         },
         "pronunciation_dictionary_locators": [
             {

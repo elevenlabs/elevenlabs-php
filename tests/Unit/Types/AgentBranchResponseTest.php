@@ -22,6 +22,7 @@ class AgentBranchResponseTest extends TestCase
         "protection_status": "writer_perms_required",
         "auto_rebase": true,
         "sync_status": {
+            "branch_id": "test-value",
             "last_attempt": {
                 "outcome": "succeeded",
                 "attempted_at": 1

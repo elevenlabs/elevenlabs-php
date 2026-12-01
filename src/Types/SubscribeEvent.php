@@ -24,7 +24,7 @@ class SubscribeEvent extends JsonSerializableType
   public readonly string $type;
 
   /**
-   * @var \ElevenLabs\Types\ConversationInitiationMetadata|\ElevenLabs\Types\AgentResponseComplete|\ElevenLabs\Types\ContextUsage|\ElevenLabs\Types\McpToolCall|\ElevenLabs\Types\ClientError|\ElevenLabs\Types\GuardrailTriggered|\ElevenLabs\Types\ConversationUserTranscript|\ElevenLabs\Types\ConversationAgentResponse|\ElevenLabs\Types\QueueStatus|\ElevenLabs\Types\AgentResponseCorrection|\ElevenLabs\Types\AgentResponseMetadata|\ElevenLabs\Types\AudioResponse|\ElevenLabs\Types\Interruption|\ElevenLabs\Types\VadScore|\ElevenLabs\Types\AgentChatResponsePart|\ElevenLabs\Types\ClientToolCall|\ElevenLabs\Types\AgentToolResponse|\ElevenLabs\Types\AgentToolResponseFullPayload|\ElevenLabs\Types\AgentToolRequest|\ElevenLabs\Types\ConversationPing|\ElevenLabs\Types\McpConnectionStatus|array<string, mixed> The value, exactly one of the variant types
+   * @var \ElevenLabs\Types\ConversationInitiationMetadata|\ElevenLabs\Types\AgentResponseComplete|\ElevenLabs\Types\ContextUsage|\ElevenLabs\Types\AgentSpeaker|\ElevenLabs\Types\McpToolCall|\ElevenLabs\Types\ClientError|\ElevenLabs\Types\GuardrailTriggered|\ElevenLabs\Types\ConversationUserTranscript|\ElevenLabs\Types\ConversationAgentResponse|\ElevenLabs\Types\QueueStatus|\ElevenLabs\Types\AgentResponseCorrection|\ElevenLabs\Types\AgentResponseMetadata|\ElevenLabs\Types\AudioResponse|\ElevenLabs\Types\Interruption|\ElevenLabs\Types\VadScore|\ElevenLabs\Types\AgentChatResponsePart|\ElevenLabs\Types\ClientToolCall|\ElevenLabs\Types\AgentToolResponse|\ElevenLabs\Types\AgentToolResponseFullPayload|\ElevenLabs\Types\AgentToolRequest|\ElevenLabs\Types\ConversationPing|\ElevenLabs\Types\McpConnectionStatus|array<string, mixed> The value, exactly one of the variant types
    */
   public readonly mixed $value;
 
@@ -67,7 +67,7 @@ class SubscribeEvent extends JsonSerializableType
 
   /**
    * Private constructor - use factory methods to create instances
-   * @param \ElevenLabs\Types\ConversationInitiationMetadata|\ElevenLabs\Types\AgentResponseComplete|\ElevenLabs\Types\ContextUsage|\ElevenLabs\Types\McpToolCall|\ElevenLabs\Types\ClientError|\ElevenLabs\Types\GuardrailTriggered|\ElevenLabs\Types\ConversationUserTranscript|\ElevenLabs\Types\ConversationAgentResponse|\ElevenLabs\Types\QueueStatus|\ElevenLabs\Types\AgentResponseCorrection|\ElevenLabs\Types\AgentResponseMetadata|\ElevenLabs\Types\AudioResponse|\ElevenLabs\Types\Interruption|\ElevenLabs\Types\VadScore|\ElevenLabs\Types\AgentChatResponsePart|\ElevenLabs\Types\ClientToolCall|\ElevenLabs\Types\AgentToolResponse|\ElevenLabs\Types\AgentToolResponseFullPayload|\ElevenLabs\Types\AgentToolRequest|\ElevenLabs\Types\ConversationPing|\ElevenLabs\Types\McpConnectionStatus|array<string, mixed> $value
+   * @param \ElevenLabs\Types\ConversationInitiationMetadata|\ElevenLabs\Types\AgentResponseComplete|\ElevenLabs\Types\ContextUsage|\ElevenLabs\Types\AgentSpeaker|\ElevenLabs\Types\McpToolCall|\ElevenLabs\Types\ClientError|\ElevenLabs\Types\GuardrailTriggered|\ElevenLabs\Types\ConversationUserTranscript|\ElevenLabs\Types\ConversationAgentResponse|\ElevenLabs\Types\QueueStatus|\ElevenLabs\Types\AgentResponseCorrection|\ElevenLabs\Types\AgentResponseMetadata|\ElevenLabs\Types\AudioResponse|\ElevenLabs\Types\Interruption|\ElevenLabs\Types\VadScore|\ElevenLabs\Types\AgentChatResponsePart|\ElevenLabs\Types\ClientToolCall|\ElevenLabs\Types\AgentToolResponse|\ElevenLabs\Types\AgentToolResponseFullPayload|\ElevenLabs\Types\AgentToolRequest|\ElevenLabs\Types\ConversationPing|\ElevenLabs\Types\McpConnectionStatus|array<string, mixed> $value
    */
   private function __construct($value, int $typeIndex)
   {
@@ -77,24 +77,25 @@ class SubscribeEvent extends JsonSerializableType
       0 => 'conversation_initiation_metadata',
       1 => 'agent_response_complete',
       2 => 'context_usage',
-      3 => 'mcp_tool_call',
-      4 => 'client_error',
-      5 => 'guardrail_triggered',
-      6 => 'user_transcript',
-      7 => 'agent_response',
-      8 => 'queue_status',
-      9 => 'agent_response_correction',
-      10 => 'agent_response_metadata',
-      11 => 'audio',
-      12 => 'interruption',
-      13 => 'vad_score',
-      14 => 'agent_chat_response_part',
-      15 => 'client_tool_call',
-      16 => 'agent_tool_response',
-      17 => 'agent_tool_response_full_payload',
-      18 => 'agent_tool_request',
-      19 => 'ping',
-      20 => 'mcp_connection_status',
+      3 => 'agent_speaker',
+      4 => 'mcp_tool_call',
+      5 => 'client_error',
+      6 => 'guardrail_triggered',
+      7 => 'user_transcript',
+      8 => 'agent_response',
+      9 => 'queue_status',
+      10 => 'agent_response_correction',
+      11 => 'agent_response_metadata',
+      12 => 'audio',
+      13 => 'interruption',
+      14 => 'vad_score',
+      15 => 'agent_chat_response_part',
+      16 => 'client_tool_call',
+      17 => 'agent_tool_response',
+      18 => 'agent_tool_response_full_payload',
+      19 => 'agent_tool_request',
+      20 => 'ping',
+      21 => 'mcp_connection_status',
       self::UNKNOWN => '_unknown',
       default => throw new \UnexpectedValueException("Unknown type index: $typeIndex")
     };
@@ -128,11 +129,19 @@ class SubscribeEvent extends JsonSerializableType
   }
 
   /**
+   * Create a SubscribeEvent instance containing a \ElevenLabs\Types\AgentSpeaker
+   */
+  public static function agentSpeaker(\ElevenLabs\Types\AgentSpeaker $agentSpeaker): self
+  {
+    return new self($agentSpeaker, 3);
+  }
+
+  /**
    * Create a SubscribeEvent instance containing a \ElevenLabs\Types\McpToolCall
    */
   public static function mcpToolCall(\ElevenLabs\Types\McpToolCall $mcpToolCall): self
   {
-    return new self($mcpToolCall, 3);
+    return new self($mcpToolCall, 4);
   }
 
   /**
@@ -140,7 +149,7 @@ class SubscribeEvent extends JsonSerializableType
    */
   public static function clientError(\ElevenLabs\Types\ClientError $clientError): self
   {
-    return new self($clientError, 4);
+    return new self($clientError, 5);
   }
 
   /**
@@ -149,7 +158,7 @@ class SubscribeEvent extends JsonSerializableType
   public static function guardrailTriggered(
     \ElevenLabs\Types\GuardrailTriggered $guardrailTriggered
   ): self {
-    return new self($guardrailTriggered, 5);
+    return new self($guardrailTriggered, 6);
   }
 
   /**
@@ -158,7 +167,7 @@ class SubscribeEvent extends JsonSerializableType
   public static function userTranscript(
     \ElevenLabs\Types\ConversationUserTranscript $userTranscript
   ): self {
-    return new self($userTranscript, 6);
+    return new self($userTranscript, 7);
   }
 
   /**
@@ -167,7 +176,7 @@ class SubscribeEvent extends JsonSerializableType
   public static function agentResponse(
     \ElevenLabs\Types\ConversationAgentResponse $agentResponse
   ): self {
-    return new self($agentResponse, 7);
+    return new self($agentResponse, 8);
   }
 
   /**
@@ -175,7 +184,7 @@ class SubscribeEvent extends JsonSerializableType
    */
   public static function queueStatus(\ElevenLabs\Types\QueueStatus $queueStatus): self
   {
-    return new self($queueStatus, 8);
+    return new self($queueStatus, 9);
   }
 
   /**
@@ -184,7 +193,7 @@ class SubscribeEvent extends JsonSerializableType
   public static function agentResponseCorrection(
     \ElevenLabs\Types\AgentResponseCorrection $agentResponseCorrection
   ): self {
-    return new self($agentResponseCorrection, 9);
+    return new self($agentResponseCorrection, 10);
   }
 
   /**
@@ -193,7 +202,7 @@ class SubscribeEvent extends JsonSerializableType
   public static function agentResponseMetadata(
     \ElevenLabs\Types\AgentResponseMetadata $agentResponseMetadata
   ): self {
-    return new self($agentResponseMetadata, 10);
+    return new self($agentResponseMetadata, 11);
   }
 
   /**
@@ -201,7 +210,7 @@ class SubscribeEvent extends JsonSerializableType
    */
   public static function audio(\ElevenLabs\Types\AudioResponse $audio): self
   {
-    return new self($audio, 11);
+    return new self($audio, 12);
   }
 
   /**
@@ -209,7 +218,7 @@ class SubscribeEvent extends JsonSerializableType
    */
   public static function interruption(\ElevenLabs\Types\Interruption $interruption): self
   {
-    return new self($interruption, 12);
+    return new self($interruption, 13);
   }
 
   /**
@@ -217,7 +226,7 @@ class SubscribeEvent extends JsonSerializableType
    */
   public static function vadScore(\ElevenLabs\Types\VadScore $vadScore): self
   {
-    return new self($vadScore, 13);
+    return new self($vadScore, 14);
   }
 
   /**
@@ -226,7 +235,7 @@ class SubscribeEvent extends JsonSerializableType
   public static function agentChatResponsePart(
     \ElevenLabs\Types\AgentChatResponsePart $agentChatResponsePart
   ): self {
-    return new self($agentChatResponsePart, 14);
+    return new self($agentChatResponsePart, 15);
   }
 
   /**
@@ -234,7 +243,7 @@ class SubscribeEvent extends JsonSerializableType
    */
   public static function clientToolCall(\ElevenLabs\Types\ClientToolCall $clientToolCall): self
   {
-    return new self($clientToolCall, 15);
+    return new self($clientToolCall, 16);
   }
 
   /**
@@ -243,7 +252,7 @@ class SubscribeEvent extends JsonSerializableType
   public static function agentToolResponse(
     \ElevenLabs\Types\AgentToolResponse $agentToolResponse
   ): self {
-    return new self($agentToolResponse, 16);
+    return new self($agentToolResponse, 17);
   }
 
   /**
@@ -252,7 +261,7 @@ class SubscribeEvent extends JsonSerializableType
   public static function agentToolResponseFullPayload(
     \ElevenLabs\Types\AgentToolResponseFullPayload $agentToolResponseFullPayload
   ): self {
-    return new self($agentToolResponseFullPayload, 17);
+    return new self($agentToolResponseFullPayload, 18);
   }
 
   /**
@@ -261,7 +270,7 @@ class SubscribeEvent extends JsonSerializableType
   public static function agentToolRequest(
     \ElevenLabs\Types\AgentToolRequest $agentToolRequest
   ): self {
-    return new self($agentToolRequest, 18);
+    return new self($agentToolRequest, 19);
   }
 
   /**
@@ -269,7 +278,7 @@ class SubscribeEvent extends JsonSerializableType
    */
   public static function ping(\ElevenLabs\Types\ConversationPing $ping): self
   {
-    return new self($ping, 19);
+    return new self($ping, 20);
   }
 
   /**
@@ -278,7 +287,7 @@ class SubscribeEvent extends JsonSerializableType
   public static function mcpConnectionStatus(
     \ElevenLabs\Types\McpConnectionStatus $mcpConnectionStatus
   ): self {
-    return new self($mcpConnectionStatus, 20);
+    return new self($mcpConnectionStatus, 21);
   }
 
   // Type checking methods
@@ -307,11 +316,19 @@ class SubscribeEvent extends JsonSerializableType
   }
 
   /**
+   * Check if this SubscribeEvent contains a \ElevenLabs\Types\AgentSpeaker
+   */
+  public function isAgentSpeaker(): bool
+  {
+    return $this->typeIndex === 3;
+  }
+
+  /**
    * Check if this SubscribeEvent contains a \ElevenLabs\Types\McpToolCall
    */
   public function isMcpToolCall(): bool
   {
-    return $this->typeIndex === 3;
+    return $this->typeIndex === 4;
   }
 
   /**
@@ -319,7 +336,7 @@ class SubscribeEvent extends JsonSerializableType
    */
   public function isClientError(): bool
   {
-    return $this->typeIndex === 4;
+    return $this->typeIndex === 5;
   }
 
   /**
@@ -327,7 +344,7 @@ class SubscribeEvent extends JsonSerializableType
    */
   public function isGuardrailTriggered(): bool
   {
-    return $this->typeIndex === 5;
+    return $this->typeIndex === 6;
   }
 
   /**
@@ -335,7 +352,7 @@ class SubscribeEvent extends JsonSerializableType
    */
   public function isUserTranscript(): bool
   {
-    return $this->typeIndex === 6;
+    return $this->typeIndex === 7;
   }
 
   /**
@@ -343,7 +360,7 @@ class SubscribeEvent extends JsonSerializableType
    */
   public function isAgentResponse(): bool
   {
-    return $this->typeIndex === 7;
+    return $this->typeIndex === 8;
   }
 
   /**
@@ -351,7 +368,7 @@ class SubscribeEvent extends JsonSerializableType
    */
   public function isQueueStatus(): bool
   {
-    return $this->typeIndex === 8;
+    return $this->typeIndex === 9;
   }
 
   /**
@@ -359,7 +376,7 @@ class SubscribeEvent extends JsonSerializableType
    */
   public function isAgentResponseCorrection(): bool
   {
-    return $this->typeIndex === 9;
+    return $this->typeIndex === 10;
   }
 
   /**
@@ -367,7 +384,7 @@ class SubscribeEvent extends JsonSerializableType
    */
   public function isAgentResponseMetadata(): bool
   {
-    return $this->typeIndex === 10;
+    return $this->typeIndex === 11;
   }
 
   /**
@@ -375,7 +392,7 @@ class SubscribeEvent extends JsonSerializableType
    */
   public function isAudio(): bool
   {
-    return $this->typeIndex === 11;
+    return $this->typeIndex === 12;
   }
 
   /**
@@ -383,7 +400,7 @@ class SubscribeEvent extends JsonSerializableType
    */
   public function isInterruption(): bool
   {
-    return $this->typeIndex === 12;
+    return $this->typeIndex === 13;
   }
 
   /**
@@ -391,7 +408,7 @@ class SubscribeEvent extends JsonSerializableType
    */
   public function isVadScore(): bool
   {
-    return $this->typeIndex === 13;
+    return $this->typeIndex === 14;
   }
 
   /**
@@ -399,7 +416,7 @@ class SubscribeEvent extends JsonSerializableType
    */
   public function isAgentChatResponsePart(): bool
   {
-    return $this->typeIndex === 14;
+    return $this->typeIndex === 15;
   }
 
   /**
@@ -407,7 +424,7 @@ class SubscribeEvent extends JsonSerializableType
    */
   public function isClientToolCall(): bool
   {
-    return $this->typeIndex === 15;
+    return $this->typeIndex === 16;
   }
 
   /**
@@ -415,7 +432,7 @@ class SubscribeEvent extends JsonSerializableType
    */
   public function isAgentToolResponse(): bool
   {
-    return $this->typeIndex === 16;
+    return $this->typeIndex === 17;
   }
 
   /**
@@ -423,7 +440,7 @@ class SubscribeEvent extends JsonSerializableType
    */
   public function isAgentToolResponseFullPayload(): bool
   {
-    return $this->typeIndex === 17;
+    return $this->typeIndex === 18;
   }
 
   /**
@@ -431,7 +448,7 @@ class SubscribeEvent extends JsonSerializableType
    */
   public function isAgentToolRequest(): bool
   {
-    return $this->typeIndex === 18;
+    return $this->typeIndex === 19;
   }
 
   /**
@@ -439,7 +456,7 @@ class SubscribeEvent extends JsonSerializableType
    */
   public function isPing(): bool
   {
-    return $this->typeIndex === 19;
+    return $this->typeIndex === 20;
   }
 
   /**
@@ -447,7 +464,7 @@ class SubscribeEvent extends JsonSerializableType
    */
   public function isMcpConnectionStatus(): bool
   {
-    return $this->typeIndex === 20;
+    return $this->typeIndex === 21;
   }
 
   // Throwing getters (fail-fast)
@@ -487,6 +504,18 @@ class SubscribeEvent extends JsonSerializableType
   {
     if (!$this->isContextUsage()) {
       throw new \RuntimeException('SubscribeEvent does not contain \ElevenLabs\Types\ContextUsage');
+    }
+    return $this->value;
+  }
+
+  /**
+   * Get the \ElevenLabs\Types\AgentSpeaker value
+   * @throws \RuntimeException if this SubscribeEvent does not contain a \ElevenLabs\Types\AgentSpeaker
+   */
+  public function asAgentSpeaker(): \ElevenLabs\Types\AgentSpeaker
+  {
+    if (!$this->isAgentSpeaker()) {
+      throw new \RuntimeException('SubscribeEvent does not contain \ElevenLabs\Types\AgentSpeaker');
     }
     return $this->value;
   }
@@ -762,6 +791,15 @@ class SubscribeEvent extends JsonSerializableType
   }
 
   /**
+   * Try to get the \ElevenLabs\Types\AgentSpeaker value
+   * @return \ElevenLabs\Types\AgentSpeaker|null Returns the value if this SubscribeEvent contains a \ElevenLabs\Types\AgentSpeaker, null otherwise
+   */
+  public function tryAsAgentSpeaker(): ?\ElevenLabs\Types\AgentSpeaker
+  {
+    return $this->isAgentSpeaker() ? $this->value : null;
+  }
+
+  /**
    * Try to get the \ElevenLabs\Types\McpToolCall value
    * @return \ElevenLabs\Types\McpToolCall|null Returns the value if this SubscribeEvent contains a \ElevenLabs\Types\McpToolCall, null otherwise
    */
@@ -929,6 +967,7 @@ class SubscribeEvent extends JsonSerializableType
    * @param callable(\ElevenLabs\Types\ConversationInitiationMetadata): T $onConversationInitiationMetadata
    * @param callable(\ElevenLabs\Types\AgentResponseComplete): T $onAgentResponseComplete
    * @param callable(\ElevenLabs\Types\ContextUsage): T $onContextUsage
+   * @param callable(\ElevenLabs\Types\AgentSpeaker): T $onAgentSpeaker
    * @param callable(\ElevenLabs\Types\McpToolCall): T $onMcpToolCall
    * @param callable(\ElevenLabs\Types\ClientError): T $onClientError
    * @param callable(\ElevenLabs\Types\GuardrailTriggered): T $onGuardrailTriggered
@@ -953,6 +992,7 @@ class SubscribeEvent extends JsonSerializableType
     callable $onConversationInitiationMetadata,
     callable $onAgentResponseComplete,
     callable $onContextUsage,
+    callable $onAgentSpeaker,
     callable $onMcpToolCall,
     callable $onClientError,
     callable $onGuardrailTriggered,
@@ -976,24 +1016,25 @@ class SubscribeEvent extends JsonSerializableType
       0 => $onConversationInitiationMetadata($this->value),
       1 => $onAgentResponseComplete($this->value),
       2 => $onContextUsage($this->value),
-      3 => $onMcpToolCall($this->value),
-      4 => $onClientError($this->value),
-      5 => $onGuardrailTriggered($this->value),
-      6 => $onUserTranscript($this->value),
-      7 => $onAgentResponse($this->value),
-      8 => $onQueueStatus($this->value),
-      9 => $onAgentResponseCorrection($this->value),
-      10 => $onAgentResponseMetadata($this->value),
-      11 => $onAudio($this->value),
-      12 => $onInterruption($this->value),
-      13 => $onVadScore($this->value),
-      14 => $onAgentChatResponsePart($this->value),
-      15 => $onClientToolCall($this->value),
-      16 => $onAgentToolResponse($this->value),
-      17 => $onAgentToolResponseFullPayload($this->value),
-      18 => $onAgentToolRequest($this->value),
-      19 => $onPing($this->value),
-      20 => $onMcpConnectionStatus($this->value),
+      3 => $onAgentSpeaker($this->value),
+      4 => $onMcpToolCall($this->value),
+      5 => $onClientError($this->value),
+      6 => $onGuardrailTriggered($this->value),
+      7 => $onUserTranscript($this->value),
+      8 => $onAgentResponse($this->value),
+      9 => $onQueueStatus($this->value),
+      10 => $onAgentResponseCorrection($this->value),
+      11 => $onAgentResponseMetadata($this->value),
+      12 => $onAudio($this->value),
+      13 => $onInterruption($this->value),
+      14 => $onVadScore($this->value),
+      15 => $onAgentChatResponsePart($this->value),
+      16 => $onClientToolCall($this->value),
+      17 => $onAgentToolResponse($this->value),
+      18 => $onAgentToolResponseFullPayload($this->value),
+      19 => $onAgentToolRequest($this->value),
+      20 => $onPing($this->value),
+      21 => $onMcpConnectionStatus($this->value),
       default => throw new \UnexpectedValueException("Unknown type index: $this->typeIndex")
     };
   }
@@ -1025,42 +1066,44 @@ class SubscribeEvent extends JsonSerializableType
           return new self(\ElevenLabs\Types\AgentResponseComplete::fromArray($data), 1);
         case 'context_usage':
           return new self(\ElevenLabs\Types\ContextUsage::fromArray($data), 2);
+        case 'agent_speaker':
+          return new self(\ElevenLabs\Types\AgentSpeaker::fromArray($data), 3);
         case 'mcp_tool_call':
-          return new self(\ElevenLabs\Types\McpToolCall::fromArray($data), 3);
+          return new self(\ElevenLabs\Types\McpToolCall::fromArray($data), 4);
         case 'client_error':
-          return new self(\ElevenLabs\Types\ClientError::fromArray($data), 4);
+          return new self(\ElevenLabs\Types\ClientError::fromArray($data), 5);
         case 'guardrail_triggered':
-          return new self(\ElevenLabs\Types\GuardrailTriggered::fromArray($data), 5);
+          return new self(\ElevenLabs\Types\GuardrailTriggered::fromArray($data), 6);
         case 'user_transcript':
-          return new self(\ElevenLabs\Types\ConversationUserTranscript::fromArray($data), 6);
+          return new self(\ElevenLabs\Types\ConversationUserTranscript::fromArray($data), 7);
         case 'agent_response':
-          return new self(\ElevenLabs\Types\ConversationAgentResponse::fromArray($data), 7);
+          return new self(\ElevenLabs\Types\ConversationAgentResponse::fromArray($data), 8);
         case 'queue_status':
-          return new self(\ElevenLabs\Types\QueueStatus::fromArray($data), 8);
+          return new self(\ElevenLabs\Types\QueueStatus::fromArray($data), 9);
         case 'agent_response_correction':
-          return new self(\ElevenLabs\Types\AgentResponseCorrection::fromArray($data), 9);
+          return new self(\ElevenLabs\Types\AgentResponseCorrection::fromArray($data), 10);
         case 'agent_response_metadata':
-          return new self(\ElevenLabs\Types\AgentResponseMetadata::fromArray($data), 10);
+          return new self(\ElevenLabs\Types\AgentResponseMetadata::fromArray($data), 11);
         case 'audio':
-          return new self(\ElevenLabs\Types\AudioResponse::fromArray($data), 11);
+          return new self(\ElevenLabs\Types\AudioResponse::fromArray($data), 12);
         case 'interruption':
-          return new self(\ElevenLabs\Types\Interruption::fromArray($data), 12);
+          return new self(\ElevenLabs\Types\Interruption::fromArray($data), 13);
         case 'vad_score':
-          return new self(\ElevenLabs\Types\VadScore::fromArray($data), 13);
+          return new self(\ElevenLabs\Types\VadScore::fromArray($data), 14);
         case 'agent_chat_response_part':
-          return new self(\ElevenLabs\Types\AgentChatResponsePart::fromArray($data), 14);
+          return new self(\ElevenLabs\Types\AgentChatResponsePart::fromArray($data), 15);
         case 'client_tool_call':
-          return new self(\ElevenLabs\Types\ClientToolCall::fromArray($data), 15);
+          return new self(\ElevenLabs\Types\ClientToolCall::fromArray($data), 16);
         case 'agent_tool_response':
-          return new self(\ElevenLabs\Types\AgentToolResponse::fromArray($data), 16);
+          return new self(\ElevenLabs\Types\AgentToolResponse::fromArray($data), 17);
         case 'agent_tool_response_full_payload':
-          return new self(\ElevenLabs\Types\AgentToolResponseFullPayload::fromArray($data), 17);
+          return new self(\ElevenLabs\Types\AgentToolResponseFullPayload::fromArray($data), 18);
         case 'agent_tool_request':
-          return new self(\ElevenLabs\Types\AgentToolRequest::fromArray($data), 18);
+          return new self(\ElevenLabs\Types\AgentToolRequest::fromArray($data), 19);
         case 'ping':
-          return new self(\ElevenLabs\Types\ConversationPing::fromArray($data), 19);
+          return new self(\ElevenLabs\Types\ConversationPing::fromArray($data), 20);
         case 'mcp_connection_status':
-          return new self(\ElevenLabs\Types\McpConnectionStatus::fromArray($data), 20);
+          return new self(\ElevenLabs\Types\McpConnectionStatus::fromArray($data), 21);
         default:
           // A variant the API added after this SDK was generated: kept, not rejected.
           return new self($data, self::UNKNOWN);
@@ -1106,10 +1149,22 @@ class SubscribeEvent extends JsonSerializableType
     }
 
     try {
-      $candidate = \ElevenLabs\Types\McpToolCall::fromArray($data);
+      $candidate = \ElevenLabs\Types\AgentSpeaker::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
       $candidates[] = ['instance' => $candidate, 'idx' => 3, 'score' => $score];
+    } catch (\Throwable $e) {
+      // Throwable, because under fernMode "this variant does not match" arrives as whatever
+      // the shared deserializer raises — a JsonException for a missing required field, not
+      // just a TypeError. Narrowing it turns a non-matching variant into a fatal.
+      // \ElevenLabs\Types\AgentSpeaker didn't match, continue to next type
+    }
+
+    try {
+      $candidate = \ElevenLabs\Types\McpToolCall::fromArray($data);
+      // Keys the variant actually mapped = input keys minus the ones it could not place.
+      $score = count($data) - count($candidate->getAdditionalProperties());
+      $candidates[] = ['instance' => $candidate, 'idx' => 4, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -1121,7 +1176,7 @@ class SubscribeEvent extends JsonSerializableType
       $candidate = \ElevenLabs\Types\ClientError::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 4, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 5, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -1133,7 +1188,7 @@ class SubscribeEvent extends JsonSerializableType
       $candidate = \ElevenLabs\Types\GuardrailTriggered::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 5, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 6, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -1145,7 +1200,7 @@ class SubscribeEvent extends JsonSerializableType
       $candidate = \ElevenLabs\Types\ConversationUserTranscript::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 6, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 7, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -1157,7 +1212,7 @@ class SubscribeEvent extends JsonSerializableType
       $candidate = \ElevenLabs\Types\ConversationAgentResponse::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 7, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 8, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -1169,7 +1224,7 @@ class SubscribeEvent extends JsonSerializableType
       $candidate = \ElevenLabs\Types\QueueStatus::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 8, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 9, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -1181,7 +1236,7 @@ class SubscribeEvent extends JsonSerializableType
       $candidate = \ElevenLabs\Types\AgentResponseCorrection::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 9, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 10, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -1193,7 +1248,7 @@ class SubscribeEvent extends JsonSerializableType
       $candidate = \ElevenLabs\Types\AgentResponseMetadata::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 10, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 11, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -1205,7 +1260,7 @@ class SubscribeEvent extends JsonSerializableType
       $candidate = \ElevenLabs\Types\AudioResponse::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 11, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 12, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -1217,7 +1272,7 @@ class SubscribeEvent extends JsonSerializableType
       $candidate = \ElevenLabs\Types\Interruption::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 12, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 13, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -1229,7 +1284,7 @@ class SubscribeEvent extends JsonSerializableType
       $candidate = \ElevenLabs\Types\VadScore::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 13, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 14, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -1241,7 +1296,7 @@ class SubscribeEvent extends JsonSerializableType
       $candidate = \ElevenLabs\Types\AgentChatResponsePart::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 14, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 15, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -1253,7 +1308,7 @@ class SubscribeEvent extends JsonSerializableType
       $candidate = \ElevenLabs\Types\ClientToolCall::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 15, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 16, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -1265,7 +1320,7 @@ class SubscribeEvent extends JsonSerializableType
       $candidate = \ElevenLabs\Types\AgentToolResponse::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 16, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 17, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -1277,7 +1332,7 @@ class SubscribeEvent extends JsonSerializableType
       $candidate = \ElevenLabs\Types\AgentToolResponseFullPayload::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 17, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 18, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -1289,7 +1344,7 @@ class SubscribeEvent extends JsonSerializableType
       $candidate = \ElevenLabs\Types\AgentToolRequest::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 18, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 19, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -1301,7 +1356,7 @@ class SubscribeEvent extends JsonSerializableType
       $candidate = \ElevenLabs\Types\ConversationPing::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 19, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 20, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -1313,7 +1368,7 @@ class SubscribeEvent extends JsonSerializableType
       $candidate = \ElevenLabs\Types\McpConnectionStatus::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 20, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 21, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not

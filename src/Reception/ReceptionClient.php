@@ -11,6 +11,7 @@ use ElevenLabs\Reception\Assets\AssetsClient;
 use ElevenLabs\Reception\Services\ServicesClient;
 use ElevenLabs\Reception\Products\ProductsClient;
 use ElevenLabs\Reception\Staff\StaffClient;
+use ElevenLabs\Reception\PronunciationRules\PronunciationRulesClient;
 use ElevenLabs\Reception\Holidays\HolidaysClient;
 use ElevenLabs\Reception\Locations\LocationsClient;
 use ElevenLabs\Reception\BusinessProfile\BusinessProfileClient;
@@ -35,6 +36,7 @@ class ReceptionClient
   public ServicesClient $services;
   public ProductsClient $products;
   public StaffClient $staff;
+  public PronunciationRulesClient $pronunciationRules;
   public HolidaysClient $holidays;
   public LocationsClient $locations;
   public BusinessProfileClient $businessProfile;
@@ -53,6 +55,7 @@ class ReceptionClient
     $this->services = new ServicesClient($client, $options);
     $this->products = new ProductsClient($client, $options);
     $this->staff = new StaffClient($client, $options);
+    $this->pronunciationRules = new PronunciationRulesClient($client, $options);
     $this->holidays = new HolidaysClient($client, $options);
     $this->locations = new LocationsClient($client, $options);
     $this->businessProfile = new BusinessProfileClient($client, $options);

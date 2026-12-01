@@ -11,7 +11,7 @@ env:
   # Baked in at generation time from the builders that emit the test files, so the assertion
   # below compares what PHPUnit collected against what generation intended — not against a
   # count re-derived from the same files PHPUnit is reading.
-  MINIMUM_TEST_COUNT: '2273'
+  MINIMUM_TEST_COUNT: '2375'
   PHPUNIT_TEST_LIST: collected-tests.xml
 
 jobs:

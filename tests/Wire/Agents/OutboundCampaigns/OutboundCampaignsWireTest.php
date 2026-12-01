@@ -43,7 +43,7 @@ class OutboundCampaignsWireTest extends TestCase
                           "mode": "voice"
                       }
                   },
-                  "status": "active",
+                  "status": "draft",
                   "policy": {
                       "timezone": "test-value",
                       "retry": {
@@ -232,7 +232,7 @@ class OutboundCampaignsWireTest extends TestCase
                       "mode": "voice"
                   }
               },
-              "status": "active",
+              "status": "draft",
               "policy": {
                   "timezone": "test-value",
                   "retry": {
@@ -344,10 +344,10 @@ class OutboundCampaignsWireTest extends TestCase
       'language' => 'language',
       'modelFamily' => $ttsModelFamily,
       'optimizeStreamingLatency' => $ttsOptimizeStreamingLatency,
-      'stability' => 0.56,
-      'speed' => 0.83,
-      'similarityBoost' => 0.04,
-      'cloneStrength' => 0.3
+      'stability' => 0.47,
+      'speed' => 0.95,
+      'similarityBoost' => 0.79,
+      'cloneStrength' => 0.58
     ]);
 
     $pydanticPronunciationDictionaryVersionLocator = new \ElevenLabs\Types\PydanticPronunciationDictionaryVersionLocator(
@@ -361,16 +361,16 @@ class OutboundCampaignsWireTest extends TestCase
       'modelId' => $ttsConversationalModel,
       'voiceId' => 'voice_id',
       'supportedVoices' => [],
-      'stability' => 4.99,
-      'speed' => 7.29,
-      'similarityBoost' => 5.75,
-      'cloneStrength' => 5.08,
+      'stability' => 6.75,
+      'speed' => 0.68,
+      'similarityBoost' => 4.59,
+      'cloneStrength' => 6.04,
       'pronunciationDictionaryLocators' => []
     ]);
 
     $conversationConfigOverride = new \ElevenLabs\Types\ConversationConfigOverride([
-      'textOnly' => true,
-      'maxDurationSeconds' => 9
+      'textOnly' => false,
+      'maxDurationSeconds' => 2
     ]);
 
     $llm = \ElevenLabs\Types\Llm::Gpt4OMini->value;
@@ -393,7 +393,7 @@ class OutboundCampaignsWireTest extends TestCase
       'llm' => $llm,
       'reasoningEffort' => $llmReasoningEffort,
       'toolIds' => [],
-      'toolIdsStrict' => true,
+      'toolIdsStrict' => false,
       'nativeMcpServerIds' => [],
       'knowledgeBase' => []
     ]);
@@ -456,16 +456,16 @@ class OutboundCampaignsWireTest extends TestCase
       'maxRedirects' => 2,
       'intervalPlacement' => $intervalPlacement,
       'rotateStepSeconds' => 900,
-      'maxConsecutiveFailuresPerNumber' => 9
+      'maxConsecutiveFailuresPerNumber' => 10
     ]);
 
     $callingIntervalPolicy = new \ElevenLabs\Types\CallingIntervalPolicy([
-      'start' => '14:55',
-      'end' => '22:06'
+      'start' => '20:55',
+      'end' => '21:17'
     ]);
 
     $callingPeriod = new \ElevenLabs\Types\CallingPeriod([
-      'weekdays' => [2],
+      'weekdays' => [4],
       'intervals' => [$callingIntervalPolicy]
     ]);
 
@@ -542,11 +542,11 @@ class OutboundCampaignsWireTest extends TestCase
       'callName' => 'call_name',
       'agentId' => 'agent_id',
       'recipients' => [$submitCampaignRecipient],
-      'scheduledTimeUnix' => 0,
+      'scheduledTimeUnix' => 10,
       'timezone' => 'timezone',
       'branchId' => 'branch_id',
       'environment' => 'environment',
-      'targetConcurrencyLimit' => 1,
+      'targetConcurrencyLimit' => 6,
       'idempotencyKey' => 'idempotency_key',
       'policy' => $policyConfigInput,
       'variant' => $campaignVariant,
@@ -594,7 +594,7 @@ class OutboundCampaignsWireTest extends TestCase
                   "mode": "voice"
               }
           },
-          "status": "active",
+          "status": "draft",
           "policy": {
               "timezone": "test-value",
               "retry": {
@@ -791,7 +791,7 @@ class OutboundCampaignsWireTest extends TestCase
                   "mode": "voice"
               }
           },
-          "status": "active",
+          "status": "draft",
           "policy": {
               "timezone": "test-value",
               "retry": {
@@ -912,7 +912,7 @@ class OutboundCampaignsWireTest extends TestCase
                   "mode": "voice"
               }
           },
-          "status": "active",
+          "status": "draft",
           "policy": {
               "timezone": "test-value",
               "retry": {
@@ -1033,7 +1033,7 @@ class OutboundCampaignsWireTest extends TestCase
                   "mode": "voice"
               }
           },
-          "status": "active",
+          "status": "draft",
           "policy": {
               "timezone": "test-value",
               "retry": {

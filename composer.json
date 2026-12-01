@@ -49,7 +49,10 @@
       "./vendor/bin/phpunit --testdox --testsuite default",
       "./vendor/bin/phpunit --testdox --testsuite wire"
     ],
-    "analyze": "phpstan analyze src tests --memory-limit=1G"
+    "analyze": [
+      "Composer\\Config::disableProcessTimeout",
+      "phpstan analyze src tests --memory-limit=-1"
+    ]
   },
   "config": {
     "allow-plugins": {

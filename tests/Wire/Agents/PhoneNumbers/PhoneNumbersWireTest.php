@@ -197,7 +197,7 @@ class PhoneNumbersWireTest extends TestCase
       'inboundTrunkConfig' => $inboundSipTrunkConfigRequestModel,
       'outboundTrunkConfig' => $outboundSipTrunkConfigRequestModel,
       'livekitStack' => $livekitStackType,
-      'storeSipMessages' => false,
+      'storeSipMessages' => true,
       'environment' => 'environment',
       'branchId' => 'branch_id'
     ]);

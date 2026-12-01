@@ -49,7 +49,7 @@ class AgentBranchSummary extends JsonSerializableType
   public ?bool $autoRebase;
 
   /**
-   * Set while the branch is kept in sync with another branch (Main today), pulling in its new versions automatically. Null when it is not synced.
+   * Set while the branch is kept in sync with another branch: automatically (`auto_rebase`), or with a chosen branch other than main. Null otherwise.
    */
   #[JsonProperty('sync_status')]
   public ?\ElevenLabs\Types\BranchSyncStatus $syncStatus;
@@ -71,6 +71,12 @@ class AgentBranchSummary extends JsonSerializableType
    */
   #[JsonProperty('parent_branch_id')]
   public ?string $parentBranchId;
+
+  /**
+   * ID of the branch `commits_ahead` and `commits_behind` compare against: the branch it was created from, or the branch it is kept in sync with while `auto_rebase` is on (main when that branch is archived). Null for main itself.
+   */
+  #[JsonProperty('base_branch_id')]
+  public ?string $baseBranchId;
 
   /**
    * Whether a draft exists for the branch
@@ -97,13 +103,13 @@ class AgentBranchSummary extends JsonSerializableType
   public ?int $calls7D;
 
   /**
-   * Number of commits on this branch not yet on main, relative to their common ancestor. Null if it could not be computed (e.g. no common ancestor, or the branch history exceeds the comparison budget).
+   * Number of commits on this branch not yet on its base branch: the branch it was created from, or the branch it is kept in sync with while `auto_rebase` is on (main when that branch is archived). Relative to their common ancestor. Null if it could not be computed (e.g. no common ancestor, or the branch history exceeds the comparison budget).
    */
   #[JsonProperty('commits_ahead')]
   public ?int $commitsAhead;
 
   /**
-   * Number of commits on main not yet incorporated into this branch, relative to their common ancestor. Null if it could not be computed (e.g. no common ancestor, or the branch history exceeds the comparison budget).
+   * Number of commits on its base branch not yet incorporated into this branch. The base branch is the branch it was created from, or the branch it is kept in sync with while `auto_rebase` is on (main when that branch is archived). Relative to their common ancestor. Null if it could not be computed (e.g. no common ancestor, or the branch history exceeds the comparison budget).
    */
   #[JsonProperty('commits_behind')]
   public ?int $commitsBehind;
@@ -129,6 +135,7 @@ class AgentBranchSummary extends JsonSerializableType
    *   accessInfo?: ?\ElevenLabs\Types\ResourceAccessInfo,
    *   currentLivePercentage?: ?float,
    *   parentBranchId?: ?string,
+   *   baseBranchId?: ?string,
    *   draftExists?: ?bool,
    *   draftCreatedAt?: ?int,
    *   draftIsBehindTip?: ?bool,
@@ -153,6 +160,7 @@ class AgentBranchSummary extends JsonSerializableType
     $this->accessInfo = $values['accessInfo'] ?? null;
     $this->currentLivePercentage = $values['currentLivePercentage'] ?? null;
     $this->parentBranchId = $values['parentBranchId'] ?? null;
+    $this->baseBranchId = $values['baseBranchId'] ?? null;
     $this->draftExists = $values['draftExists'] ?? null;
     $this->draftCreatedAt = $values['draftCreatedAt'] ?? null;
     $this->draftIsBehindTip = $values['draftIsBehindTip'] ?? null;
@@ -187,6 +195,9 @@ class AgentBranchSummary extends JsonSerializableType
     }
     if (array_key_exists('parentBranchId', $values)) {
       $this->_dirtyFields['parent_branch_id'] = true;
+    }
+    if (array_key_exists('baseBranchId', $values)) {
+      $this->_dirtyFields['base_branch_id'] = true;
     }
     if (array_key_exists('draftExists', $values)) {
       $this->_dirtyFields['draft_exists'] = true;
@@ -290,6 +301,13 @@ class AgentBranchSummary extends JsonSerializableType
       $parts[] = [
         'name' => 'parent_branch_id',
         'contents' => $this->parentBranchId
+      ];
+    }
+
+    if ($this->baseBranchId !== null) {
+      $parts[] = [
+        'name' => 'base_branch_id',
+        'contents' => $this->baseBranchId
       ];
     }
 

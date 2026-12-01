@@ -187,6 +187,12 @@ class BodySpeechToTextV1SpeechToTextPost extends JsonSerializableType
   public ?bool $detectSpeakerRoles;
 
   /**
+   * Whether to infer the names of diarized speakers from the conversation (introductions, greetings, people addressed by name). Requires diarize=true. Cannot be used with detect_speaker_roles, use_speaker_library or entity_redaction. Not available in data residency environments. When enabled, speaker_names maps each named speaker_id to the inferred name, and additional_formats exports label named speakers by name.
+   */
+  #[JsonProperty('infer_speaker_names')]
+  public ?bool $inferSpeakerNames;
+
+  /**
    * Redact entities from the transcript text. Accepts the same format as entity_detection: 'all', a category ('pii', 'phi'), or specific entity types. Must be a subset of entity_detection. When redaction is enabled, the entities field will not be returned.
    */
   #[JsonProperty('entity_redaction')]
@@ -234,6 +240,7 @@ class BodySpeechToTextV1SpeechToTextPost extends JsonSerializableType
    *   noVerbatim?: ?bool,
    *   useSpeakerLibrary?: ?bool,
    *   detectSpeakerRoles?: ?bool,
+   *   inferSpeakerNames?: ?bool,
    *   entityRedaction?: string|array|null,
    *   entityRedactionMode?: ?string,
    *   keyterms?: string[]|null,
@@ -268,6 +275,7 @@ class BodySpeechToTextV1SpeechToTextPost extends JsonSerializableType
     $this->noVerbatim = $values['noVerbatim'] ?? null;
     $this->useSpeakerLibrary = $values['useSpeakerLibrary'] ?? null;
     $this->detectSpeakerRoles = $values['detectSpeakerRoles'] ?? null;
+    $this->inferSpeakerNames = $values['inferSpeakerNames'] ?? null;
     $this->entityRedaction = $values['entityRedaction'] ?? null;
     $this->entityRedactionMode = $values['entityRedactionMode'] ?? null;
     $this->keyterms = $values['keyterms'] ?? null;
@@ -346,6 +354,9 @@ class BodySpeechToTextV1SpeechToTextPost extends JsonSerializableType
     }
     if (array_key_exists('detectSpeakerRoles', $values)) {
       $this->_dirtyFields['detect_speaker_roles'] = true;
+    }
+    if (array_key_exists('inferSpeakerNames', $values)) {
+      $this->_dirtyFields['infer_speaker_names'] = true;
     }
     if (array_key_exists('entityRedaction', $values)) {
       $this->_dirtyFields['entity_redaction'] = true;
@@ -533,6 +544,13 @@ class BodySpeechToTextV1SpeechToTextPost extends JsonSerializableType
       $parts[] = [
         'name' => 'detect_speaker_roles',
         'contents' => $this->detectSpeakerRoles ? 'true' : 'false'
+      ];
+    }
+
+    if ($this->inferSpeakerNames !== null) {
+      $parts[] = [
+        'name' => 'infer_speaker_names',
+        'contents' => $this->inferSpeakerNames ? 'true' : 'false'
       ];
     }
 

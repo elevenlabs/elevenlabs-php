@@ -58,6 +58,12 @@ class PrivacyConfigInput extends JsonSerializableType
   public ?\ElevenLabs\Types\ConversationHistoryRedactionConfig $conversationHistoryRedaction;
 
   /**
+   * Whether an agent remembers its end users, and how much of it it carries.
+   */
+  #[JsonProperty('user_memory')]
+  public ?\ElevenLabs\Types\UserMemorySettingsInput $userMemory;
+
+  /**
    * @param array{
    *   recordVoice?: ?bool,
    *   retentionDays?: ?int,
@@ -66,6 +72,7 @@ class PrivacyConfigInput extends JsonSerializableType
    *   applyToExistingConversations?: ?bool,
    *   zeroRetentionMode?: ?bool,
    *   conversationHistoryRedaction?: ?\ElevenLabs\Types\ConversationHistoryRedactionConfig,
+   *   userMemory?: ?\ElevenLabs\Types\UserMemorySettingsInput,
    * } $values
    */
   public function __construct(array $values = [])
@@ -77,6 +84,7 @@ class PrivacyConfigInput extends JsonSerializableType
     $this->applyToExistingConversations = $values['applyToExistingConversations'] ?? null;
     $this->zeroRetentionMode = $values['zeroRetentionMode'] ?? null;
     $this->conversationHistoryRedaction = $values['conversationHistoryRedaction'] ?? null;
+    $this->userMemory = $values['userMemory'] ?? null;
 
     if (array_key_exists('recordVoice', $values)) {
       $this->_dirtyFields['record_voice'] = true;
@@ -98,6 +106,9 @@ class PrivacyConfigInput extends JsonSerializableType
     }
     if (array_key_exists('conversationHistoryRedaction', $values)) {
       $this->_dirtyFields['conversation_history_redaction'] = true;
+    }
+    if (array_key_exists('userMemory', $values)) {
+      $this->_dirtyFields['user_memory'] = true;
     }
   }
 
@@ -154,11 +165,20 @@ class PrivacyConfigInput extends JsonSerializableType
       ];
     }
 
+    if ($this->userMemory !== null) {
+      $parts[] = [
+        'name' => 'user_memory',
+        'contents' => json_encode($this->userMemory),
+        'headers' => ['Content-Type' => 'application/json']
+      ];
+    }
+
     return $parts;
   }
 
   public function validate(): void
   {
     $this->conversationHistoryRedaction?->validate();
+    $this->userMemory?->validate();
   }
 }

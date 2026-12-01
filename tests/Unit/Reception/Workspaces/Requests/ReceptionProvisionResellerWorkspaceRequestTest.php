@@ -27,6 +27,9 @@ class ReceptionProvisionResellerWorkspaceRequestTest extends TestCase
             }
         ],
         "complete_onboarding": true,
+        "metadata": {
+            "key": "test-value"
+        },
         "idempotency_key": "test-value"
     }
     JSON;

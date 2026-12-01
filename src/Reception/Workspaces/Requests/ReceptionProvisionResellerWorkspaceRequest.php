@@ -62,6 +62,13 @@ class ReceptionProvisionResellerWorkspaceRequest extends JsonSerializableType
   public ?bool $completeOnboarding;
 
   /**
+   * @var array<string, string>|null
+   * Your own key-value pairs for the workspace, such as your customer or contract id. Up to 20 keys of up to 40 characters, without `.` or `$`, and values of up to 500 characters. Not shown to the workspace's members.
+   */
+  #[JsonProperty('metadata'), ArrayType(['string' => 'string'])]
+  public ?array $metadata;
+
+  /**
    * Client-generated key that makes a retry safe. The same key and body within 24 hours returns the first result without running again. While that first request is still running, a retry gets 409 `idempotency_key_in_progress`; a different body with the same key gets 400 `idempotency_key_reused`. A request that fails is not saved, so it can be retried with the same key.
    */
   #[JsonProperty('idempotency_key')]
@@ -76,6 +83,7 @@ class ReceptionProvisionResellerWorkspaceRequest extends JsonSerializableType
    *   phoneNumber?: ?string,
    *   members?: \ElevenLabs\Types\TeamInviteRequest[]|null,
    *   completeOnboarding?: ?bool,
+   *   metadata?: array<string, string>|null,
    *   idempotencyKey?: ?string,
    * } $values
    */
@@ -88,6 +96,7 @@ class ReceptionProvisionResellerWorkspaceRequest extends JsonSerializableType
     $this->phoneNumber = $values['phoneNumber'] ?? null;
     $this->members = $values['members'] ?? null;
     $this->completeOnboarding = $values['completeOnboarding'] ?? null;
+    $this->metadata = $values['metadata'] ?? null;
     $this->idempotencyKey = $values['idempotencyKey'] ?? null;
 
     $this->_dirtyFields = [
@@ -110,6 +119,9 @@ class ReceptionProvisionResellerWorkspaceRequest extends JsonSerializableType
     }
     if (array_key_exists('completeOnboarding', $values)) {
       $this->_dirtyFields['complete_onboarding'] = true;
+    }
+    if (array_key_exists('metadata', $values)) {
+      $this->_dirtyFields['metadata'] = true;
     }
     if (array_key_exists('idempotencyKey', $values)) {
       $this->_dirtyFields['idempotency_key'] = true;
@@ -165,6 +177,14 @@ class ReceptionProvisionResellerWorkspaceRequest extends JsonSerializableType
       $parts[] = [
         'name' => 'complete_onboarding',
         'contents' => $this->completeOnboarding ? 'true' : 'false'
+      ];
+    }
+
+    if ($this->metadata !== null) {
+      $parts[] = [
+        'name' => 'metadata',
+        'contents' => json_encode($this->metadata),
+        'headers' => ['Content-Type' => 'application/json']
       ];
     }
 

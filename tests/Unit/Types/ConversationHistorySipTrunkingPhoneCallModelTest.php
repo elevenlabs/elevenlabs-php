@@ -20,6 +20,7 @@ class ConversationHistorySipTrunkingPhoneCallModelTest extends TestCase
         "type": "sip_trunking",
         "call_id": "test-value",
         "call_sid": "test-value",
+        "conference_transfer_sip_call_id": "test-value",
         "sip_header_dynamic_variables": {
             "key": "test-value"
         }

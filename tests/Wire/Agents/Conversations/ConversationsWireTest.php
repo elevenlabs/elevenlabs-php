@@ -26,7 +26,7 @@ class ConversationsWireTest extends TestCase
     $sdk->agents->conversations->getSignedUrl(
       request: new \ElevenLabs\Agents\Conversations\Requests\GetSignedUrlConversationsRequest([
         'agentId' => 'agent_3701k3ttaq12ewp8b7qv5rfyszkz',
-        'includeConversationId' => true,
+        'includeConversationId' => false,
         'branchId' => 'branch_id',
         'versionId' => 'version_id',
         'environment' => 'environment',
@@ -155,12 +155,12 @@ class ConversationsWireTest extends TestCase
         'visitedAgentBranchIds' => [],
         'triggeredProcedureIds' => [],
         'callSuccessful' => $callSuccessful->value,
-        'callStartBeforeUnix' => 9,
-        'callStartAfterUnix' => 10,
-        'callDurationMinSecs' => 5,
-        'callDurationMaxSecs' => 5,
-        'ratingMax' => 5,
-        'ratingMin' => 1,
+        'callStartBeforeUnix' => 3,
+        'callStartAfterUnix' => 7,
+        'callDurationMinSecs' => 4,
+        'callDurationMaxSecs' => 1,
+        'ratingMax' => 3,
+        'ratingMin' => 3,
         'hasFeedbackComment' => false,
         'userId' => 'user_id',
         'evaluationParams' => [],
@@ -1964,7 +1964,7 @@ class ConversationsWireTest extends TestCase
 
     $request = new \ElevenLabs\Agents\Conversations\Requests\SendConversationMessageRequest([
       'input' => [$sendConversationMessageRequestInputItem],
-      'background' => true
+      'background' => false
     ]);
     $sdk->agents->conversations->sendMessage(request: $request, conversationId: 'conversation_id');
 
@@ -2016,7 +2016,7 @@ class ConversationsWireTest extends TestCase
       JSON
     );
     $sdk = new ElevenLabs(options: ['client' => $transport]);
-    $sdk->agents->conversations->getTurn(conversationId: 'conversation_id', turnId: '223');
+    $sdk->agents->conversations->getTurn(conversationId: 'conversation_id', turnId: '51317');
 
     $this->assertCount(1, $transport->requests);
     $sent = $transport->requests[0];
@@ -2025,6 +2025,60 @@ class ConversationsWireTest extends TestCase
       '#/v1/convai/conversations/[^/]+/turns/[^/]+$#',
       rawurldecode($sent->getUri()->getPath())
     );
+  }
+
+  public function testStopTurnSendsWireRequest(): void
+  {
+    $transport = $this->transport(
+      200,
+      <<<'JSON'
+      {
+          "turn_id": "test-value",
+          "status": "in_progress",
+          "output": [
+              {
+                  "type": "text",
+                  "role": "agent",
+                  "id": "test-value",
+                  "text": "test-value",
+                  "created_at_unix_ms": 1
+              }
+          ],
+          "error": {
+              "type": "test-value",
+              "code": "test-value",
+              "message": "test-value"
+          },
+          "required_actions": [
+              {
+                  "type": "client_tool_call",
+                  "tool_call_id": "test-value",
+                  "tool_name": "test-value",
+                  "parameters": {
+                      "key": "test-value"
+                  }
+              }
+          ],
+          "stream_cursor": "test-value"
+      }
+      JSON
+    );
+    $sdk = new ElevenLabs(options: ['client' => $transport]);
+
+    $request = new \ElevenLabs\Types\StopConversationTurnRequest([
+      'turnId' => '52191380'
+    ]);
+    $sdk->agents->conversations->stopTurn(request: $request, conversationId: 'conversation_id');
+
+    $this->assertCount(1, $transport->requests);
+    $sent = $transport->requests[0];
+    $this->assertSame('POST', $sent->getMethod());
+    $this->assertMatchesRegularExpression(
+      '#/v1/convai/conversations/[^/]+/stop$#',
+      rawurldecode($sent->getUri()->getPath())
+    );
+    $this->assertStringStartsWith('application/json', $sent->getHeaderLine('Content-Type'));
+    $this->assertNotNull(json_decode((string) $sent->getBody(), true));
   }
 
   /**

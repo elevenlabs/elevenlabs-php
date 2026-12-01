@@ -19,7 +19,6 @@ class ListProceduresResponseModelTest extends TestCase
                 "name": "test-value",
                 "type": "free_form",
                 "trigger": "test-value",
-                "has_draft": true,
                 "referenced_tool_ids": [
                     "test-value"
                 ],
@@ -35,7 +34,14 @@ class ListProceduresResponseModelTest extends TestCase
                 "written_dynamic_variables": [
                     "test-value"
                 ],
-                "folder_parent_id": "test-value"
+                "folder_parent_id": "test-value",
+                "visibility": {
+                    "expression": {
+                        "type": "string_literal",
+                        "value": "test-value"
+                    }
+                },
+                "has_draft": true
             }
         ]
     }

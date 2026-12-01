@@ -65,8 +65,8 @@ class UsersWireTest extends TestCase
       request: new \ElevenLabs\Agents\Users\Requests\ListUsersRequest([
         'agentId' => 'agent_id',
         'branchId' => 'branch_id',
-        'callStartBeforeUnix' => 8,
-        'callStartAfterUnix' => 7,
+        'callStartBeforeUnix' => 7,
+        'callStartAfterUnix' => 9,
         'search' => 'search',
         'pageSize' => 30,
         'sortBy' => $sortBy->value,

@@ -22,6 +22,9 @@ class LeadsClient extends BaseService
   /** @var array|null Method-level configuration for list */
   protected ?array $listConfig = null;
 
+  /** @var array|null Method-level configuration for create */
+  protected ?array $createConfig = null;
+
   /** @var array|null Method-level configuration for get */
   protected ?array $getConfig = null;
 
@@ -37,6 +40,18 @@ class LeadsClient extends BaseService
   public function setListConfig(array $config): static
   {
     $this->listConfig = $config;
+    return $this;
+  }
+
+  /**
+   * Set method-level configuration for create.
+   *
+   * @param array $config Configuration overrides for this method
+   * @return $this
+   */
+  public function setCreateConfig(array $config): static
+  {
+    $this->createConfig = $config;
     return $this;
   }
 
@@ -117,6 +132,55 @@ class LeadsClient extends BaseService
 
     try {
       $result = Serializer::deserialize($data, \ElevenLabs\Types\CampaignLeadsResponse::class);
+    } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
+      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+        message: "Failed to deserialize the response: {$e->getMessage()}",
+        previous: $e
+      );
+    }
+    return $result;
+  }
+
+  /**
+   * Add recipients to an outbound campaign that isn't a draft, stopping, stopped or failed. Recipients whose `id` the campaign already has are skipped, and a `completed` campaign becomes `active` again.
+   *
+   * @param string $campaignId
+   * @param \ElevenLabs\Agents\OutboundCampaigns\Leads\Requests\AddLeadsRequest $request Request body
+   * @param ?array{
+   *   baseUrl?: string,
+   *   maxRetries?: int,
+   *   timeout?: float,
+   *   headers?: array<string, string>,
+   *   queryParameters?: array<string, mixed>,
+   *   bodyProperties?: array<string, mixed>,
+   * } $options
+   * @return ?\ElevenLabs\Types\AddLeadsResponse
+   * @throws \ElevenLabs\Exceptions\ElevenlabsException
+   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   */
+  public function create(
+    string $campaignId,
+    \ElevenLabs\Agents\OutboundCampaigns\Leads\Requests\AddLeadsRequest $request,
+    ?array $options = null
+  ): ?\ElevenLabs\Types\AddLeadsResponse {
+    $request->validate();
+
+    $resolvedConfig = $this->getResolvedConfig($this->createConfig, $options);
+    $response = $this->sendJsonRequest(
+      new JsonApiRequest(
+        baseUrl: $this->getBaseUrl($resolvedConfig),
+        path: '/v1/convai/outbound-campaigns/campaigns/' .
+          \ElevenLabs\Core\Client\RawClient::encodePathParam($campaignId) .
+          '/leads',
+        method: HttpMethod::POST,
+        body: $request
+      ),
+      $resolvedConfig
+    );
+    $data = $response->getBody()->getContents();
+
+    try {
+      $result = Serializer::deserialize($data, \ElevenLabs\Types\AddLeadsResponse::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",

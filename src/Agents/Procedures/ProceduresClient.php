@@ -43,6 +43,9 @@ class ProceduresClient extends BaseService
   /** @var array|null Method-level configuration for remove */
   protected ?array $removeConfig = null;
 
+  /** @var array|null Method-level configuration for updateVisibility */
+  protected ?array $updateVisibilityConfig = null;
+
   /**
    * Set method-level configuration for list.
    *
@@ -100,6 +103,18 @@ class ProceduresClient extends BaseService
   public function setRemoveConfig(array $config): static
   {
     $this->removeConfig = $config;
+    return $this;
+  }
+
+  /**
+   * Set method-level configuration for updateVisibility.
+   *
+   * @param array $config Configuration overrides for this method
+   * @return $this
+   */
+  public function setUpdateVisibilityConfig(array $config): static
+  {
+    $this->updateVisibilityConfig = $config;
     return $this;
   }
 
@@ -373,6 +388,66 @@ class ProceduresClient extends BaseService
 
     try {
       $result = $this->decodeJson($data);
+    } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
+      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+        message: "Failed to deserialize the response: {$e->getMessage()}",
+        previous: $e
+      );
+    }
+    return $result;
+  }
+
+  /**
+   * Update or clear the visibility of a procedure draft. This is the condition that controls if a procedure is visible to the agent in its procedure menu.
+   *
+   * @param string $agentId Agent ID to get the procedure draft from
+   * @param string $branchId Branch ID to get the procedure draft from
+   * @param string $procedureId The procedure ID
+   * @param \ElevenLabs\Agents\Procedures\Requests\UpdateProcedureVisibilityRequestModel $request Request body
+   * @param ?array{
+   *   baseUrl?: string,
+   *   maxRetries?: int,
+   *   timeout?: float,
+   *   headers?: array<string, string>,
+   *   queryParameters?: array<string, mixed>,
+   *   bodyProperties?: array<string, mixed>,
+   * } $options
+   * @return ?\ElevenLabs\Types\ProcedureDraftResponseModel
+   * @throws \ElevenLabs\Exceptions\ElevenlabsException
+   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   */
+  public function updateVisibility(
+    string $agentId,
+    string $branchId,
+    string $procedureId,
+    \ElevenLabs\Agents\Procedures\Requests\UpdateProcedureVisibilityRequestModel $request,
+    ?array $options = null
+  ): ?\ElevenLabs\Types\ProcedureDraftResponseModel {
+    $request->validate();
+
+    $resolvedConfig = $this->getResolvedConfig($this->updateVisibilityConfig, $options);
+    $response = $this->sendJsonRequest(
+      new JsonApiRequest(
+        baseUrl: $this->getBaseUrl($resolvedConfig),
+        path: '/v1/convai/agents/' .
+          \ElevenLabs\Core\Client\RawClient::encodePathParam($agentId) .
+          '/branches/' .
+          \ElevenLabs\Core\Client\RawClient::encodePathParam($branchId) .
+          '/procedures/' .
+          \ElevenLabs\Core\Client\RawClient::encodePathParam($procedureId) .
+          '/visibility',
+        method: HttpMethod::PATCH,
+        body: $request
+      ),
+      $resolvedConfig
+    );
+    $data = $response->getBody()->getContents();
+
+    try {
+      $result = Serializer::deserialize(
+        $data,
+        \ElevenLabs\Types\ProcedureDraftResponseModel::class
+      );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",

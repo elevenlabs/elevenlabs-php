@@ -50,7 +50,7 @@ class AgentBranchResponse extends JsonSerializableType
   public ?bool $autoRebase;
 
   /**
-   * Set while the branch is kept in sync with another branch (Main today), pulling in its new versions automatically. Null when it is not synced.
+   * Set while the branch is kept in sync with another branch: automatically (`auto_rebase`), or with a chosen branch other than main. Null otherwise.
    */
   #[JsonProperty('sync_status')]
   public ?\ElevenLabs\Types\BranchSyncStatus $syncStatus;

@@ -136,6 +136,21 @@ class ToolsWireTest extends TestCase
                                           ]
                                       }
                                   ]
+                              },
+                              "additional_properties": {
+                                  "type": "boolean",
+                                  "description": "test-value",
+                                  "enum": [
+                                      "test-value"
+                                  ],
+                                  "is_system_provided": true,
+                                  "dynamic_variable": "test-value",
+                                  "allowed_values": {
+                                      "dynamic_variable": "test-value"
+                                  },
+                                  "allowed_values_dynamic_variable": "test-value",
+                                  "constant_value": "test-value",
+                                  "is_omitted": true
                               }
                           },
                           "response_body_schema": {
@@ -181,6 +196,21 @@ class ToolsWireTest extends TestCase
                                           ]
                                       }
                                   ]
+                              },
+                              "additional_properties": {
+                                  "type": "boolean",
+                                  "description": "test-value",
+                                  "enum": [
+                                      "test-value"
+                                  ],
+                                  "is_system_provided": true,
+                                  "dynamic_variable": "test-value",
+                                  "allowed_values": {
+                                      "dynamic_variable": "test-value"
+                                  },
+                                  "allowed_values_dynamic_variable": "test-value",
+                                  "constant_value": "test-value",
+                                  "is_omitted": true
                               }
                           },
                           "response_filter": {
@@ -243,7 +273,7 @@ class ToolsWireTest extends TestCase
     $sdk->agents->tools->list(
       request: new \ElevenLabs\Agents\Tools\Requests\ListToolsRequest([
         'search' => 'search',
-        'pageSize' => 79,
+        'pageSize' => 91,
         'showOnlyOwnedDocuments' => false,
         'createdByUserId' => 'created_by_user_id',
         'types' => [],
@@ -385,6 +415,21 @@ class ToolsWireTest extends TestCase
                                   ]
                               }
                           ]
+                      },
+                      "additional_properties": {
+                          "type": "boolean",
+                          "description": "test-value",
+                          "enum": [
+                              "test-value"
+                          ],
+                          "is_system_provided": true,
+                          "dynamic_variable": "test-value",
+                          "allowed_values": {
+                              "dynamic_variable": "test-value"
+                          },
+                          "allowed_values_dynamic_variable": "test-value",
+                          "constant_value": "test-value",
+                          "is_omitted": true
                       }
                   },
                   "response_body_schema": {
@@ -430,6 +475,21 @@ class ToolsWireTest extends TestCase
                                   ]
                               }
                           ]
+                      },
+                      "additional_properties": {
+                          "type": "boolean",
+                          "description": "test-value",
+                          "enum": [
+                              "test-value"
+                          ],
+                          "is_system_provided": true,
+                          "dynamic_variable": "test-value",
+                          "allowed_values": {
+                              "dynamic_variable": "test-value"
+                          },
+                          "allowed_values_dynamic_variable": "test-value",
+                          "constant_value": "test-value",
+                          "is_omitted": true
                       }
                   },
                   "response_filter": {
@@ -497,7 +557,7 @@ class ToolsWireTest extends TestCase
       'dynamicVariable' => 'dynamic_variable',
       'valuePath' => 'value_path',
       'sanitize' => true,
-      'preserveNativeType' => false
+      'preserveNativeType' => true
     ]);
 
     $toolCallSoundType = \ElevenLabs\Types\ToolCallSoundType::Typing->value;
@@ -527,7 +587,7 @@ class ToolsWireTest extends TestCase
       'dynamicVariable' => 'dynamic_variable'
     ]);
 
-    $literalJsonSchemaPropertyConstantValue = 'culpa ei';
+    $literalJsonSchemaPropertyConstantValue = 'cillu';
 
     $literalJsonSchemaProperty = new \ElevenLabs\Types\LiteralJsonSchemaProperty([
       'type' => $literalJsonSchemaPropertyType,
@@ -538,7 +598,7 @@ class ToolsWireTest extends TestCase
       'allowedValues' => $allowedValues,
       'allowedValuesDynamicVariable' => 'allowed_values_dynamic_variable',
       'constantValue' => $literalJsonSchemaPropertyConstantValue,
-      'isOmitted' => false
+      'isOmitted' => true
     ]);
 
     $queryParamsJsonSchemaInputPropertiesValue = new \ElevenLabs\Types\LiteralJsonSchemaProperty([
@@ -550,7 +610,7 @@ class ToolsWireTest extends TestCase
       'allowedValues' => $allowedValues,
       'allowedValuesDynamicVariable' => 'allowed_values_dynamic_variable',
       'constantValue' => $literalJsonSchemaPropertyConstantValue,
-      'isOmitted' => false
+      'isOmitted' => true
     ]);
 
     $queryParamsJsonSchemaInput = new \ElevenLabs\Types\QueryParamsJsonSchemaInput([
@@ -574,7 +634,7 @@ class ToolsWireTest extends TestCase
         'allowedValues' => $allowedValues,
         'allowedValuesDynamicVariable' => 'allowed_values_dynamic_variable',
         'constantValue' => $literalJsonSchemaPropertyConstantValue,
-        'isOmitted' => false
+        'isOmitted' => true
       ]
     );
 
@@ -587,6 +647,20 @@ class ToolsWireTest extends TestCase
       'allOf' => []
     ]);
 
+    $objectJsonSchemaPropertyInputAdditionalProperties = new \ElevenLabs\Types\LiteralJsonSchemaProperty(
+      [
+        'type' => $literalJsonSchemaPropertyType,
+        'description' => 'description',
+        'enum' => [],
+        'isSystemProvided' => false,
+        'dynamicVariable' => 'dynamic_variable',
+        'allowedValues' => $allowedValues,
+        'allowedValuesDynamicVariable' => 'allowed_values_dynamic_variable',
+        'constantValue' => $literalJsonSchemaPropertyConstantValue,
+        'isOmitted' => true
+      ]
+    );
+
     $objectJsonSchemaPropertyInput = new \ElevenLabs\Types\ObjectJsonSchemaPropertyInput([
       'propertyKind' => $objectJsonSchemaPropertyInputPropertyKind,
       'description' => 'description',
@@ -596,7 +670,8 @@ class ToolsWireTest extends TestCase
       'type' => $objectJsonSchemaPropertyInputType,
       'required' => [],
       'properties' => [],
-      'requiredConstraints' => $requiredConstraints
+      'requiredConstraints' => $requiredConstraints,
+      'additionalProperties' => $objectJsonSchemaPropertyInputAdditionalProperties
     ]);
 
     $responseFilterMode = \ElevenLabs\Types\ResponseFilterMode::All->value;
@@ -636,7 +711,7 @@ class ToolsWireTest extends TestCase
       'name' => 'name',
       'description' => 'description',
       'responseTimeoutSecs' => 20,
-      'disableInterruptions' => true,
+      'disableInterruptions' => false,
       'interruptionMode' => $toolInterruptionMode,
       'forcePreToolSpeech' => true,
       'preToolSpeech' => $preToolSpeechMode,
@@ -673,7 +748,7 @@ class ToolsWireTest extends TestCase
     $toolResponseMockConfigInput = new \ElevenLabs\Types\ToolResponseMockConfigInput([
       'parameterConditions' => [],
       'mockResult' => 'mock_result',
-      'isError' => true
+      'isError' => false
     ]);
 
     $request = new \ElevenLabs\Types\ToolRequestModel([
@@ -815,6 +890,21 @@ class ToolsWireTest extends TestCase
                                   ]
                               }
                           ]
+                      },
+                      "additional_properties": {
+                          "type": "boolean",
+                          "description": "test-value",
+                          "enum": [
+                              "test-value"
+                          ],
+                          "is_system_provided": true,
+                          "dynamic_variable": "test-value",
+                          "allowed_values": {
+                              "dynamic_variable": "test-value"
+                          },
+                          "allowed_values_dynamic_variable": "test-value",
+                          "constant_value": "test-value",
+                          "is_omitted": true
                       }
                   },
                   "response_body_schema": {
@@ -860,6 +950,21 @@ class ToolsWireTest extends TestCase
                                   ]
                               }
                           ]
+                      },
+                      "additional_properties": {
+                          "type": "boolean",
+                          "description": "test-value",
+                          "enum": [
+                              "test-value"
+                          ],
+                          "is_system_provided": true,
+                          "dynamic_variable": "test-value",
+                          "allowed_values": {
+                              "dynamic_variable": "test-value"
+                          },
+                          "allowed_values_dynamic_variable": "test-value",
+                          "constant_value": "test-value",
+                          "is_omitted": true
                       }
                   },
                   "response_filter": {
@@ -1051,6 +1156,21 @@ class ToolsWireTest extends TestCase
                                   ]
                               }
                           ]
+                      },
+                      "additional_properties": {
+                          "type": "boolean",
+                          "description": "test-value",
+                          "enum": [
+                              "test-value"
+                          ],
+                          "is_system_provided": true,
+                          "dynamic_variable": "test-value",
+                          "allowed_values": {
+                              "dynamic_variable": "test-value"
+                          },
+                          "allowed_values_dynamic_variable": "test-value",
+                          "constant_value": "test-value",
+                          "is_omitted": true
                       }
                   },
                   "response_body_schema": {
@@ -1096,6 +1216,21 @@ class ToolsWireTest extends TestCase
                                   ]
                               }
                           ]
+                      },
+                      "additional_properties": {
+                          "type": "boolean",
+                          "description": "test-value",
+                          "enum": [
+                              "test-value"
+                          ],
+                          "is_system_provided": true,
+                          "dynamic_variable": "test-value",
+                          "allowed_values": {
+                              "dynamic_variable": "test-value"
+                          },
+                          "allowed_values_dynamic_variable": "test-value",
+                          "constant_value": "test-value",
+                          "is_omitted": true
                       }
                   },
                   "response_filter": {
@@ -1163,7 +1298,7 @@ class ToolsWireTest extends TestCase
       'dynamicVariable' => 'dynamic_variable',
       'valuePath' => 'value_path',
       'sanitize' => true,
-      'preserveNativeType' => false
+      'preserveNativeType' => true
     ]);
 
     $toolCallSoundType = \ElevenLabs\Types\ToolCallSoundType::Typing->value;
@@ -1193,7 +1328,7 @@ class ToolsWireTest extends TestCase
       'dynamicVariable' => 'dynamic_variable'
     ]);
 
-    $literalJsonSchemaPropertyConstantValue = 'culpa ei';
+    $literalJsonSchemaPropertyConstantValue = 'cillu';
 
     $literalJsonSchemaProperty = new \ElevenLabs\Types\LiteralJsonSchemaProperty([
       'type' => $literalJsonSchemaPropertyType,
@@ -1204,7 +1339,7 @@ class ToolsWireTest extends TestCase
       'allowedValues' => $allowedValues,
       'allowedValuesDynamicVariable' => 'allowed_values_dynamic_variable',
       'constantValue' => $literalJsonSchemaPropertyConstantValue,
-      'isOmitted' => false
+      'isOmitted' => true
     ]);
 
     $queryParamsJsonSchemaInputPropertiesValue = new \ElevenLabs\Types\LiteralJsonSchemaProperty([
@@ -1216,7 +1351,7 @@ class ToolsWireTest extends TestCase
       'allowedValues' => $allowedValues,
       'allowedValuesDynamicVariable' => 'allowed_values_dynamic_variable',
       'constantValue' => $literalJsonSchemaPropertyConstantValue,
-      'isOmitted' => false
+      'isOmitted' => true
     ]);
 
     $queryParamsJsonSchemaInput = new \ElevenLabs\Types\QueryParamsJsonSchemaInput([
@@ -1240,7 +1375,7 @@ class ToolsWireTest extends TestCase
         'allowedValues' => $allowedValues,
         'allowedValuesDynamicVariable' => 'allowed_values_dynamic_variable',
         'constantValue' => $literalJsonSchemaPropertyConstantValue,
-        'isOmitted' => false
+        'isOmitted' => true
       ]
     );
 
@@ -1253,6 +1388,20 @@ class ToolsWireTest extends TestCase
       'allOf' => []
     ]);
 
+    $objectJsonSchemaPropertyInputAdditionalProperties = new \ElevenLabs\Types\LiteralJsonSchemaProperty(
+      [
+        'type' => $literalJsonSchemaPropertyType,
+        'description' => 'description',
+        'enum' => [],
+        'isSystemProvided' => false,
+        'dynamicVariable' => 'dynamic_variable',
+        'allowedValues' => $allowedValues,
+        'allowedValuesDynamicVariable' => 'allowed_values_dynamic_variable',
+        'constantValue' => $literalJsonSchemaPropertyConstantValue,
+        'isOmitted' => true
+      ]
+    );
+
     $objectJsonSchemaPropertyInput = new \ElevenLabs\Types\ObjectJsonSchemaPropertyInput([
       'propertyKind' => $objectJsonSchemaPropertyInputPropertyKind,
       'description' => 'description',
@@ -1262,7 +1411,8 @@ class ToolsWireTest extends TestCase
       'type' => $objectJsonSchemaPropertyInputType,
       'required' => [],
       'properties' => [],
-      'requiredConstraints' => $requiredConstraints
+      'requiredConstraints' => $requiredConstraints,
+      'additionalProperties' => $objectJsonSchemaPropertyInputAdditionalProperties
     ]);
 
     $responseFilterMode = \ElevenLabs\Types\ResponseFilterMode::All->value;
@@ -1302,7 +1452,7 @@ class ToolsWireTest extends TestCase
       'name' => 'name',
       'description' => 'description',
       'responseTimeoutSecs' => 20,
-      'disableInterruptions' => true,
+      'disableInterruptions' => false,
       'interruptionMode' => $toolInterruptionMode,
       'forcePreToolSpeech' => true,
       'preToolSpeech' => $preToolSpeechMode,
@@ -1339,7 +1489,7 @@ class ToolsWireTest extends TestCase
     $toolResponseMockConfigInput = new \ElevenLabs\Types\ToolResponseMockConfigInput([
       'parameterConditions' => [],
       'mockResult' => 'mock_result',
-      'isError' => true
+      'isError' => false
     ]);
 
     $request = new \ElevenLabs\Types\ToolRequestModel([
@@ -1370,7 +1520,7 @@ class ToolsWireTest extends TestCase
     $sdk = new ElevenLabs(options: ['client' => $transport]);
     $sdk->agents->tools->delete(
       request: new \ElevenLabs\Agents\Tools\Requests\DeleteToolsRequest([
-        'force' => true
+        'force' => false
       ]),
       toolId: 'tool_id'
     );

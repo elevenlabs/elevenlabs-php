@@ -36,7 +36,7 @@ class SubmitCampaignResponseTest extends TestCase
                     "mode": "voice"
                 }
             },
-            "status": "active",
+            "status": "draft",
             "policy": {
                 "timezone": "test-value",
                 "retry": {

@@ -43,6 +43,8 @@ use ElevenLabs\Agents\Drafts\DraftsClient;
 use ElevenLabs\Agents\Procedures\ProceduresClient;
 use ElevenLabs\Agents\MergeProposals\MergeProposalsClient;
 use ElevenLabs\Agents\OutboundCampaigns\OutboundCampaignsClient;
+use ElevenLabs\Agents\UserMemory\UserMemoryClient;
+use ElevenLabs\Agents\AgentsUsers\AgentsUsersClient;
 use ElevenLabs\Agents\Realtime\RealtimeClient;
 
 /**
@@ -87,6 +89,8 @@ class AgentsClient extends BaseService
   public ProceduresClient $procedures;
   public MergeProposalsClient $mergeProposals;
   public OutboundCampaignsClient $outboundCampaigns;
+  public UserMemoryClient $userMemory;
+  public AgentsUsersClient $agentsUsers;
   public RealtimeClient $realtime;
 
   public function __construct(\ElevenLabs\Core\Client\RawClient $client, ?array $options = null)
@@ -125,6 +129,8 @@ class AgentsClient extends BaseService
     $this->procedures = new ProceduresClient($client, $options);
     $this->mergeProposals = new MergeProposalsClient($client, $options);
     $this->outboundCampaigns = new OutboundCampaignsClient($client, $options);
+    $this->userMemory = new UserMemoryClient($client, $options);
+    $this->agentsUsers = new AgentsUsersClient($client, $options);
     $this->realtime = new RealtimeClient($client, $options);
   }
 

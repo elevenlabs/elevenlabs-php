@@ -26,6 +26,17 @@ class PrivacyConfigInputTest extends TestCase
             "excluded_data_collection_ids": [
                 "test-value"
             ]
+        },
+        "user_memory": {
+            "enabled": true,
+            "scale": "minimal",
+            "identity_policy": {
+                "rules": [
+                    {
+                        "verification_method": "unverified"
+                    }
+                ]
+            }
         }
     }
     JSON;

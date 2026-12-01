@@ -11,4 +11,5 @@ enum AgentOutputStatus: string
   case RequiresAction = 'requires_action';
   case Failed = 'failed';
   case TimedOut = 'timed_out';
+  case Interrupted = 'interrupted';
 }

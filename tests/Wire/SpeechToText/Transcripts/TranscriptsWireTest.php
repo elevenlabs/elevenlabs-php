@@ -63,6 +63,9 @@ class TranscriptsWireTest extends TestCase
               "kind": "transcript",
               "text": "test-value",
               "edited_text": "test-value"
+          },
+          "speaker_names": {
+              "key": "test-value"
           }
       }
       JSON

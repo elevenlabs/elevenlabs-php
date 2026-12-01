@@ -24,6 +24,11 @@ class ListSecretsRequest extends JsonSerializableType
   public ?string $search;
 
   /**
+   * @var ?bool $includeDependencies Whether to return the resources that use each secret. If false, used_by is empty and the list returns much faster for workspaces with many secrets.
+   */
+  public ?bool $includeDependencies;
+
+  /**
    * @var ?string $cursor Used for fetching next page. Cursor is returned in the response.
    */
   public ?string $cursor;
@@ -33,6 +38,7 @@ class ListSecretsRequest extends JsonSerializableType
    *   pageSize?: ?int,
    *   dependencyLimit?: ?int,
    *   search?: ?string,
+   *   includeDependencies?: ?bool,
    *   cursor?: ?string,
    * } $values
    */
@@ -41,6 +47,7 @@ class ListSecretsRequest extends JsonSerializableType
     $this->pageSize = $values['pageSize'] ?? null;
     $this->dependencyLimit = $values['dependencyLimit'] ?? null;
     $this->search = $values['search'] ?? null;
+    $this->includeDependencies = $values['includeDependencies'] ?? null;
     $this->cursor = $values['cursor'] ?? null;
   }
 
@@ -54,6 +61,7 @@ class ListSecretsRequest extends JsonSerializableType
       'pageSize' => $data['page_size'] ?? null,
       'dependencyLimit' => $data['dependency_limit'] ?? null,
       'search' => $data['search'] ?? null,
+      'includeDependencies' => $data['include_dependencies'] ?? null,
       'cursor' => $data['cursor'] ?? null
     ]);
   }
@@ -72,6 +80,9 @@ class ListSecretsRequest extends JsonSerializableType
     }
     if ($this->search !== null) {
       $result['search'] = $this->search;
+    }
+    if ($this->includeDependencies !== null) {
+      $result['include_dependencies'] = $this->includeDependencies;
     }
     if ($this->cursor !== null) {
       $result['cursor'] = $this->cursor;

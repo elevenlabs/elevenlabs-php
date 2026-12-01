@@ -10,4 +10,5 @@ enum WorkspaceWebhookEventType: string
   case SpeechToText = 'speech_to_text';
   case AgentQa = 'agent_qa';
   case Flows = 'flows';
+  case SupportTicket = 'support_ticket';
 }

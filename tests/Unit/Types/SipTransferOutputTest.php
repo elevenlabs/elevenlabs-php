@@ -14,6 +14,13 @@ class SipTransferOutputTest extends TestCase
     {
         "type": "sip_trunk",
         "config": {
+            "custom_sip_headers": [
+                {
+                    "type": "static",
+                    "key": "test-value",
+                    "value": "test-value"
+                }
+            ],
             "transfer_destination": {
                 "destination": "test-value",
                 "type": "phone"

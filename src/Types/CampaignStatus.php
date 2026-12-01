@@ -6,6 +6,7 @@ namespace ElevenLabs\Types;
 
 enum CampaignStatus: string
 {
+  case Draft = 'draft';
   case Active = 'active';
   case Paused = 'paused';
   case Stopping = 'stopping';

@@ -52,6 +52,9 @@ class ConversationHistorySipTrunkingPhoneCallModel extends JsonSerializableType
   #[JsonProperty('call_sid', required: true)]
   public string $callSid;
 
+  #[JsonProperty('conference_transfer_sip_call_id')]
+  public ?string $conferenceTransferSipCallId;
+
   /**
    * @var array<string, string>|null
    */
@@ -68,6 +71,7 @@ class ConversationHistorySipTrunkingPhoneCallModel extends JsonSerializableType
    *   callSid: string,
    *   callResult?: ?value-of<\ElevenLabs\Types\CallResult>,
    *   callId?: ?string,
+   *   conferenceTransferSipCallId?: ?string,
    *   sipHeaderDynamicVariables?: array<string, string>|null,
    * } $values
    */
@@ -81,6 +85,7 @@ class ConversationHistorySipTrunkingPhoneCallModel extends JsonSerializableType
     $this->type = $values['type'];
     $this->callId = $values['callId'] ?? null;
     $this->callSid = $values['callSid'];
+    $this->conferenceTransferSipCallId = $values['conferenceTransferSipCallId'] ?? null;
     $this->sipHeaderDynamicVariables = $values['sipHeaderDynamicVariables'] ?? null;
 
     $this->_dirtyFields = [
@@ -96,6 +101,9 @@ class ConversationHistorySipTrunkingPhoneCallModel extends JsonSerializableType
     }
     if (array_key_exists('callId', $values)) {
       $this->_dirtyFields['call_id'] = true;
+    }
+    if (array_key_exists('conferenceTransferSipCallId', $values)) {
+      $this->_dirtyFields['conference_transfer_sip_call_id'] = true;
     }
     if (array_key_exists('sipHeaderDynamicVariables', $values)) {
       $this->_dirtyFields['sip_header_dynamic_variables'] = true;
@@ -148,6 +156,13 @@ class ConversationHistorySipTrunkingPhoneCallModel extends JsonSerializableType
       'name' => 'call_sid',
       'contents' => $this->callSid
     ];
+
+    if ($this->conferenceTransferSipCallId !== null) {
+      $parts[] = [
+        'name' => 'conference_transfer_sip_call_id',
+        'contents' => $this->conferenceTransferSipCallId
+      ];
+    }
 
     if ($this->sipHeaderDynamicVariables !== null) {
       $parts[] = [
