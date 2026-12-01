@@ -163,9 +163,11 @@ class BranchesClient extends BaseService
   ): ?\ElevenLabs\Types\ListResponseAgentBranchSummary {
     $includeArchived = $request->includeArchived;
     $limit = $request->limit;
+    $page = $request->page;
     $includeCommitStatus = $request->includeCommitStatus;
 
     Validator::validateNumber($limit, 'limit', max: 100);
+    Validator::validateNumber($page, 'page', min: 1, max: 1000000);
 
     $resolvedConfig = $this->getResolvedConfig($this->listConfig, $options);
     $response = $this->sendJsonRequest(
@@ -178,6 +180,7 @@ class BranchesClient extends BaseService
         query: [
           'include_archived' => $includeArchived,
           'limit' => $limit,
+          'page' => $page,
           'include_commit_status' => $includeCommitStatus
         ]
       ),
@@ -299,7 +302,7 @@ class BranchesClient extends BaseService
   }
 
   /**
-   * Update agent branch properties such as name, description, archiving status, protection level, and auto-rebase onto main
+   * Update agent branch properties such as name, description, archiving status, protection level, auto-rebase, and the branch it is kept in sync with
    *
    * @param string $agentId The id of an agent. This is returned on agent creation.
    * @param string $branchId Unique identifier for the branch.
@@ -527,7 +530,7 @@ class BranchesClient extends BaseService
   }
 
   /**
-   * Pull changes from a source branch (defaults to main) into this branch as a new version. If both branches changed the same field, the rebase returns 409 unless `conflict_resolutions` settles every conflict the rebase preview reports.
+   * Pull changes from a source branch (defaults to main) into this branch as a new version. If both branches changed the same field, the rebase returns 409 unless `conflict_resolutions` settles every conflict the rebase preview reports. Callers with only propose access can pull into their own branch from its parent branch (their default source).
    *
    * @param string $agentId The id of an agent. This is returned on agent creation.
    * @param string $branchId Unique identifier for the source branch to merge from.

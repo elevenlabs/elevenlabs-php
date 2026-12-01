@@ -43,10 +43,22 @@ class WidgetTextContents extends JsonSerializableType
   public ?string $newCall;
 
   /**
+   * Text and ARIA label for the button that resumes the conversation.
+   */
+  #[JsonProperty('resume_call')]
+  public ?string $resumeCall;
+
+  /**
    * Text and ARIA label for the end call button.
    */
   #[JsonProperty('end_call')]
   public ?string $endCall;
+
+  /**
+   * Text and ARIA label for the end chat button.
+   */
+  #[JsonProperty('end_chat')]
+  public ?string $endChat;
 
   /**
    * ARIA label for the mute microphone button.
@@ -73,6 +85,30 @@ class WidgetTextContents extends JsonSerializableType
   public ?string $expand;
 
   /**
+   * ARIA label for the header button that expands the widget.
+   */
+  #[JsonProperty('expand_widget')]
+  public ?string $expandWidget;
+
+  /**
+   * ARIA label for the header button that collapses the widget back to its compact size.
+   */
+  #[JsonProperty('collapse_widget')]
+  public ?string $collapseWidget;
+
+  /**
+   * ARIA label for the button that hides a dismissible widget.
+   */
+  #[JsonProperty('dismiss')]
+  public ?string $dismiss;
+
+  /**
+   * ARIA label for the launcher button that reopens a dismissed widget.
+   */
+  #[JsonProperty('open_chat')]
+  public ?string $openChat;
+
+  /**
    * Text displayed when the user copies a value using the copy button.
    */
   #[JsonProperty('copied')]
@@ -91,6 +127,42 @@ class WidgetTextContents extends JsonSerializableType
   public ?string $dismissTerms;
 
   /**
+   * Title displayed in the confirmation dialog before ending a chat.
+   */
+  #[JsonProperty('end_chat_confirmation_title')]
+  public ?string $endChatConfirmationTitle;
+
+  /**
+   * Description displayed in the confirmation dialog before ending a chat.
+   */
+  #[JsonProperty('end_chat_confirmation_description')]
+  public ?string $endChatConfirmationDescription;
+
+  /**
+   * Title displayed in the confirmation dialog before ending a call.
+   */
+  #[JsonProperty('end_call_confirmation_title')]
+  public ?string $endCallConfirmationTitle;
+
+  /**
+   * Description displayed in the confirmation dialog before ending a call.
+   */
+  #[JsonProperty('end_call_confirmation_description')]
+  public ?string $endCallConfirmationDescription;
+
+  /**
+   * Text and ARIA label for the button that confirms ending a call.
+   */
+  #[JsonProperty('end_call_confirm')]
+  public ?string $endCallConfirm;
+
+  /**
+   * Text and ARIA label for the button that cancels ending a chat or call.
+   */
+  #[JsonProperty('cancel_end_confirmation')]
+  public ?string $cancelEndConfirmation;
+
+  /**
    * Status displayed when the agent is listening.
    */
   #[JsonProperty('listening_status')]
@@ -107,6 +179,12 @@ class WidgetTextContents extends JsonSerializableType
    */
   #[JsonProperty('connecting_status')]
   public ?string $connectingStatus;
+
+  /**
+   * Status displayed when the agent is reconnecting.
+   */
+  #[JsonProperty('reconnecting_status')]
+  public ?string $reconnectingStatus;
 
   /**
    * Status displayed when the agent is chatting (text only)
@@ -247,6 +325,18 @@ class WidgetTextContents extends JsonSerializableType
   public ?string $voiceMode;
 
   /**
+   * Label for the voice option in the conversation mode toggle.
+   */
+  #[JsonProperty('voice_mode_label')]
+  public ?string $voiceModeLabel;
+
+  /**
+   * Label for the text option in the conversation mode toggle.
+   */
+  #[JsonProperty('text_mode_label')]
+  public ?string $textModeLabel;
+
+  /**
    * Toast notification displayed when switching to text mode.
    */
   #[JsonProperty('switched_to_text_mode')]
@@ -337,10 +427,40 @@ class WidgetTextContents extends JsonSerializableType
   public ?string $typingIndicator;
 
   /**
+   * Status text displayed while the agent is thinking.
+   */
+  #[JsonProperty('thinking_status')]
+  public ?string $thinkingStatus;
+
+  /**
    * Fallback message displayed when rich content cannot be rendered.
    */
   #[JsonProperty('rich_content_unavailable')]
   public ?string $richContentUnavailable;
+
+  /**
+   * ARIA label for the previous button in a rich content carousel.
+   */
+  #[JsonProperty('carousel_previous')]
+  public ?string $carouselPrevious;
+
+  /**
+   * ARIA label for the next button in a rich content carousel.
+   */
+  #[JsonProperty('carousel_next')]
+  public ?string $carouselNext;
+
+  /**
+   * Label for the button that scrolls to one new message.
+   */
+  #[JsonProperty('new_message')]
+  public ?string $newMessage;
+
+  /**
+   * Label for the button that scrolls to new messages. Keep the count placeholder from the default, which is replaced with the number of messages.
+   */
+  #[JsonProperty('new_messages')]
+  public ?string $newMessages;
 
   /**
    * @param array{
@@ -348,17 +468,30 @@ class WidgetTextContents extends JsonSerializableType
    *   startCall?: ?string,
    *   startChat?: ?string,
    *   newCall?: ?string,
+   *   resumeCall?: ?string,
    *   endCall?: ?string,
+   *   endChat?: ?string,
    *   muteMicrophone?: ?string,
    *   changeLanguage?: ?string,
    *   collapse?: ?string,
    *   expand?: ?string,
+   *   expandWidget?: ?string,
+   *   collapseWidget?: ?string,
+   *   dismiss?: ?string,
+   *   openChat?: ?string,
    *   copied?: ?string,
    *   acceptTerms?: ?string,
    *   dismissTerms?: ?string,
+   *   endChatConfirmationTitle?: ?string,
+   *   endChatConfirmationDescription?: ?string,
+   *   endCallConfirmationTitle?: ?string,
+   *   endCallConfirmationDescription?: ?string,
+   *   endCallConfirm?: ?string,
+   *   cancelEndConfirmation?: ?string,
    *   listeningStatus?: ?string,
    *   speakingStatus?: ?string,
    *   connectingStatus?: ?string,
+   *   reconnectingStatus?: ?string,
    *   chattingStatus?: ?string,
    *   queueWaitingStatus?: ?string,
    *   queueWaitingStatusShort?: ?string,
@@ -382,6 +515,8 @@ class WidgetTextContents extends JsonSerializableType
    *   sendMessage?: ?string,
    *   textMode?: ?string,
    *   voiceMode?: ?string,
+   *   voiceModeLabel?: ?string,
+   *   textModeLabel?: ?string,
    *   switchedToTextMode?: ?string,
    *   switchedToVoiceMode?: ?string,
    *   copy?: ?string,
@@ -397,7 +532,12 @@ class WidgetTextContents extends JsonSerializableType
    *   fileTooLarge?: ?string,
    *   fileLimitReached?: ?string,
    *   typingIndicator?: ?string,
+   *   thinkingStatus?: ?string,
    *   richContentUnavailable?: ?string,
+   *   carouselPrevious?: ?string,
+   *   carouselNext?: ?string,
+   *   newMessage?: ?string,
+   *   newMessages?: ?string,
    * } $values
    */
   public function __construct(array $values = [])
@@ -406,17 +546,30 @@ class WidgetTextContents extends JsonSerializableType
     $this->startCall = $values['startCall'] ?? null;
     $this->startChat = $values['startChat'] ?? null;
     $this->newCall = $values['newCall'] ?? null;
+    $this->resumeCall = $values['resumeCall'] ?? null;
     $this->endCall = $values['endCall'] ?? null;
+    $this->endChat = $values['endChat'] ?? null;
     $this->muteMicrophone = $values['muteMicrophone'] ?? null;
     $this->changeLanguage = $values['changeLanguage'] ?? null;
     $this->collapse = $values['collapse'] ?? null;
     $this->expand = $values['expand'] ?? null;
+    $this->expandWidget = $values['expandWidget'] ?? null;
+    $this->collapseWidget = $values['collapseWidget'] ?? null;
+    $this->dismiss = $values['dismiss'] ?? null;
+    $this->openChat = $values['openChat'] ?? null;
     $this->copied = $values['copied'] ?? null;
     $this->acceptTerms = $values['acceptTerms'] ?? null;
     $this->dismissTerms = $values['dismissTerms'] ?? null;
+    $this->endChatConfirmationTitle = $values['endChatConfirmationTitle'] ?? null;
+    $this->endChatConfirmationDescription = $values['endChatConfirmationDescription'] ?? null;
+    $this->endCallConfirmationTitle = $values['endCallConfirmationTitle'] ?? null;
+    $this->endCallConfirmationDescription = $values['endCallConfirmationDescription'] ?? null;
+    $this->endCallConfirm = $values['endCallConfirm'] ?? null;
+    $this->cancelEndConfirmation = $values['cancelEndConfirmation'] ?? null;
     $this->listeningStatus = $values['listeningStatus'] ?? null;
     $this->speakingStatus = $values['speakingStatus'] ?? null;
     $this->connectingStatus = $values['connectingStatus'] ?? null;
+    $this->reconnectingStatus = $values['reconnectingStatus'] ?? null;
     $this->chattingStatus = $values['chattingStatus'] ?? null;
     $this->queueWaitingStatus = $values['queueWaitingStatus'] ?? null;
     $this->queueWaitingStatusShort = $values['queueWaitingStatusShort'] ?? null;
@@ -440,6 +593,8 @@ class WidgetTextContents extends JsonSerializableType
     $this->sendMessage = $values['sendMessage'] ?? null;
     $this->textMode = $values['textMode'] ?? null;
     $this->voiceMode = $values['voiceMode'] ?? null;
+    $this->voiceModeLabel = $values['voiceModeLabel'] ?? null;
+    $this->textModeLabel = $values['textModeLabel'] ?? null;
     $this->switchedToTextMode = $values['switchedToTextMode'] ?? null;
     $this->switchedToVoiceMode = $values['switchedToVoiceMode'] ?? null;
     $this->copy = $values['copy'] ?? null;
@@ -455,7 +610,12 @@ class WidgetTextContents extends JsonSerializableType
     $this->fileTooLarge = $values['fileTooLarge'] ?? null;
     $this->fileLimitReached = $values['fileLimitReached'] ?? null;
     $this->typingIndicator = $values['typingIndicator'] ?? null;
+    $this->thinkingStatus = $values['thinkingStatus'] ?? null;
     $this->richContentUnavailable = $values['richContentUnavailable'] ?? null;
+    $this->carouselPrevious = $values['carouselPrevious'] ?? null;
+    $this->carouselNext = $values['carouselNext'] ?? null;
+    $this->newMessage = $values['newMessage'] ?? null;
+    $this->newMessages = $values['newMessages'] ?? null;
 
     if (array_key_exists('mainLabel', $values)) {
       $this->_dirtyFields['main_label'] = true;
@@ -469,8 +629,14 @@ class WidgetTextContents extends JsonSerializableType
     if (array_key_exists('newCall', $values)) {
       $this->_dirtyFields['new_call'] = true;
     }
+    if (array_key_exists('resumeCall', $values)) {
+      $this->_dirtyFields['resume_call'] = true;
+    }
     if (array_key_exists('endCall', $values)) {
       $this->_dirtyFields['end_call'] = true;
+    }
+    if (array_key_exists('endChat', $values)) {
+      $this->_dirtyFields['end_chat'] = true;
     }
     if (array_key_exists('muteMicrophone', $values)) {
       $this->_dirtyFields['mute_microphone'] = true;
@@ -484,6 +650,18 @@ class WidgetTextContents extends JsonSerializableType
     if (array_key_exists('expand', $values)) {
       $this->_dirtyFields['expand'] = true;
     }
+    if (array_key_exists('expandWidget', $values)) {
+      $this->_dirtyFields['expand_widget'] = true;
+    }
+    if (array_key_exists('collapseWidget', $values)) {
+      $this->_dirtyFields['collapse_widget'] = true;
+    }
+    if (array_key_exists('dismiss', $values)) {
+      $this->_dirtyFields['dismiss'] = true;
+    }
+    if (array_key_exists('openChat', $values)) {
+      $this->_dirtyFields['open_chat'] = true;
+    }
     if (array_key_exists('copied', $values)) {
       $this->_dirtyFields['copied'] = true;
     }
@@ -493,6 +671,24 @@ class WidgetTextContents extends JsonSerializableType
     if (array_key_exists('dismissTerms', $values)) {
       $this->_dirtyFields['dismiss_terms'] = true;
     }
+    if (array_key_exists('endChatConfirmationTitle', $values)) {
+      $this->_dirtyFields['end_chat_confirmation_title'] = true;
+    }
+    if (array_key_exists('endChatConfirmationDescription', $values)) {
+      $this->_dirtyFields['end_chat_confirmation_description'] = true;
+    }
+    if (array_key_exists('endCallConfirmationTitle', $values)) {
+      $this->_dirtyFields['end_call_confirmation_title'] = true;
+    }
+    if (array_key_exists('endCallConfirmationDescription', $values)) {
+      $this->_dirtyFields['end_call_confirmation_description'] = true;
+    }
+    if (array_key_exists('endCallConfirm', $values)) {
+      $this->_dirtyFields['end_call_confirm'] = true;
+    }
+    if (array_key_exists('cancelEndConfirmation', $values)) {
+      $this->_dirtyFields['cancel_end_confirmation'] = true;
+    }
     if (array_key_exists('listeningStatus', $values)) {
       $this->_dirtyFields['listening_status'] = true;
     }
@@ -501,6 +697,9 @@ class WidgetTextContents extends JsonSerializableType
     }
     if (array_key_exists('connectingStatus', $values)) {
       $this->_dirtyFields['connecting_status'] = true;
+    }
+    if (array_key_exists('reconnectingStatus', $values)) {
+      $this->_dirtyFields['reconnecting_status'] = true;
     }
     if (array_key_exists('chattingStatus', $values)) {
       $this->_dirtyFields['chatting_status'] = true;
@@ -571,6 +770,12 @@ class WidgetTextContents extends JsonSerializableType
     if (array_key_exists('voiceMode', $values)) {
       $this->_dirtyFields['voice_mode'] = true;
     }
+    if (array_key_exists('voiceModeLabel', $values)) {
+      $this->_dirtyFields['voice_mode_label'] = true;
+    }
+    if (array_key_exists('textModeLabel', $values)) {
+      $this->_dirtyFields['text_mode_label'] = true;
+    }
     if (array_key_exists('switchedToTextMode', $values)) {
       $this->_dirtyFields['switched_to_text_mode'] = true;
     }
@@ -616,8 +821,23 @@ class WidgetTextContents extends JsonSerializableType
     if (array_key_exists('typingIndicator', $values)) {
       $this->_dirtyFields['typing_indicator'] = true;
     }
+    if (array_key_exists('thinkingStatus', $values)) {
+      $this->_dirtyFields['thinking_status'] = true;
+    }
     if (array_key_exists('richContentUnavailable', $values)) {
       $this->_dirtyFields['rich_content_unavailable'] = true;
+    }
+    if (array_key_exists('carouselPrevious', $values)) {
+      $this->_dirtyFields['carousel_previous'] = true;
+    }
+    if (array_key_exists('carouselNext', $values)) {
+      $this->_dirtyFields['carousel_next'] = true;
+    }
+    if (array_key_exists('newMessage', $values)) {
+      $this->_dirtyFields['new_message'] = true;
+    }
+    if (array_key_exists('newMessages', $values)) {
+      $this->_dirtyFields['new_messages'] = true;
     }
   }
 
@@ -652,10 +872,24 @@ class WidgetTextContents extends JsonSerializableType
       ];
     }
 
+    if ($this->resumeCall !== null) {
+      $parts[] = [
+        'name' => 'resume_call',
+        'contents' => $this->resumeCall
+      ];
+    }
+
     if ($this->endCall !== null) {
       $parts[] = [
         'name' => 'end_call',
         'contents' => $this->endCall
+      ];
+    }
+
+    if ($this->endChat !== null) {
+      $parts[] = [
+        'name' => 'end_chat',
+        'contents' => $this->endChat
       ];
     }
 
@@ -687,6 +921,34 @@ class WidgetTextContents extends JsonSerializableType
       ];
     }
 
+    if ($this->expandWidget !== null) {
+      $parts[] = [
+        'name' => 'expand_widget',
+        'contents' => $this->expandWidget
+      ];
+    }
+
+    if ($this->collapseWidget !== null) {
+      $parts[] = [
+        'name' => 'collapse_widget',
+        'contents' => $this->collapseWidget
+      ];
+    }
+
+    if ($this->dismiss !== null) {
+      $parts[] = [
+        'name' => 'dismiss',
+        'contents' => $this->dismiss
+      ];
+    }
+
+    if ($this->openChat !== null) {
+      $parts[] = [
+        'name' => 'open_chat',
+        'contents' => $this->openChat
+      ];
+    }
+
     if ($this->copied !== null) {
       $parts[] = [
         'name' => 'copied',
@@ -708,6 +970,48 @@ class WidgetTextContents extends JsonSerializableType
       ];
     }
 
+    if ($this->endChatConfirmationTitle !== null) {
+      $parts[] = [
+        'name' => 'end_chat_confirmation_title',
+        'contents' => $this->endChatConfirmationTitle
+      ];
+    }
+
+    if ($this->endChatConfirmationDescription !== null) {
+      $parts[] = [
+        'name' => 'end_chat_confirmation_description',
+        'contents' => $this->endChatConfirmationDescription
+      ];
+    }
+
+    if ($this->endCallConfirmationTitle !== null) {
+      $parts[] = [
+        'name' => 'end_call_confirmation_title',
+        'contents' => $this->endCallConfirmationTitle
+      ];
+    }
+
+    if ($this->endCallConfirmationDescription !== null) {
+      $parts[] = [
+        'name' => 'end_call_confirmation_description',
+        'contents' => $this->endCallConfirmationDescription
+      ];
+    }
+
+    if ($this->endCallConfirm !== null) {
+      $parts[] = [
+        'name' => 'end_call_confirm',
+        'contents' => $this->endCallConfirm
+      ];
+    }
+
+    if ($this->cancelEndConfirmation !== null) {
+      $parts[] = [
+        'name' => 'cancel_end_confirmation',
+        'contents' => $this->cancelEndConfirmation
+      ];
+    }
+
     if ($this->listeningStatus !== null) {
       $parts[] = [
         'name' => 'listening_status',
@@ -726,6 +1030,13 @@ class WidgetTextContents extends JsonSerializableType
       $parts[] = [
         'name' => 'connecting_status',
         'contents' => $this->connectingStatus
+      ];
+    }
+
+    if ($this->reconnectingStatus !== null) {
+      $parts[] = [
+        'name' => 'reconnecting_status',
+        'contents' => $this->reconnectingStatus
       ];
     }
 
@@ -890,6 +1201,20 @@ class WidgetTextContents extends JsonSerializableType
       ];
     }
 
+    if ($this->voiceModeLabel !== null) {
+      $parts[] = [
+        'name' => 'voice_mode_label',
+        'contents' => $this->voiceModeLabel
+      ];
+    }
+
+    if ($this->textModeLabel !== null) {
+      $parts[] = [
+        'name' => 'text_mode_label',
+        'contents' => $this->textModeLabel
+      ];
+    }
+
     if ($this->switchedToTextMode !== null) {
       $parts[] = [
         'name' => 'switched_to_text_mode',
@@ -995,10 +1320,45 @@ class WidgetTextContents extends JsonSerializableType
       ];
     }
 
+    if ($this->thinkingStatus !== null) {
+      $parts[] = [
+        'name' => 'thinking_status',
+        'contents' => $this->thinkingStatus
+      ];
+    }
+
     if ($this->richContentUnavailable !== null) {
       $parts[] = [
         'name' => 'rich_content_unavailable',
         'contents' => $this->richContentUnavailable
+      ];
+    }
+
+    if ($this->carouselPrevious !== null) {
+      $parts[] = [
+        'name' => 'carousel_previous',
+        'contents' => $this->carouselPrevious
+      ];
+    }
+
+    if ($this->carouselNext !== null) {
+      $parts[] = [
+        'name' => 'carousel_next',
+        'contents' => $this->carouselNext
+      ];
+    }
+
+    if ($this->newMessage !== null) {
+      $parts[] = [
+        'name' => 'new_message',
+        'contents' => $this->newMessage
+      ];
+    }
+
+    if ($this->newMessages !== null) {
+      $parts[] = [
+        'name' => 'new_messages',
+        'contents' => $this->newMessages
       ];
     }
 

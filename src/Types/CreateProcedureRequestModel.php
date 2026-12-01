@@ -50,12 +50,19 @@ class CreateProcedureRequestModel extends JsonSerializableType
   public ?string $folderParentId;
 
   /**
+   * The condition that controls if the procedure is visible to the agent in its procedure menu. None means always visible.
+   */
+  #[JsonProperty('visibility')]
+  public ?\ElevenLabs\Types\ProcedureVisibilityInput $visibility;
+
+  /**
    * @param array{
    *   name?: ?string,
    *   content?: ?string,
    *   type?: ?value-of<\ElevenLabs\Types\ProcedureType>,
    *   trigger?: ?string,
    *   folderParentId?: ?string,
+   *   visibility?: ?\ElevenLabs\Types\ProcedureVisibilityInput,
    * } $values
    */
   public function __construct(array $values = [])
@@ -65,6 +72,7 @@ class CreateProcedureRequestModel extends JsonSerializableType
     $this->type = $values['type'] ?? null;
     $this->trigger = $values['trigger'] ?? null;
     $this->folderParentId = $values['folderParentId'] ?? null;
+    $this->visibility = $values['visibility'] ?? null;
 
     if (array_key_exists('name', $values)) {
       $this->_dirtyFields['name'] = true;
@@ -80,6 +88,9 @@ class CreateProcedureRequestModel extends JsonSerializableType
     }
     if (array_key_exists('folderParentId', $values)) {
       $this->_dirtyFields['folder_parent_id'] = true;
+    }
+    if (array_key_exists('visibility', $values)) {
+      $this->_dirtyFields['visibility'] = true;
     }
   }
 
@@ -121,11 +132,20 @@ class CreateProcedureRequestModel extends JsonSerializableType
       ];
     }
 
+    if ($this->visibility !== null) {
+      $parts[] = [
+        'name' => 'visibility',
+        'contents' => json_encode($this->visibility),
+        'headers' => ['Content-Type' => 'application/json']
+      ];
+    }
+
     return $parts;
   }
 
   public function validate(): void
   {
     Validator::validateString($this->name, 'name', maxLength: 200);
+    $this->visibility?->validate();
   }
 }

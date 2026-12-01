@@ -39,4 +39,5 @@ enum ConversationInitiationClientDataSourceInfoSource: string
   case GenesysBotConnector = 'genesys_bot_connector';
   case SubagentTool = 'subagent_tool';
   case AgentMessagesApi = 'agent_messages_api';
+  case WebsocketApi = 'websocket_api';
 }

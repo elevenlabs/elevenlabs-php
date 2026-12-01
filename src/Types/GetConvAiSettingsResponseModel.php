@@ -47,6 +47,12 @@ class GetConvAiSettingsResponseModel extends JsonSerializableType
   public ?string $defaultLivekitStack;
 
   /**
+   * Workspace-wide user memory policy, applied to the memory of every agent in it.
+   */
+  #[JsonProperty('user_memory')]
+  public ?\ElevenLabs\Types\WorkspaceUserMemorySettings $userMemory;
+
+  /**
    * @param array{
    *   conversationInitiationClientDataWebhook?: ?\ElevenLabs\Types\ConversationInitiationClientDataWebhook,
    *   webhooks?: ?\ElevenLabs\Types\ConvAiWebhooks,
@@ -54,6 +60,7 @@ class GetConvAiSettingsResponseModel extends JsonSerializableType
    *   ragRetentionPeriodDays?: ?int,
    *   conversationEmbeddingRetentionDays?: ?int,
    *   defaultLivekitStack?: ?value-of<\ElevenLabs\Types\LivekitStackType>,
+   *   userMemory?: ?\ElevenLabs\Types\WorkspaceUserMemorySettings,
    * } $values
    */
   public function __construct(array $values = [])
@@ -66,6 +73,7 @@ class GetConvAiSettingsResponseModel extends JsonSerializableType
     $this->conversationEmbeddingRetentionDays =
       $values['conversationEmbeddingRetentionDays'] ?? null;
     $this->defaultLivekitStack = $values['defaultLivekitStack'] ?? null;
+    $this->userMemory = $values['userMemory'] ?? null;
 
     if (array_key_exists('conversationInitiationClientDataWebhook', $values)) {
       $this->_dirtyFields['conversation_initiation_client_data_webhook'] = true;
@@ -84,6 +92,9 @@ class GetConvAiSettingsResponseModel extends JsonSerializableType
     }
     if (array_key_exists('defaultLivekitStack', $values)) {
       $this->_dirtyFields['default_livekit_stack'] = true;
+    }
+    if (array_key_exists('userMemory', $values)) {
+      $this->_dirtyFields['user_memory'] = true;
     }
   }
 
@@ -134,6 +145,14 @@ class GetConvAiSettingsResponseModel extends JsonSerializableType
       ];
     }
 
+    if ($this->userMemory !== null) {
+      $parts[] = [
+        'name' => 'user_memory',
+        'contents' => json_encode($this->userMemory),
+        'headers' => ['Content-Type' => 'application/json']
+      ];
+    }
+
     return $parts;
   }
 
@@ -147,5 +166,6 @@ class GetConvAiSettingsResponseModel extends JsonSerializableType
       'conversation_embedding_retention_days',
       max: 365
     );
+    $this->userMemory?->validate();
   }
 }

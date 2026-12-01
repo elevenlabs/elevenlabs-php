@@ -55,13 +55,6 @@ class GptImage25SunburstRequest extends JsonSerializableType
   public ?string $quality;
 
   /**
-   * @var value-of<\ElevenLabs\Types\GptImage25SunburstRequestModelId>
-   * The model to use for the generation.
-   */
-  #[JsonProperty('model_id', required: true)]
-  public string $modelId;
-
-  /**
    * @var ?value-of<\ElevenLabs\Types\GptImage25SunburstRequestAspectRatio>
    * The aspect ratio of the output image. With `auto`, the model picks an aspect ratio based on the inputs.
    */
@@ -76,6 +69,20 @@ class GptImage25SunburstRequest extends JsonSerializableType
   public ?string $resolution;
 
   /**
+   * @var ?value-of<\ElevenLabs\Types\GptImage25SunburstRequestBackground>
+   * The background of the output image. With `auto`, the model picks the background that suits the image.
+   */
+  #[JsonProperty('background')]
+  public ?string $background;
+
+  /**
+   * @var value-of<\ElevenLabs\Types\GptImage25SunburstRequestModelId>
+   * The model to use for the generation.
+   */
+  #[JsonProperty('model_id', required: true)]
+  public string $modelId;
+
+  /**
    * @param array{
    *   prompt: string,
    *   modelId: value-of<\ElevenLabs\Types\GptImage25SunburstRequestModelId>,
@@ -85,6 +92,7 @@ class GptImage25SunburstRequest extends JsonSerializableType
    *   quality?: ?value-of<\ElevenLabs\Types\GptImage25SunburstRequestQuality>,
    *   aspectRatio?: ?value-of<\ElevenLabs\Types\GptImage25SunburstRequestAspectRatio>,
    *   resolution?: ?value-of<\ElevenLabs\Types\GptImage25SunburstRequestResolution>,
+   *   background?: ?value-of<\ElevenLabs\Types\GptImage25SunburstRequestBackground>,
    * } $values
    */
   public function __construct(array $values)
@@ -94,9 +102,10 @@ class GptImage25SunburstRequest extends JsonSerializableType
     $this->images = $values['images'] ?? null;
     $this->mask = $values['mask'] ?? null;
     $this->quality = $values['quality'] ?? null;
-    $this->modelId = $values['modelId'];
     $this->aspectRatio = $values['aspectRatio'] ?? null;
     $this->resolution = $values['resolution'] ?? null;
+    $this->background = $values['background'] ?? null;
+    $this->modelId = $values['modelId'];
 
     $this->_dirtyFields = [
       'prompt' => true,
@@ -119,6 +128,9 @@ class GptImage25SunburstRequest extends JsonSerializableType
     }
     if (array_key_exists('resolution', $values)) {
       $this->_dirtyFields['resolution'] = true;
+    }
+    if (array_key_exists('background', $values)) {
+      $this->_dirtyFields['background'] = true;
     }
   }
 
@@ -161,11 +173,6 @@ class GptImage25SunburstRequest extends JsonSerializableType
       ];
     }
 
-    $parts[] = [
-      'name' => 'model_id',
-      'contents' => $this->modelId
-    ];
-
     if ($this->aspectRatio !== null) {
       $parts[] = [
         'name' => 'aspect_ratio',
@@ -179,6 +186,18 @@ class GptImage25SunburstRequest extends JsonSerializableType
         'contents' => $this->resolution
       ];
     }
+
+    if ($this->background !== null) {
+      $parts[] = [
+        'name' => 'background',
+        'contents' => $this->background
+      ];
+    }
+
+    $parts[] = [
+      'name' => 'model_id',
+      'contents' => $this->modelId
+    ];
 
     return $parts;
   }

@@ -22,6 +22,7 @@ class ResellerWorkspacesResponseTest extends TestCase
                 "created_at_unix": 1,
                 "subscription": {
                     "tier_id": "test-value",
+                    "subscription_price_usd": 1,
                     "billing_period": "monthly_period",
                     "billing_period_end_unix": 1,
                     "cancel_at_unix": 1,
@@ -30,9 +31,14 @@ class ResellerWorkspacesResponseTest extends TestCase
                 },
                 "charge_customer": true,
                 "has_payment_issue": true,
-                "onboarding_completed_at_unix": 1
+                "owner_email": "test-value",
+                "onboarding_completed_at_unix": 1,
+                "metadata": {
+                    "key": "test-value"
+                }
             }
         ],
+        "total": 1,
         "next_cursor": "test-value",
         "has_more": true
     }

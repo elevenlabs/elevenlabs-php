@@ -28,6 +28,12 @@ class ResellerWorkspaceSubscription extends JsonSerializableType
   public string $tierId;
 
   /**
+   * Price frozen at grant for the current billing cadence, not the live catalog price.
+   */
+  #[JsonProperty('subscription_price_usd')]
+  public ?float $subscriptionPriceUsd;
+
+  /**
    * @var ?value-of<\ElevenLabs\Types\ResellerWorkspaceSubscriptionBillingPeriod>
    * Cadence being billed. None only for a subscription mid-provisioning.
    */
@@ -63,6 +69,7 @@ class ResellerWorkspaceSubscription extends JsonSerializableType
    *   tierId: string,
    *   billingPeriod: ?value-of<\ElevenLabs\Types\ResellerWorkspaceSubscriptionBillingPeriod>,
    *   billingPeriodEndUnix: int,
+   *   subscriptionPriceUsd?: ?float,
    *   cancelAtUnix?: ?int,
    *   pendingDowngradeTier?: ?string,
    *   pendingDowngradeAtUnix?: ?int,
@@ -71,6 +78,7 @@ class ResellerWorkspaceSubscription extends JsonSerializableType
   public function __construct(array $values)
   {
     $this->tierId = $values['tierId'];
+    $this->subscriptionPriceUsd = $values['subscriptionPriceUsd'] ?? null;
     $this->billingPeriod = $values['billingPeriod'];
     $this->billingPeriodEndUnix = $values['billingPeriodEndUnix'];
     $this->cancelAtUnix = $values['cancelAtUnix'] ?? null;
@@ -82,6 +90,9 @@ class ResellerWorkspaceSubscription extends JsonSerializableType
       'billing_period' => true,
       'billing_period_end_unix' => true
     ];
+    if (array_key_exists('subscriptionPriceUsd', $values)) {
+      $this->_dirtyFields['subscription_price_usd'] = true;
+    }
     if (array_key_exists('cancelAtUnix', $values)) {
       $this->_dirtyFields['cancel_at_unix'] = true;
     }
@@ -100,6 +111,13 @@ class ResellerWorkspaceSubscription extends JsonSerializableType
       'name' => 'tier_id',
       'contents' => $this->tierId
     ];
+
+    if ($this->subscriptionPriceUsd !== null) {
+      $parts[] = [
+        'name' => 'subscription_price_usd',
+        'contents' => (string) $this->subscriptionPriceUsd
+      ];
+    }
 
     $parts[] = [
       'name' => 'billing_period',

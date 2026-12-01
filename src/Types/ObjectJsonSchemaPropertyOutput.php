@@ -74,6 +74,21 @@ class ObjectJsonSchemaPropertyOutput extends JsonSerializableType
   public ?\ElevenLabs\Types\RequiredConstraints $requiredConstraints;
 
   /**
+   * Makes the object a map: the LLM may add keys beyond `properties`, and each of their values follows this schema, which the LLM must fill. Only for an LLM-provided nested object; ignored on a tool's top-level schema.
+   */
+  #[
+    JsonProperty('additional_properties'),
+    Union(
+      \ElevenLabs\Types\LiteralJsonSchemaProperty::class,
+      \ElevenLabs\Types\ObjectJsonSchemaPropertyOutput::class,
+      \ElevenLabs\Types\ArrayJsonSchemaPropertyOutput::class,
+      \ElevenLabs\Types\AnyOfJsonSchemaPropertyOutput::class,
+      'null'
+    )
+  ]
+  public \ElevenLabs\Types\LiteralJsonSchemaProperty|\ElevenLabs\Types\ObjectJsonSchemaPropertyOutput|\ElevenLabs\Types\ArrayJsonSchemaPropertyOutput|\ElevenLabs\Types\AnyOfJsonSchemaPropertyOutput|null $additionalProperties;
+
+  /**
    * @param array{
    *   description?: ?string,
    *   dynamicVariable?: ?string,
@@ -83,6 +98,7 @@ class ObjectJsonSchemaPropertyOutput extends JsonSerializableType
    *   required?: string[]|null,
    *   properties?: array<string, \ElevenLabs\Types\LiteralJsonSchemaProperty|\ElevenLabs\Types\ObjectJsonSchemaPropertyOutput|\ElevenLabs\Types\ArrayJsonSchemaPropertyOutput|\ElevenLabs\Types\AnyOfJsonSchemaPropertyOutput>|null,
    *   requiredConstraints?: ?\ElevenLabs\Types\RequiredConstraints,
+   *   additionalProperties?: \ElevenLabs\Types\LiteralJsonSchemaProperty|\ElevenLabs\Types\ObjectJsonSchemaPropertyOutput|\ElevenLabs\Types\ArrayJsonSchemaPropertyOutput|\ElevenLabs\Types\AnyOfJsonSchemaPropertyOutput|null,
    * } $values
    */
   public function __construct(array $values = [])
@@ -95,6 +111,7 @@ class ObjectJsonSchemaPropertyOutput extends JsonSerializableType
     $this->required = $values['required'] ?? null;
     $this->properties = $values['properties'] ?? null;
     $this->requiredConstraints = $values['requiredConstraints'] ?? null;
+    $this->additionalProperties = $values['additionalProperties'] ?? null;
 
     if (array_key_exists('description', $values)) {
       $this->_dirtyFields['description'] = true;
@@ -119,6 +136,9 @@ class ObjectJsonSchemaPropertyOutput extends JsonSerializableType
     }
     if (array_key_exists('requiredConstraints', $values)) {
       $this->_dirtyFields['required_constraints'] = true;
+    }
+    if (array_key_exists('additionalProperties', $values)) {
+      $this->_dirtyFields['additional_properties'] = true;
     }
   }
 
@@ -182,6 +202,14 @@ class ObjectJsonSchemaPropertyOutput extends JsonSerializableType
       $parts[] = [
         'name' => 'required_constraints',
         'contents' => json_encode($this->requiredConstraints),
+        'headers' => ['Content-Type' => 'application/json']
+      ];
+    }
+
+    if ($this->additionalProperties !== null) {
+      $parts[] = [
+        'name' => 'additional_properties',
+        'contents' => json_encode($this->additionalProperties),
         'headers' => ['Content-Type' => 'application/json']
       ];
     }

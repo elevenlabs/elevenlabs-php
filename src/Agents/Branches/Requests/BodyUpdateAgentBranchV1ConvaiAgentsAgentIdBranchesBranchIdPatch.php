@@ -45,10 +45,16 @@ class BodyUpdateAgentBranchV1ConvaiAgentsAgentIdBranchesBranchIdPatch extends Js
   public ?string $protectionStatus;
 
   /**
-   * When true, rebase this branch onto main automatically after each new main version. Cannot be enabled on the main branch.
+   * When true, rebase this branch automatically after each new version of the branch it is kept in sync with (`sync_branch_id`, main by default). Cannot be enabled on the main branch, or while this branch is more protected than a non-main branch it is kept in sync with.
    */
   #[JsonProperty('auto_rebase')]
   public ?bool $autoRebase;
+
+  /**
+   * ID of the branch to keep this branch in sync with: while `auto_rebase` is on, its new versions are pulled in automatically and commit counts compare against it. Pass the main branch's ID to sync with main again. Must be the main branch or the active branch this branch was created from (`parent_branch_id`). At most 10 branches can be kept in sync with one another in a row. Cannot be set on the main branch.
+   */
+  #[JsonProperty('sync_branch_id')]
+  public ?string $syncBranchId;
 
   /**
    * @param array{
@@ -57,6 +63,7 @@ class BodyUpdateAgentBranchV1ConvaiAgentsAgentIdBranchesBranchIdPatch extends Js
    *   isArchived?: ?bool,
    *   protectionStatus?: ?value-of<\ElevenLabs\Types\BranchProtectionStatus>,
    *   autoRebase?: ?bool,
+   *   syncBranchId?: ?string,
    * } $values
    */
   public function __construct(array $values = [])
@@ -66,6 +73,7 @@ class BodyUpdateAgentBranchV1ConvaiAgentsAgentIdBranchesBranchIdPatch extends Js
     $this->isArchived = $values['isArchived'] ?? null;
     $this->protectionStatus = $values['protectionStatus'] ?? null;
     $this->autoRebase = $values['autoRebase'] ?? null;
+    $this->syncBranchId = $values['syncBranchId'] ?? null;
 
     if (array_key_exists('name', $values)) {
       $this->_dirtyFields['name'] = true;
@@ -81,6 +89,9 @@ class BodyUpdateAgentBranchV1ConvaiAgentsAgentIdBranchesBranchIdPatch extends Js
     }
     if (array_key_exists('autoRebase', $values)) {
       $this->_dirtyFields['auto_rebase'] = true;
+    }
+    if (array_key_exists('syncBranchId', $values)) {
+      $this->_dirtyFields['sync_branch_id'] = true;
     }
   }
 
@@ -119,6 +130,13 @@ class BodyUpdateAgentBranchV1ConvaiAgentsAgentIdBranchesBranchIdPatch extends Js
       $parts[] = [
         'name' => 'auto_rebase',
         'contents' => $this->autoRebase ? 'true' : 'false'
+      ];
+    }
+
+    if ($this->syncBranchId !== null) {
+      $parts[] = [
+        'name' => 'sync_branch_id',
+        'contents' => $this->syncBranchId
       ];
     }
 

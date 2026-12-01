@@ -95,6 +95,7 @@ class CreateSpeechEngineRequestTest extends TestCase
         "conversation": {
             "text_only": true,
             "max_duration_seconds": 1,
+            "max_duration_warning_seconds": 1,
             "client_events": [
                 "conversation_initiation_metadata"
             ],
@@ -135,6 +136,17 @@ class CreateSpeechEngineRequestTest extends TestCase
                 "excluded_data_collection_ids": [
                     "test-value"
                 ]
+            },
+            "user_memory": {
+                "enabled": true,
+                "scale": "minimal",
+                "identity_policy": {
+                    "rules": [
+                        {
+                            "verification_method": "unverified"
+                        }
+                    ]
+                }
             }
         },
         "call_limits": {

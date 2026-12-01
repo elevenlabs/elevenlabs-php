@@ -109,13 +109,13 @@ class AssetsWireTest extends TestCase
     $sdk = new ElevenLabs(options: ['client' => $transport]);
 
     $receptionGroupMembership = new \ElevenLabs\Types\ReceptionGroupMembership([
-      'label' => 'in aute rep',
-      'rank' => 10
+      'label' => 'Ut id l',
+      'rank' => 9
     ]);
 
     $timeRangeModel = new \ElevenLabs\Types\TimeRangeModel([
       'startHour' => 9,
-      'startMinute' => 8,
+      'startMinute' => 9,
       'endHour' => 17,
       'endMinute' => 30
     ]);
@@ -128,14 +128,14 @@ class AssetsWireTest extends TestCase
     $request = new \ElevenLabs\Reception\Assets\Requests\ReceptionCreateAssetRequest([
       'xiWorkspaceId' => 'xi-workspace-id',
       'groups' => [],
-      'ungroupedRank' => 7,
-      'name' => 'magna',
-      'description' => 'ullamco ',
+      'ungroupedRank' => 4,
+      'name' => 'culpa non d',
+      'description' => 'ad amet',
       'isActive' => true,
       'availableHours' => $workingHours,
       'photoUrl' => 'https://male-coal.com/',
       'locationId' => 'location_id',
-      'customerFacingName' => 'magna qu'
+      'customerFacingName' => 'minim Dui'
     ]);
     $sdk->reception->assets->create(request: $request);
 
@@ -246,13 +246,13 @@ class AssetsWireTest extends TestCase
     $sdk = new ElevenLabs(options: ['client' => $transport]);
 
     $receptionGroupMembership = new \ElevenLabs\Types\ReceptionGroupMembership([
-      'label' => 'in aute rep',
-      'rank' => 10
+      'label' => 'Ut id l',
+      'rank' => 9
     ]);
 
     $timeRangeModel = new \ElevenLabs\Types\TimeRangeModel([
       'startHour' => 9,
-      'startMinute' => 8,
+      'startMinute' => 9,
       'endHour' => 17,
       'endMinute' => 30
     ]);
@@ -265,14 +265,14 @@ class AssetsWireTest extends TestCase
     $request = new \ElevenLabs\Reception\Assets\Requests\ReceptionUpdateAssetRequestPatch([
       'xiWorkspaceId' => 'xi-workspace-id',
       'groups' => [],
-      'ungroupedRank' => 0,
-      'name' => 'dolor ex',
-      'description' => 'culpa qui L',
-      'isActive' => true,
+      'ungroupedRank' => 1,
+      'name' => 'eu laboris',
+      'description' => 'reprehend',
+      'isActive' => false,
       'availableHours' => $workingHours,
       'photoUrl' => 'https://male-coal.com/',
       'locationId' => 'location_id',
-      'customerFacingName' => 'esse Excepteu'
+      'customerFacingName' => 'nisiadipisicin'
     ]);
     $sdk->reception->assets->update(
       request: $request,

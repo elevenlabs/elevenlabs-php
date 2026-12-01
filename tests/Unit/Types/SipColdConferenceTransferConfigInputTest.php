@@ -12,6 +12,13 @@ class SipColdConferenceTransferConfigInputTest extends TestCase
   {
     $json = <<<'JSON'
     {
+        "custom_sip_headers": [
+            {
+                "type": "static",
+                "key": "test-value",
+                "value": "test-value"
+            }
+        ],
         "transfer_destination": {
             "destination": "test-value",
             "type": "phone"

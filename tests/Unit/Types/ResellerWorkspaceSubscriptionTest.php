@@ -13,6 +13,7 @@ class ResellerWorkspaceSubscriptionTest extends TestCase
     $json = <<<'JSON'
     {
         "tier_id": "test-value",
+        "subscription_price_usd": 1,
         "billing_period": "monthly_period",
         "billing_period_end_unix": 1,
         "cancel_at_unix": 1,

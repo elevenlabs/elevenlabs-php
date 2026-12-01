@@ -38,10 +38,10 @@ class ProcedureRefResponseModel extends JsonSerializableType
   public ?string $name;
 
   /**
-   * @var ?value-of<\ElevenLabs\Types\ProcedureType>
+   * @var value-of<\ElevenLabs\Types\ProcedureType>
    */
-  #[JsonProperty('type')]
-  public ?string $type;
+  #[JsonProperty('type', required: true)]
+  public string $type;
 
   /**
    * When the agent should use this procedure. Empty string means this is a sub-procedure that should only start when another procedure references it.
@@ -91,11 +91,17 @@ class ProcedureRefResponseModel extends JsonSerializableType
   public ?string $folderParentId;
 
   /**
+   * The condition that controls if the procedure is visible to the agent in its procedure menu. None means always visible.
+   */
+  #[JsonProperty('visibility')]
+  public ?\ElevenLabs\Types\ProcedureVisibilityOutput $visibility;
+
+  /**
    * @param array{
    *   procedureId: string,
+   *   type: value-of<\ElevenLabs\Types\ProcedureType>,
    *   versionId?: ?string,
    *   name?: ?string,
-   *   type?: ?value-of<\ElevenLabs\Types\ProcedureType>,
    *   trigger?: ?string,
    *   referencedToolIds?: string[]|null,
    *   referencedKbIds?: string[]|null,
@@ -103,6 +109,7 @@ class ProcedureRefResponseModel extends JsonSerializableType
    *   referencedDynamicVariables?: string[]|null,
    *   writtenDynamicVariables?: string[]|null,
    *   folderParentId?: ?string,
+   *   visibility?: ?\ElevenLabs\Types\ProcedureVisibilityOutput,
    * } $values
    */
   public function __construct(array $values)
@@ -110,7 +117,7 @@ class ProcedureRefResponseModel extends JsonSerializableType
     $this->procedureId = $values['procedureId'];
     $this->versionId = $values['versionId'] ?? null;
     $this->name = $values['name'] ?? null;
-    $this->type = $values['type'] ?? null;
+    $this->type = $values['type'];
     $this->trigger = $values['trigger'] ?? null;
     $this->referencedToolIds = $values['referencedToolIds'] ?? null;
     $this->referencedKbIds = $values['referencedKbIds'] ?? null;
@@ -118,18 +125,17 @@ class ProcedureRefResponseModel extends JsonSerializableType
     $this->referencedDynamicVariables = $values['referencedDynamicVariables'] ?? null;
     $this->writtenDynamicVariables = $values['writtenDynamicVariables'] ?? null;
     $this->folderParentId = $values['folderParentId'] ?? null;
+    $this->visibility = $values['visibility'] ?? null;
 
     $this->_dirtyFields = [
-      'procedure_id' => true
+      'procedure_id' => true,
+      'type' => true
     ];
     if (array_key_exists('versionId', $values)) {
       $this->_dirtyFields['version_id'] = true;
     }
     if (array_key_exists('name', $values)) {
       $this->_dirtyFields['name'] = true;
-    }
-    if (array_key_exists('type', $values)) {
-      $this->_dirtyFields['type'] = true;
     }
     if (array_key_exists('trigger', $values)) {
       $this->_dirtyFields['trigger'] = true;
@@ -151,6 +157,9 @@ class ProcedureRefResponseModel extends JsonSerializableType
     }
     if (array_key_exists('folderParentId', $values)) {
       $this->_dirtyFields['folder_parent_id'] = true;
+    }
+    if (array_key_exists('visibility', $values)) {
+      $this->_dirtyFields['visibility'] = true;
     }
   }
 
@@ -176,12 +185,10 @@ class ProcedureRefResponseModel extends JsonSerializableType
       ];
     }
 
-    if ($this->type !== null) {
-      $parts[] = [
-        'name' => 'type',
-        'contents' => $this->type
-      ];
-    }
+    $parts[] = [
+      'name' => 'type',
+      'contents' => $this->type
+    ];
 
     if ($this->trigger !== null) {
       $parts[] = [
@@ -242,10 +249,19 @@ class ProcedureRefResponseModel extends JsonSerializableType
       ];
     }
 
+    if ($this->visibility !== null) {
+      $parts[] = [
+        'name' => 'visibility',
+        'contents' => json_encode($this->visibility),
+        'headers' => ['Content-Type' => 'application/json']
+      ];
+    }
+
     return $parts;
   }
 
   public function validate(): void
   {
+    $this->visibility?->validate();
   }
 }

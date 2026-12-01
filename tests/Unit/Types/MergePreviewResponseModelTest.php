@@ -106,6 +106,7 @@ class MergePreviewResponseModelTest extends TestCase
             "conversation": {
                 "text_only": true,
                 "max_duration_seconds": 1,
+                "max_duration_warning_seconds": 1,
                 "client_events": [
                     "conversation_initiation_metadata"
                 ],
@@ -285,6 +286,21 @@ class MergePreviewResponseModelTest extends TestCase
                                             ]
                                         }
                                     ]
+                                },
+                                "additional_properties": {
+                                    "type": "boolean",
+                                    "description": "test-value",
+                                    "enum": [
+                                        "test-value"
+                                    ],
+                                    "is_system_provided": true,
+                                    "dynamic_variable": "test-value",
+                                    "allowed_values": {
+                                        "dynamic_variable": "test-value"
+                                    },
+                                    "allowed_values_dynamic_variable": "test-value",
+                                    "constant_value": "test-value",
+                                    "is_omitted": true
                                 }
                             }
                         }
@@ -654,6 +670,21 @@ class MergePreviewResponseModelTest extends TestCase
                                                 ]
                                             }
                                         ]
+                                    },
+                                    "additional_properties": {
+                                        "type": "boolean",
+                                        "description": "test-value",
+                                        "enum": [
+                                            "test-value"
+                                        ],
+                                        "is_system_provided": true,
+                                        "dynamic_variable": "test-value",
+                                        "allowed_values": {
+                                            "dynamic_variable": "test-value"
+                                        },
+                                        "allowed_values_dynamic_variable": "test-value",
+                                        "constant_value": "test-value",
+                                        "is_omitted": true
                                     }
                                 },
                                 "response_body_schema": {
@@ -699,6 +730,21 @@ class MergePreviewResponseModelTest extends TestCase
                                                 ]
                                             }
                                         ]
+                                    },
+                                    "additional_properties": {
+                                        "type": "boolean",
+                                        "description": "test-value",
+                                        "enum": [
+                                            "test-value"
+                                        ],
+                                        "is_system_provided": true,
+                                        "dynamic_variable": "test-value",
+                                        "allowed_values": {
+                                            "dynamic_variable": "test-value"
+                                        },
+                                        "allowed_values_dynamic_variable": "test-value",
+                                        "constant_value": "test-value",
+                                        "is_omitted": true
                                     }
                                 },
                                 "response_filter": {
@@ -804,17 +850,30 @@ class MergePreviewResponseModelTest extends TestCase
                     "start_call": "test-value",
                     "start_chat": "test-value",
                     "new_call": "test-value",
+                    "resume_call": "test-value",
                     "end_call": "test-value",
+                    "end_chat": "test-value",
                     "mute_microphone": "test-value",
                     "change_language": "test-value",
                     "collapse": "test-value",
                     "expand": "test-value",
+                    "expand_widget": "test-value",
+                    "collapse_widget": "test-value",
+                    "dismiss": "test-value",
+                    "open_chat": "test-value",
                     "copied": "test-value",
                     "accept_terms": "test-value",
                     "dismiss_terms": "test-value",
+                    "end_chat_confirmation_title": "test-value",
+                    "end_chat_confirmation_description": "test-value",
+                    "end_call_confirmation_title": "test-value",
+                    "end_call_confirmation_description": "test-value",
+                    "end_call_confirm": "test-value",
+                    "cancel_end_confirmation": "test-value",
                     "listening_status": "test-value",
                     "speaking_status": "test-value",
                     "connecting_status": "test-value",
+                    "reconnecting_status": "test-value",
                     "chatting_status": "test-value",
                     "queue_waiting_status": "test-value",
                     "queue_waiting_status_short": "test-value",
@@ -838,6 +897,8 @@ class MergePreviewResponseModelTest extends TestCase
                     "send_message": "test-value",
                     "text_mode": "test-value",
                     "voice_mode": "test-value",
+                    "voice_mode_label": "test-value",
+                    "text_mode_label": "test-value",
                     "switched_to_text_mode": "test-value",
                     "switched_to_voice_mode": "test-value",
                     "copy": "test-value",
@@ -853,7 +914,12 @@ class MergePreviewResponseModelTest extends TestCase
                     "file_too_large": "test-value",
                     "file_limit_reached": "test-value",
                     "typing_indicator": "test-value",
-                    "rich_content_unavailable": "test-value"
+                    "thinking_status": "test-value",
+                    "rich_content_unavailable": "test-value",
+                    "carousel_previous": "test-value",
+                    "carousel_next": "test-value",
+                    "new_message": "test-value",
+                    "new_messages": "test-value"
                 },
                 "styles": {
                     "base": "test-value",
@@ -881,6 +947,7 @@ class MergePreviewResponseModelTest extends TestCase
                 "end_confirmation_enabled": true,
                 "mobile_fullscreen": true,
                 "transcript_speech_sync_enabled": true,
+                "layout": "default",
                 "language_selector": true,
                 "supports_text_only": true,
                 "custom_avatar_path": "test-value",
@@ -891,17 +958,30 @@ class MergePreviewResponseModelTest extends TestCase
                             "start_call": "test-value",
                             "start_chat": "test-value",
                             "new_call": "test-value",
+                            "resume_call": "test-value",
                             "end_call": "test-value",
+                            "end_chat": "test-value",
                             "mute_microphone": "test-value",
                             "change_language": "test-value",
                             "collapse": "test-value",
                             "expand": "test-value",
+                            "expand_widget": "test-value",
+                            "collapse_widget": "test-value",
+                            "dismiss": "test-value",
+                            "open_chat": "test-value",
                             "copied": "test-value",
                             "accept_terms": "test-value",
                             "dismiss_terms": "test-value",
+                            "end_chat_confirmation_title": "test-value",
+                            "end_chat_confirmation_description": "test-value",
+                            "end_call_confirmation_title": "test-value",
+                            "end_call_confirmation_description": "test-value",
+                            "end_call_confirm": "test-value",
+                            "cancel_end_confirmation": "test-value",
                             "listening_status": "test-value",
                             "speaking_status": "test-value",
                             "connecting_status": "test-value",
+                            "reconnecting_status": "test-value",
                             "chatting_status": "test-value",
                             "queue_waiting_status": "test-value",
                             "queue_waiting_status_short": "test-value",
@@ -925,6 +1005,8 @@ class MergePreviewResponseModelTest extends TestCase
                             "send_message": "test-value",
                             "text_mode": "test-value",
                             "voice_mode": "test-value",
+                            "voice_mode_label": "test-value",
+                            "text_mode_label": "test-value",
                             "switched_to_text_mode": "test-value",
                             "switched_to_voice_mode": "test-value",
                             "copy": "test-value",
@@ -940,7 +1022,12 @@ class MergePreviewResponseModelTest extends TestCase
                             "file_too_large": "test-value",
                             "file_limit_reached": "test-value",
                             "typing_indicator": "test-value",
-                            "rich_content_unavailable": "test-value"
+                            "thinking_status": "test-value",
+                            "rich_content_unavailable": "test-value",
+                            "carousel_previous": "test-value",
+                            "carousel_next": "test-value",
+                            "new_message": "test-value",
+                            "new_messages": "test-value"
                         },
                         "text_contents_translation": {
                             "source": {
@@ -1183,6 +1270,17 @@ class MergePreviewResponseModelTest extends TestCase
                     "excluded_data_collection_ids": [
                         "test-value"
                     ]
+                },
+                "user_memory": {
+                    "enabled": true,
+                    "scale": "minimal",
+                    "identity_policy": {
+                        "rules": [
+                            {
+                                "verification_method": "unverified"
+                            }
+                        ]
+                    }
                 }
             },
             "trust_context": "unknown",
@@ -1320,7 +1418,13 @@ class MergePreviewResponseModelTest extends TestCase
                 "written_dynamic_variables": [
                     "test-value"
                 ],
-                "folder_parent_id": "test-value"
+                "folder_parent_id": "test-value",
+                "visibility": {
+                    "expression": {
+                        "type": "string_literal",
+                        "value": "test-value"
+                    }
+                }
             }
         },
         "default_hold_audio_url": "test-value",

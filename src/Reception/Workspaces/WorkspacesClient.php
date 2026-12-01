@@ -25,6 +25,9 @@ class WorkspacesClient extends BaseService
   /** @var array|null Method-level configuration for create */
   protected ?array $createConfig = null;
 
+  /** @var array|null Method-level configuration for update */
+  protected ?array $updateConfig = null;
+
   /** @var array|null Method-level configuration for completeOnboarding */
   protected ?array $completeOnboardingConfig = null;
 
@@ -49,6 +52,18 @@ class WorkspacesClient extends BaseService
   public function setCreateConfig(array $config): static
   {
     $this->createConfig = $config;
+    return $this;
+  }
+
+  /**
+   * Set method-level configuration for update.
+   *
+   * @param array $config Configuration overrides for this method
+   * @return $this
+   */
+  public function setUpdateConfig(array $config): static
+  {
+    $this->updateConfig = $config;
     return $this;
   }
 
@@ -86,8 +101,11 @@ class WorkspacesClient extends BaseService
   ): ?\ElevenLabs\Types\ResellerWorkspacesResponse {
     $cursor = $request->cursor;
     $pageSize = $request->pageSize;
+    $search = $request->search;
+    $sort = $request->sort;
 
     Validator::validateNumber($pageSize, 'page_size', min: 1, max: 100);
+    Validator::validateString($search, 'search', maxLength: 100);
 
     $resolvedConfig = $this->getResolvedConfig($this->listConfig, $options);
     $response = $this->sendJsonRequest(
@@ -97,7 +115,9 @@ class WorkspacesClient extends BaseService
         method: HttpMethod::GET,
         query: [
           'cursor' => $cursor,
-          'page_size' => $pageSize
+          'page_size' => $pageSize,
+          'search' => $search,
+          'sort' => $sort
         ]
       ),
       $resolvedConfig
@@ -154,6 +174,54 @@ class WorkspacesClient extends BaseService
         $data,
         \ElevenLabs\Types\ProvisionResellerWorkspaceResponse::class
       );
+    } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
+      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+        message: "Failed to deserialize the response: {$e->getMessage()}",
+        previous: $e
+      );
+    }
+    return $result;
+  }
+
+  /**
+   * Update a customer workspace. Only the fields sent are changed.
+   *
+   * @param string $workspaceId ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.
+   * @param \ElevenLabs\Reception\Workspaces\Requests\UpdateResellerWorkspaceRequest $request Request body
+   * @param ?array{
+   *   baseUrl?: string,
+   *   maxRetries?: int,
+   *   timeout?: float,
+   *   headers?: array<string, string>,
+   *   queryParameters?: array<string, mixed>,
+   *   bodyProperties?: array<string, mixed>,
+   * } $options
+   * @return ?\ElevenLabs\Types\ResellerWorkspaceSummary
+   * @throws \ElevenLabs\Exceptions\ElevenlabsException
+   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   */
+  public function update(
+    string $workspaceId,
+    \ElevenLabs\Reception\Workspaces\Requests\UpdateResellerWorkspaceRequest $request = new \ElevenLabs\Reception\Workspaces\Requests\UpdateResellerWorkspaceRequest(),
+    ?array $options = null
+  ): ?\ElevenLabs\Types\ResellerWorkspaceSummary {
+    $request->validate();
+
+    $resolvedConfig = $this->getResolvedConfig($this->updateConfig, $options);
+    $response = $this->sendJsonRequest(
+      new JsonApiRequest(
+        baseUrl: $this->getBaseUrl($resolvedConfig),
+        path: '/v1/reception/reseller/workspaces/' .
+          \ElevenLabs\Core\Client\RawClient::encodePathParam($workspaceId),
+        method: HttpMethod::PATCH,
+        body: $request
+      ),
+      $resolvedConfig
+    );
+    $data = $response->getBody()->getContents();
+
+    try {
+      $result = Serializer::deserialize($data, \ElevenLabs\Types\ResellerWorkspaceSummary::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",

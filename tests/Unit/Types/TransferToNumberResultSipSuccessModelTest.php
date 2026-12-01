@@ -16,7 +16,8 @@ class TransferToNumberResultSipSuccessModelTest extends TestCase
         "status": "success",
         "transfer_number": "test-value",
         "reason": "test-value",
-        "note": "test-value"
+        "note": "test-value",
+        "conference_transfer_sip_call_id": "test-value"
     }
     JSON;
 

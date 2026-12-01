@@ -307,6 +307,12 @@ class WidgetConfig extends JsonSerializableType
   public ?bool $transcriptSpeechSyncEnabled;
 
   /**
+   * @var ?value-of<\ElevenLabs\Types\WidgetLayout>
+   */
+  #[JsonProperty('layout')]
+  public ?string $layout;
+
+  /**
    * Whether to show the language selector
    */
   #[JsonProperty('language_selector')]
@@ -384,6 +390,7 @@ class WidgetConfig extends JsonSerializableType
    *   endConfirmationEnabled?: ?bool,
    *   mobileFullscreen?: ?bool,
    *   transcriptSpeechSyncEnabled?: ?bool,
+   *   layout?: ?value-of<\ElevenLabs\Types\WidgetLayout>,
    *   languageSelector?: ?bool,
    *   supportsTextOnly?: ?bool,
    *   customAvatarPath?: ?string,
@@ -440,6 +447,7 @@ class WidgetConfig extends JsonSerializableType
     $this->endConfirmationEnabled = $values['endConfirmationEnabled'] ?? null;
     $this->mobileFullscreen = $values['mobileFullscreen'] ?? null;
     $this->transcriptSpeechSyncEnabled = $values['transcriptSpeechSyncEnabled'] ?? null;
+    $this->layout = $values['layout'] ?? null;
     $this->languageSelector = $values['languageSelector'] ?? null;
     $this->supportsTextOnly = $values['supportsTextOnly'] ?? null;
     $this->customAvatarPath = $values['customAvatarPath'] ?? null;
@@ -588,6 +596,9 @@ class WidgetConfig extends JsonSerializableType
     }
     if (array_key_exists('transcriptSpeechSyncEnabled', $values)) {
       $this->_dirtyFields['transcript_speech_sync_enabled'] = true;
+    }
+    if (array_key_exists('layout', $values)) {
+      $this->_dirtyFields['layout'] = true;
     }
     if (array_key_exists('languageSelector', $values)) {
       $this->_dirtyFields['language_selector'] = true;
@@ -944,6 +955,13 @@ class WidgetConfig extends JsonSerializableType
       $parts[] = [
         'name' => 'transcript_speech_sync_enabled',
         'contents' => $this->transcriptSpeechSyncEnabled ? 'true' : 'false'
+      ];
+    }
+
+    if ($this->layout !== null) {
+      $parts[] = [
+        'name' => 'layout',
+        'contents' => $this->layout
       ];
     }
 

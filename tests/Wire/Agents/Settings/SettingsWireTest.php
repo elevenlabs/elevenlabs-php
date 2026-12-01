@@ -36,7 +36,10 @@ class SettingsWireTest extends TestCase
           "can_use_mcp_servers": true,
           "rag_retention_period_days": 30,
           "conversation_embedding_retention_days": 365,
-          "default_livekit_stack": "standard"
+          "default_livekit_stack": "standard",
+          "user_memory": {
+              "retention_days": 3650
+          }
       }
       JSON
     );
@@ -76,7 +79,10 @@ class SettingsWireTest extends TestCase
           "can_use_mcp_servers": true,
           "rag_retention_period_days": 30,
           "conversation_embedding_retention_days": 365,
-          "default_livekit_stack": "standard"
+          "default_livekit_stack": "standard",
+          "user_memory": {
+              "retention_days": 3650
+          }
       }
       JSON
     );
@@ -109,13 +115,18 @@ class SettingsWireTest extends TestCase
 
     $livekitStackType = \ElevenLabs\Types\LivekitStackType::Standard->value;
 
+    $workspaceUserMemorySettings = new \ElevenLabs\Types\WorkspaceUserMemorySettings([
+      'retentionDays' => 1824
+    ]);
+
     $request = new \ElevenLabs\Agents\Settings\Requests\PatchConvAiSettingsRequest([
       'conversationInitiationClientDataWebhook' => $conversationInitiationClientDataWebhook,
       'webhooks' => $convAiWebhooks,
-      'canUseMcpServers' => true,
+      'canUseMcpServers' => false,
       'ragRetentionPeriodDays' => 10,
-      'conversationEmbeddingRetentionDays' => 168,
-      'defaultLivekitStack' => $livekitStackType
+      'conversationEmbeddingRetentionDays' => 197,
+      'defaultLivekitStack' => $livekitStackType,
+      'userMemory' => $workspaceUserMemorySettings
     ]);
     $sdk->agents->settings->update(request: $request);
 

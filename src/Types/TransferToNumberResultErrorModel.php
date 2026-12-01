@@ -36,12 +36,16 @@ class TransferToNumberResultErrorModel extends JsonSerializableType
   #[JsonProperty('details')]
   public ?string $details;
 
+  #[JsonProperty('conference_transfer_sip_call_id')]
+  public ?string $conferenceTransferSipCallId;
+
   /**
    * @param array{
    *   error: string,
    *   resultType?: ?value-of<\ElevenLabs\Types\TransferToNumberResultErrorModelResultType>,
    *   status?: ?value-of<\ElevenLabs\Types\TransferToNumberResultErrorModelStatus>,
    *   details?: ?string,
+   *   conferenceTransferSipCallId?: ?string,
    * } $values
    */
   public function __construct(array $values)
@@ -50,6 +54,7 @@ class TransferToNumberResultErrorModel extends JsonSerializableType
     $this->status = $values['status'] ?? 'error';
     $this->error = $values['error'];
     $this->details = $values['details'] ?? null;
+    $this->conferenceTransferSipCallId = $values['conferenceTransferSipCallId'] ?? null;
 
     $this->_dirtyFields = [
       'error' => true
@@ -62,6 +67,9 @@ class TransferToNumberResultErrorModel extends JsonSerializableType
     }
     if (array_key_exists('details', $values)) {
       $this->_dirtyFields['details'] = true;
+    }
+    if (array_key_exists('conferenceTransferSipCallId', $values)) {
+      $this->_dirtyFields['conference_transfer_sip_call_id'] = true;
     }
   }
 
@@ -91,6 +99,13 @@ class TransferToNumberResultErrorModel extends JsonSerializableType
       $parts[] = [
         'name' => 'details',
         'contents' => $this->details
+      ];
+    }
+
+    if ($this->conferenceTransferSipCallId !== null) {
+      $parts[] = [
+        'name' => 'conference_transfer_sip_call_id',
+        'contents' => $this->conferenceTransferSipCallId
       ];
     }
 

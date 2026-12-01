@@ -305,12 +305,12 @@ class McpServersWireTest extends TestCase
       'dynamicVariable' => 'dynamic_variable',
       'valuePath' => 'value_path',
       'sanitize' => true,
-      'preserveNativeType' => false
+      'preserveNativeType' => true
     ]);
 
     $constantSchemaOverrideSource = \ElevenLabs\Types\ConstantSchemaOverrideSource::Constant->value;
 
-    $constantSchemaOverrideConstantValue = 'exercitatio';
+    $constantSchemaOverrideConstantValue = 'ea commodo occa';
 
     $constantSchemaOverride = new \ElevenLabs\Types\ConstantSchemaOverride([
       'source' => $constantSchemaOverrideSource,
@@ -339,19 +339,19 @@ class McpServersWireTest extends TestCase
     $toolResponseMockConfigInput = new \ElevenLabs\Types\ToolResponseMockConfigInput([
       'parameterConditions' => [],
       'mockResult' => 'mock_result',
-      'isError' => true
+      'isError' => false
     ]);
 
     $mcpToolConfigOverrideInput = new \ElevenLabs\Types\McpToolConfigOverrideInput([
       'toolName' => 'tool_name',
-      'forcePreToolSpeech' => false,
+      'forcePreToolSpeech' => true,
       'preToolSpeech' => $preToolSpeechMode,
       'disableInterruptions' => true,
       'interruptionMode' => $toolInterruptionMode,
       'toolCallSound' => $mcpToolConfigOverrideInputToolCallSound,
       'toolCallSoundBehavior' => $toolCallSoundBehavior,
       'executionMode' => $toolExecutionMode,
-      'responseTimeoutSecs' => 47,
+      'responseTimeoutSecs' => 96,
       'assignments' => [],
       'inputOverrides' => [],
       'responseMocks' => []
@@ -368,9 +368,9 @@ class McpServersWireTest extends TestCase
       'authConnection' => $mcpServerConfigInputAuthConnection,
       'name' => 'name',
       'description' => 'description',
-      'forcePreToolSpeech' => true,
+      'forcePreToolSpeech' => false,
       'preToolSpeech' => $preToolSpeechMode,
-      'disableInterruptions' => true,
+      'disableInterruptions' => false,
       'interruptionMode' => $toolInterruptionMode,
       'toolCallSound' => $toolCallSoundType,
       'toolCallSoundBehavior' => $toolCallSoundBehavior,
@@ -665,14 +665,14 @@ class McpServersWireTest extends TestCase
 
     $request = new \ElevenLabs\Agents\McpServers\Requests\McpServerConfigUpdateRequestModel([
       'approvalPolicy' => $mcpApprovalPolicy,
-      'forcePreToolSpeech' => true,
+      'forcePreToolSpeech' => false,
       'preToolSpeech' => $preToolSpeechMode,
       'disableInterruptions' => true,
       'interruptionMode' => $toolInterruptionMode,
       'toolCallSound' => $toolCallSoundType,
       'toolCallSoundBehavior' => $toolCallSoundBehavior,
       'executionMode' => $toolExecutionMode,
-      'responseTimeoutSecs' => 89,
+      'responseTimeoutSecs' => 35,
       'requestHeaders' => [],
       'requestMeta' => [],
       'disableCompression' => false,

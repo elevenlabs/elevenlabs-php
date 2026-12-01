@@ -10,6 +10,8 @@ namespace ElevenLabs\Types;
 enum AuditActivityName: string
 {
   case AccountSecurityChange = 'Account Security Change';
+  case AgentsUserDeleted = 'Agents User Deleted';
+  case AgentsUserExported = 'Agents User Exported';
   case AgentsUserMemoryEntityDeleted = 'Agents User Memory Entity Deleted';
   case AgentsUserMemoryErased = 'Agents User Memory Erased';
   case AgentsUserMemoryExported = 'Agents User Memory Exported';

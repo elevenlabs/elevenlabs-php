@@ -35,6 +35,7 @@ class BranchesWireTest extends TestCase
                   "protection_status": "writer_perms_required",
                   "auto_rebase": true,
                   "sync_status": {
+                      "branch_id": "test-value",
                       "last_attempt": {
                           "outcome": "succeeded",
                           "attempted_at": 1
@@ -50,6 +51,7 @@ class BranchesWireTest extends TestCase
                   },
                   "current_live_percentage": 1,
                   "parent_branch_id": "test-value",
+                  "base_branch_id": "test-value",
                   "draft_exists": true,
                   "draft_created_at": 1,
                   "draft_is_behind_tip": true,
@@ -67,6 +69,7 @@ class BranchesWireTest extends TestCase
       request: new \ElevenLabs\Agents\Branches\Requests\ListBranchesRequest([
         'includeArchived' => true,
         'limit' => 100,
+        'page' => 1,
         'includeCommitStatus' => false
       ]),
       agentId: 'agent_3701k3ttaq12ewp8b7qv5rfyszkz'
@@ -109,8 +112,8 @@ class BranchesWireTest extends TestCase
     );
 
     $positionInput = new \ElevenLabs\Types\PositionInput([
-      'x' => 0.28,
-      'y' => 3.65
+      'x' => 1.14,
+      'y' => 7
     ]);
 
     $workflowEdgeModelInput = new \ElevenLabs\Types\WorkflowEdgeModelInput([
@@ -136,7 +139,7 @@ class BranchesWireTest extends TestCase
     $agentWorkflowRequestModel = new \ElevenLabs\Types\AgentWorkflowRequestModel([
       'edges' => [],
       'nodes' => [],
-      'preventSubagentLoops' => false
+      'preventSubagentLoops' => true
     ]);
 
     $request = new \ElevenLabs\Agents\Branches\Requests\BodyCreateANewBranchV1ConvaiAgentsAgentIdBranchesPost(
@@ -182,6 +185,7 @@ class BranchesWireTest extends TestCase
           "protection_status": "writer_perms_required",
           "auto_rebase": true,
           "sync_status": {
+              "branch_id": "test-value",
               "last_attempt": {
                   "outcome": "succeeded",
                   "attempted_at": 1
@@ -270,6 +274,7 @@ class BranchesWireTest extends TestCase
           "protection_status": "writer_perms_required",
           "auto_rebase": true,
           "sync_status": {
+              "branch_id": "test-value",
               "last_attempt": {
                   "outcome": "succeeded",
                   "attempted_at": 1
@@ -334,9 +339,10 @@ class BranchesWireTest extends TestCase
       [
         'name' => 'name',
         'description' => 'description',
-        'isArchived' => true,
+        'isArchived' => false,
         'protectionStatus' => $branchProtectionStatus,
-        'autoRebase' => true
+        'autoRebase' => false,
+        'syncBranchId' => 'sync_branch_id'
       ]
     );
     $sdk->agents->branches->update(
@@ -456,6 +462,7 @@ class BranchesWireTest extends TestCase
               "conversation": {
                   "text_only": true,
                   "max_duration_seconds": 1,
+                  "max_duration_warning_seconds": 1,
                   "client_events": [
                       "conversation_initiation_metadata"
                   ],
@@ -635,6 +642,21 @@ class BranchesWireTest extends TestCase
                                               ]
                                           }
                                       ]
+                                  },
+                                  "additional_properties": {
+                                      "type": "boolean",
+                                      "description": "test-value",
+                                      "enum": [
+                                          "test-value"
+                                      ],
+                                      "is_system_provided": true,
+                                      "dynamic_variable": "test-value",
+                                      "allowed_values": {
+                                          "dynamic_variable": "test-value"
+                                      },
+                                      "allowed_values_dynamic_variable": "test-value",
+                                      "constant_value": "test-value",
+                                      "is_omitted": true
                                   }
                               }
                           }
@@ -1004,6 +1026,21 @@ class BranchesWireTest extends TestCase
                                                   ]
                                               }
                                           ]
+                                      },
+                                      "additional_properties": {
+                                          "type": "boolean",
+                                          "description": "test-value",
+                                          "enum": [
+                                              "test-value"
+                                          ],
+                                          "is_system_provided": true,
+                                          "dynamic_variable": "test-value",
+                                          "allowed_values": {
+                                              "dynamic_variable": "test-value"
+                                          },
+                                          "allowed_values_dynamic_variable": "test-value",
+                                          "constant_value": "test-value",
+                                          "is_omitted": true
                                       }
                                   },
                                   "response_body_schema": {
@@ -1049,6 +1086,21 @@ class BranchesWireTest extends TestCase
                                                   ]
                                               }
                                           ]
+                                      },
+                                      "additional_properties": {
+                                          "type": "boolean",
+                                          "description": "test-value",
+                                          "enum": [
+                                              "test-value"
+                                          ],
+                                          "is_system_provided": true,
+                                          "dynamic_variable": "test-value",
+                                          "allowed_values": {
+                                              "dynamic_variable": "test-value"
+                                          },
+                                          "allowed_values_dynamic_variable": "test-value",
+                                          "constant_value": "test-value",
+                                          "is_omitted": true
                                       }
                                   },
                                   "response_filter": {
@@ -1154,17 +1206,30 @@ class BranchesWireTest extends TestCase
                       "start_call": "test-value",
                       "start_chat": "test-value",
                       "new_call": "test-value",
+                      "resume_call": "test-value",
                       "end_call": "test-value",
+                      "end_chat": "test-value",
                       "mute_microphone": "test-value",
                       "change_language": "test-value",
                       "collapse": "test-value",
                       "expand": "test-value",
+                      "expand_widget": "test-value",
+                      "collapse_widget": "test-value",
+                      "dismiss": "test-value",
+                      "open_chat": "test-value",
                       "copied": "test-value",
                       "accept_terms": "test-value",
                       "dismiss_terms": "test-value",
+                      "end_chat_confirmation_title": "test-value",
+                      "end_chat_confirmation_description": "test-value",
+                      "end_call_confirmation_title": "test-value",
+                      "end_call_confirmation_description": "test-value",
+                      "end_call_confirm": "test-value",
+                      "cancel_end_confirmation": "test-value",
                       "listening_status": "test-value",
                       "speaking_status": "test-value",
                       "connecting_status": "test-value",
+                      "reconnecting_status": "test-value",
                       "chatting_status": "test-value",
                       "queue_waiting_status": "test-value",
                       "queue_waiting_status_short": "test-value",
@@ -1188,6 +1253,8 @@ class BranchesWireTest extends TestCase
                       "send_message": "test-value",
                       "text_mode": "test-value",
                       "voice_mode": "test-value",
+                      "voice_mode_label": "test-value",
+                      "text_mode_label": "test-value",
                       "switched_to_text_mode": "test-value",
                       "switched_to_voice_mode": "test-value",
                       "copy": "test-value",
@@ -1203,7 +1270,12 @@ class BranchesWireTest extends TestCase
                       "file_too_large": "test-value",
                       "file_limit_reached": "test-value",
                       "typing_indicator": "test-value",
-                      "rich_content_unavailable": "test-value"
+                      "thinking_status": "test-value",
+                      "rich_content_unavailable": "test-value",
+                      "carousel_previous": "test-value",
+                      "carousel_next": "test-value",
+                      "new_message": "test-value",
+                      "new_messages": "test-value"
                   },
                   "styles": {
                       "base": "test-value",
@@ -1231,6 +1303,7 @@ class BranchesWireTest extends TestCase
                   "end_confirmation_enabled": true,
                   "mobile_fullscreen": true,
                   "transcript_speech_sync_enabled": true,
+                  "layout": "default",
                   "language_selector": true,
                   "supports_text_only": true,
                   "custom_avatar_path": "test-value",
@@ -1241,17 +1314,30 @@ class BranchesWireTest extends TestCase
                               "start_call": "test-value",
                               "start_chat": "test-value",
                               "new_call": "test-value",
+                              "resume_call": "test-value",
                               "end_call": "test-value",
+                              "end_chat": "test-value",
                               "mute_microphone": "test-value",
                               "change_language": "test-value",
                               "collapse": "test-value",
                               "expand": "test-value",
+                              "expand_widget": "test-value",
+                              "collapse_widget": "test-value",
+                              "dismiss": "test-value",
+                              "open_chat": "test-value",
                               "copied": "test-value",
                               "accept_terms": "test-value",
                               "dismiss_terms": "test-value",
+                              "end_chat_confirmation_title": "test-value",
+                              "end_chat_confirmation_description": "test-value",
+                              "end_call_confirmation_title": "test-value",
+                              "end_call_confirmation_description": "test-value",
+                              "end_call_confirm": "test-value",
+                              "cancel_end_confirmation": "test-value",
                               "listening_status": "test-value",
                               "speaking_status": "test-value",
                               "connecting_status": "test-value",
+                              "reconnecting_status": "test-value",
                               "chatting_status": "test-value",
                               "queue_waiting_status": "test-value",
                               "queue_waiting_status_short": "test-value",
@@ -1275,6 +1361,8 @@ class BranchesWireTest extends TestCase
                               "send_message": "test-value",
                               "text_mode": "test-value",
                               "voice_mode": "test-value",
+                              "voice_mode_label": "test-value",
+                              "text_mode_label": "test-value",
                               "switched_to_text_mode": "test-value",
                               "switched_to_voice_mode": "test-value",
                               "copy": "test-value",
@@ -1290,7 +1378,12 @@ class BranchesWireTest extends TestCase
                               "file_too_large": "test-value",
                               "file_limit_reached": "test-value",
                               "typing_indicator": "test-value",
-                              "rich_content_unavailable": "test-value"
+                              "thinking_status": "test-value",
+                              "rich_content_unavailable": "test-value",
+                              "carousel_previous": "test-value",
+                              "carousel_next": "test-value",
+                              "new_message": "test-value",
+                              "new_messages": "test-value"
                           },
                           "text_contents_translation": {
                               "source": {
@@ -1533,6 +1626,17 @@ class BranchesWireTest extends TestCase
                       "excluded_data_collection_ids": [
                           "test-value"
                       ]
+                  },
+                  "user_memory": {
+                      "enabled": true,
+                      "scale": "minimal",
+                      "identity_policy": {
+                          "rules": [
+                              {
+                                  "verification_method": "unverified"
+                              }
+                          ]
+                      }
                   }
               },
               "trust_context": "unknown",
@@ -1670,7 +1774,13 @@ class BranchesWireTest extends TestCase
                   "written_dynamic_variables": [
                       "test-value"
                   ],
-                  "folder_parent_id": "test-value"
+                  "folder_parent_id": "test-value",
+                  "visibility": {
+                      "expression": {
+                          "type": "string_literal",
+                          "value": "test-value"
+                      }
+                  }
               }
           },
           "default_hold_audio_url": "test-value",
@@ -1863,6 +1973,7 @@ class BranchesWireTest extends TestCase
               "conversation": {
                   "text_only": true,
                   "max_duration_seconds": 1,
+                  "max_duration_warning_seconds": 1,
                   "client_events": [
                       "conversation_initiation_metadata"
                   ],
@@ -2042,6 +2153,21 @@ class BranchesWireTest extends TestCase
                                               ]
                                           }
                                       ]
+                                  },
+                                  "additional_properties": {
+                                      "type": "boolean",
+                                      "description": "test-value",
+                                      "enum": [
+                                          "test-value"
+                                      ],
+                                      "is_system_provided": true,
+                                      "dynamic_variable": "test-value",
+                                      "allowed_values": {
+                                          "dynamic_variable": "test-value"
+                                      },
+                                      "allowed_values_dynamic_variable": "test-value",
+                                      "constant_value": "test-value",
+                                      "is_omitted": true
                                   }
                               }
                           }
@@ -2411,6 +2537,21 @@ class BranchesWireTest extends TestCase
                                                   ]
                                               }
                                           ]
+                                      },
+                                      "additional_properties": {
+                                          "type": "boolean",
+                                          "description": "test-value",
+                                          "enum": [
+                                              "test-value"
+                                          ],
+                                          "is_system_provided": true,
+                                          "dynamic_variable": "test-value",
+                                          "allowed_values": {
+                                              "dynamic_variable": "test-value"
+                                          },
+                                          "allowed_values_dynamic_variable": "test-value",
+                                          "constant_value": "test-value",
+                                          "is_omitted": true
                                       }
                                   },
                                   "response_body_schema": {
@@ -2456,6 +2597,21 @@ class BranchesWireTest extends TestCase
                                                   ]
                                               }
                                           ]
+                                      },
+                                      "additional_properties": {
+                                          "type": "boolean",
+                                          "description": "test-value",
+                                          "enum": [
+                                              "test-value"
+                                          ],
+                                          "is_system_provided": true,
+                                          "dynamic_variable": "test-value",
+                                          "allowed_values": {
+                                              "dynamic_variable": "test-value"
+                                          },
+                                          "allowed_values_dynamic_variable": "test-value",
+                                          "constant_value": "test-value",
+                                          "is_omitted": true
                                       }
                                   },
                                   "response_filter": {
@@ -2561,17 +2717,30 @@ class BranchesWireTest extends TestCase
                       "start_call": "test-value",
                       "start_chat": "test-value",
                       "new_call": "test-value",
+                      "resume_call": "test-value",
                       "end_call": "test-value",
+                      "end_chat": "test-value",
                       "mute_microphone": "test-value",
                       "change_language": "test-value",
                       "collapse": "test-value",
                       "expand": "test-value",
+                      "expand_widget": "test-value",
+                      "collapse_widget": "test-value",
+                      "dismiss": "test-value",
+                      "open_chat": "test-value",
                       "copied": "test-value",
                       "accept_terms": "test-value",
                       "dismiss_terms": "test-value",
+                      "end_chat_confirmation_title": "test-value",
+                      "end_chat_confirmation_description": "test-value",
+                      "end_call_confirmation_title": "test-value",
+                      "end_call_confirmation_description": "test-value",
+                      "end_call_confirm": "test-value",
+                      "cancel_end_confirmation": "test-value",
                       "listening_status": "test-value",
                       "speaking_status": "test-value",
                       "connecting_status": "test-value",
+                      "reconnecting_status": "test-value",
                       "chatting_status": "test-value",
                       "queue_waiting_status": "test-value",
                       "queue_waiting_status_short": "test-value",
@@ -2595,6 +2764,8 @@ class BranchesWireTest extends TestCase
                       "send_message": "test-value",
                       "text_mode": "test-value",
                       "voice_mode": "test-value",
+                      "voice_mode_label": "test-value",
+                      "text_mode_label": "test-value",
                       "switched_to_text_mode": "test-value",
                       "switched_to_voice_mode": "test-value",
                       "copy": "test-value",
@@ -2610,7 +2781,12 @@ class BranchesWireTest extends TestCase
                       "file_too_large": "test-value",
                       "file_limit_reached": "test-value",
                       "typing_indicator": "test-value",
-                      "rich_content_unavailable": "test-value"
+                      "thinking_status": "test-value",
+                      "rich_content_unavailable": "test-value",
+                      "carousel_previous": "test-value",
+                      "carousel_next": "test-value",
+                      "new_message": "test-value",
+                      "new_messages": "test-value"
                   },
                   "styles": {
                       "base": "test-value",
@@ -2638,6 +2814,7 @@ class BranchesWireTest extends TestCase
                   "end_confirmation_enabled": true,
                   "mobile_fullscreen": true,
                   "transcript_speech_sync_enabled": true,
+                  "layout": "default",
                   "language_selector": true,
                   "supports_text_only": true,
                   "custom_avatar_path": "test-value",
@@ -2648,17 +2825,30 @@ class BranchesWireTest extends TestCase
                               "start_call": "test-value",
                               "start_chat": "test-value",
                               "new_call": "test-value",
+                              "resume_call": "test-value",
                               "end_call": "test-value",
+                              "end_chat": "test-value",
                               "mute_microphone": "test-value",
                               "change_language": "test-value",
                               "collapse": "test-value",
                               "expand": "test-value",
+                              "expand_widget": "test-value",
+                              "collapse_widget": "test-value",
+                              "dismiss": "test-value",
+                              "open_chat": "test-value",
                               "copied": "test-value",
                               "accept_terms": "test-value",
                               "dismiss_terms": "test-value",
+                              "end_chat_confirmation_title": "test-value",
+                              "end_chat_confirmation_description": "test-value",
+                              "end_call_confirmation_title": "test-value",
+                              "end_call_confirmation_description": "test-value",
+                              "end_call_confirm": "test-value",
+                              "cancel_end_confirmation": "test-value",
                               "listening_status": "test-value",
                               "speaking_status": "test-value",
                               "connecting_status": "test-value",
+                              "reconnecting_status": "test-value",
                               "chatting_status": "test-value",
                               "queue_waiting_status": "test-value",
                               "queue_waiting_status_short": "test-value",
@@ -2682,6 +2872,8 @@ class BranchesWireTest extends TestCase
                               "send_message": "test-value",
                               "text_mode": "test-value",
                               "voice_mode": "test-value",
+                              "voice_mode_label": "test-value",
+                              "text_mode_label": "test-value",
                               "switched_to_text_mode": "test-value",
                               "switched_to_voice_mode": "test-value",
                               "copy": "test-value",
@@ -2697,7 +2889,12 @@ class BranchesWireTest extends TestCase
                               "file_too_large": "test-value",
                               "file_limit_reached": "test-value",
                               "typing_indicator": "test-value",
-                              "rich_content_unavailable": "test-value"
+                              "thinking_status": "test-value",
+                              "rich_content_unavailable": "test-value",
+                              "carousel_previous": "test-value",
+                              "carousel_next": "test-value",
+                              "new_message": "test-value",
+                              "new_messages": "test-value"
                           },
                           "text_contents_translation": {
                               "source": {
@@ -2940,6 +3137,17 @@ class BranchesWireTest extends TestCase
                       "excluded_data_collection_ids": [
                           "test-value"
                       ]
+                  },
+                  "user_memory": {
+                      "enabled": true,
+                      "scale": "minimal",
+                      "identity_policy": {
+                          "rules": [
+                              {
+                                  "verification_method": "unverified"
+                              }
+                          ]
+                      }
                   }
               },
               "trust_context": "unknown",
@@ -3077,7 +3285,13 @@ class BranchesWireTest extends TestCase
                   "written_dynamic_variables": [
                       "test-value"
                   ],
-                  "folder_parent_id": "test-value"
+                  "folder_parent_id": "test-value",
+                  "visibility": {
+                      "expression": {
+                          "type": "string_literal",
+                          "value": "test-value"
+                      }
+                  }
               }
           },
           "default_hold_audio_url": "test-value",

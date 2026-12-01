@@ -24,7 +24,7 @@ class VideoGenerationRequest extends JsonSerializableType
   public readonly string $modelId;
 
   /**
-   * @var \ElevenLabs\Types\CreatifyAuroraRequest|\ElevenLabs\Types\Veo31Request|\ElevenLabs\Types\Veo31FastRequest|\ElevenLabs\Types\BytedanceSeedance2Request|\ElevenLabs\Types\BytedanceSeedance2FastRequest|\ElevenLabs\Types\BytedanceSeedance2MiniRequest|\ElevenLabs\Types\BytedanceSeedance25Request|array<string, mixed> The value, exactly one of the variant types
+   * @var \ElevenLabs\Types\CreatifyAuroraRequest|\ElevenLabs\Types\CreatifyAurora2Request|\ElevenLabs\Types\Veo31Request|\ElevenLabs\Types\Veo31FastRequest|\ElevenLabs\Types\BytedanceSeedance2Request|\ElevenLabs\Types\BytedanceSeedance2FastRequest|\ElevenLabs\Types\BytedanceSeedance2MiniRequest|\ElevenLabs\Types\BytedanceSeedance25Request|array<string, mixed> The value, exactly one of the variant types
    */
   public readonly mixed $value;
 
@@ -67,7 +67,7 @@ class VideoGenerationRequest extends JsonSerializableType
 
   /**
    * Private constructor - use factory methods to create instances
-   * @param \ElevenLabs\Types\CreatifyAuroraRequest|\ElevenLabs\Types\Veo31Request|\ElevenLabs\Types\Veo31FastRequest|\ElevenLabs\Types\BytedanceSeedance2Request|\ElevenLabs\Types\BytedanceSeedance2FastRequest|\ElevenLabs\Types\BytedanceSeedance2MiniRequest|\ElevenLabs\Types\BytedanceSeedance25Request|array<string, mixed> $value
+   * @param \ElevenLabs\Types\CreatifyAuroraRequest|\ElevenLabs\Types\CreatifyAurora2Request|\ElevenLabs\Types\Veo31Request|\ElevenLabs\Types\Veo31FastRequest|\ElevenLabs\Types\BytedanceSeedance2Request|\ElevenLabs\Types\BytedanceSeedance2FastRequest|\ElevenLabs\Types\BytedanceSeedance2MiniRequest|\ElevenLabs\Types\BytedanceSeedance25Request|array<string, mixed> $value
    */
   private function __construct($value, int $typeIndex)
   {
@@ -75,12 +75,13 @@ class VideoGenerationRequest extends JsonSerializableType
     $this->typeIndex = $typeIndex;
     $this->modelId = match ($typeIndex) {
       0 => 'creatify-aurora',
-      1 => 'veo-3.1-generate-001',
-      2 => 'veo-3.1-fast-generate-001',
-      3 => 'bytedance-seedance-v2',
-      4 => 'bytedance-seedance-v2-fast',
-      5 => 'bytedance-seedance-v2-mini',
-      6 => 'bytedance-seedance-v2.5',
+      1 => 'creatify-aurora-2',
+      2 => 'veo-3.1-generate-001',
+      3 => 'veo-3.1-fast-generate-001',
+      4 => 'bytedance-seedance-v2',
+      5 => 'bytedance-seedance-v2-fast',
+      6 => 'bytedance-seedance-v2-mini',
+      7 => 'bytedance-seedance-v2.5',
       self::UNKNOWN => '_unknown',
       default => throw new \UnexpectedValueException("Unknown type index: $typeIndex")
     };
@@ -97,11 +98,20 @@ class VideoGenerationRequest extends JsonSerializableType
   }
 
   /**
+   * Create a VideoGenerationRequest instance containing a \ElevenLabs\Types\CreatifyAurora2Request
+   */
+  public static function creatifyAurora2(
+    \ElevenLabs\Types\CreatifyAurora2Request $creatifyAurora2
+  ): self {
+    return new self($creatifyAurora2, 1);
+  }
+
+  /**
    * Create a VideoGenerationRequest instance containing a \ElevenLabs\Types\Veo31Request
    */
   public static function veo3_1Generate001(\ElevenLabs\Types\Veo31Request $veo3_1Generate001): self
   {
-    return new self($veo3_1Generate001, 1);
+    return new self($veo3_1Generate001, 2);
   }
 
   /**
@@ -110,7 +120,7 @@ class VideoGenerationRequest extends JsonSerializableType
   public static function veo3_1FastGenerate001(
     \ElevenLabs\Types\Veo31FastRequest $veo3_1FastGenerate001
   ): self {
-    return new self($veo3_1FastGenerate001, 2);
+    return new self($veo3_1FastGenerate001, 3);
   }
 
   /**
@@ -119,7 +129,7 @@ class VideoGenerationRequest extends JsonSerializableType
   public static function bytedanceSeedanceV2(
     \ElevenLabs\Types\BytedanceSeedance2Request $bytedanceSeedanceV2
   ): self {
-    return new self($bytedanceSeedanceV2, 3);
+    return new self($bytedanceSeedanceV2, 4);
   }
 
   /**
@@ -128,7 +138,7 @@ class VideoGenerationRequest extends JsonSerializableType
   public static function bytedanceSeedanceV2Fast(
     \ElevenLabs\Types\BytedanceSeedance2FastRequest $bytedanceSeedanceV2Fast
   ): self {
-    return new self($bytedanceSeedanceV2Fast, 4);
+    return new self($bytedanceSeedanceV2Fast, 5);
   }
 
   /**
@@ -137,7 +147,7 @@ class VideoGenerationRequest extends JsonSerializableType
   public static function bytedanceSeedanceV2Mini(
     \ElevenLabs\Types\BytedanceSeedance2MiniRequest $bytedanceSeedanceV2Mini
   ): self {
-    return new self($bytedanceSeedanceV2Mini, 5);
+    return new self($bytedanceSeedanceV2Mini, 6);
   }
 
   /**
@@ -146,7 +156,7 @@ class VideoGenerationRequest extends JsonSerializableType
   public static function bytedanceSeedanceV2_5(
     \ElevenLabs\Types\BytedanceSeedance25Request $bytedanceSeedanceV2_5
   ): self {
-    return new self($bytedanceSeedanceV2_5, 6);
+    return new self($bytedanceSeedanceV2_5, 7);
   }
 
   // Type checking methods
@@ -159,11 +169,19 @@ class VideoGenerationRequest extends JsonSerializableType
   }
 
   /**
+   * Check if this VideoGenerationRequest contains a \ElevenLabs\Types\CreatifyAurora2Request
+   */
+  public function isCreatifyAurora2(): bool
+  {
+    return $this->typeIndex === 1;
+  }
+
+  /**
    * Check if this VideoGenerationRequest contains a \ElevenLabs\Types\Veo31Request
    */
   public function isVeo3_1Generate001(): bool
   {
-    return $this->typeIndex === 1;
+    return $this->typeIndex === 2;
   }
 
   /**
@@ -171,7 +189,7 @@ class VideoGenerationRequest extends JsonSerializableType
    */
   public function isVeo3_1FastGenerate001(): bool
   {
-    return $this->typeIndex === 2;
+    return $this->typeIndex === 3;
   }
 
   /**
@@ -179,7 +197,7 @@ class VideoGenerationRequest extends JsonSerializableType
    */
   public function isBytedanceSeedanceV2(): bool
   {
-    return $this->typeIndex === 3;
+    return $this->typeIndex === 4;
   }
 
   /**
@@ -187,7 +205,7 @@ class VideoGenerationRequest extends JsonSerializableType
    */
   public function isBytedanceSeedanceV2Fast(): bool
   {
-    return $this->typeIndex === 4;
+    return $this->typeIndex === 5;
   }
 
   /**
@@ -195,7 +213,7 @@ class VideoGenerationRequest extends JsonSerializableType
    */
   public function isBytedanceSeedanceV2Mini(): bool
   {
-    return $this->typeIndex === 5;
+    return $this->typeIndex === 6;
   }
 
   /**
@@ -203,7 +221,7 @@ class VideoGenerationRequest extends JsonSerializableType
    */
   public function isBytedanceSeedanceV2_5(): bool
   {
-    return $this->typeIndex === 6;
+    return $this->typeIndex === 7;
   }
 
   // Throwing getters (fail-fast)
@@ -216,6 +234,20 @@ class VideoGenerationRequest extends JsonSerializableType
     if (!$this->isCreatifyAurora()) {
       throw new \RuntimeException(
         'VideoGenerationRequest does not contain \ElevenLabs\Types\CreatifyAuroraRequest'
+      );
+    }
+    return $this->value;
+  }
+
+  /**
+   * Get the \ElevenLabs\Types\CreatifyAurora2Request value
+   * @throws \RuntimeException if this VideoGenerationRequest does not contain a \ElevenLabs\Types\CreatifyAurora2Request
+   */
+  public function asCreatifyAurora2(): \ElevenLabs\Types\CreatifyAurora2Request
+  {
+    if (!$this->isCreatifyAurora2()) {
+      throw new \RuntimeException(
+        'VideoGenerationRequest does not contain \ElevenLabs\Types\CreatifyAurora2Request'
       );
     }
     return $this->value;
@@ -316,6 +348,15 @@ class VideoGenerationRequest extends JsonSerializableType
   }
 
   /**
+   * Try to get the \ElevenLabs\Types\CreatifyAurora2Request value
+   * @return \ElevenLabs\Types\CreatifyAurora2Request|null Returns the value if this VideoGenerationRequest contains a \ElevenLabs\Types\CreatifyAurora2Request, null otherwise
+   */
+  public function tryAsCreatifyAurora2(): ?\ElevenLabs\Types\CreatifyAurora2Request
+  {
+    return $this->isCreatifyAurora2() ? $this->value : null;
+  }
+
+  /**
    * Try to get the \ElevenLabs\Types\Veo31Request value
    * @return \ElevenLabs\Types\Veo31Request|null Returns the value if this VideoGenerationRequest contains a \ElevenLabs\Types\Veo31Request, null otherwise
    */
@@ -373,6 +414,7 @@ class VideoGenerationRequest extends JsonSerializableType
    * Pattern matching for exhaustive type handling
    * @template T
    * @param callable(\ElevenLabs\Types\CreatifyAuroraRequest): T $onCreatifyAurora
+   * @param callable(\ElevenLabs\Types\CreatifyAurora2Request): T $onCreatifyAurora2
    * @param callable(\ElevenLabs\Types\Veo31Request): T $onVeo3_1Generate001
    * @param callable(\ElevenLabs\Types\Veo31FastRequest): T $onVeo3_1FastGenerate001
    * @param callable(\ElevenLabs\Types\BytedanceSeedance2Request): T $onBytedanceSeedanceV2
@@ -383,6 +425,7 @@ class VideoGenerationRequest extends JsonSerializableType
    */
   public function match(
     callable $onCreatifyAurora,
+    callable $onCreatifyAurora2,
     callable $onVeo3_1Generate001,
     callable $onVeo3_1FastGenerate001,
     callable $onBytedanceSeedanceV2,
@@ -392,12 +435,13 @@ class VideoGenerationRequest extends JsonSerializableType
   ): mixed {
     return match ($this->typeIndex) {
       0 => $onCreatifyAurora($this->value),
-      1 => $onVeo3_1Generate001($this->value),
-      2 => $onVeo3_1FastGenerate001($this->value),
-      3 => $onBytedanceSeedanceV2($this->value),
-      4 => $onBytedanceSeedanceV2Fast($this->value),
-      5 => $onBytedanceSeedanceV2Mini($this->value),
-      6 => $onBytedanceSeedanceV2_5($this->value),
+      1 => $onCreatifyAurora2($this->value),
+      2 => $onVeo3_1Generate001($this->value),
+      3 => $onVeo3_1FastGenerate001($this->value),
+      4 => $onBytedanceSeedanceV2($this->value),
+      5 => $onBytedanceSeedanceV2Fast($this->value),
+      6 => $onBytedanceSeedanceV2Mini($this->value),
+      7 => $onBytedanceSeedanceV2_5($this->value),
       default => throw new \UnexpectedValueException("Unknown type index: $this->typeIndex")
     };
   }
@@ -424,19 +468,21 @@ class VideoGenerationRequest extends JsonSerializableType
     if (is_array($data) && isset($data['model_id']) && is_string($data['model_id'])) {
       switch ($data['model_id']) {
         case 'bytedance-seedance-v2':
-          return new self(\ElevenLabs\Types\BytedanceSeedance2Request::fromArray($data), 3);
+          return new self(\ElevenLabs\Types\BytedanceSeedance2Request::fromArray($data), 4);
         case 'bytedance-seedance-v2-fast':
-          return new self(\ElevenLabs\Types\BytedanceSeedance2FastRequest::fromArray($data), 4);
+          return new self(\ElevenLabs\Types\BytedanceSeedance2FastRequest::fromArray($data), 5);
         case 'bytedance-seedance-v2-mini':
-          return new self(\ElevenLabs\Types\BytedanceSeedance2MiniRequest::fromArray($data), 5);
+          return new self(\ElevenLabs\Types\BytedanceSeedance2MiniRequest::fromArray($data), 6);
         case 'bytedance-seedance-v2.5':
-          return new self(\ElevenLabs\Types\BytedanceSeedance25Request::fromArray($data), 6);
+          return new self(\ElevenLabs\Types\BytedanceSeedance25Request::fromArray($data), 7);
         case 'creatify-aurora':
           return new self(\ElevenLabs\Types\CreatifyAuroraRequest::fromArray($data), 0);
+        case 'creatify-aurora-2':
+          return new self(\ElevenLabs\Types\CreatifyAurora2Request::fromArray($data), 1);
         case 'veo-3.1-fast-generate-001':
-          return new self(\ElevenLabs\Types\Veo31FastRequest::fromArray($data), 2);
+          return new self(\ElevenLabs\Types\Veo31FastRequest::fromArray($data), 3);
         case 'veo-3.1-generate-001':
-          return new self(\ElevenLabs\Types\Veo31Request::fromArray($data), 1);
+          return new self(\ElevenLabs\Types\Veo31Request::fromArray($data), 2);
         default:
           // A variant the API added after this SDK was generated: kept, not rejected.
           return new self($data, self::UNKNOWN);
@@ -458,10 +504,22 @@ class VideoGenerationRequest extends JsonSerializableType
     }
 
     try {
-      $candidate = \ElevenLabs\Types\Veo31Request::fromArray($data);
+      $candidate = \ElevenLabs\Types\CreatifyAurora2Request::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
       $candidates[] = ['instance' => $candidate, 'idx' => 1, 'score' => $score];
+    } catch (\Throwable $e) {
+      // Throwable, because under fernMode "this variant does not match" arrives as whatever
+      // the shared deserializer raises — a JsonException for a missing required field, not
+      // just a TypeError. Narrowing it turns a non-matching variant into a fatal.
+      // \ElevenLabs\Types\CreatifyAurora2Request didn't match, continue to next type
+    }
+
+    try {
+      $candidate = \ElevenLabs\Types\Veo31Request::fromArray($data);
+      // Keys the variant actually mapped = input keys minus the ones it could not place.
+      $score = count($data) - count($candidate->getAdditionalProperties());
+      $candidates[] = ['instance' => $candidate, 'idx' => 2, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -473,7 +531,7 @@ class VideoGenerationRequest extends JsonSerializableType
       $candidate = \ElevenLabs\Types\Veo31FastRequest::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 2, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 3, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -485,7 +543,7 @@ class VideoGenerationRequest extends JsonSerializableType
       $candidate = \ElevenLabs\Types\BytedanceSeedance2Request::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 3, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 4, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -497,7 +555,7 @@ class VideoGenerationRequest extends JsonSerializableType
       $candidate = \ElevenLabs\Types\BytedanceSeedance2FastRequest::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 4, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 5, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -509,7 +567,7 @@ class VideoGenerationRequest extends JsonSerializableType
       $candidate = \ElevenLabs\Types\BytedanceSeedance2MiniRequest::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 5, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 6, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -521,7 +579,7 @@ class VideoGenerationRequest extends JsonSerializableType
       $candidate = \ElevenLabs\Types\BytedanceSeedance25Request::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 6, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 7, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not

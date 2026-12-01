@@ -85,6 +85,9 @@ class ConversationsClient extends BaseService
   /** @var array|null Method-level configuration for getTurn */
   protected ?array $getTurnConfig = null;
 
+  /** @var array|null Method-level configuration for stopTurn */
+  protected ?array $stopTurnConfig = null;
+
   /** @var array|null Method-level configuration for streamTurnEvents */
   protected ?array $streamTurnEventsConfig = null;
 
@@ -229,6 +232,18 @@ class ConversationsClient extends BaseService
   public function setGetTurnConfig(array $config): static
   {
     $this->getTurnConfig = $config;
+    return $this;
+  }
+
+  /**
+   * Set method-level configuration for stopTurn.
+   *
+   * @param array $config Configuration overrides for this method
+   * @return $this
+   */
+  public function setStopTurnConfig(array $config): static
+  {
+    $this->stopTurnConfig = $config;
     return $this;
   }
 
@@ -931,6 +946,55 @@ class ConversationsClient extends BaseService
           '/turns/' .
           \ElevenLabs\Core\Client\RawClient::encodePathParam($turnId),
         method: HttpMethod::GET
+      ),
+      $resolvedConfig
+    );
+    $data = $response->getBody()->getContents();
+
+    try {
+      $result = Serializer::deserialize($data, \ElevenLabs\Types\ConversationTurn::class);
+    } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
+      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+        message: "Failed to deserialize the response: {$e->getMessage()}",
+        previous: $e
+      );
+    }
+    return $result;
+  }
+
+  /**
+   * Stop the latest turn of a conversation, and wait until it ends. The turn then has the `interrupted` status, or its own status if it ended before the stop. If the turn does not end in time, the endpoint returns 202 and `in_progress`. This endpoint is in alpha and may change.
+   *
+   * @param string $conversationId The Conversation ID
+   * @param ?\ElevenLabs\Types\StopConversationTurnRequest $request Request body
+   * @param ?array{
+   *   baseUrl?: string,
+   *   maxRetries?: int,
+   *   timeout?: float,
+   *   headers?: array<string, string>,
+   *   queryParameters?: array<string, mixed>,
+   *   bodyProperties?: array<string, mixed>,
+   * } $options
+   * @return ?\ElevenLabs\Types\ConversationTurn
+   * @throws \ElevenLabs\Exceptions\ElevenlabsException
+   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   */
+  public function stopTurn(
+    string $conversationId,
+    ?\ElevenLabs\Types\StopConversationTurnRequest $request = null,
+    ?array $options = null
+  ): ?\ElevenLabs\Types\ConversationTurn {
+    $request?->validate();
+
+    $resolvedConfig = $this->getResolvedConfig($this->stopTurnConfig, $options);
+    $response = $this->sendJsonRequest(
+      new JsonApiRequest(
+        baseUrl: $this->getBaseUrl($resolvedConfig),
+        path: '/v1/convai/conversations/' .
+          \ElevenLabs\Core\Client\RawClient::encodePathParam($conversationId) .
+          '/stop',
+        method: HttpMethod::POST,
+        body: $request
       ),
       $resolvedConfig
     );

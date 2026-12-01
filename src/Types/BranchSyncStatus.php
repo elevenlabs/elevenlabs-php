@@ -19,6 +19,12 @@ class BranchSyncStatus extends JsonSerializableType
   use ReflectiveSerialization;
 
   /**
+   * ID of the branch this branch is kept in sync with: while `auto_rebase` is on, its new versions are pulled in automatically and commit counts compare against it. The main branch unless another was chosen. While the chosen branch is archived this still names it, and main is used in its place.
+   */
+  #[JsonProperty('branch_id', required: true)]
+  public string $branchId;
+
+  /**
    * Latest automatic attempt to pull the synced branch's new versions in, run after each of them. Null when none has run since sync was turned on.
    */
   #[JsonProperty('last_attempt')]
@@ -26,13 +32,18 @@ class BranchSyncStatus extends JsonSerializableType
 
   /**
    * @param array{
+   *   branchId: string,
    *   lastAttempt?: ?\ElevenLabs\Types\AutoRebaseAttempt,
    * } $values
    */
-  public function __construct(array $values = [])
+  public function __construct(array $values)
   {
+    $this->branchId = $values['branchId'];
     $this->lastAttempt = $values['lastAttempt'] ?? null;
 
+    $this->_dirtyFields = [
+      'branch_id' => true
+    ];
     if (array_key_exists('lastAttempt', $values)) {
       $this->_dirtyFields['last_attempt'] = true;
     }
@@ -41,6 +52,11 @@ class BranchSyncStatus extends JsonSerializableType
   public function toMultipart(): array
   {
     $parts = [];
+    $parts[] = [
+      'name' => 'branch_id',
+      'contents' => $this->branchId
+    ];
+
     if ($this->lastAttempt !== null) {
       $parts[] = [
         'name' => 'last_attempt',

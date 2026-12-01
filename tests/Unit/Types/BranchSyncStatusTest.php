@@ -12,6 +12,7 @@ class BranchSyncStatusTest extends TestCase
   {
     $json = <<<'JSON'
     {
+        "branch_id": "test-value",
         "last_attempt": {
             "outcome": "succeeded",
             "attempted_at": 1

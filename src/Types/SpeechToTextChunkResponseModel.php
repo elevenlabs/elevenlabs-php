@@ -91,6 +91,13 @@ class SpeechToTextChunkResponseModel extends JsonSerializableType
   public ?\ElevenLabs\Types\SpeechToTextChunkResponseModelEditedTranscript $editedTranscript;
 
   /**
+   * @var array<string, string>|null
+   * Names inferred for diarized speakers, keyed by speaker_id. Only set when infer_speaker_names is true. If several speakers get the same name, later ones get a ' (2)', ' (3)', ... suffix.
+   */
+  #[JsonProperty('speaker_names'), ArrayType(['string' => 'string'])]
+  public ?array $speakerNames;
+
+  /**
    * @param array{
    *   languageCode: string,
    *   languageProbability: float,
@@ -102,6 +109,7 @@ class SpeechToTextChunkResponseModel extends JsonSerializableType
    *   entities?: \ElevenLabs\Types\DetectedEntity[]|null,
    *   audioDurationSecs?: ?float,
    *   editedTranscript?: ?\ElevenLabs\Types\SpeechToTextChunkResponseModelEditedTranscript,
+   *   speakerNames?: array<string, string>|null,
    * } $values
    */
   public function __construct(array $values)
@@ -116,6 +124,7 @@ class SpeechToTextChunkResponseModel extends JsonSerializableType
     $this->entities = $values['entities'] ?? null;
     $this->audioDurationSecs = $values['audioDurationSecs'] ?? null;
     $this->editedTranscript = $values['editedTranscript'] ?? null;
+    $this->speakerNames = $values['speakerNames'] ?? null;
 
     $this->_dirtyFields = [
       'language_code' => true,
@@ -140,6 +149,9 @@ class SpeechToTextChunkResponseModel extends JsonSerializableType
     }
     if (array_key_exists('editedTranscript', $values)) {
       $this->_dirtyFields['edited_transcript'] = true;
+    }
+    if (array_key_exists('speakerNames', $values)) {
+      $this->_dirtyFields['speaker_names'] = true;
     }
   }
 
@@ -208,6 +220,14 @@ class SpeechToTextChunkResponseModel extends JsonSerializableType
       $parts[] = [
         'name' => 'edited_transcript',
         'contents' => json_encode($this->editedTranscript),
+        'headers' => ['Content-Type' => 'application/json']
+      ];
+    }
+
+    if ($this->speakerNames !== null) {
+      $parts[] = [
+        'name' => 'speaker_names',
+        'contents' => json_encode($this->speakerNames),
         'headers' => ['Content-Type' => 'application/json']
       ];
     }

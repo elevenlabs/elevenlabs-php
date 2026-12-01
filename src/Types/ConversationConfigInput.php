@@ -8,6 +8,7 @@ use ElevenLabs\Core\Json\JsonSerializableType;
 use ElevenLabs\Core\Json\ReflectiveSerialization;
 use ElevenLabs\Core\Json\JsonProperty;
 use ElevenLabs\Core\Types\ArrayType;
+use ElevenLabs\Utils\Validator;
 
 /**
  * The reflective deserializer reconstructs this model with `new static($values)`, so a subclass has
@@ -30,6 +31,12 @@ class ConversationConfigInput extends JsonSerializableType
    */
   #[JsonProperty('max_duration_seconds')]
   public ?int $maxDurationSeconds;
+
+  /**
+   * How many seconds before the maximum duration the agent tells the user the conversation is about to end. Must be less than max_duration_seconds. Null disables the warning.
+   */
+  #[JsonProperty('max_duration_warning_seconds')]
+  public ?int $maxDurationWarningSeconds;
 
   /**
    * @var array<value-of<\ElevenLabs\Types\ClientEvent>>|null
@@ -73,6 +80,7 @@ class ConversationConfigInput extends JsonSerializableType
    * @param array{
    *   textOnly?: ?bool,
    *   maxDurationSeconds?: ?int,
+   *   maxDurationWarningSeconds?: ?int,
    *   clientEvents?: array<value-of<\ElevenLabs\Types\ClientEvent>>|null,
    *   fileInput?: ?\ElevenLabs\Types\FileInputConfig,
    *   monitoringEnabled?: ?bool,
@@ -86,6 +94,7 @@ class ConversationConfigInput extends JsonSerializableType
   {
     $this->textOnly = $values['textOnly'] ?? null;
     $this->maxDurationSeconds = $values['maxDurationSeconds'] ?? null;
+    $this->maxDurationWarningSeconds = $values['maxDurationWarningSeconds'] ?? null;
     $this->clientEvents = $values['clientEvents'] ?? null;
     $this->fileInput = $values['fileInput'] ?? null;
     $this->monitoringEnabled = $values['monitoringEnabled'] ?? null;
@@ -99,6 +108,9 @@ class ConversationConfigInput extends JsonSerializableType
     }
     if (array_key_exists('maxDurationSeconds', $values)) {
       $this->_dirtyFields['max_duration_seconds'] = true;
+    }
+    if (array_key_exists('maxDurationWarningSeconds', $values)) {
+      $this->_dirtyFields['max_duration_warning_seconds'] = true;
     }
     if (array_key_exists('clientEvents', $values)) {
       $this->_dirtyFields['client_events'] = true;
@@ -137,6 +149,13 @@ class ConversationConfigInput extends JsonSerializableType
       $parts[] = [
         'name' => 'max_duration_seconds',
         'contents' => (string) $this->maxDurationSeconds
+      ];
+    }
+
+    if ($this->maxDurationWarningSeconds !== null) {
+      $parts[] = [
+        'name' => 'max_duration_warning_seconds',
+        'contents' => (string) $this->maxDurationWarningSeconds
       ];
     }
 
@@ -201,6 +220,11 @@ class ConversationConfigInput extends JsonSerializableType
 
   public function validate(): void
   {
+    Validator::validateNumber(
+      $this->maxDurationWarningSeconds,
+      'max_duration_warning_seconds',
+      min: 1
+    );
     $this->fileInput?->validate();
     $this->dtmfInputSettings?->validate();
     $this->backgroundSound?->validate();

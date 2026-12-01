@@ -476,7 +476,7 @@ class MergeProposalsWireTest extends TestCase
     $request = new \ElevenLabs\Agents\MergeProposals\Requests\BodyMergeAMergeProposalV1ConvaiAgentsAgentIdMergeProposalsMergeProposalIdMergePost(
       [
         'archiveSourceBranch' => true,
-        'force' => false
+        'force' => true
       ]
     );
     $sdk->agents->mergeProposals->merge(

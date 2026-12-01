@@ -29,6 +29,7 @@ class ListResponseAgentBranchSummaryTest extends TestCase
                 "protection_status": "writer_perms_required",
                 "auto_rebase": true,
                 "sync_status": {
+                    "branch_id": "test-value",
                     "last_attempt": {
                         "outcome": "succeeded",
                         "attempted_at": 1
@@ -44,6 +45,7 @@ class ListResponseAgentBranchSummaryTest extends TestCase
                 },
                 "current_live_percentage": 1,
                 "parent_branch_id": "test-value",
+                "base_branch_id": "test-value",
                 "draft_exists": true,
                 "draft_created_at": 1,
                 "draft_is_behind_tip": true,

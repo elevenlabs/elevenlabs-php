@@ -28,6 +28,7 @@ class WorkspacesWireTest extends TestCase
                   "created_at_unix": 1,
                   "subscription": {
                       "tier_id": "test-value",
+                      "subscription_price_usd": 1,
                       "billing_period": "monthly_period",
                       "billing_period_end_unix": 1,
                       "cancel_at_unix": 1,
@@ -36,19 +37,27 @@ class WorkspacesWireTest extends TestCase
                   },
                   "charge_customer": true,
                   "has_payment_issue": true,
-                  "onboarding_completed_at_unix": 1
+                  "owner_email": "test-value",
+                  "onboarding_completed_at_unix": 1,
+                  "metadata": {
+                      "key": "test-value"
+                  }
               }
           ],
+          "total": 1,
           "next_cursor": "test-value",
           "has_more": true
       }
       JSON
     );
     $sdk = new ElevenLabs(options: ['client' => $transport]);
+    $sort = \ElevenLabs\Types\ResellerWorkspaceSort::Newest;
     $sdk->reception->workspaces->list(
       request: new \ElevenLabs\Reception\Workspaces\Requests\ListWorkspacesRequest([
         'cursor' => 'cursor',
-        'pageSize' => 50
+        'pageSize' => 50,
+        'search' => 'search',
+        'sort' => $sort->value
       ])
     );
 
@@ -75,6 +84,7 @@ class WorkspacesWireTest extends TestCase
           "created_at_unix": 1,
           "subscription": {
               "tier_id": "test-value",
+              "subscription_price_usd": 1,
               "billing_period": "monthly_period",
               "billing_period_end_unix": 1,
               "cancel_at_unix": 1,
@@ -83,7 +93,11 @@ class WorkspacesWireTest extends TestCase
           },
           "charge_customer": true,
           "has_payment_issue": true,
+          "owner_email": "test-value",
           "onboarding_completed_at_unix": 1,
+          "metadata": {
+              "key": "test-value"
+          },
           "member_results": [
               {
                   "email": "test-value",
@@ -122,7 +136,8 @@ class WorkspacesWireTest extends TestCase
         'subscription' => $provisionResellerWorkspaceSubscription,
         'phoneNumber' => 'phone_number',
         'members' => [],
-        'completeOnboarding' => false,
+        'completeOnboarding' => true,
+        'metadata' => [],
         'idempotencyKey' => 'idempotency_key'
       ]
     );
@@ -133,6 +148,58 @@ class WorkspacesWireTest extends TestCase
     $this->assertSame('POST', $sent->getMethod());
     $this->assertMatchesRegularExpression(
       '#/v1/reception/reseller/workspaces$#',
+      rawurldecode($sent->getUri()->getPath())
+    );
+    $this->assertStringStartsWith('application/json', $sent->getHeaderLine('Content-Type'));
+    $this->assertNotNull(json_decode((string) $sent->getBody(), true));
+  }
+
+  public function testUpdateSendsWireRequest(): void
+  {
+    $transport = $this->transport(
+      200,
+      <<<'JSON'
+      {
+          "workspace_id": "test-value",
+          "business_name": "test-value",
+          "billing_tier": "test-value",
+          "receptionist_count": 1,
+          "calls_last_30_days": 1,
+          "created_at_unix": 1,
+          "subscription": {
+              "tier_id": "test-value",
+              "subscription_price_usd": 1,
+              "billing_period": "monthly_period",
+              "billing_period_end_unix": 1,
+              "cancel_at_unix": 1,
+              "pending_downgrade_tier": "test-value",
+              "pending_downgrade_at_unix": 1
+          },
+          "charge_customer": true,
+          "has_payment_issue": true,
+          "owner_email": "test-value",
+          "onboarding_completed_at_unix": 1,
+          "metadata": {
+              "key": "test-value"
+          }
+      }
+      JSON
+    );
+    $sdk = new ElevenLabs(options: ['client' => $transport]);
+
+    $request = new \ElevenLabs\Reception\Workspaces\Requests\UpdateResellerWorkspaceRequest([
+      'metadata' => []
+    ]);
+    $sdk->reception->workspaces->update(
+      request: $request,
+      workspaceId: '3f2c9a7e1b4d4c8e9a6f0b2d5e7c1a93'
+    );
+
+    $this->assertCount(1, $transport->requests);
+    $sent = $transport->requests[0];
+    $this->assertSame('PATCH', $sent->getMethod());
+    $this->assertMatchesRegularExpression(
+      '#/v1/reception/reseller/workspaces/[^/]+$#',
       rawurldecode($sent->getUri()->getPath())
     );
     $this->assertStringStartsWith('application/json', $sent->getHeaderLine('Content-Type'));

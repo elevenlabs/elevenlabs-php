@@ -15,7 +15,8 @@ class TransferToNumberResultErrorModelTest extends TestCase
         "result_type": "transfer_to_number_error",
         "status": "error",
         "error": "test-value",
-        "details": "test-value"
+        "details": "test-value",
+        "conference_transfer_sip_call_id": "test-value"
     }
     JSON;
 

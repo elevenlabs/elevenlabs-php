@@ -132,6 +132,7 @@ class SecretsClient extends BaseService
     $pageSize = $request->pageSize;
     $dependencyLimit = $request->dependencyLimit;
     $search = $request->search;
+    $includeDependencies = $request->includeDependencies;
     $cursor = $request->cursor;
 
     Validator::validateNumber($pageSize, 'page_size', min: 1, max: 100);
@@ -147,6 +148,7 @@ class SecretsClient extends BaseService
           'page_size' => $pageSize,
           'dependency_limit' => $dependencyLimit,
           'search' => $search,
+          'include_dependencies' => $includeDependencies,
           'cursor' => $cursor
         ]
       ),

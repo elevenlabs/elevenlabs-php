@@ -25,7 +25,6 @@ class ProceduresWireTest extends TestCase
                   "name": "test-value",
                   "type": "free_form",
                   "trigger": "test-value",
-                  "has_draft": true,
                   "referenced_tool_ids": [
                       "test-value"
                   ],
@@ -41,7 +40,14 @@ class ProceduresWireTest extends TestCase
                   "written_dynamic_variables": [
                       "test-value"
                   ],
-                  "folder_parent_id": "test-value"
+                  "folder_parent_id": "test-value",
+                  "visibility": {
+                      "expression": {
+                          "type": "string_literal",
+                          "value": "test-value"
+                      }
+                  },
+                  "has_draft": true
               }
           ]
       }
@@ -78,12 +84,25 @@ class ProceduresWireTest extends TestCase
     $sdk = new ElevenLabs(options: ['client' => $transport]);
     $procedureType = \ElevenLabs\Types\ProcedureType::FreeForm->value;
 
+    $astStringNodeInputType = \ElevenLabs\Types\AstStringNodeInputType::StringLiteral->value;
+
+    $astStringNodeInput = new \ElevenLabs\Types\AstStringNodeInput([
+      'type' => $astStringNodeInputType,
+      'value' => 'value'
+    ]);
+    $astNodeInput = \ElevenLabs\Types\AstNodeInput::stringLiteral($astStringNodeInput);
+
+    $procedureVisibilityInput = new \ElevenLabs\Types\ProcedureVisibilityInput([
+      'expression' => $astNodeInput
+    ]);
+
     $request = new \ElevenLabs\Types\CreateProcedureRequestModel([
       'name' => 'name',
       'content' => 'content',
       'type' => $procedureType,
       'trigger' => 'trigger',
-      'folderParentId' => 'folder_parent_id'
+      'folderParentId' => 'folder_parent_id',
+      'visibility' => $procedureVisibilityInput
     ]);
     $sdk->agents->procedures->create(
       request: $request,
@@ -173,7 +192,13 @@ class ProceduresWireTest extends TestCase
           "content": "test-value",
           "type": "free_form",
           "trigger": "test-value",
-          "folder_parent_id": "test-value"
+          "folder_parent_id": "test-value",
+          "visibility": {
+              "expression": {
+                  "type": "string_literal",
+                  "value": "test-value"
+              }
+          }
       }
       JSON
     );
@@ -219,6 +244,61 @@ class ProceduresWireTest extends TestCase
       '#/v1/convai/agents/[^/]+/branches/[^/]+/procedures/[^/]+$#',
       rawurldecode($sent->getUri()->getPath())
     );
+  }
+
+  public function testUpdateVisibilitySendsWireRequest(): void
+  {
+    $transport = $this->transport(
+      200,
+      <<<'JSON'
+      {
+          "procedure_id": "test-value",
+          "name": "test-value",
+          "content": "test-value",
+          "type": "free_form",
+          "trigger": "test-value",
+          "folder_parent_id": "test-value",
+          "visibility": {
+              "expression": {
+                  "type": "string_literal",
+                  "value": "test-value"
+              }
+          }
+      }
+      JSON
+    );
+    $sdk = new ElevenLabs(options: ['client' => $transport]);
+    $astStringNodeInputType = \ElevenLabs\Types\AstStringNodeInputType::StringLiteral->value;
+
+    $astStringNodeInput = new \ElevenLabs\Types\AstStringNodeInput([
+      'type' => $astStringNodeInputType,
+      'value' => 'value'
+    ]);
+    $astNodeInput = \ElevenLabs\Types\AstNodeInput::stringLiteral($astStringNodeInput);
+
+    $procedureVisibilityInput = new \ElevenLabs\Types\ProcedureVisibilityInput([
+      'expression' => $astNodeInput
+    ]);
+
+    $request = new \ElevenLabs\Agents\Procedures\Requests\UpdateProcedureVisibilityRequestModel([
+      'visibility' => $procedureVisibilityInput
+    ]);
+    $sdk->agents->procedures->updateVisibility(
+      request: $request,
+      agentId: 'agent_3701k3ttaq12ewp8b7qv5rfyszkz',
+      branchId: 'agtbranch_0901k4aafjxxfxt93gd841r7tv5t',
+      procedureId: 'agtprc_6qbpwdq8n01bxhk44bgjy6f10ck3'
+    );
+
+    $this->assertCount(1, $transport->requests);
+    $sent = $transport->requests[0];
+    $this->assertSame('PATCH', $sent->getMethod());
+    $this->assertMatchesRegularExpression(
+      '#/v1/convai/agents/[^/]+/branches/[^/]+/procedures/[^/]+/visibility$#',
+      rawurldecode($sent->getUri()->getPath())
+    );
+    $this->assertStringStartsWith('application/json', $sent->getHeaderLine('Content-Type'));
+    $this->assertNotNull(json_decode((string) $sent->getBody(), true));
   }
 
   /**

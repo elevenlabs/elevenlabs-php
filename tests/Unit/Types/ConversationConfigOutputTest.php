@@ -14,6 +14,7 @@ class ConversationConfigOutputTest extends TestCase
     {
         "text_only": true,
         "max_duration_seconds": 1,
+        "max_duration_warning_seconds": 1,
         "client_events": [
             "conversation_initiation_metadata"
         ],

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace ElevenLabs\Reception\Workspaces\Requests;
 
 use ElevenLabs\Core\Json\JsonSerializableType;
+use ElevenLabs\Types\ResellerWorkspaceSort;
 
 class ListWorkspacesRequest extends JsonSerializableType
 {
@@ -19,15 +20,29 @@ class ListWorkspacesRequest extends JsonSerializableType
   public ?int $pageSize;
 
   /**
+   * @var ?string $search Case-insensitive substring of the business name
+   */
+  public ?string $search;
+
+  /**
+   * @var ?value-of<ResellerWorkspaceSort> $sort Order of the workspaces, newest first by default
+   */
+  public ?string $sort;
+
+  /**
    * @param array{
    *   cursor?: ?string,
    *   pageSize?: ?int,
+   *   search?: ?string,
+   *   sort?: ?value-of<ResellerWorkspaceSort>,
    * } $values
    */
   public function __construct(array $values = [])
   {
     $this->cursor = $values['cursor'] ?? null;
     $this->pageSize = $values['pageSize'] ?? null;
+    $this->search = $values['search'] ?? null;
+    $this->sort = $values['sort'] ?? null;
   }
 
   /**
@@ -38,7 +53,9 @@ class ListWorkspacesRequest extends JsonSerializableType
   {
     return new self([
       'cursor' => $data['cursor'] ?? null,
-      'pageSize' => $data['page_size'] ?? null
+      'pageSize' => $data['page_size'] ?? null,
+      'search' => $data['search'] ?? null,
+      'sort' => $data['sort'] ?? null
     ]);
   }
 
@@ -53,6 +70,12 @@ class ListWorkspacesRequest extends JsonSerializableType
     }
     if ($this->pageSize !== null) {
       $result['page_size'] = $this->pageSize;
+    }
+    if ($this->search !== null) {
+      $result['search'] = $this->search;
+    }
+    if ($this->sort !== null) {
+      $result['sort'] = $this->sort;
     }
     return $result;
   }

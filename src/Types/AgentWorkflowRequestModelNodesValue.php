@@ -519,6 +519,8 @@ class AgentWorkflowRequestModelNodesValue extends JsonSerializableType
           );
         case 'phone_number':
           return new self(\ElevenLabs\Types\WorkflowPhoneNumberNodeModelInput::fromArray($data), 2);
+        case 'say':
+          return new self(\ElevenLabs\Types\WorkflowSayNodeModelInput::fromArray($data), 7);
         case 'standalone_agent':
           return new self(
             \ElevenLabs\Types\WorkflowStandaloneAgentNodeModelInput::fromArray($data),
@@ -533,8 +535,6 @@ class AgentWorkflowRequestModelNodesValue extends JsonSerializableType
           );
         case 'tool':
           return new self(\ElevenLabs\Types\WorkflowToolNodeModelInput::fromArray($data), 5);
-        case 'say':
-          return new self(\ElevenLabs\Types\WorkflowSayNodeModelInput::fromArray($data), 7);
         case 'update_state':
           return new self(\ElevenLabs\Types\WorkflowUpdateStateNodeModelInput::fromArray($data), 8);
         default:

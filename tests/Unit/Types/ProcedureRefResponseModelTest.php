@@ -32,7 +32,13 @@ class ProcedureRefResponseModelTest extends TestCase
         "written_dynamic_variables": [
             "test-value"
         ],
-        "folder_parent_id": "test-value"
+        "folder_parent_id": "test-value",
+        "visibility": {
+            "expression": {
+                "type": "string_literal",
+                "value": "test-value"
+            }
+        }
     }
     JSON;
 

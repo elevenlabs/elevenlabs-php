@@ -12,7 +12,9 @@ class TextToDialogueMultiClientMessageVoiceSettingsTest extends TestCase
   {
     $json = <<<'JSON'
     {
-        "stability": 0
+        "stability": 0,
+        "similarity": 0,
+        "clone_strength": 0
     }
     JSON;
 

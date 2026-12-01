@@ -16,7 +16,13 @@ class CreateProcedureRequestModelTest extends TestCase
         "content": "test-value",
         "type": "free_form",
         "trigger": "test-value",
-        "folder_parent_id": "test-value"
+        "folder_parent_id": "test-value",
+        "visibility": {
+            "expression": {
+                "type": "string_literal",
+                "value": "test-value"
+            }
+        }
     }
     JSON;
 

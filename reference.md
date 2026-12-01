@@ -8037,6 +8037,71 @@ $client->agents->conversations->getTurn(
 </dl>
 </details>
 
+<details><summary><code>$client-&gt;agents-&gt;conversations-&gt;stopTurn($conversationId, $request) -> ?ConversationTurn</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Stop the latest turn of a conversation, and wait until it ends. The turn then has the `interrupted` status, or its own status if it ended before the stop. If the turn does not end in time, the endpoint returns 202 and `in_progress`. This endpoint is in alpha and may change.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->agents->conversations->stopTurn(
+    'conversation_id',
+    new StopConversationTurnRequest([]),
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$conversationId:** `string` — The Conversation ID
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$turnId:** `?string` — The turn to stop. If you omit it, the endpoint stops the latest turn of the conversation. Send it so that a late stop cannot stop a newer turn.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>$client-&gt;agents-&gt;conversations-&gt;streamTurnEvents($conversationId, $turnId, $request) -> StreamEnvelope</code></summary>
 <dl>
 <dd>
@@ -9849,6 +9914,14 @@ $client->agents->settings->update(
 <dd>
 
 **$defaultLivekitStack:** `?LivekitStackType` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$userMemory:** `?WorkspaceUserMemorySettings` — Workspace-wide user memory policy, applied to the memory of every agent in it.
     
 </dd>
 </dl>
@@ -18789,6 +18862,7 @@ $client->agents->secrets->list(
         'pageSize' => 1,
         'dependencyLimit' => 1,
         'search' => 'search',
+        'includeDependencies' => true,
         'cursor' => 'cursor',
     ]),
 );
@@ -18823,6 +18897,14 @@ $client->agents->secrets->list(
 <dd>
 
 **$search:** `?string` — If specified, returns only secrets whose names start with this string.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$includeDependencies:** `?bool` — Whether to return the resources that use each secret. If false, used_by is empty and the list returns much faster for workspaces with many secrets.
     
 </dd>
 </dl>
@@ -20114,6 +20196,7 @@ $client->agents->branches->list(
     new ListBranchesRequest([
         'includeArchived' => true,
         'limit' => 1,
+        'page' => 1,
         'includeCommitStatus' => true,
     ]),
 );
@@ -20155,7 +20238,15 @@ $client->agents->branches->list(
 <dl>
 <dd>
 
-**$includeCommitStatus:** `?bool` — Whether to compute how far each branch has diverged from main (commits_ahead/commits_behind). This walks the version DAG of every branch, so it is slow on agents with long histories and is off by default, leaving those fields null.
+**$page:** `?int` — Page number, starting at 1. Each page holds up to `limit` branches, and `meta.total` in the response is the number of branches across all pages.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$includeCommitStatus:** `?bool` — Whether to compute how far each branch has diverged from its base branch: the branch it was created from, or the branch it is kept in sync with while `auto_rebase` is on (commits_ahead/commits_behind). This walks the version DAG of every branch, so it is slow on agents with long histories and is off by default, leaving those fields null.
     
 </dd>
 </dl>
@@ -20361,7 +20452,7 @@ $client->agents->branches->get(
 <dl>
 <dd>
 
-Update agent branch properties such as name, description, archiving status, protection level, and auto-rebase onto main
+Update agent branch properties such as name, description, archiving status, protection level, auto-rebase, and the branch it is kept in sync with
 </dd>
 </dl>
 </dd>
@@ -20443,7 +20534,15 @@ $client->agents->branches->update(
 <dl>
 <dd>
 
-**$autoRebase:** `?bool` — When true, rebase this branch onto main automatically after each new main version. Cannot be enabled on the main branch.
+**$autoRebase:** `?bool` — When true, rebase this branch automatically after each new version of the branch it is kept in sync with (`sync_branch_id`, main by default). Cannot be enabled on the main branch, or while this branch is more protected than a non-main branch it is kept in sync with.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$syncBranchId:** `?string` — ID of the branch to keep this branch in sync with: while `auto_rebase` is on, its new versions are pulled in automatically and commit counts compare against it. Pass the main branch's ID to sync with main again. Must be the main branch or the active branch this branch was created from (`parent_branch_id`). At most 10 branches can be kept in sync with one another in a row. Cannot be set on the main branch.
     
 </dd>
 </dl>
@@ -20762,7 +20861,7 @@ $client->agents->branches->previewRebase(
 <dl>
 <dd>
 
-Pull changes from a source branch (defaults to main) into this branch as a new version. If both branches changed the same field, the rebase returns 409 unless `conflict_resolutions` settles every conflict the rebase preview reports.
+Pull changes from a source branch (defaults to main) into this branch as a new version. If both branches changed the same field, the rebase returns 409 unless `conflict_resolutions` settles every conflict the rebase preview reports. Callers with only propose access can pull into their own branch from its parent branch (their default source).
 </dd>
 </dl>
 </dd>
@@ -21504,6 +21603,14 @@ $client->agents->procedures->create(
     
 </dd>
 </dl>
+
+<dl>
+<dd>
+
+**$visibility:** `?ProcedureVisibilityInput` — The condition that controls if the procedure is visible to the agent in its procedure menu. None means always visible.
+    
+</dd>
+</dl>
 </dd>
 </dl>
 
@@ -21734,6 +21841,89 @@ $client->agents->procedures->remove(
 <dd>
 
 **$procedureId:** `string` — The procedure ID
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;agents-&gt;procedures-&gt;updateVisibility($agentId, $branchId, $procedureId, $request) -> ?ProcedureDraftResponseModel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Update or clear the visibility of a procedure draft. This is the condition that controls if a procedure is visible to the agent in its procedure menu.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->agents->procedures->updateVisibility(
+    'agent_3701k3ttaq12ewp8b7qv5rfyszkz',
+    'agtbranch_0901k4aafjxxfxt93gd841r7tv5t',
+    'agtprc_6qbpwdq8n01bxhk44bgjy6f10ck3',
+    new UpdateProcedureVisibilityRequestModel([]),
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$agentId:** `string` — Agent ID to get the procedure draft from
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$branchId:** `string` — Branch ID to get the procedure draft from
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$procedureId:** `string` — The procedure ID
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$visibility:** `ProcedureVisibilityInput` — The condition that controls if the procedure is visible to the agent in its procedure menu. Null clears it, so the procedure is always visible.
     
 </dd>
 </dl>
@@ -22130,7 +22320,7 @@ $client->agents->mergeProposals->list(
 <dl>
 <dd>
 
-Record a request to merge a source branch into a target branch. Anyone with edit access can open one; merging it later is gated on write access to the target branch, so this is how a change reaches a protected branch the author cannot merge into themselves.
+Create a request to merge a source branch into a target branch. Callers with only propose access can open a proposal from a branch they own into its parent. Merging requires write access to the target branch.
 </dd>
 </dl>
 </dd>
@@ -22664,7 +22854,7 @@ $client->agents->outboundCampaigns->list(
     new ListOutboundCampaignsRequest([
         'pageSize' => 1,
         'status' => [
-            CampaignStatus::Active->value,
+            CampaignStatus::Draft->value,
         ],
         'agentId' => 'agent_id',
         'channel' => OutboundChannel::Phone->value,
@@ -23526,6 +23716,75 @@ $client->agents->outboundCampaigns->leads->list(
 </dl>
 </details>
 
+<details><summary><code>$client-&gt;agents-&gt;outboundCampaigns-&gt;leads-&gt;create($campaignId, $request) -> ?AddLeadsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Add recipients to an outbound campaign that isn't a draft, stopping, stopped or failed. Recipients whose `id` the campaign already has are skipped, and a `completed` campaign becomes `active` again.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->agents->outboundCampaigns->leads->create(
+    'campaign_id',
+    new AddLeadsRequest([
+        'recipients' => [
+            new SubmitCampaignRecipient([]),
+        ],
+    ]),
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$campaignId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$recipients:** `array` — Who to add. A recipient whose `id` the campaign already has is skipped, so retrying a request with ids is safe. Recipients without an `id` are always added.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>$client-&gt;agents-&gt;outboundCampaigns-&gt;leads-&gt;get($campaignId, $leadId) -> ?LeadDetailResponse</code></summary>
 <dl>
 <dd>
@@ -24054,6 +24313,350 @@ $client->agents->outboundCampaigns->attention->resolve(
 <dd>
 
 **$resolution:** `string` — How the item was handled.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## UserMemory
+<details><summary><code>$client-&gt;agents-&gt;userMemory-&gt;erase($agentId, $request) -> ?EraseUserMemoryResponseModel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Erase what this agent remembers about an end user: it stops drawing on their earlier conversations, and what it learned from them is deleted. With `opt_out`, it also stops remembering them in future ones. Other agents' memories of the user are kept. The conversations themselves are not deleted; use the Delete Conversation endpoint for that.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->agents->userMemory->erase(
+    'agent_3701k3ttaq12ewp8b7qv5rfyszkz',
+    new EraseUserMemoryRequestModel([
+        'userId' => 'ausr_01k6m3w9xq4f2c8t7n5b0r1d2e',
+        'optOut' => true,
+    ]),
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$agentId:** `string` — The id of an agent.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$userId:** `string` — ID of the end user whose memory the agent is to erase. Find it from the `user_id` your conversation initiation data sent with Find Agents User By Identity.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$optOut:** `?bool` — True turns the agent's memory off for this user in future conversations, false turns it back on. Left out, the user's current setting is kept.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;agents-&gt;userMemory-&gt;export($agentId, $request) -> ?ExportUserMemoryResponseModel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get a copy of everything this agent remembers about an end user, to answer their request to access or take their data; each agent remembers its users separately. Conversations are not included; use the Get Conversation Details endpoint for those. Someone who reached you under identities that were never linked is a separate user for each.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->agents->userMemory->export(
+    'agent_3701k3ttaq12ewp8b7qv5rfyszkz',
+    new ExportUserMemoryRequestModel([
+        'userId' => 'ausr_01k6m3w9xq4f2c8t7n5b0r1d2e',
+    ]),
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$agentId:** `string` — The id of an agent.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$userId:** `string` — ID of the end user whose memory the agent is to export. Find it from the `user_id` your conversation initiation data sent with Find Agents User By Identity.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Facts
+<details><summary><code>$client-&gt;agents-&gt;userMemory-&gt;facts-&gt;delete($agentId, $factId)</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Delete one thing this agent remembers about an end user, e.g. because it is wrong. Earlier and later values of the same fact are kept and listed separately in Export User Memory. The agent still reads the user's recent conversations verbatim, so it can come across it there until those conversations are erased with Erase User Memory or deleted with Delete Conversation.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->agents->userMemory->facts->delete(
+    'agent_3701k3ttaq12ewp8b7qv5rfyszkz',
+    'umfa_01k6m3w9xq4f2c8t7n5b0r1d2e',
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$agentId:** `string` — The id of an agent.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$factId:** `string` — ID of the fact, as listed by Export User Memory.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Entities
+<details><summary><code>$client-&gt;agents-&gt;userMemory-&gt;entities-&gt;delete($agentId, $entityId)</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Delete a person, place or thing this agent remembers from an end user's conversations, together with everything it remembers about it. The agent may learn about it again from later conversations. It still reads the user's recent conversations verbatim, so it can come across it there until those conversations are erased with Erase User Memory or deleted with Delete Conversation.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->agents->userMemory->entities->delete(
+    'agent_3701k3ttaq12ewp8b7qv5rfyszkz',
+    'umen_01k6m3w9xq4f2c8t7n5b0r1d2e',
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$agentId:** `string` — The id of an agent.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$entityId:** `string` — ID of the entity, as listed by Export User Memory.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## AgentsUsers
+<details><summary><code>$client-&gt;agents-&gt;agentsUsers-&gt;findByIdentity($request) -> ?FindAgentsUserByIdentityResponseModel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+The end user an active identity belongs to in the caller's workspace, e.g. the `user_id` your conversation initiation data sent for them. Use the returned `user_id` with Erase User Memory or Export User Memory. Never creates a user or identity.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->agents->agentsUsers->findByIdentity(
+    new FindAgentsUserByIdentityRequestModel([
+        'namespace' => 'external',
+        'value' => 'jane@example.com',
+    ]),
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$namespace:** `?string` — Namespace of the identity, e.g. `external` for the `user_id` a conversation initiation webhook or API request gave, or `email`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$value:** `string` — Value of the identity.
     
 </dd>
 </dl>
@@ -31581,6 +32184,14 @@ $client->speechToText->convert(
 <dl>
 <dd>
 
+**$inferSpeakerNames:** `?bool` — Whether to infer the names of diarized speakers from the conversation (introductions, greetings, people addressed by name). Requires diarize=true. Cannot be used with detect_speaker_roles, use_speaker_library or entity_redaction. Not available in data residency environments. When enabled, speaker_names maps each named speaker_id to the inferred name, and additional_formats exports label named speakers by name.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **$entityRedaction:** `?string|array` — Redact entities from the transcript text. Accepts the same format as entity_detection: 'all', a category ('pii', 'phi'), or specific entity types. Must be a subset of entity_detection. When redaction is enabled, the entities field will not be returned.
     
 </dd>
@@ -33472,7 +34083,7 @@ $client->reception->phoneNumbers->create(
 <dl>
 <dd>
 
-**$areaCodes:** `?array` — Preferred US or Canadian area codes, e.g. `["415", "628"]`. Codes outside the business's country are ignored, and any number is given when none of these is available.
+**$areaCodes:** `?array` — Preferred area codes, e.g. `["415", "628"]`. In the US and Canada, codes outside the business's country are ignored, and any number is given when none of these is available. For a local number in a country that requires paperwork, give the code as dialed in that country, e.g. `["020"]` for London, and only a number in one of the first five of these areas is issued. Ignored where a local number has to be in the business address's own area, or where numbers have no area.
     
 </dd>
 </dl>
@@ -36434,6 +37045,137 @@ $client->reception->staff->delete(
 </dl>
 </details>
 
+## PronunciationRules
+<details><summary><code>$client-&gt;reception-&gt;pronunciationRules-&gt;get($request) -> ?ReceptionPronunciationRulesResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get how the receptionists say this business's words on calls.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->reception->pronunciationRules->get(
+    new GetPronunciationRulesRequest([
+        'xiWorkspaceId' => 'xi-workspace-id',
+    ]),
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$xiWorkspaceId:** `string` — The customer workspace a reseller's API key acts on.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;reception-&gt;pronunciationRules-&gt;set($request) -> ?ReceptionPronunciationRulesResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Replace how the receptionists say this business's words on calls. Send the full list; an empty list clears the rules.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->reception->pronunciationRules->set(
+    new ReceptionSetPronunciationRulesRequest([
+        'xiWorkspaceId' => 'xi-workspace-id',
+        'rules' => [
+            new ReceptionPronunciationRule([
+                'word' => 'word',
+                'pronunciation' => 'pronunciation',
+            ]),
+        ],
+    ]),
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$xiWorkspaceId:** `string` — The customer workspace a reseller's API key acts on.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$rules:** `array` — The full list of pronunciation rules; sending it replaces the stored list.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Holidays
 <details><summary><code>$client-&gt;reception-&gt;holidays-&gt;list($request) -> ?array</code></summary>
 <dl>
@@ -37924,6 +38666,8 @@ $client->reception->workspaces->list(
     new ListWorkspacesRequest([
         'cursor' => 'cursor',
         'pageSize' => 1,
+        'search' => 'search',
+        'sort' => ResellerWorkspaceSort::Newest->value,
     ]),
 );
 ```
@@ -37949,6 +38693,22 @@ $client->reception->workspaces->list(
 <dd>
 
 **$pageSize:** `?int` — Number of workspaces per page
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$search:** `?string` — Case-insensitive substring of the business name
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$sort:** `?ResellerWorkspaceSort` — Order of the workspaces, newest first by default
     
 </dd>
 </dl>
@@ -38062,7 +38822,80 @@ $client->reception->workspaces->create(
 <dl>
 <dd>
 
+**$metadata:** `?array` — Your own key-value pairs for the workspace, such as your customer or contract id. Up to 20 keys of up to 40 characters, without `.` or `$`, and values of up to 500 characters. Not shown to the workspace's members.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **$idempotencyKey:** `?string` — Client-generated key that makes a retry safe. The same key and body within 24 hours returns the first result without running again. While that first request is still running, a retry gets 409 `idempotency_key_in_progress`; a different body with the same key gets 400 `idempotency_key_reused`. A request that fails is not saved, so it can be retried with the same key.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;reception-&gt;workspaces-&gt;update($workspaceId, $request) -> ?ResellerWorkspaceSummary</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Update a customer workspace. Only the fields sent are changed.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->reception->workspaces->update(
+    '3f2c9a7e1b4d4c8e9a6f0b2d5e7c1a93',
+    new UpdateResellerWorkspaceRequest([]),
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$workspaceId:** `string` — ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$metadata:** `?array` — Replaces the workspace's whole metadata map; send `{}` to clear it. Omitted leaves it unchanged.
     
 </dd>
 </dl>
@@ -40723,7 +41556,7 @@ $client->workspace->usage->getUsageByProductOverTime(
 <dl>
 <dd>
 
-Returns the cost of the workspace's usage over time, for workspaces billed by cost. Usage is bucketed by UTC day. The response is a tabular structure with columns, column_types, column_units, and rows, with one row per group and bucket. `total_cost` is the cost in the workspace's currency and `total_charge_count` the billed quantity. Usage can be grouped or filtered by at most two of `user_id`, `hashed_xi_api_key`, `region`, `reporting_workspace_id`, `billing_group_id`, `product_type`, `surface` and `actor`, and grouping by two of them requires an `eq` or `in` filter on one. `model`, `request_source`, `fiat_charge_type` and `fiat_currency` can always be added. Some id columns also get a display-name column, such as user_label, appended after the existing columns. Workspaces billed in credits should use /v1/workspace/analytics/query/usage-by-product-over-time.
+Returns the base cost of the workspace's usage over time, bucketed by UTC day. The response is a tabular structure with columns, column_types, column_units, and rows, with one row per group and bucket. `total_cost` is the base cost in the workspace's currency (excluding overage surcharges) and `total_charge_count` is the billed quantity. Usage can be grouped or filtered by at most two of `user_id`, `hashed_xi_api_key`, `region`, `reporting_workspace_id`, `billing_group_id`, `product_type`, `surface` and `actor`, and grouping by two of them requires an `eq` or `in` filter on one. `model`, `request_source`, `fiat_charge_type` and `fiat_currency` can always be added. Some id columns also get a display-name column, such as user_label, appended after the existing columns.
 </dd>
 </dl>
 </dd>
@@ -42931,6 +43764,1305 @@ $client->forcedAlignment->create(
 <dd>
 
 **$text:** `string` — The text to align with the audio. The input text can be in any format, however diarization is not supported at this time.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Tags
+<details><summary><code>$client-&gt;customerSupport-&gt;tags-&gt;list($request) -> ?PaginatedResultTicketTagResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+List active ticket tags for the workspace, newest first. Requires support read permission.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->customerSupport->tags->list(
+    new ListTagsRequest([
+        'ids' => [
+            'ids',
+        ],
+        'includeArchived' => true,
+        'pageSize' => 1,
+        'cursor' => 'cursor',
+    ]),
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$ids:** `?array` — Only return ticket tags with these IDs.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$includeArchived:** `?bool` — Whether to include archived ticket tags.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$pageSize:** `?int` — Number of ticket tags to return.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$cursor:** `?string` — Used for fetching next page. Cursor is returned in the response.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;customerSupport-&gt;tags-&gt;create($request) -> ?TicketTagResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Create a ticket tag for the workspace. Requires support write permission.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->customerSupport->tags->create(
+    new CreateTicketTagRequest([
+        'name' => 'name',
+    ]),
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$name:** `string` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;customerSupport-&gt;tags-&gt;update($tagId, $request) -> ?TicketTagResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Update a ticket tag. Requires support write permission.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->customerSupport->tags->update(
+    'tag_id',
+    new UpdateTicketTagRequest([]),
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$tagId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$name:** `?string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$archived:** `?bool` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Requesters
+<details><summary><code>$client-&gt;customerSupport-&gt;requesters-&gt;list($request) -> ?PaginatedResultTicketRequesterResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+List active Agents Users for the workspace as support requesters. Requires support read permission.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->customerSupport->requesters->list(
+    new ListRequestersRequest([
+        'ids' => [
+            'ids',
+        ],
+        'pageSize' => 1,
+        'cursor' => 'cursor',
+    ]),
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$ids:** `?array` — Only return requesters with these IDs.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$pageSize:** `?int` — Number of requesters to return.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$cursor:** `?string` — Used for fetching next page. Cursor is returned in the response.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;customerSupport-&gt;requesters-&gt;syncSlack($request) -> ?SyncSlackRequestersResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Import the members of a connected Slack workspace as support requesters. Requires support write permission.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->customerSupport->requesters->syncSlack(
+    new SyncSlackRequestersRequest([
+        'integrationConnectionId' => 'integration_connection_id',
+    ]),
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$integrationConnectionId:** `string` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## SlaPolicies
+<details><summary><code>$client-&gt;customerSupport-&gt;slaPolicies-&gt;list($request) -> ?PaginatedResultTicketSlaPolicyResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+List ticket SLA policies for the workspace, newest first.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->customerSupport->slaPolicies->list(
+    new ListSlaPoliciesRequest([
+        'includeArchived' => true,
+        'pageSize' => 1,
+        'cursor' => 'cursor',
+    ]),
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$includeArchived:** `?bool` — Whether to include archived SLA policies.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$pageSize:** `?int` — Number of ticket SLA policies to return.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$cursor:** `?string` — Used for fetching next page. Cursor is returned in the response.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;customerSupport-&gt;slaPolicies-&gt;create($request) -> ?TicketSlaPolicyResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Create a ticket SLA policy for the workspace. Requires support write permission.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->customerSupport->slaPolicies->create(
+    new CreateTicketSlaPolicyRequest([
+        'name' => 'name',
+        'targets' => [
+            new TicketSlaPolicyTargetInput([
+                'metric' => SlaMetric::FirstResponse->value,
+                'durationSecs' => 1,
+            ]),
+        ],
+    ]),
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$name:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$description:** `?string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$targets:** `array` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;customerSupport-&gt;slaPolicies-&gt;get($policyId) -> ?TicketSlaPolicyResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get a ticket SLA policy for the workspace.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->customerSupport->slaPolicies->get(
+    'policy_id',
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$policyId:** `string` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;customerSupport-&gt;slaPolicies-&gt;update($policyId, $request) -> ?TicketSlaPolicyResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Update a ticket SLA policy, including archiving or restoring it. Requires support write permission.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->customerSupport->slaPolicies->update(
+    'policy_id',
+    new UpdateTicketSlaPolicyRequest([]),
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$policyId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$name:** `?string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$description:** `?string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$targets:** `?array` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$archived:** `?bool` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Tickets
+<details><summary><code>$client-&gt;customerSupport-&gt;tickets-&gt;list($request) -> ?PaginatedResultTicketListItemResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+List tickets
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->customerSupport->tickets->list(
+    new ListTicketsRequest([
+        'pageSize' => 1,
+        'cursor' => 'cursor',
+        'search' => 'search',
+        'status' => [
+            TicketStatus::Open->value,
+        ],
+        'priority' => [
+            TicketPriority::Low->value,
+        ],
+        'slaStatus' => [
+            TicketSlaStatus::Overdue->value,
+        ],
+        'deadlineStatus' => [
+            TicketDeadlineStatus::Overdue->value,
+        ],
+        'requesterUserId' => [
+            'requester_user_id',
+        ],
+        'assigneeId' => [
+            'assignee_id',
+        ],
+        'tagIds' => [
+            'tag_ids',
+        ],
+        'unassigned' => true,
+        'sortBy' => TicketSortBy::UpdatedAt->value,
+        'sortDirection' => SortDirection::Asc->value,
+    ]),
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$pageSize:** `?int` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$cursor:** `?string` — Used for fetching next page. Cursor is returned in the response.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$search:** `?string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$status:** `?array` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$priority:** `?array` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$slaStatus:** `?array` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$deadlineStatus:** `?array` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$requesterUserId:** `?array` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$assigneeId:** `?array` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$tagIds:** `?array` — Only return tickets with any of these tag IDs.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$unassigned:** `?bool` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$sortBy:** `?TicketSortBy` — The field to sort the results by
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$sortDirection:** `?SortDirection` — The direction to sort the results
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;customerSupport-&gt;tickets-&gt;create($request) -> ?GetTicketResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Create ticket
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->customerSupport->tickets->create(
+    new CreateTicketRequest([
+        'requester' => CreateTicketRequestRequester::userId(new TicketRequesterByUserIdRequest([
+            'value' => 'value',
+        ])),
+        'author' => CreateTicketRequestAuthor::requester(new TicketRequesterAuthorRequest([])),
+        'subject' => 'subject',
+    ]),
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$requester:** `CreateTicketRequestRequester` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$author:** `CreateTicketRequestAuthor` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$subject:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$description:** `?string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$priority:** `?TicketPriority` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$deadlineAtUnixSecs:** `?int` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$tagIds:** `?array` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$assignee:** `?CreateTicketRequestAssignee` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$secondaryAssignee:** `?CreateTicketRequestSecondaryAssignee` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$subscribers:** `?array` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;customerSupport-&gt;tickets-&gt;createMessage($ticketId, $request) -> ?CreateTicketMessageResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Create ticket message
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->customerSupport->tickets->createMessage(
+    'ticket_id',
+    new CreateTicketMessageRequest([
+        'author' => CreateTicketMessageRequestAuthor::requester(new TicketRequesterAuthorRequest([])),
+        'body' => 'body',
+        'visibility' => TicketEventVisibility::Public_->value,
+    ]),
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$ticketId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$author:** `CreateTicketMessageRequestAuthor` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$body:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$visibility:** `TicketEventVisibility` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$status:** `?TicketStatus` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;customerSupport-&gt;tickets-&gt;get($ticketId) -> ?GetTicketResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get ticket
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->customerSupport->tickets->get(
+    'ticket_id',
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$ticketId:** `string` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;customerSupport-&gt;tickets-&gt;update($ticketId, $request) -> ?GetTicketResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Update ticket
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->customerSupport->tickets->update(
+    'ticket_id',
+    new UpdateTicketRequest([]),
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$ticketId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$subject:** `?string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$status:** `?TicketStatus` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$priority:** `?TicketPriority` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$deadlineAtUnixSecs:** `?int` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$tagIds:** `?array` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$assignee:** `?UpdateTicketRequestAssignee` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$secondaryAssignee:** `?UpdateTicketRequestSecondaryAssignee` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$subscribers:** `?array` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;customerSupport-&gt;tickets-&gt;delete($ticketId)</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Delete ticket
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->customerSupport->tickets->delete(
+    'ticket_id',
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$ticketId:** `string` 
     
 </dd>
 </dl>

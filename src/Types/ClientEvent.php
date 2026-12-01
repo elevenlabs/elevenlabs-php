@@ -29,6 +29,7 @@ enum ClientEvent: string
   case DtmfRequest = 'dtmf_request';
   case AgentResponseComplete = 'agent_response_complete';
   case ContextUsage = 'context_usage';
+  case AgentSpeaker = 'agent_speaker';
   case InternalTurnProbability = 'internal_turn_probability';
   case InternalTentativeAgentResponse = 'internal_tentative_agent_response';
 }
