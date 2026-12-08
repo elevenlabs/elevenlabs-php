@@ -42,7 +42,8 @@ class ReceptionCustomerFacingAgentResponseTest extends TestCase
                     "description": "test-value",
                     "priority": "strict",
                     "id": "test-value",
-                    "created_at_unix": 1
+                    "created_at_unix": 1,
+                    "updated_at_unix": 1
                 }
             ],
             "transfer_rules": [
@@ -52,7 +53,8 @@ class ReceptionCustomerFacingAgentResponseTest extends TestCase
                     "condition": "test-value",
                     "post_dial_digits": "test-value",
                     "id": "test-value",
-                    "created_at_unix": 1
+                    "created_at_unix": 1,
+                    "updated_at_unix": 1
                 }
             ],
             "hide_caller_number_on_transfers": true,
@@ -64,6 +66,7 @@ class ReceptionCustomerFacingAgentResponseTest extends TestCase
                     "body": "test-value",
                     "id": "test-value",
                     "created_at_unix": 1,
+                    "updated_at_unix": 1,
                     "source_key": "test-value"
                 }
             ],

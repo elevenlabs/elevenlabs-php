@@ -22,6 +22,9 @@ class SessionStartedConfig extends JsonSerializableType
   #[JsonProperty('sample_rate', required: true)]
   public int $sampleRate;
 
+  #[JsonProperty('num_channels')]
+  public ?int $numChannels;
+
   /**
    * @var value-of<\ElevenLabs\Types\SessionStartedConfigAudioFormat>
    */
@@ -111,6 +114,7 @@ class SessionStartedConfig extends JsonSerializableType
    *   sampleRate: int,
    *   audioFormat: value-of<\ElevenLabs\Types\SessionStartedConfigAudioFormat>,
    *   languageCode: ?string,
+   *   numChannels?: ?int,
    *   secondaryLanguages?: string[]|null,
    *   timestampsGranularity?: ?value-of<\ElevenLabs\Types\SessionStartedConfigTimestampsGranularity>,
    *   vadCommitStrategy?: ?bool,
@@ -135,6 +139,7 @@ class SessionStartedConfig extends JsonSerializableType
   public function __construct(array $values)
   {
     $this->sampleRate = $values['sampleRate'];
+    $this->numChannels = $values['numChannels'] ?? null;
     $this->audioFormat = $values['audioFormat'];
     $this->languageCode = $values['languageCode'];
     $this->secondaryLanguages = $values['secondaryLanguages'] ?? null;
@@ -162,6 +167,9 @@ class SessionStartedConfig extends JsonSerializableType
       'audio_format' => true,
       'language_code' => true
     ];
+    if (array_key_exists('numChannels', $values)) {
+      $this->_dirtyFields['num_channels'] = true;
+    }
     if (array_key_exists('secondaryLanguages', $values)) {
       $this->_dirtyFields['secondary_languages'] = true;
     }
@@ -228,6 +236,13 @@ class SessionStartedConfig extends JsonSerializableType
       'name' => 'sample_rate',
       'contents' => (string) $this->sampleRate
     ];
+
+    if ($this->numChannels !== null) {
+      $parts[] = [
+        'name' => 'num_channels',
+        'contents' => (string) $this->numChannels
+      ];
+    }
 
     $parts[] = [
       'name' => 'audio_format',

@@ -16,6 +16,12 @@ enum ConversationInitiationClientDataSourceInfoSource: string
   case ReactSdk = 'react_sdk';
   case JsSdk = 'js_sdk';
   case PythonSdk = 'python_sdk';
+  case DotnetSdk = 'dotnet_sdk';
+  case GoSdk = 'go_sdk';
+  case JavaSdk = 'java_sdk';
+  case PhpSdk = 'php_sdk';
+  case RubySdk = 'ruby_sdk';
+  case RustSdk = 'rust_sdk';
   case Widget = 'widget';
   case SipTrunk = 'sip_trunk';
   case Twilio = 'twilio';

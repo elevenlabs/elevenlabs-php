@@ -49,7 +49,8 @@ class ReceptionistsWireTest extends TestCase
                           "description": "test-value",
                           "priority": "strict",
                           "id": "test-value",
-                          "created_at_unix": 1
+                          "created_at_unix": 1,
+                          "updated_at_unix": 1
                       }
                   ],
                   "transfer_rules": [
@@ -59,7 +60,8 @@ class ReceptionistsWireTest extends TestCase
                           "condition": "test-value",
                           "post_dial_digits": "test-value",
                           "id": "test-value",
-                          "created_at_unix": 1
+                          "created_at_unix": 1,
+                          "updated_at_unix": 1
                       }
                   ],
                   "hide_caller_number_on_transfers": true,
@@ -71,6 +73,7 @@ class ReceptionistsWireTest extends TestCase
                           "body": "test-value",
                           "id": "test-value",
                           "created_at_unix": 1,
+                          "updated_at_unix": 1,
                           "source_key": "test-value"
                       }
                   ],
@@ -148,7 +151,8 @@ class ReceptionistsWireTest extends TestCase
                       "description": "test-value",
                       "priority": "strict",
                       "id": "test-value",
-                      "created_at_unix": 1
+                      "created_at_unix": 1,
+                      "updated_at_unix": 1
                   }
               ],
               "transfer_rules": [
@@ -158,7 +162,8 @@ class ReceptionistsWireTest extends TestCase
                       "condition": "test-value",
                       "post_dial_digits": "test-value",
                       "id": "test-value",
-                      "created_at_unix": 1
+                      "created_at_unix": 1,
+                      "updated_at_unix": 1
                   }
               ],
               "hide_caller_number_on_transfers": true,
@@ -170,6 +175,7 @@ class ReceptionistsWireTest extends TestCase
                       "body": "test-value",
                       "id": "test-value",
                       "created_at_unix": 1,
+                      "updated_at_unix": 1,
                       "source_key": "test-value"
                   }
               ],
@@ -204,26 +210,26 @@ class ReceptionistsWireTest extends TestCase
     $firstMessageMode = \ElevenLabs\Types\FirstMessageMode::Interruptible->value;
 
     $receptionCustomerFacingConfigPatch = new \ElevenLabs\Types\ReceptionCustomerFacingConfigPatch([
-      'additionalInstructions' => 'quisesse in',
+      'additionalInstructions' => 'et velit ',
       'toneTraits' => [],
       'detailsToCollect' => [],
       'llm' => $llm,
       'reasoningEffort' => $llmReasoningEffort,
-      'disableRag' => false,
-      'backgroundVoiceDetection' => true,
+      'disableRag' => true,
+      'backgroundVoiceDetection' => false,
       'turnEagerness' => $receptionTurnEagerness,
       'voiceId' => '21m00Tcm4TlvDq8ikWAM',
-      'language' => 'amet pariat',
+      'language' => 'ad esse Lo',
       'additionalLanguages' => [],
       'firstMessage' => 'Hi, thanks for calling Bloom Salon! How can I help you today?',
       'firstMessageMode' => $firstMessageMode,
-      'enableEndCallTool' => true,
+      'enableEndCallTool' => false,
       'enableSkipTurnTool' => true,
       'enablePlayKeypadTouchToneTool' => true,
-      'hideCallerNumberOnTransfers' => false,
-      'recordAfterTransfers' => false,
+      'hideCallerNumberOnTransfers' => true,
+      'recordAfterTransfers' => true,
       'enableSecureMode' => false,
-      'enableSpamProtection' => true
+      'enableSpamProtection' => false
     ]);
 
     $receptionWidgetAppearanceVariant =
@@ -237,7 +243,7 @@ class ReceptionistsWireTest extends TestCase
       'orbColor2' => '#9ce6e6',
       'variant' => $receptionWidgetAppearanceVariant,
       'placement' => $receptionWidgetAppearancePlacement,
-      'dismissible' => false,
+      'dismissible' => true,
       'mainLabel' => 'main_label',
       'startCall' => 'start_call'
     ]);
@@ -302,7 +308,8 @@ class ReceptionistsWireTest extends TestCase
                       "description": "test-value",
                       "priority": "strict",
                       "id": "test-value",
-                      "created_at_unix": 1
+                      "created_at_unix": 1,
+                      "updated_at_unix": 1
                   }
               ],
               "transfer_rules": [
@@ -312,7 +319,8 @@ class ReceptionistsWireTest extends TestCase
                       "condition": "test-value",
                       "post_dial_digits": "test-value",
                       "id": "test-value",
-                      "created_at_unix": 1
+                      "created_at_unix": 1,
+                      "updated_at_unix": 1
                   }
               ],
               "hide_caller_number_on_transfers": true,
@@ -324,6 +332,7 @@ class ReceptionistsWireTest extends TestCase
                       "body": "test-value",
                       "id": "test-value",
                       "created_at_unix": 1,
+                      "updated_at_unix": 1,
                       "source_key": "test-value"
                   }
               ],

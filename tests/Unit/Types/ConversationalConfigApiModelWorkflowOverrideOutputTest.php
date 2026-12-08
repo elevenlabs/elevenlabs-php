@@ -273,6 +273,31 @@ class ConversationalConfigApiModelWorkflowOverrideOutputTest extends TestCase
                             "system_tool_type": "end_call"
                         }
                     },
+                    "update_state": {
+                        "type": "system",
+                        "name": "test-value",
+                        "description": "test-value",
+                        "response_timeout_secs": 1,
+                        "disable_interruptions": true,
+                        "interruption_mode": "allow",
+                        "force_pre_tool_speech": true,
+                        "pre_tool_speech": "auto",
+                        "assignments": [
+                            {
+                                "source": "response",
+                                "dynamic_variable": "test-value",
+                                "value_path": "test-value",
+                                "sanitize": true,
+                                "preserve_native_type": true
+                            }
+                        ],
+                        "tool_call_sound": "typing",
+                        "tool_call_sound_behavior": "auto",
+                        "tool_error_handling_mode": "auto",
+                        "params": {
+                            "system_tool_type": "end_call"
+                        }
+                    },
                     "end_call": {
                         "type": "system",
                         "name": "test-value",

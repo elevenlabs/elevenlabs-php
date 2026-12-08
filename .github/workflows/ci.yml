@@ -3,6 +3,7 @@ on:
   pull_request:
   push:
     branches: ['main']
+    tags: ['v*']
 
 permissions:
   contents: read
@@ -11,15 +12,30 @@ env:
   # Baked in at generation time from the builders that emit the test files, so the assertion
   # below compares what PHPUnit collected against what generation intended — not against a
   # count re-derived from the same files PHPUnit is reading.
-  MINIMUM_TEST_COUNT: '2375'
+  MINIMUM_TEST_COUNT: '2450'
   PHPUNIT_TEST_LIST: collected-tests.xml
 
 jobs:
-  test:
+  compile:
+    # Tag pushes only run `tag-check`: the commit being tagged was already built and tested.
+    if: github.ref_type != 'tag'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: shivammathur/setup-php@v2
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: '8.1'
+          coverage: none
+      - name: Install dependencies
+        run: composer install --no-interaction --no-progress --prefer-dist
+      - name: Build
+        run: composer build
+  test:
+    if: github.ref_type != 'tag'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
         with:
           php-version: '8.1'
           coverage: none
@@ -62,3 +78,17 @@ jobs:
         run: |
           ./vendor/bin/phpunit --testdox --fail-on-empty-test-suite --testsuite default
           ./vendor/bin/phpunit --testdox --fail-on-empty-test-suite --testsuite wire
+  tag-check:
+    # Releasing is a manual tag push, and for this SDK the tag itself is the release, so CI
+    # cannot block it. This job only makes a wrongly named tag fail visibly.
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check the tag matches the SDK version
+        env:
+          EXPECTED_TAG: 'v1.2.0'
+        run: |
+          if [ "$GITHUB_REF_NAME" != "$EXPECTED_TAG" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match the SDK version, expected $EXPECTED_TAG."
+            exit 1
+          fi

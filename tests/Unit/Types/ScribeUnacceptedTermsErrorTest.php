@@ -13,7 +13,8 @@ class ScribeUnacceptedTermsErrorTest extends TestCase
     $json = <<<'JSON'
     {
         "message_type": "unaccepted_terms",
-        "error": "test-value"
+        "error": "test-value",
+        "channel_index": 1
     }
     JSON;
 

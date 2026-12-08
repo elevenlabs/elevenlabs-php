@@ -18,8 +18,9 @@ class TriageTicketsWireTest extends TestCase
       200,
       <<<'JSON'
       {
-          "agent_conversation_tickets": [
+          "issues": [
               {
+                  "issue_id": "test-value",
                   "agentqa_ticket_id": "test-value",
                   "workspace_id": "test-value",
                   "owner_user_id": "test-value",
@@ -36,6 +37,13 @@ class TriageTicketsWireTest extends TestCase
                   "first_seen_unix_secs": 1,
                   "last_seen_unix_secs": 1,
                   "qa_comment": "test-value",
+                  "comments": [
+                      {
+                          "comment": "test-value",
+                          "created_at_unix_secs": 1,
+                          "owner_user_id": "test-value"
+                      }
+                  ],
                   "ticket_comments": [
                       {
                           "comment": "test-value",
@@ -67,6 +75,79 @@ class TriageTicketsWireTest extends TestCase
                           "changed_at_unix_secs": 1
                       }
                   ],
+                  "merged_into_issue_id": "test-value",
+                  "merged_into_ticket_id": "test-value",
+                  "source": "qa",
+                  "assignee_user_id": "test-value",
+                  "created_at_unix_secs": 1,
+                  "updated_at_unix_secs": 1,
+                  "search_match": {
+                      "field": "title",
+                      "snippet": "test-value",
+                      "highlight_start": 1,
+                      "highlight_end": 1,
+                      "turn_index": 1
+                  }
+              }
+          ],
+          "agent_conversation_tickets": [
+              {
+                  "issue_id": "test-value",
+                  "agentqa_ticket_id": "test-value",
+                  "workspace_id": "test-value",
+                  "owner_user_id": "test-value",
+                  "agent_id": "test-value",
+                  "needs_clustering": true,
+                  "title": "test-value",
+                  "issue_type": "test-value",
+                  "labels": [
+                      "test-value"
+                  ],
+                  "conversation_ids": [
+                      "test-value"
+                  ],
+                  "first_seen_unix_secs": 1,
+                  "last_seen_unix_secs": 1,
+                  "qa_comment": "test-value",
+                  "comments": [
+                      {
+                          "comment": "test-value",
+                          "created_at_unix_secs": 1,
+                          "owner_user_id": "test-value"
+                      }
+                  ],
+                  "ticket_comments": [
+                      {
+                          "comment": "test-value",
+                          "created_at_unix_secs": 1,
+                          "owner_user_id": "test-value"
+                      }
+                  ],
+                  "turn_comments": [
+                      {
+                          "turn_index": 1,
+                          "comment": "test-value",
+                          "created_at_unix_secs": 1,
+                          "owner_user_id": "test-value"
+                      }
+                  ],
+                  "status": "open",
+                  "priority": "low",
+                  "priority_changes": [
+                      {
+                          "priority": "low",
+                          "changed_by_user_id": "test-value",
+                          "changed_at_unix_secs": 1
+                      }
+                  ],
+                  "status_changes": [
+                      {
+                          "status": "open",
+                          "changed_by_user_id": "test-value",
+                          "changed_at_unix_secs": 1
+                      }
+                  ],
+                  "merged_into_issue_id": "test-value",
                   "merged_into_ticket_id": "test-value",
                   "source": "qa",
                   "assignee_user_id": "test-value",
@@ -87,8 +168,8 @@ class TriageTicketsWireTest extends TestCase
       JSON
     );
     $sdk = new ElevenLabs(options: ['client' => $transport]);
-    $status = \ElevenLabs\Types\AgentConversationTicketStatus::Open;
-    $sortBy = \ElevenLabs\Types\AgentConversationTicketSortBy::CreatedAt;
+    $status = \ElevenLabs\Types\AgentIssueStatus::Open;
+    $sortBy = \ElevenLabs\Types\AgentIssueSortBy::CreatedAt;
     $sdk->agents->triageTickets->list(
       request: new \ElevenLabs\Agents\TriageTickets\Requests\ListTriageTicketsRequest([
         'pageSize' => 100,
@@ -100,6 +181,7 @@ class TriageTicketsWireTest extends TestCase
         'ownerUserId' => 'owner_user_id',
         'assigneeUserId' => 'assignee_user_id',
         'label' => 'label',
+        'mergedIntoIssueId' => 'merged_into_issue_id',
         'mergedIntoTicketId' => 'merged_into_ticket_id',
         'search' => 'search',
         'cursor' => 'cursor'
@@ -122,6 +204,7 @@ class TriageTicketsWireTest extends TestCase
       200,
       <<<'JSON'
       {
+          "issue_id": "test-value",
           "agentqa_ticket_id": "test-value",
           "workspace_id": "test-value",
           "owner_user_id": "test-value",
@@ -138,6 +221,13 @@ class TriageTicketsWireTest extends TestCase
           "first_seen_unix_secs": 1,
           "last_seen_unix_secs": 1,
           "qa_comment": "test-value",
+          "comments": [
+              {
+                  "comment": "test-value",
+                  "created_at_unix_secs": 1,
+                  "owner_user_id": "test-value"
+              }
+          ],
           "ticket_comments": [
               {
                   "comment": "test-value",
@@ -169,6 +259,7 @@ class TriageTicketsWireTest extends TestCase
                   "changed_at_unix_secs": 1
               }
           ],
+          "merged_into_issue_id": "test-value",
           "merged_into_ticket_id": "test-value",
           "source": "qa",
           "assignee_user_id": "test-value",
@@ -185,13 +276,12 @@ class TriageTicketsWireTest extends TestCase
       JSON
     );
     $sdk = new ElevenLabs(options: ['client' => $transport]);
-    $agentConversationTicketPriority =
-      \ElevenLabs\Types\AgentConversationTicketPriority::Low->value;
+    $agentIssuePriority = \ElevenLabs\Types\AgentIssuePriority::Low->value;
 
-    $request = new \ElevenLabs\Agents\TriageTickets\Requests\CreateManualTicketRequestModel([
+    $request = new \ElevenLabs\Types\CreateManualIssueRequestModel([
       'title' => 'title',
       'qaComment' => 'qa_comment',
-      'priority' => $agentConversationTicketPriority
+      'priority' => $agentIssuePriority
     ]);
     $sdk->agents->triageTickets->createManual(request: $request, agentId: 'agent_id');
 
@@ -212,8 +302,9 @@ class TriageTicketsWireTest extends TestCase
       200,
       <<<'JSON'
       {
-          "agent_conversation_tickets": [
+          "issues": [
               {
+                  "issue_id": "test-value",
                   "agentqa_ticket_id": "test-value",
                   "workspace_id": "test-value",
                   "owner_user_id": "test-value",
@@ -230,6 +321,13 @@ class TriageTicketsWireTest extends TestCase
                   "first_seen_unix_secs": 1,
                   "last_seen_unix_secs": 1,
                   "qa_comment": "test-value",
+                  "comments": [
+                      {
+                          "comment": "test-value",
+                          "created_at_unix_secs": 1,
+                          "owner_user_id": "test-value"
+                      }
+                  ],
                   "ticket_comments": [
                       {
                           "comment": "test-value",
@@ -261,6 +359,79 @@ class TriageTicketsWireTest extends TestCase
                           "changed_at_unix_secs": 1
                       }
                   ],
+                  "merged_into_issue_id": "test-value",
+                  "merged_into_ticket_id": "test-value",
+                  "source": "qa",
+                  "assignee_user_id": "test-value",
+                  "created_at_unix_secs": 1,
+                  "updated_at_unix_secs": 1,
+                  "search_match": {
+                      "field": "title",
+                      "snippet": "test-value",
+                      "highlight_start": 1,
+                      "highlight_end": 1,
+                      "turn_index": 1
+                  }
+              }
+          ],
+          "agent_conversation_tickets": [
+              {
+                  "issue_id": "test-value",
+                  "agentqa_ticket_id": "test-value",
+                  "workspace_id": "test-value",
+                  "owner_user_id": "test-value",
+                  "agent_id": "test-value",
+                  "needs_clustering": true,
+                  "title": "test-value",
+                  "issue_type": "test-value",
+                  "labels": [
+                      "test-value"
+                  ],
+                  "conversation_ids": [
+                      "test-value"
+                  ],
+                  "first_seen_unix_secs": 1,
+                  "last_seen_unix_secs": 1,
+                  "qa_comment": "test-value",
+                  "comments": [
+                      {
+                          "comment": "test-value",
+                          "created_at_unix_secs": 1,
+                          "owner_user_id": "test-value"
+                      }
+                  ],
+                  "ticket_comments": [
+                      {
+                          "comment": "test-value",
+                          "created_at_unix_secs": 1,
+                          "owner_user_id": "test-value"
+                      }
+                  ],
+                  "turn_comments": [
+                      {
+                          "turn_index": 1,
+                          "comment": "test-value",
+                          "created_at_unix_secs": 1,
+                          "owner_user_id": "test-value"
+                      }
+                  ],
+                  "status": "open",
+                  "priority": "low",
+                  "priority_changes": [
+                      {
+                          "priority": "low",
+                          "changed_by_user_id": "test-value",
+                          "changed_at_unix_secs": 1
+                      }
+                  ],
+                  "status_changes": [
+                      {
+                          "status": "open",
+                          "changed_by_user_id": "test-value",
+                          "changed_at_unix_secs": 1
+                      }
+                  ],
+                  "merged_into_issue_id": "test-value",
                   "merged_into_ticket_id": "test-value",
                   "source": "qa",
                   "assignee_user_id": "test-value",
@@ -281,12 +452,13 @@ class TriageTicketsWireTest extends TestCase
       JSON
     );
     $sdk = new ElevenLabs(options: ['client' => $transport]);
-    $status = \ElevenLabs\Types\AgentConversationTicketStatus::Open;
-    $sortBy = \ElevenLabs\Types\AgentConversationTicketSortBy::CreatedAt;
+    $status = \ElevenLabs\Types\AgentIssueStatus::Open;
+    $sortBy = \ElevenLabs\Types\AgentIssueSortBy::CreatedAt;
     $sdk->agents->triageTickets->listForWorkspace(
       request: new \ElevenLabs\Agents\TriageTickets\Requests\ListForWorkspaceTriageTicketsRequest([
         'pageSize' => 100,
         'agentId' => 'agent_id',
+        'conversationId' => 'conversation_id',
         'status' => $status->value,
         'sources' => [],
         'priorities' => [],
@@ -294,6 +466,7 @@ class TriageTicketsWireTest extends TestCase
         'ownerUserId' => 'owner_user_id',
         'assigneeUserId' => 'assignee_user_id',
         'label' => 'label',
+        'mergedIntoIssueId' => 'merged_into_issue_id',
         'mergedIntoTicketId' => 'merged_into_ticket_id',
         'search' => 'search',
         'cursor' => 'cursor'
@@ -315,6 +488,7 @@ class TriageTicketsWireTest extends TestCase
       200,
       <<<'JSON'
       {
+          "issue_id": "test-value",
           "agentqa_ticket_id": "test-value",
           "workspace_id": "test-value",
           "owner_user_id": "test-value",
@@ -331,6 +505,13 @@ class TriageTicketsWireTest extends TestCase
           "first_seen_unix_secs": 1,
           "last_seen_unix_secs": 1,
           "qa_comment": "test-value",
+          "comments": [
+              {
+                  "comment": "test-value",
+                  "created_at_unix_secs": 1,
+                  "owner_user_id": "test-value"
+              }
+          ],
           "ticket_comments": [
               {
                   "comment": "test-value",
@@ -362,6 +543,7 @@ class TriageTicketsWireTest extends TestCase
                   "changed_at_unix_secs": 1
               }
           ],
+          "merged_into_issue_id": "test-value",
           "merged_into_ticket_id": "test-value",
           "source": "qa",
           "assignee_user_id": "test-value",
@@ -380,22 +562,19 @@ class TriageTicketsWireTest extends TestCase
     $sdk = new ElevenLabs(options: ['client' => $transport]);
 
     $turnCommentRequestModel = new \ElevenLabs\Types\TurnCommentRequestModel([
-      'turnIndex' => 4,
+      'turnIndex' => 3,
       'comment' => 'comment'
     ]);
 
-    $agentConversationTicketPriority =
-      \ElevenLabs\Types\AgentConversationTicketPriority::Low->value;
+    $agentIssuePriority = \ElevenLabs\Types\AgentIssuePriority::Low->value;
 
-    $request = new \ElevenLabs\Agents\TriageTickets\Requests\CreateAgentConversationTicketRequestModel(
-      [
-        'conversationId' => 'conversation_id',
-        'title' => 'title',
-        'qaComment' => 'qa_comment',
-        'turnComments' => [],
-        'priority' => $agentConversationTicketPriority
-      ]
-    );
+    $request = new \ElevenLabs\Types\CreateAgentIssueRequestModel([
+      'conversationId' => 'conversation_id',
+      'title' => 'title',
+      'qaComment' => 'qa_comment',
+      'turnComments' => [],
+      'priority' => $agentIssuePriority
+    ]);
     $sdk->agents->triageTickets->create(request: $request);
 
     $this->assertCount(1, $transport->requests);
@@ -443,6 +622,7 @@ class TriageTicketsWireTest extends TestCase
       200,
       <<<'JSON'
       {
+          "issue_id": "test-value",
           "agentqa_ticket_id": "test-value",
           "workspace_id": "test-value",
           "owner_user_id": "test-value",
@@ -459,6 +639,13 @@ class TriageTicketsWireTest extends TestCase
           "first_seen_unix_secs": 1,
           "last_seen_unix_secs": 1,
           "qa_comment": "test-value",
+          "comments": [
+              {
+                  "comment": "test-value",
+                  "created_at_unix_secs": 1,
+                  "owner_user_id": "test-value"
+              }
+          ],
           "ticket_comments": [
               {
                   "comment": "test-value",
@@ -490,6 +677,7 @@ class TriageTicketsWireTest extends TestCase
                   "changed_at_unix_secs": 1
               }
           ],
+          "merged_into_issue_id": "test-value",
           "merged_into_ticket_id": "test-value",
           "source": "qa",
           "assignee_user_id": "test-value",
@@ -523,6 +711,7 @@ class TriageTicketsWireTest extends TestCase
       200,
       <<<'JSON'
       {
+          "issue_id": "test-value",
           "agentqa_ticket_id": "test-value",
           "workspace_id": "test-value",
           "owner_user_id": "test-value",
@@ -539,6 +728,13 @@ class TriageTicketsWireTest extends TestCase
           "first_seen_unix_secs": 1,
           "last_seen_unix_secs": 1,
           "qa_comment": "test-value",
+          "comments": [
+              {
+                  "comment": "test-value",
+                  "created_at_unix_secs": 1,
+                  "owner_user_id": "test-value"
+              }
+          ],
           "ticket_comments": [
               {
                   "comment": "test-value",
@@ -570,6 +766,7 @@ class TriageTicketsWireTest extends TestCase
                   "changed_at_unix_secs": 1
               }
           ],
+          "merged_into_issue_id": "test-value",
           "merged_into_ticket_id": "test-value",
           "source": "qa",
           "assignee_user_id": "test-value",
@@ -586,20 +783,17 @@ class TriageTicketsWireTest extends TestCase
       JSON
     );
     $sdk = new ElevenLabs(options: ['client' => $transport]);
-    $agentConversationTicketStatus = \ElevenLabs\Types\AgentConversationTicketStatus::Open->value;
+    $agentIssueStatus = \ElevenLabs\Types\AgentIssueStatus::Open->value;
 
-    $agentConversationTicketPriority =
-      \ElevenLabs\Types\AgentConversationTicketPriority::Low->value;
+    $agentIssuePriority = \ElevenLabs\Types\AgentIssuePriority::Low->value;
 
-    $request = new \ElevenLabs\Agents\TriageTickets\Requests\PatchAgentConversationTicketRequestModel(
-      [
-        'title' => 'title',
-        'qaComment' => 'qa_comment',
-        'status' => $agentConversationTicketStatus,
-        'assigneeUserId' => 'assignee_user_id',
-        'priority' => $agentConversationTicketPriority
-      ]
-    );
+    $request = new \ElevenLabs\Types\PatchAgentIssueRequestModel([
+      'title' => 'title',
+      'qaComment' => 'qa_comment',
+      'status' => $agentIssueStatus,
+      'assigneeUserId' => 'assignee_user_id',
+      'priority' => $agentIssuePriority
+    ]);
     $sdk->agents->triageTickets->update(request: $request, agentqaTicketId: 'agentqa_ticket_id');
 
     $this->assertCount(1, $transport->requests);
@@ -634,6 +828,7 @@ class TriageTicketsWireTest extends TestCase
       200,
       <<<'JSON'
       {
+          "issue_id": "test-value",
           "agentqa_ticket_id": "test-value",
           "workspace_id": "test-value",
           "owner_user_id": "test-value",
@@ -650,6 +845,13 @@ class TriageTicketsWireTest extends TestCase
           "first_seen_unix_secs": 1,
           "last_seen_unix_secs": 1,
           "qa_comment": "test-value",
+          "comments": [
+              {
+                  "comment": "test-value",
+                  "created_at_unix_secs": 1,
+                  "owner_user_id": "test-value"
+              }
+          ],
           "ticket_comments": [
               {
                   "comment": "test-value",
@@ -681,6 +883,7 @@ class TriageTicketsWireTest extends TestCase
                   "changed_at_unix_secs": 1
               }
           ],
+          "merged_into_issue_id": "test-value",
           "merged_into_ticket_id": "test-value",
           "source": "qa",
           "assignee_user_id": "test-value",
@@ -698,7 +901,7 @@ class TriageTicketsWireTest extends TestCase
     );
     $sdk = new ElevenLabs(options: ['client' => $transport]);
 
-    $request = new \ElevenLabs\Agents\TriageTickets\Requests\AddTicketCommentRequestModel([
+    $request = new \ElevenLabs\Types\AddIssueCommentRequestModel([
       'comment' => 'comment'
     ]);
     $sdk->agents->triageTickets->addComment(
@@ -723,6 +926,7 @@ class TriageTicketsWireTest extends TestCase
       200,
       <<<'JSON'
       {
+          "issue_id": "test-value",
           "agentqa_ticket_id": "test-value",
           "workspace_id": "test-value",
           "owner_user_id": "test-value",
@@ -739,6 +943,13 @@ class TriageTicketsWireTest extends TestCase
           "first_seen_unix_secs": 1,
           "last_seen_unix_secs": 1,
           "qa_comment": "test-value",
+          "comments": [
+              {
+                  "comment": "test-value",
+                  "created_at_unix_secs": 1,
+                  "owner_user_id": "test-value"
+              }
+          ],
           "ticket_comments": [
               {
                   "comment": "test-value",
@@ -770,6 +981,7 @@ class TriageTicketsWireTest extends TestCase
                   "changed_at_unix_secs": 1
               }
           ],
+          "merged_into_issue_id": "test-value",
           "merged_into_ticket_id": "test-value",
           "source": "qa",
           "assignee_user_id": "test-value",
@@ -787,11 +999,10 @@ class TriageTicketsWireTest extends TestCase
     );
     $sdk = new ElevenLabs(options: ['client' => $transport]);
 
-    $request = new \ElevenLabs\Agents\TriageTickets\Requests\MergeAgentConversationTicketsRequestModel(
-      [
-        'sourceTicketIds' => ['source_ticket_ids']
-      ]
-    );
+    $request = new \ElevenLabs\Types\MergeAgentIssuesRequestModel([
+      'sourceIssueIds' => ['source_issue_ids'],
+      'sourceTicketIds' => []
+    ]);
     $sdk->agents->triageTickets->merge(request: $request, agentqaTicketId: 'agentqa_ticket_id');
 
     $this->assertCount(1, $transport->requests);
@@ -811,6 +1022,7 @@ class TriageTicketsWireTest extends TestCase
       200,
       <<<'JSON'
       {
+          "issue_id": "test-value",
           "agentqa_ticket_id": "test-value",
           "workspace_id": "test-value",
           "owner_user_id": "test-value",
@@ -827,6 +1039,13 @@ class TriageTicketsWireTest extends TestCase
           "first_seen_unix_secs": 1,
           "last_seen_unix_secs": 1,
           "qa_comment": "test-value",
+          "comments": [
+              {
+                  "comment": "test-value",
+                  "created_at_unix_secs": 1,
+                  "owner_user_id": "test-value"
+              }
+          ],
           "ticket_comments": [
               {
                   "comment": "test-value",
@@ -858,6 +1077,7 @@ class TriageTicketsWireTest extends TestCase
                   "changed_at_unix_secs": 1
               }
           ],
+          "merged_into_issue_id": "test-value",
           "merged_into_ticket_id": "test-value",
           "source": "qa",
           "assignee_user_id": "test-value",
@@ -875,8 +1095,8 @@ class TriageTicketsWireTest extends TestCase
     );
     $sdk = new ElevenLabs(options: ['client' => $transport]);
 
-    $request = new \ElevenLabs\Agents\TriageTickets\Requests\AddTurnCommentRequestModel([
-      'turnIndex' => 7,
+    $request = new \ElevenLabs\Types\AddTurnCommentRequestModel([
+      'turnIndex' => 10,
       'comment' => 'comment'
     ]);
     $sdk->agents->triageTickets->addTurnComment(

@@ -24,6 +24,7 @@ class ProceduresWireTest extends TestCase
               "body": "test-value",
               "id": "test-value",
               "created_at_unix": 1,
+              "updated_at_unix": 1,
               "source_key": "test-value",
               "missing_tools": [
                   "test-value"
@@ -60,6 +61,7 @@ class ProceduresWireTest extends TestCase
           "body": "test-value",
           "id": "test-value",
           "created_at_unix": 1,
+          "updated_at_unix": 1,
           "source_key": "test-value"
       }
       JSON
@@ -69,8 +71,8 @@ class ProceduresWireTest extends TestCase
     $request = new \ElevenLabs\Reception\Receptionists\Procedures\Requests\ReceptionCreateProcedureRequest(
       [
         'xiWorkspaceId' => 'xi-workspace-id',
-        'name' => 'dolore ex dolo',
-        'trigger' => 'occaec',
+        'name' => 'aute occaecat',
+        'trigger' => 'sed dolor',
         'body' =>
           "1. Ask for the caller\'s name and order number.\n2. Look up the order and read back its status."
       ]
@@ -102,6 +104,7 @@ class ProceduresWireTest extends TestCase
           "body": "test-value",
           "id": "test-value",
           "created_at_unix": 1,
+          "updated_at_unix": 1,
           "source_key": "test-value"
       }
       JSON
@@ -111,7 +114,7 @@ class ProceduresWireTest extends TestCase
     $request = new \ElevenLabs\Reception\Receptionists\Procedures\Requests\ReceptionUpdateProcedureRequest(
       [
         'xiWorkspaceId' => 'xi-workspace-id',
-        'name' => 'animmollit ex ',
+        'name' => 'animproid',
         'trigger' => 'dolor',
         'body' =>
           "1. Ask for the caller\'s name and order number.\n2. Look up the order and read back its status."

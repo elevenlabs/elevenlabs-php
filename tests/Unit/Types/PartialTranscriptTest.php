@@ -13,6 +13,7 @@ class PartialTranscriptTest extends TestCase
     $json = <<<'JSON'
     {
         "message_type": "partial_transcript",
+        "channel_index": 1,
         "text": "test-value",
         "turn_probability": 1,
         "language_code": "test-value",

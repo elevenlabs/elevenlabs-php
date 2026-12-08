@@ -50,6 +50,12 @@ class ProvisionResellerWorkspaceResponse extends JsonSerializableType
   public ?bool $chargeCustomer;
 
   /**
+   * Whether this workspace can be soft-deleted. Standard billing requires it to have no paid plan or ongoing Stripe subscription.
+   */
+  #[JsonProperty('can_delete')]
+  public ?bool $canDelete;
+
+  /**
    * A charge for this workspace is unpaid. Assigning or changing a tier is refused until it clears, so surface it rather than letting it fail.
    */
   #[JsonProperty('has_payment_issue')]
@@ -90,6 +96,7 @@ class ProvisionResellerWorkspaceResponse extends JsonSerializableType
    *   createdAtUnix: int,
    *   subscription?: ?\ElevenLabs\Types\ResellerWorkspaceSubscription,
    *   chargeCustomer?: ?bool,
+   *   canDelete?: ?bool,
    *   hasPaymentIssue?: ?bool,
    *   ownerEmail?: ?string,
    *   onboardingCompletedAtUnix?: ?int,
@@ -107,6 +114,7 @@ class ProvisionResellerWorkspaceResponse extends JsonSerializableType
     $this->createdAtUnix = $values['createdAtUnix'];
     $this->subscription = $values['subscription'] ?? null;
     $this->chargeCustomer = $values['chargeCustomer'] ?? null;
+    $this->canDelete = $values['canDelete'] ?? null;
     $this->hasPaymentIssue = $values['hasPaymentIssue'] ?? null;
     $this->ownerEmail = $values['ownerEmail'] ?? null;
     $this->onboardingCompletedAtUnix = $values['onboardingCompletedAtUnix'] ?? null;
@@ -126,6 +134,9 @@ class ProvisionResellerWorkspaceResponse extends JsonSerializableType
     }
     if (array_key_exists('chargeCustomer', $values)) {
       $this->_dirtyFields['charge_customer'] = true;
+    }
+    if (array_key_exists('canDelete', $values)) {
+      $this->_dirtyFields['can_delete'] = true;
     }
     if (array_key_exists('hasPaymentIssue', $values)) {
       $this->_dirtyFields['has_payment_issue'] = true;
@@ -189,6 +200,13 @@ class ProvisionResellerWorkspaceResponse extends JsonSerializableType
       $parts[] = [
         'name' => 'charge_customer',
         'contents' => $this->chargeCustomer ? 'true' : 'false'
+      ];
+    }
+
+    if ($this->canDelete !== null) {
+      $parts[] = [
+        'name' => 'can_delete',
+        'contents' => $this->canDelete ? 'true' : 'false'
       ];
     }
 

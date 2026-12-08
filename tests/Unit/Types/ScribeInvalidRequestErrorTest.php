@@ -13,7 +13,8 @@ class ScribeInvalidRequestErrorTest extends TestCase
     $json = <<<'JSON'
     {
         "message_type": "invalid_request",
-        "error": "test-value"
+        "error": "test-value",
+        "channel_index": 1
     }
     JSON;
 

@@ -16,7 +16,8 @@ class AgentRuleTest extends TestCase
         "description": "test-value",
         "priority": "strict",
         "id": "test-value",
-        "created_at_unix": 1
+        "created_at_unix": 1,
+        "updated_at_unix": 1
     }
     JSON;
 

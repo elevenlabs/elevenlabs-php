@@ -47,6 +47,12 @@ class ReceptionProcedureResponse extends JsonSerializableType
   public ?int $createdAtUnix;
 
   /**
+   * When the procedure was last edited, as a Unix timestamp in seconds; unset until its first edit.
+   */
+  #[JsonProperty('updated_at_unix')]
+  public ?int $updatedAtUnix;
+
+  /**
    * Set when the procedure was copied from an integration's template; null for procedures you create.
    */
   #[JsonProperty('source_key')]
@@ -66,6 +72,7 @@ class ReceptionProcedureResponse extends JsonSerializableType
    *   body?: ?string,
    *   id?: ?string,
    *   createdAtUnix?: ?int,
+   *   updatedAtUnix?: ?int,
    *   sourceKey?: ?string,
    *   missingTools?: string[]|null,
    * } $values
@@ -77,6 +84,7 @@ class ReceptionProcedureResponse extends JsonSerializableType
     $this->body = $values['body'] ?? null;
     $this->id = $values['id'] ?? null;
     $this->createdAtUnix = $values['createdAtUnix'] ?? null;
+    $this->updatedAtUnix = $values['updatedAtUnix'] ?? null;
     $this->sourceKey = $values['sourceKey'] ?? null;
     $this->missingTools = $values['missingTools'] ?? null;
 
@@ -92,6 +100,9 @@ class ReceptionProcedureResponse extends JsonSerializableType
     }
     if (array_key_exists('createdAtUnix', $values)) {
       $this->_dirtyFields['created_at_unix'] = true;
+    }
+    if (array_key_exists('updatedAtUnix', $values)) {
+      $this->_dirtyFields['updated_at_unix'] = true;
     }
     if (array_key_exists('sourceKey', $values)) {
       $this->_dirtyFields['source_key'] = true;
@@ -132,6 +143,13 @@ class ReceptionProcedureResponse extends JsonSerializableType
       $parts[] = [
         'name' => 'created_at_unix',
         'contents' => (string) $this->createdAtUnix
+      ];
+    }
+
+    if ($this->updatedAtUnix !== null) {
+      $parts[] = [
+        'name' => 'updated_at_unix',
+        'contents' => (string) $this->updatedAtUnix
       ];
     }
 

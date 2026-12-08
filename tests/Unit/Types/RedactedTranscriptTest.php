@@ -13,6 +13,7 @@ class RedactedTranscriptTest extends TestCase
     $json = <<<'JSON'
     {
         "message_type": "redacted_transcript",
+        "channel_index": 1,
         "text": "test-value",
         "redacted_text": "test-value"
     }

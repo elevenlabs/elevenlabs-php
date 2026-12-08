@@ -38,11 +38,18 @@ class OpenAiFunctionTool extends JsonSerializableType
   public ?array $parameters;
 
   /**
+   * ElevenLabs extension: seconds to wait for this function's output before the call times out. Between 1 and 120, or -1 to wait indefinitely. Defaults to 20.
+   */
+  #[JsonProperty('response_timeout_secs')]
+  public ?int $responseTimeoutSecs;
+
+  /**
    * @param array{
    *   name: string,
    *   type?: ?value-of<\ElevenLabs\Types\OpenAiFunctionToolType>,
    *   description?: ?string,
    *   parameters?: array<string, mixed>|null,
+   *   responseTimeoutSecs?: ?int,
    * } $values
    */
   public function __construct(array $values)
@@ -51,6 +58,7 @@ class OpenAiFunctionTool extends JsonSerializableType
     $this->name = $values['name'];
     $this->description = $values['description'] ?? null;
     $this->parameters = $values['parameters'] ?? null;
+    $this->responseTimeoutSecs = $values['responseTimeoutSecs'] ?? null;
 
     $this->_dirtyFields = [
       'name' => true
@@ -63,6 +71,9 @@ class OpenAiFunctionTool extends JsonSerializableType
     }
     if (array_key_exists('parameters', $values)) {
       $this->_dirtyFields['parameters'] = true;
+    }
+    if (array_key_exists('responseTimeoutSecs', $values)) {
+      $this->_dirtyFields['response_timeout_secs'] = true;
     }
   }
 
@@ -93,6 +104,13 @@ class OpenAiFunctionTool extends JsonSerializableType
         'name' => 'parameters',
         'contents' => json_encode($this->parameters),
         'headers' => ['Content-Type' => 'application/json']
+      ];
+    }
+
+    if ($this->responseTimeoutSecs !== null) {
+      $parts[] = [
+        'name' => 'response_timeout_secs',
+        'contents' => (string) $this->responseTimeoutSecs
       ];
     }
 

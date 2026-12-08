@@ -48,6 +48,8 @@ class UserTest extends TestCase
         "is_onboarding_checklist_completed": true,
         "show_compliance_terms": true,
         "first_name": "test-value",
+        "email": "test-value",
+        "picture": "test-value",
         "is_api_key_hashed": true,
         "xi_api_key_preview": "test-value",
         "referral_link_code": "test-value",

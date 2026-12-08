@@ -11,7 +11,9 @@ use ElevenLabs\Core\Types\ArrayType;
 use ElevenLabs\Utils\Validator;
 
 /**
- * Request body for the OpenAI GPT Image 1 model.
+ * Request body for the OpenAI GPT Image 1 model. This model was retired on
+ * October 23, 2026, and requests that name it are refused. Use
+ * `gpt-image-2.5-sunburst` instead.
  *
  * The reflective deserializer reconstructs this model with `new static($values)`, so a subclass has
  * to keep a constructor it can call with one associative array.

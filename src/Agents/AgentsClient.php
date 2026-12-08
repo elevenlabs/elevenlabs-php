@@ -25,6 +25,7 @@ use ElevenLabs\Agents\HoldAudio\HoldAudioClient;
 use ElevenLabs\Agents\LlmUsage\LlmUsageClient;
 use ElevenLabs\Agents\Tests\TestsClient;
 use ElevenLabs\Agents\Users\UsersClient;
+use ElevenLabs\Agents\Issues\IssuesClient;
 use ElevenLabs\Agents\TriageTickets\TriageTicketsClient;
 use ElevenLabs\Agents\PhoneNumbers\PhoneNumbersClient;
 use ElevenLabs\Agents\Llm\LlmClient;
@@ -71,6 +72,7 @@ class AgentsClient extends BaseService
   public LlmUsageClient $llmUsage;
   public TestsClient $tests;
   public UsersClient $users;
+  public IssuesClient $issues;
   public TriageTicketsClient $triageTickets;
   public PhoneNumbersClient $phoneNumbers;
   public LlmClient $llm;
@@ -111,6 +113,7 @@ class AgentsClient extends BaseService
     $this->llmUsage = new LlmUsageClient($client, $options);
     $this->tests = new TestsClient($client, $options);
     $this->users = new UsersClient($client, $options);
+    $this->issues = new IssuesClient($client, $options);
     $this->triageTickets = new TriageTicketsClient($client, $options);
     $this->phoneNumbers = new PhoneNumbersClient($client, $options);
     $this->llm = new LlmClient($client, $options);

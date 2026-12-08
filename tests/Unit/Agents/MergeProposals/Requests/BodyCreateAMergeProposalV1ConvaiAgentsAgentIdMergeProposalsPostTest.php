@@ -19,6 +19,7 @@ class BodyCreateAMergeProposalV1ConvaiAgentsAgentIdMergeProposalsPostTest extend
         "requested_reviewer_user_ids": [
             "test-value"
         ],
+        "issue_id": "test-value",
         "triage_ticket_id": "test-value"
     }
     JSON;

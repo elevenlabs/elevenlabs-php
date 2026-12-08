@@ -44,6 +44,7 @@ enum WorkspaceGroupPermission: string
   case TermsOfServiceAccept = 'terms_of_service_accept';
   case AuditLogRead = 'audit_log_read';
   case ConversationPrivacyManage = 'conversation_privacy_manage';
+  case UsageLimitsManage = 'usage_limits_manage';
   case AllResourcesAccess = 'all_resources_access';
   case CopyResourcesCrossWorkspace = 'copy_resources_cross_workspace';
   case VoiceDesign = 'voice_design';

@@ -40,7 +40,7 @@ class AttentionWireTest extends TestCase
     $sdk->agents->outboundCampaigns->attention->list(
       request: new \ElevenLabs\Agents\OutboundCampaigns\Attention\Requests\ListAttentionRequest([
         'campaignId' => 'campaign_id',
-        'includeResolved' => true,
+        'includeResolved' => false,
         'pageSize' => 100,
         'cursor' => 'cursor'
       ])

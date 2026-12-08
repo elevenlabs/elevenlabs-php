@@ -17,6 +17,7 @@ class ConvAiWebhooksTest extends TestCase
             "transcript"
         ],
         "transcript_format": "json",
+        "include_envelope": true,
         "exclude_transcript": true,
         "send_audio": true
     }

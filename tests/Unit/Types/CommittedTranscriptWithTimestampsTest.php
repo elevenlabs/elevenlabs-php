@@ -13,6 +13,7 @@ class CommittedTranscriptWithTimestampsTest extends TestCase
     $json = <<<'JSON'
     {
         "message_type": "committed_transcript_with_timestamps",
+        "channel_index": 1,
         "text": "test-value",
         "language_code": "test-value",
         "words": [

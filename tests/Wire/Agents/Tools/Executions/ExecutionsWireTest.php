@@ -63,8 +63,8 @@ class ExecutionsWireTest extends TestCase
         'isError' => false,
         'agentId' => 'agent_id',
         'branchId' => 'branch_id',
-        'startTime' => 5.12,
-        'endTime' => 4.12
+        'startTime' => 7.81,
+        'endTime' => 6.96
       ]),
       toolId: 'tool_id'
     );

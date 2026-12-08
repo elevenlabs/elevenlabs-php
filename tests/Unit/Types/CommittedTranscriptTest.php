@@ -13,6 +13,7 @@ class CommittedTranscriptTest extends TestCase
     $json = <<<'JSON'
     {
         "message_type": "committed_transcript",
+        "channel_index": 1,
         "text": "test-value",
         "segment_index": 1
     }

@@ -25,6 +25,12 @@ class BuiltInToolsWorkflowOverrideInput extends JsonSerializableType
   public ?\ElevenLabs\Types\SystemToolConfigInput $transferToAgent;
 
   /**
+   * The update state tool
+   */
+  #[JsonProperty('update_state')]
+  public ?\ElevenLabs\Types\SystemToolConfigInput $updateState;
+
+  /**
    * The end call tool
    */
   #[JsonProperty('end_call')]
@@ -63,6 +69,7 @@ class BuiltInToolsWorkflowOverrideInput extends JsonSerializableType
   /**
    * @param array{
    *   transferToAgent?: ?\ElevenLabs\Types\SystemToolConfigInput,
+   *   updateState?: ?\ElevenLabs\Types\SystemToolConfigInput,
    *   endCall?: ?\ElevenLabs\Types\SystemToolConfigInput,
    *   languageDetection?: ?\ElevenLabs\Types\SystemToolConfigInput,
    *   transferToNumber?: ?\ElevenLabs\Types\SystemToolConfigInput,
@@ -74,6 +81,7 @@ class BuiltInToolsWorkflowOverrideInput extends JsonSerializableType
   public function __construct(array $values = [])
   {
     $this->transferToAgent = $values['transferToAgent'] ?? null;
+    $this->updateState = $values['updateState'] ?? null;
     $this->endCall = $values['endCall'] ?? null;
     $this->languageDetection = $values['languageDetection'] ?? null;
     $this->transferToNumber = $values['transferToNumber'] ?? null;
@@ -83,6 +91,9 @@ class BuiltInToolsWorkflowOverrideInput extends JsonSerializableType
 
     if (array_key_exists('transferToAgent', $values)) {
       $this->_dirtyFields['transfer_to_agent'] = true;
+    }
+    if (array_key_exists('updateState', $values)) {
+      $this->_dirtyFields['update_state'] = true;
     }
     if (array_key_exists('endCall', $values)) {
       $this->_dirtyFields['end_call'] = true;
@@ -111,6 +122,14 @@ class BuiltInToolsWorkflowOverrideInput extends JsonSerializableType
       $parts[] = [
         'name' => 'transfer_to_agent',
         'contents' => json_encode($this->transferToAgent),
+        'headers' => ['Content-Type' => 'application/json']
+      ];
+    }
+
+    if ($this->updateState !== null) {
+      $parts[] = [
+        'name' => 'update_state',
+        'contents' => json_encode($this->updateState),
         'headers' => ['Content-Type' => 'application/json']
       ];
     }
@@ -169,6 +188,7 @@ class BuiltInToolsWorkflowOverrideInput extends JsonSerializableType
   public function validate(): void
   {
     $this->transferToAgent?->validate();
+    $this->updateState?->validate();
     $this->endCall?->validate();
     $this->languageDetection?->validate();
     $this->transferToNumber?->validate();

@@ -30,11 +30,11 @@ class ItemsWireTest extends TestCase
 
     $dubOrderItemRequest = new \ElevenLabs\Types\DubOrderItemRequest([
       'kind' => $dubOrderItemRequestKind,
-      'mediaId' => 'prodmedia_gamncisgk6c1dtw8bnuc48f630',
+      'mediaId' => 'prodmedia_h6c7w0takk14ey46ea22h7agqq',
       'sourceLanguage' => 'source_language',
       'destinationLanguages' => [],
       'includeCaptions' => false,
-      'includeSourceCaptions' => true,
+      'includeSourceCaptions' => false,
       'instructions' => 'instructions',
       'captionsSdh' => true
     ]);
@@ -42,7 +42,7 @@ class ItemsWireTest extends TestCase
 
     $upsertOrderItemRequest = new \ElevenLabs\Types\UpsertOrderItemRequest([
       'item' => $orderItemRequestInput,
-      'itemId' => 'proditem_9axjnzx94trynt2tmoo3iua9vg'
+      'itemId' => 'proditem_xt3egvw2g8mbcluxwmxxkxpu9n'
     ]);
 
     $request = new \ElevenLabs\Productions\Orders\Items\Requests\BodyUpsertOrderItemV1ProductionsOrdersOrderIdItemsPost(
@@ -52,7 +52,7 @@ class ItemsWireTest extends TestCase
     );
     $sdk->productions->orders->items->upsert(
       request: $request,
-      orderId: 'prodorder_f96ednllfuhozfltew590ksm7m'
+      orderId: 'prodorder_im1dh7g4qha3j4sfqyd93pceng'
     );
 
     $this->assertCount(1, $transport->requests);
@@ -78,8 +78,8 @@ class ItemsWireTest extends TestCase
     );
     $sdk = new ElevenLabs(options: ['client' => $transport]);
     $sdk->productions->orders->items->remove(
-      orderId: 'prodorder_rkhhppc0ii46w5xgt15ruu6zu0',
-      itemId: 'proditem_echp7q8apf4tz9uai2rdk14zoq'
+      orderId: 'prodorder_spw0zaouovm1tk2ia6vh8jlaex',
+      itemId: 'proditem_7t608gjcf96ednllfuhozfltew'
     );
 
     $this->assertCount(1, $transport->requests);

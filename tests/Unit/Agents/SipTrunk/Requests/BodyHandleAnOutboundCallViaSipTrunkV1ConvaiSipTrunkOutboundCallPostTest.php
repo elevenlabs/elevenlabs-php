@@ -124,7 +124,8 @@ class BodyHandleAnOutboundCallViaSipTrunkV1ConvaiSipTrunkOutboundCallPostTest ex
                     }
                 ]
             }
-        }
+        },
+        "async": true
     }
     JSON;
 

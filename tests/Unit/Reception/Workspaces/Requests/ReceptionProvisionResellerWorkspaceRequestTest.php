@@ -14,6 +14,8 @@ class ReceptionProvisionResellerWorkspaceRequestTest extends TestCase
     {
         "business_name": "test-value",
         "vertical": "salon_barbershop",
+        "business_country": "test-value",
+        "language": "test-value",
         "charge_customer": true,
         "subscription": {
             "tier_id": "test-value",

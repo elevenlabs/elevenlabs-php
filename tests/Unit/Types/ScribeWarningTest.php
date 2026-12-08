@@ -13,6 +13,7 @@ class ScribeWarningTest extends TestCase
     $json = <<<'JSON'
     {
         "message_type": "warning",
+        "channel_index": 1,
         "warning": "test-value"
     }
     JSON;

@@ -25,6 +25,12 @@ class WorkflowOverrideAgentNodeModelOutput extends JsonSerializableType
   #[JsonProperty('type', required: true)]
   public string $type;
 
+  /**
+   * Human-readable label for the node used throughout the UI.
+   */
+  #[JsonProperty('label', required: true)]
+  public ?string $label;
+
   #[JsonProperty('position', required: true)]
   public \ElevenLabs\Types\PositionOutput $position;
 
@@ -62,12 +68,6 @@ class WorkflowOverrideAgentNodeModelOutput extends JsonSerializableType
   public array $additionalToolIds;
 
   /**
-   * Human-readable label for the node used throughout the UI.
-   */
-  #[JsonProperty('label', required: true)]
-  public string $label;
-
-  /**
    * @var value-of<\ElevenLabs\Types\EntryBehavior>
    */
   #[JsonProperty('entry_behavior', required: true)]
@@ -82,13 +82,13 @@ class WorkflowOverrideAgentNodeModelOutput extends JsonSerializableType
   /**
    * @param array{
    *   type: value-of<\ElevenLabs\Types\WorkflowOverrideAgentNodeModelOutputType>,
+   *   label: ?string,
    *   position: \ElevenLabs\Types\PositionOutput,
    *   edgeOrder: string[],
    *   conversationConfig: \ElevenLabs\Types\ConversationalConfigApiModelWorkflowOverrideOutput,
    *   additionalPrompt: string,
    *   additionalKnowledgeBase: \ElevenLabs\Types\KnowledgeBaseLocator[],
    *   additionalToolIds: string[],
-   *   label: string,
    *   entryBehavior: value-of<\ElevenLabs\Types\EntryBehavior>,
    *   allowInterruptionsOnEntry: bool,
    * } $values
@@ -96,25 +96,25 @@ class WorkflowOverrideAgentNodeModelOutput extends JsonSerializableType
   public function __construct(array $values)
   {
     $this->type = $values['type'];
+    $this->label = $values['label'];
     $this->position = $values['position'];
     $this->edgeOrder = $values['edgeOrder'];
     $this->conversationConfig = $values['conversationConfig'];
     $this->additionalPrompt = $values['additionalPrompt'];
     $this->additionalKnowledgeBase = $values['additionalKnowledgeBase'];
     $this->additionalToolIds = $values['additionalToolIds'];
-    $this->label = $values['label'];
     $this->entryBehavior = $values['entryBehavior'];
     $this->allowInterruptionsOnEntry = $values['allowInterruptionsOnEntry'];
 
     $this->_dirtyFields = [
       'type' => true,
+      'label' => true,
       'position' => true,
       'edge_order' => true,
       'conversation_config' => true,
       'additional_prompt' => true,
       'additional_knowledge_base' => true,
       'additional_tool_ids' => true,
-      'label' => true,
       'entry_behavior' => true,
       'allow_interruptions_on_entry' => true
     ];
@@ -126,6 +126,11 @@ class WorkflowOverrideAgentNodeModelOutput extends JsonSerializableType
     $parts[] = [
       'name' => 'type',
       'contents' => $this->type
+    ];
+
+    $parts[] = [
+      'name' => 'label',
+      'contents' => $this->label
     ];
 
     $parts[] = [
@@ -164,11 +169,6 @@ class WorkflowOverrideAgentNodeModelOutput extends JsonSerializableType
         'contents' => $item
       ];
     }
-
-    $parts[] = [
-      'name' => 'label',
-      'contents' => $this->label
-    ];
 
     $parts[] = [
       'name' => 'entry_behavior',

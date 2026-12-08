@@ -22,7 +22,8 @@ class RulesWireTest extends TestCase
           "description": "test-value",
           "priority": "strict",
           "id": "test-value",
-          "created_at_unix": 1
+          "created_at_unix": 1,
+          "updated_at_unix": 1
       }
       JSON
     );
@@ -32,8 +33,8 @@ class RulesWireTest extends TestCase
     $request = new \ElevenLabs\Reception\Receptionists\Rules\Requests\ReceptionCreateAgentRuleRequest(
       [
         'xiWorkspaceId' => 'xi-workspace-id',
-        'title' => 'elit tempor ',
-        'description' => 'consectetu',
+        'title' => 'velit d',
+        'description' => 'ullamco Ut fugi',
         'priority' => $rulePriority
       ]
     );
@@ -63,7 +64,8 @@ class RulesWireTest extends TestCase
           "description": "test-value",
           "priority": "strict",
           "id": "test-value",
-          "created_at_unix": 1
+          "created_at_unix": 1,
+          "updated_at_unix": 1
       }
       JSON
     );
@@ -73,8 +75,8 @@ class RulesWireTest extends TestCase
     $request = new \ElevenLabs\Reception\Receptionists\Rules\Requests\ReceptionUpdateAgentRuleRequest(
       [
         'xiWorkspaceId' => 'xi-workspace-id',
-        'title' => 'Lorem eu',
-        'description' => 'sunt sint ali',
+        'title' => 'fugiat',
+        'description' => 'voluptate occa',
         'priority' => $rulePriority
       ]
     );

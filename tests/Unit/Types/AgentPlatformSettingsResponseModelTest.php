@@ -77,6 +77,7 @@ class AgentPlatformSettingsResponseModelTest extends TestCase
             "default_expanded": true,
             "always_expanded": true,
             "dismissible": true,
+            "start_collapsed": "never",
             "show_agent_status": true,
             "show_conversation_id": true,
             "strip_audio_tags": true,
@@ -171,6 +172,16 @@ class AgentPlatformSettingsResponseModelTest extends TestCase
                 "accent_border": "test-value",
                 "accent_subtle": "test-value",
                 "accent_primary": "test-value",
+                "launcher_base": "test-value",
+                "launcher_base_hover": "test-value",
+                "launcher_base_active": "test-value",
+                "launcher_base_border": "test-value",
+                "launcher_base_subtle": "test-value",
+                "launcher_base_primary": "test-value",
+                "launcher_accent": "test-value",
+                "launcher_accent_hover": "test-value",
+                "launcher_accent_active": "test-value",
+                "launcher_accent_primary": "test-value",
                 "overlay_padding": 1,
                 "button_radius": 1,
                 "input_radius": 1,
@@ -386,6 +397,7 @@ class AgentPlatformSettingsResponseModelTest extends TestCase
                     "transcript"
                 ],
                 "transcript_format": "json",
+                "include_envelope": true,
                 "exclude_transcript": true,
                 "send_audio": true
             }
@@ -457,6 +469,7 @@ class AgentPlatformSettingsResponseModelTest extends TestCase
                             "trigger_action": {
                                 "type": "end_call"
                             },
+                            "include_rationale": true,
                             "evaluate_full_response_only": true
                         }
                     ]

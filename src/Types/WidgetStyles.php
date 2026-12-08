@@ -97,6 +97,66 @@ class WidgetStyles extends JsonSerializableType
   public ?string $accentPrimary;
 
   /**
+   * The launcher background color. Defaults to base.
+   */
+  #[JsonProperty('launcher_base')]
+  public ?string $launcherBase;
+
+  /**
+   * The color of the launcher background when hovered. Defaults to base_hover.
+   */
+  #[JsonProperty('launcher_base_hover')]
+  public ?string $launcherBaseHover;
+
+  /**
+   * The color of the launcher background when active (clicked). Defaults to base_active.
+   */
+  #[JsonProperty('launcher_base_active')]
+  public ?string $launcherBaseActive;
+
+  /**
+   * The color of the border against the launcher background. Defaults to base_border.
+   */
+  #[JsonProperty('launcher_base_border')]
+  public ?string $launcherBaseBorder;
+
+  /**
+   * The color of subtle text against the launcher background. Defaults to base_subtle.
+   */
+  #[JsonProperty('launcher_base_subtle')]
+  public ?string $launcherBaseSubtle;
+
+  /**
+   * The color of primary text against the launcher background. Defaults to base_primary.
+   */
+  #[JsonProperty('launcher_base_primary')]
+  public ?string $launcherBasePrimary;
+
+  /**
+   * The launcher accent background color. Defaults to accent.
+   */
+  #[JsonProperty('launcher_accent')]
+  public ?string $launcherAccent;
+
+  /**
+   * The color of the launcher accent background when hovered. Defaults to accent_hover.
+   */
+  #[JsonProperty('launcher_accent_hover')]
+  public ?string $launcherAccentHover;
+
+  /**
+   * The color of the launcher accent background when active (clicked). Defaults to accent_active.
+   */
+  #[JsonProperty('launcher_accent_active')]
+  public ?string $launcherAccentActive;
+
+  /**
+   * The color of primary text against the launcher accent background. Defaults to accent_primary.
+   */
+  #[JsonProperty('launcher_accent_primary')]
+  public ?string $launcherAccentPrimary;
+
+  /**
    * The padding around the edges of the viewport.
    */
   #[JsonProperty('overlay_padding')]
@@ -153,6 +213,16 @@ class WidgetStyles extends JsonSerializableType
    *   accentBorder?: ?string,
    *   accentSubtle?: ?string,
    *   accentPrimary?: ?string,
+   *   launcherBase?: ?string,
+   *   launcherBaseHover?: ?string,
+   *   launcherBaseActive?: ?string,
+   *   launcherBaseBorder?: ?string,
+   *   launcherBaseSubtle?: ?string,
+   *   launcherBasePrimary?: ?string,
+   *   launcherAccent?: ?string,
+   *   launcherAccentHover?: ?string,
+   *   launcherAccentActive?: ?string,
+   *   launcherAccentPrimary?: ?string,
    *   overlayPadding?: ?float,
    *   buttonRadius?: ?float,
    *   inputRadius?: ?float,
@@ -177,6 +247,16 @@ class WidgetStyles extends JsonSerializableType
     $this->accentBorder = $values['accentBorder'] ?? null;
     $this->accentSubtle = $values['accentSubtle'] ?? null;
     $this->accentPrimary = $values['accentPrimary'] ?? null;
+    $this->launcherBase = $values['launcherBase'] ?? null;
+    $this->launcherBaseHover = $values['launcherBaseHover'] ?? null;
+    $this->launcherBaseActive = $values['launcherBaseActive'] ?? null;
+    $this->launcherBaseBorder = $values['launcherBaseBorder'] ?? null;
+    $this->launcherBaseSubtle = $values['launcherBaseSubtle'] ?? null;
+    $this->launcherBasePrimary = $values['launcherBasePrimary'] ?? null;
+    $this->launcherAccent = $values['launcherAccent'] ?? null;
+    $this->launcherAccentHover = $values['launcherAccentHover'] ?? null;
+    $this->launcherAccentActive = $values['launcherAccentActive'] ?? null;
+    $this->launcherAccentPrimary = $values['launcherAccentPrimary'] ?? null;
     $this->overlayPadding = $values['overlayPadding'] ?? null;
     $this->buttonRadius = $values['buttonRadius'] ?? null;
     $this->inputRadius = $values['inputRadius'] ?? null;
@@ -223,6 +303,36 @@ class WidgetStyles extends JsonSerializableType
     }
     if (array_key_exists('accentPrimary', $values)) {
       $this->_dirtyFields['accent_primary'] = true;
+    }
+    if (array_key_exists('launcherBase', $values)) {
+      $this->_dirtyFields['launcher_base'] = true;
+    }
+    if (array_key_exists('launcherBaseHover', $values)) {
+      $this->_dirtyFields['launcher_base_hover'] = true;
+    }
+    if (array_key_exists('launcherBaseActive', $values)) {
+      $this->_dirtyFields['launcher_base_active'] = true;
+    }
+    if (array_key_exists('launcherBaseBorder', $values)) {
+      $this->_dirtyFields['launcher_base_border'] = true;
+    }
+    if (array_key_exists('launcherBaseSubtle', $values)) {
+      $this->_dirtyFields['launcher_base_subtle'] = true;
+    }
+    if (array_key_exists('launcherBasePrimary', $values)) {
+      $this->_dirtyFields['launcher_base_primary'] = true;
+    }
+    if (array_key_exists('launcherAccent', $values)) {
+      $this->_dirtyFields['launcher_accent'] = true;
+    }
+    if (array_key_exists('launcherAccentHover', $values)) {
+      $this->_dirtyFields['launcher_accent_hover'] = true;
+    }
+    if (array_key_exists('launcherAccentActive', $values)) {
+      $this->_dirtyFields['launcher_accent_active'] = true;
+    }
+    if (array_key_exists('launcherAccentPrimary', $values)) {
+      $this->_dirtyFields['launcher_accent_primary'] = true;
     }
     if (array_key_exists('overlayPadding', $values)) {
       $this->_dirtyFields['overlay_padding'] = true;
@@ -338,6 +448,76 @@ class WidgetStyles extends JsonSerializableType
       $parts[] = [
         'name' => 'accent_primary',
         'contents' => $this->accentPrimary
+      ];
+    }
+
+    if ($this->launcherBase !== null) {
+      $parts[] = [
+        'name' => 'launcher_base',
+        'contents' => $this->launcherBase
+      ];
+    }
+
+    if ($this->launcherBaseHover !== null) {
+      $parts[] = [
+        'name' => 'launcher_base_hover',
+        'contents' => $this->launcherBaseHover
+      ];
+    }
+
+    if ($this->launcherBaseActive !== null) {
+      $parts[] = [
+        'name' => 'launcher_base_active',
+        'contents' => $this->launcherBaseActive
+      ];
+    }
+
+    if ($this->launcherBaseBorder !== null) {
+      $parts[] = [
+        'name' => 'launcher_base_border',
+        'contents' => $this->launcherBaseBorder
+      ];
+    }
+
+    if ($this->launcherBaseSubtle !== null) {
+      $parts[] = [
+        'name' => 'launcher_base_subtle',
+        'contents' => $this->launcherBaseSubtle
+      ];
+    }
+
+    if ($this->launcherBasePrimary !== null) {
+      $parts[] = [
+        'name' => 'launcher_base_primary',
+        'contents' => $this->launcherBasePrimary
+      ];
+    }
+
+    if ($this->launcherAccent !== null) {
+      $parts[] = [
+        'name' => 'launcher_accent',
+        'contents' => $this->launcherAccent
+      ];
+    }
+
+    if ($this->launcherAccentHover !== null) {
+      $parts[] = [
+        'name' => 'launcher_accent_hover',
+        'contents' => $this->launcherAccentHover
+      ];
+    }
+
+    if ($this->launcherAccentActive !== null) {
+      $parts[] = [
+        'name' => 'launcher_accent_active',
+        'contents' => $this->launcherAccentActive
+      ];
+    }
+
+    if ($this->launcherAccentPrimary !== null) {
+      $parts[] = [
+        'name' => 'launcher_accent_primary',
+        'contents' => $this->launcherAccentPrimary
       ];
     }
 

@@ -9,6 +9,7 @@ use ElevenLabs\Types\TranslationRealtimeApplyTextNormalization;
 use ElevenLabs\Types\TranslationRealtimeEagerness;
 use ElevenLabs\Types\TranslationRealtimeInputFormat;
 use ElevenLabs\Types\TranslationRealtimeOutputFormat;
+use ElevenLabs\Types\TranslationRealtimeSttModelId;
 use ElevenLabs\Types\TranslationRealtimeTtsModelId;
 
 class V1TranslationRealtimeRequest extends JsonSerializableType
@@ -49,6 +50,11 @@ class V1TranslationRealtimeRequest extends JsonSerializableType
   public ?string $ttsModelId;
 
   /**
+   * @var ?value-of<TranslationRealtimeSttModelId> $sttModelId
+   */
+  public ?string $sttModelId;
+
+  /**
    * @var ?value-of<TranslationRealtimeApplyTextNormalization> $applyTextNormalization
    */
   public ?string $applyTextNormalization;
@@ -77,6 +83,7 @@ class V1TranslationRealtimeRequest extends JsonSerializableType
    *   inputFormat?: ?value-of<TranslationRealtimeInputFormat>,
    *   outputFormat?: ?value-of<TranslationRealtimeOutputFormat>,
    *   ttsModelId?: ?value-of<TranslationRealtimeTtsModelId>,
+   *   sttModelId?: ?value-of<TranslationRealtimeSttModelId>,
    *   applyTextNormalization?: ?value-of<TranslationRealtimeApplyTextNormalization>,
    *   eagerness?: ?value-of<TranslationRealtimeEagerness>,
    *   clientSessionId?: ?string,
@@ -92,6 +99,7 @@ class V1TranslationRealtimeRequest extends JsonSerializableType
     $this->inputFormat = $values['inputFormat'] ?? null;
     $this->outputFormat = $values['outputFormat'] ?? null;
     $this->ttsModelId = $values['ttsModelId'] ?? null;
+    $this->sttModelId = $values['sttModelId'] ?? null;
     $this->applyTextNormalization = $values['applyTextNormalization'] ?? null;
     $this->eagerness = $values['eagerness'] ?? null;
     $this->clientSessionId = $values['clientSessionId'] ?? null;
@@ -112,6 +120,7 @@ class V1TranslationRealtimeRequest extends JsonSerializableType
       'inputFormat' => $data['input_format'] ?? null,
       'outputFormat' => $data['output_format'] ?? null,
       'ttsModelId' => $data['tts_model_id'] ?? null,
+      'sttModelId' => $data['stt_model_id'] ?? null,
       'applyTextNormalization' => $data['apply_text_normalization'] ?? null,
       'eagerness' => $data['eagerness'] ?? null,
       'clientSessionId' => $data['client_session_id'] ?? null,
@@ -141,6 +150,9 @@ class V1TranslationRealtimeRequest extends JsonSerializableType
     }
     if ($this->ttsModelId !== null) {
       $result['tts_model_id'] = $this->ttsModelId;
+    }
+    if ($this->sttModelId !== null) {
+      $result['stt_model_id'] = $this->sttModelId;
     }
     if ($this->applyTextNormalization !== null) {
       $result['apply_text_normalization'] = $this->applyTextNormalization;

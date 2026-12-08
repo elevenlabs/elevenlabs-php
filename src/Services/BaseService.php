@@ -33,7 +33,9 @@ class BaseService
     $this->options['headers'] = array_merge(
       [
         'X-Fern-Language' => 'PHP',
-        'X-Fern-SDK-Name' => 'ElevenLabs'
+        'X-Fern-SDK-Name' => 'ElevenLabs',
+        'X-Fern-SDK-Version' => '1.2.0',
+        'User-Agent' => 'elevenlabs/elevenlabs-php/1.2.0'
       ],
       $this->options['headers'] ?? []
     );
@@ -1146,6 +1148,9 @@ class BaseService
         $mergedOptions,
         array_intersect_key($resolvedConfig['retryConfig'], array_flip($allowedRetryKeys))
       );
+      if (isset($resolvedConfig['retryConfig']['retryableStatuses'])) {
+        $mergedOptions['retryAllServerErrors'] = false;
+      }
     }
 
     if (isset($mergedOptions['query']) && is_array($mergedOptions['query'])) {

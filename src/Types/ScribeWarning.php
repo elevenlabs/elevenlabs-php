@@ -24,6 +24,12 @@ class ScribeWarning extends JsonSerializableType
   #[JsonProperty('message_type')]
   public ?string $messageType;
 
+  /**
+   * Zero-based audio channel index, present on multichannel sessions.
+   */
+  #[JsonProperty('channel_index')]
+  public ?int $channelIndex;
+
   #[JsonProperty('warning', required: true)]
   public string $warning;
 
@@ -31,11 +37,13 @@ class ScribeWarning extends JsonSerializableType
    * @param array{
    *   warning: string,
    *   messageType?: ?value-of<\ElevenLabs\Types\ScribeWarningMessageType>,
+   *   channelIndex?: ?int,
    * } $values
    */
   public function __construct(array $values)
   {
     $this->messageType = $values['messageType'] ?? 'warning';
+    $this->channelIndex = $values['channelIndex'] ?? null;
     $this->warning = $values['warning'];
 
     $this->_dirtyFields = [
@@ -43,6 +51,9 @@ class ScribeWarning extends JsonSerializableType
     ];
     if (array_key_exists('messageType', $values)) {
       $this->_dirtyFields['message_type'] = true;
+    }
+    if (array_key_exists('channelIndex', $values)) {
+      $this->_dirtyFields['channel_index'] = true;
     }
   }
 
@@ -53,6 +64,13 @@ class ScribeWarning extends JsonSerializableType
       $parts[] = [
         'name' => 'message_type',
         'contents' => $this->messageType
+      ];
+    }
+
+    if ($this->channelIndex !== null) {
+      $parts[] = [
+        'name' => 'channel_index',
+        'contents' => (string) $this->channelIndex
       ];
     }
 

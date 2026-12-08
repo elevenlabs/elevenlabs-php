@@ -252,6 +252,12 @@ class WidgetConfig extends JsonSerializableType
   public ?bool $dismissible;
 
   /**
+   * @var ?value-of<\ElevenLabs\Types\WidgetStartCollapsed>
+   */
+  #[JsonProperty('start_collapsed')]
+  public ?string $startCollapsed;
+
+  /**
    * Whether to show agent working/done/error status during tool use
    */
   #[JsonProperty('show_agent_status')]
@@ -380,6 +386,7 @@ class WidgetConfig extends JsonSerializableType
    *   defaultExpanded?: ?bool,
    *   alwaysExpanded?: ?bool,
    *   dismissible?: ?bool,
+   *   startCollapsed?: ?value-of<\ElevenLabs\Types\WidgetStartCollapsed>,
    *   showAgentStatus?: ?bool,
    *   showConversationId?: ?bool,
    *   stripAudioTags?: ?bool,
@@ -437,6 +444,7 @@ class WidgetConfig extends JsonSerializableType
     $this->defaultExpanded = $values['defaultExpanded'] ?? null;
     $this->alwaysExpanded = $values['alwaysExpanded'] ?? null;
     $this->dismissible = $values['dismissible'] ?? null;
+    $this->startCollapsed = $values['startCollapsed'] ?? null;
     $this->showAgentStatus = $values['showAgentStatus'] ?? null;
     $this->showConversationId = $values['showConversationId'] ?? null;
     $this->stripAudioTags = $values['stripAudioTags'] ?? null;
@@ -566,6 +574,9 @@ class WidgetConfig extends JsonSerializableType
     }
     if (array_key_exists('dismissible', $values)) {
       $this->_dirtyFields['dismissible'] = true;
+    }
+    if (array_key_exists('startCollapsed', $values)) {
+      $this->_dirtyFields['start_collapsed'] = true;
     }
     if (array_key_exists('showAgentStatus', $values)) {
       $this->_dirtyFields['show_agent_status'] = true;
@@ -883,6 +894,13 @@ class WidgetConfig extends JsonSerializableType
       $parts[] = [
         'name' => 'dismissible',
         'contents' => $this->dismissible ? 'true' : 'false'
+      ];
+    }
+
+    if ($this->startCollapsed !== null) {
+      $parts[] = [
+        'name' => 'start_collapsed',
+        'contents' => $this->startCollapsed
       ];
     }
 

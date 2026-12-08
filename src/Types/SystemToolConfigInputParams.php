@@ -24,7 +24,7 @@ class SystemToolConfigInputParams extends JsonSerializableType
   public readonly string $systemToolType;
 
   /**
-   * @var \ElevenLabs\Types\EndCallToolConfig|\ElevenLabs\Types\LanguageDetectionToolConfig|\ElevenLabs\Types\TransferToAgentToolConfigInput|\ElevenLabs\Types\TransferToNumberToolConfigInput|\ElevenLabs\Types\SkipTurnToolConfig|\ElevenLabs\Types\PlayDtmfToolConfig|\ElevenLabs\Types\VoicemailDetectionToolConfig|\ElevenLabs\Types\KnowledgeBaseRagToolConfig|\ElevenLabs\Types\KnowledgeBaseToolConfig|\ElevenLabs\Types\StartProcedureToolConfig|\ElevenLabs\Types\EndProcedureToolConfig|array<string, mixed> The value, exactly one of the variant types
+   * @var \ElevenLabs\Types\EndCallToolConfig|\ElevenLabs\Types\LanguageDetectionToolConfig|\ElevenLabs\Types\TransferToAgentToolConfigInput|\ElevenLabs\Types\TransferToNumberToolConfigInput|\ElevenLabs\Types\SkipTurnToolConfig|\ElevenLabs\Types\PlayDtmfToolConfig|\ElevenLabs\Types\VoicemailDetectionToolConfig|\ElevenLabs\Types\UpdateStateToolConfigInput|\ElevenLabs\Types\KnowledgeBaseRagToolConfig|\ElevenLabs\Types\KnowledgeBaseToolConfig|\ElevenLabs\Types\StartProcedureToolConfig|\ElevenLabs\Types\EndProcedureToolConfig|array<string, mixed> The value, exactly one of the variant types
    */
   public readonly mixed $value;
 
@@ -69,7 +69,7 @@ class SystemToolConfigInputParams extends JsonSerializableType
 
   /**
    * Private constructor - use factory methods to create instances
-   * @param \ElevenLabs\Types\EndCallToolConfig|\ElevenLabs\Types\LanguageDetectionToolConfig|\ElevenLabs\Types\TransferToAgentToolConfigInput|\ElevenLabs\Types\TransferToNumberToolConfigInput|\ElevenLabs\Types\SkipTurnToolConfig|\ElevenLabs\Types\PlayDtmfToolConfig|\ElevenLabs\Types\VoicemailDetectionToolConfig|\ElevenLabs\Types\KnowledgeBaseRagToolConfig|\ElevenLabs\Types\KnowledgeBaseToolConfig|\ElevenLabs\Types\StartProcedureToolConfig|\ElevenLabs\Types\EndProcedureToolConfig|array<string, mixed> $value
+   * @param \ElevenLabs\Types\EndCallToolConfig|\ElevenLabs\Types\LanguageDetectionToolConfig|\ElevenLabs\Types\TransferToAgentToolConfigInput|\ElevenLabs\Types\TransferToNumberToolConfigInput|\ElevenLabs\Types\SkipTurnToolConfig|\ElevenLabs\Types\PlayDtmfToolConfig|\ElevenLabs\Types\VoicemailDetectionToolConfig|\ElevenLabs\Types\UpdateStateToolConfigInput|\ElevenLabs\Types\KnowledgeBaseRagToolConfig|\ElevenLabs\Types\KnowledgeBaseToolConfig|\ElevenLabs\Types\StartProcedureToolConfig|\ElevenLabs\Types\EndProcedureToolConfig|array<string, mixed> $value
    */
   private function __construct($value, int $typeIndex)
   {
@@ -83,10 +83,11 @@ class SystemToolConfigInputParams extends JsonSerializableType
       4 => 'skip_turn',
       5 => 'play_keypad_touch_tone',
       6 => 'voicemail_detection',
-      7 => 'knowledge_base_rag',
-      8 => 'knowledge_base',
-      9 => 'start_procedure',
-      10 => 'end_procedure',
+      7 => 'update_state',
+      8 => 'knowledge_base_rag',
+      9 => 'knowledge_base',
+      10 => 'start_procedure',
+      11 => 'end_procedure',
       self::UNKNOWN => '_unknown',
       default => throw new \UnexpectedValueException("Unknown type index: $typeIndex")
     };
@@ -155,12 +156,21 @@ class SystemToolConfigInputParams extends JsonSerializableType
   }
 
   /**
+   * Create a SystemToolConfigInputParams instance containing a \ElevenLabs\Types\UpdateStateToolConfigInput
+   */
+  public static function updateState(
+    \ElevenLabs\Types\UpdateStateToolConfigInput $updateState
+  ): self {
+    return new self($updateState, 7);
+  }
+
+  /**
    * Create a SystemToolConfigInputParams instance containing a \ElevenLabs\Types\KnowledgeBaseRagToolConfig
    */
   public static function knowledgeBaseRag(
     \ElevenLabs\Types\KnowledgeBaseRagToolConfig $knowledgeBaseRag
   ): self {
-    return new self($knowledgeBaseRag, 7);
+    return new self($knowledgeBaseRag, 8);
   }
 
   /**
@@ -169,7 +179,7 @@ class SystemToolConfigInputParams extends JsonSerializableType
   public static function knowledgeBase(
     \ElevenLabs\Types\KnowledgeBaseToolConfig $knowledgeBase
   ): self {
-    return new self($knowledgeBase, 8);
+    return new self($knowledgeBase, 9);
   }
 
   /**
@@ -178,7 +188,7 @@ class SystemToolConfigInputParams extends JsonSerializableType
   public static function startProcedure(
     \ElevenLabs\Types\StartProcedureToolConfig $startProcedure
   ): self {
-    return new self($startProcedure, 9);
+    return new self($startProcedure, 10);
   }
 
   /**
@@ -186,7 +196,7 @@ class SystemToolConfigInputParams extends JsonSerializableType
    */
   public static function endProcedure(\ElevenLabs\Types\EndProcedureToolConfig $endProcedure): self
   {
-    return new self($endProcedure, 10);
+    return new self($endProcedure, 11);
   }
 
   // Type checking methods
@@ -247,11 +257,19 @@ class SystemToolConfigInputParams extends JsonSerializableType
   }
 
   /**
+   * Check if this SystemToolConfigInputParams contains a \ElevenLabs\Types\UpdateStateToolConfigInput
+   */
+  public function isUpdateState(): bool
+  {
+    return $this->typeIndex === 7;
+  }
+
+  /**
    * Check if this SystemToolConfigInputParams contains a \ElevenLabs\Types\KnowledgeBaseRagToolConfig
    */
   public function isKnowledgeBaseRag(): bool
   {
-    return $this->typeIndex === 7;
+    return $this->typeIndex === 8;
   }
 
   /**
@@ -259,7 +277,7 @@ class SystemToolConfigInputParams extends JsonSerializableType
    */
   public function isKnowledgeBase(): bool
   {
-    return $this->typeIndex === 8;
+    return $this->typeIndex === 9;
   }
 
   /**
@@ -267,7 +285,7 @@ class SystemToolConfigInputParams extends JsonSerializableType
    */
   public function isStartProcedure(): bool
   {
-    return $this->typeIndex === 9;
+    return $this->typeIndex === 10;
   }
 
   /**
@@ -275,7 +293,7 @@ class SystemToolConfigInputParams extends JsonSerializableType
    */
   public function isEndProcedure(): bool
   {
-    return $this->typeIndex === 10;
+    return $this->typeIndex === 11;
   }
 
   // Throwing getters (fail-fast)
@@ -372,6 +390,20 @@ class SystemToolConfigInputParams extends JsonSerializableType
     if (!$this->isVoicemailDetection()) {
       throw new \RuntimeException(
         'SystemToolConfigInputParams does not contain \ElevenLabs\Types\VoicemailDetectionToolConfig'
+      );
+    }
+    return $this->value;
+  }
+
+  /**
+   * Get the \ElevenLabs\Types\UpdateStateToolConfigInput value
+   * @throws \RuntimeException if this SystemToolConfigInputParams does not contain a \ElevenLabs\Types\UpdateStateToolConfigInput
+   */
+  public function asUpdateState(): \ElevenLabs\Types\UpdateStateToolConfigInput
+  {
+    if (!$this->isUpdateState()) {
+      throw new \RuntimeException(
+        'SystemToolConfigInputParams does not contain \ElevenLabs\Types\UpdateStateToolConfigInput'
       );
     }
     return $this->value;
@@ -498,6 +530,15 @@ class SystemToolConfigInputParams extends JsonSerializableType
   }
 
   /**
+   * Try to get the \ElevenLabs\Types\UpdateStateToolConfigInput value
+   * @return \ElevenLabs\Types\UpdateStateToolConfigInput|null Returns the value if this SystemToolConfigInputParams contains a \ElevenLabs\Types\UpdateStateToolConfigInput, null otherwise
+   */
+  public function tryAsUpdateState(): ?\ElevenLabs\Types\UpdateStateToolConfigInput
+  {
+    return $this->isUpdateState() ? $this->value : null;
+  }
+
+  /**
    * Try to get the \ElevenLabs\Types\KnowledgeBaseRagToolConfig value
    * @return \ElevenLabs\Types\KnowledgeBaseRagToolConfig|null Returns the value if this SystemToolConfigInputParams contains a \ElevenLabs\Types\KnowledgeBaseRagToolConfig, null otherwise
    */
@@ -543,6 +584,7 @@ class SystemToolConfigInputParams extends JsonSerializableType
    * @param callable(\ElevenLabs\Types\SkipTurnToolConfig): T $onSkipTurn
    * @param callable(\ElevenLabs\Types\PlayDtmfToolConfig): T $onPlayKeypadTouchTone
    * @param callable(\ElevenLabs\Types\VoicemailDetectionToolConfig): T $onVoicemailDetection
+   * @param callable(\ElevenLabs\Types\UpdateStateToolConfigInput): T $onUpdateState
    * @param callable(\ElevenLabs\Types\KnowledgeBaseRagToolConfig): T $onKnowledgeBaseRag
    * @param callable(\ElevenLabs\Types\KnowledgeBaseToolConfig): T $onKnowledgeBase
    * @param callable(\ElevenLabs\Types\StartProcedureToolConfig): T $onStartProcedure
@@ -557,6 +599,7 @@ class SystemToolConfigInputParams extends JsonSerializableType
     callable $onSkipTurn,
     callable $onPlayKeypadTouchTone,
     callable $onVoicemailDetection,
+    callable $onUpdateState,
     callable $onKnowledgeBaseRag,
     callable $onKnowledgeBase,
     callable $onStartProcedure,
@@ -570,10 +613,11 @@ class SystemToolConfigInputParams extends JsonSerializableType
       4 => $onSkipTurn($this->value),
       5 => $onPlayKeypadTouchTone($this->value),
       6 => $onVoicemailDetection($this->value),
-      7 => $onKnowledgeBaseRag($this->value),
-      8 => $onKnowledgeBase($this->value),
-      9 => $onStartProcedure($this->value),
-      10 => $onEndProcedure($this->value),
+      7 => $onUpdateState($this->value),
+      8 => $onKnowledgeBaseRag($this->value),
+      9 => $onKnowledgeBase($this->value),
+      10 => $onStartProcedure($this->value),
+      11 => $onEndProcedure($this->value),
       default => throw new \UnexpectedValueException("Unknown type index: $this->typeIndex")
     };
   }
@@ -606,11 +650,11 @@ class SystemToolConfigInputParams extends JsonSerializableType
         case 'end_call':
           return new self(\ElevenLabs\Types\EndCallToolConfig::fromArray($data), 0);
         case 'end_procedure':
-          return new self(\ElevenLabs\Types\EndProcedureToolConfig::fromArray($data), 10);
+          return new self(\ElevenLabs\Types\EndProcedureToolConfig::fromArray($data), 11);
         case 'knowledge_base':
-          return new self(\ElevenLabs\Types\KnowledgeBaseToolConfig::fromArray($data), 8);
+          return new self(\ElevenLabs\Types\KnowledgeBaseToolConfig::fromArray($data), 9);
         case 'knowledge_base_rag':
-          return new self(\ElevenLabs\Types\KnowledgeBaseRagToolConfig::fromArray($data), 7);
+          return new self(\ElevenLabs\Types\KnowledgeBaseRagToolConfig::fromArray($data), 8);
         case 'language_detection':
           return new self(\ElevenLabs\Types\LanguageDetectionToolConfig::fromArray($data), 1);
         case 'play_keypad_touch_tone':
@@ -618,11 +662,13 @@ class SystemToolConfigInputParams extends JsonSerializableType
         case 'skip_turn':
           return new self(\ElevenLabs\Types\SkipTurnToolConfig::fromArray($data), 4);
         case 'start_procedure':
-          return new self(\ElevenLabs\Types\StartProcedureToolConfig::fromArray($data), 9);
+          return new self(\ElevenLabs\Types\StartProcedureToolConfig::fromArray($data), 10);
         case 'transfer_to_agent':
           return new self(\ElevenLabs\Types\TransferToAgentToolConfigInput::fromArray($data), 2);
         case 'transfer_to_number':
           return new self(\ElevenLabs\Types\TransferToNumberToolConfigInput::fromArray($data), 3);
+        case 'update_state':
+          return new self(\ElevenLabs\Types\UpdateStateToolConfigInput::fromArray($data), 7);
         case 'voicemail_detection':
           return new self(\ElevenLabs\Types\VoicemailDetectionToolConfig::fromArray($data), 6);
         default:
@@ -718,10 +764,22 @@ class SystemToolConfigInputParams extends JsonSerializableType
     }
 
     try {
-      $candidate = \ElevenLabs\Types\KnowledgeBaseRagToolConfig::fromArray($data);
+      $candidate = \ElevenLabs\Types\UpdateStateToolConfigInput::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
       $candidates[] = ['instance' => $candidate, 'idx' => 7, 'score' => $score];
+    } catch (\Throwable $e) {
+      // Throwable, because under fernMode "this variant does not match" arrives as whatever
+      // the shared deserializer raises — a JsonException for a missing required field, not
+      // just a TypeError. Narrowing it turns a non-matching variant into a fatal.
+      // \ElevenLabs\Types\UpdateStateToolConfigInput didn't match, continue to next type
+    }
+
+    try {
+      $candidate = \ElevenLabs\Types\KnowledgeBaseRagToolConfig::fromArray($data);
+      // Keys the variant actually mapped = input keys minus the ones it could not place.
+      $score = count($data) - count($candidate->getAdditionalProperties());
+      $candidates[] = ['instance' => $candidate, 'idx' => 8, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -733,7 +791,7 @@ class SystemToolConfigInputParams extends JsonSerializableType
       $candidate = \ElevenLabs\Types\KnowledgeBaseToolConfig::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 8, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 9, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -745,7 +803,7 @@ class SystemToolConfigInputParams extends JsonSerializableType
       $candidate = \ElevenLabs\Types\StartProcedureToolConfig::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 9, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 10, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -757,7 +815,7 @@ class SystemToolConfigInputParams extends JsonSerializableType
       $candidate = \ElevenLabs\Types\EndProcedureToolConfig::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 10, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 11, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not

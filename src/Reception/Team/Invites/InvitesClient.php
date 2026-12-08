@@ -116,7 +116,7 @@ class InvitesClient extends BaseService
   /**
    * Email an invite to join the workspace. A pending invite takes a seat, so this is refused once members and invites reach the plan's team limit.
    *
-   * @param \ElevenLabs\Reception\Team\Invites\Requests\CreateTeamInviteRequest $request Request parameters
+   * @param \ElevenLabs\Reception\Team\Invites\Requests\CreateInvitesRequest $request Request parameters
    * @param ?array{
    *   baseUrl?: string,
    *   maxRetries?: int,
@@ -130,12 +130,12 @@ class InvitesClient extends BaseService
    * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
    */
   public function create(
-    \ElevenLabs\Reception\Team\Invites\Requests\CreateTeamInviteRequest $request,
+    \ElevenLabs\Reception\Team\Invites\Requests\CreateInvitesRequest $request,
     ?array $options = null
   ): ?array {
     $xiWorkspaceId = $request->xiWorkspaceId;
 
-    $request->validate();
+    $request->body->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->createConfig, $options);
     $response = $this->sendJsonRequest(
@@ -146,7 +146,7 @@ class InvitesClient extends BaseService
         headers: [
           'xi-workspace-id' => $xiWorkspaceId
         ],
-        body: $request
+        body: $request->body
       ),
       $resolvedConfig
     );

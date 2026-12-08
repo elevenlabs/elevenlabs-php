@@ -13,7 +13,8 @@ class ScribeChunkSizeExceededErrorTest extends TestCase
     $json = <<<'JSON'
     {
         "message_type": "chunk_size_exceeded",
-        "error": "test-value"
+        "error": "test-value",
+        "channel_index": 1
     }
     JSON;
 

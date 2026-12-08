@@ -63,6 +63,12 @@ class WorkflowPhoneNumberNodeModelInput extends JsonSerializableType
   #[JsonProperty('type')]
   public ?string $type;
 
+  /**
+   * Human-readable label for the node used throughout the UI.
+   */
+  #[JsonProperty('label')]
+  public ?string $label;
+
   #[JsonProperty('position')]
   public ?\ElevenLabs\Types\PositionInput $position;
 
@@ -92,6 +98,7 @@ class WorkflowPhoneNumberNodeModelInput extends JsonSerializableType
    *   uui?: ?\ElevenLabs\Types\UuiTransferConfig,
    *   postDialDigits?: ?\ElevenLabs\Types\WorkflowPhoneNumberNodeModelInputPostDialDigits,
    *   type?: ?value-of<\ElevenLabs\Types\WorkflowPhoneNumberNodeModelInputType>,
+   *   label?: ?string,
    *   position?: ?\ElevenLabs\Types\PositionInput,
    *   edgeOrder?: string[]|null,
    *   providerConfigs?: \ElevenLabs\Types\WorkflowPhoneNumberNodeModelInputProviderConfigsItem[]|null,
@@ -106,6 +113,7 @@ class WorkflowPhoneNumberNodeModelInput extends JsonSerializableType
     $this->uui = $values['uui'] ?? null;
     $this->postDialDigits = $values['postDialDigits'] ?? null;
     $this->type = $values['type'] ?? 'phone_number';
+    $this->label = $values['label'] ?? null;
     $this->position = $values['position'] ?? null;
     $this->edgeOrder = $values['edgeOrder'] ?? null;
     $this->providerConfigs = $values['providerConfigs'] ?? null;
@@ -130,6 +138,9 @@ class WorkflowPhoneNumberNodeModelInput extends JsonSerializableType
     }
     if (array_key_exists('type', $values)) {
       $this->_dirtyFields['type'] = true;
+    }
+    if (array_key_exists('label', $values)) {
+      $this->_dirtyFields['label'] = true;
     }
     if (array_key_exists('position', $values)) {
       $this->_dirtyFields['position'] = true;
@@ -193,6 +204,13 @@ class WorkflowPhoneNumberNodeModelInput extends JsonSerializableType
       $parts[] = [
         'name' => 'type',
         'contents' => $this->type
+      ];
+    }
+
+    if ($this->label !== null) {
+      $parts[] = [
+        'name' => 'label',
+        'contents' => $this->label
       ];
     }
 

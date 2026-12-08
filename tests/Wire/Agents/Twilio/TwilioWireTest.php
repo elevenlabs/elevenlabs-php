@@ -54,10 +54,10 @@ class TwilioWireTest extends TestCase
       'language' => 'language',
       'modelFamily' => $ttsModelFamily,
       'optimizeStreamingLatency' => $ttsOptimizeStreamingLatency,
-      'stability' => 0.47,
-      'speed' => 0.95,
-      'similarityBoost' => 0.79,
-      'cloneStrength' => 0.58
+      'stability' => 0.96,
+      'speed' => 1.01,
+      'similarityBoost' => 0.66,
+      'cloneStrength' => 0.51
     ]);
 
     $pydanticPronunciationDictionaryVersionLocator = new \ElevenLabs\Types\PydanticPronunciationDictionaryVersionLocator(
@@ -71,16 +71,16 @@ class TwilioWireTest extends TestCase
       'modelId' => $ttsConversationalModel,
       'voiceId' => 'voice_id',
       'supportedVoices' => [],
-      'stability' => 6.75,
-      'speed' => 0.68,
-      'similarityBoost' => 4.59,
-      'cloneStrength' => 6.04,
+      'stability' => 5.19,
+      'speed' => 6.34,
+      'similarityBoost' => 0.19,
+      'cloneStrength' => 6.62,
       'pronunciationDictionaryLocators' => []
     ]);
 
     $conversationConfigOverride = new \ElevenLabs\Types\ConversationConfigOverride([
       'textOnly' => false,
-      'maxDurationSeconds' => 2
+      'maxDurationSeconds' => 1
     ]);
 
     $llm = \ElevenLabs\Types\Llm::Gpt4OMini->value;
@@ -165,7 +165,7 @@ class TwilioWireTest extends TestCase
 
     $telephonyCallConfigInput = new \ElevenLabs\Types\TelephonyCallConfigInput([
       'ringingTimeoutSecs' => 60,
-      'twilioCallRecordingEnabled' => true,
+      'twilioCallRecordingEnabled' => false,
       'twilioMachineDetection' => $twilioMachineDetectionConfig
     ]);
 
@@ -175,7 +175,7 @@ class TwilioWireTest extends TestCase
         'agentPhoneNumberId' => 'agent_phone_number_id',
         'toNumber' => 'to_number',
         'conversationInitiationClientData' => $conversationInitiationClientDataRequestInput,
-        'callRecordingEnabled' => true,
+        'callRecordingEnabled' => false,
         'telephonyCallConfig' => $telephonyCallConfigInput
       ]
     );

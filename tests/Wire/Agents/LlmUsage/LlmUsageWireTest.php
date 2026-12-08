@@ -32,8 +32,8 @@ class LlmUsageWireTest extends TestCase
     $llmServiceTier = \ElevenLabs\Types\LlmServiceTier::Standard->value;
 
     $request = new \ElevenLabs\Agents\LlmUsage\Requests\LlmUsageCalculatorRequestModel([
-      'promptLength' => 4,
-      'numberOfPages' => 3,
+      'promptLength' => 6,
+      'numberOfPages' => 8,
       'ragEnabled' => false,
       'serviceTier' => $llmServiceTier
     ]);
@@ -70,8 +70,8 @@ class LlmUsageWireTest extends TestCase
     $llmServiceTier = \ElevenLabs\Types\LlmServiceTier::Standard->value;
 
     $request = new \ElevenLabs\Agents\LlmUsage\Requests\LlmUsageCalculatorPublicRequestModel([
-      'promptLength' => 5,
-      'numberOfPages' => 1,
+      'promptLength' => 7,
+      'numberOfPages' => 9,
       'ragEnabled' => true,
       'serviceTier' => $llmServiceTier
     ]);

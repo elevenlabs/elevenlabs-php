@@ -5275,7 +5275,7 @@ $client->dubbing->project->language->transcript->updateSegments(
 </dl>
 </details>
 
-<details><summary><code>$client-&gt;dubbing-&gt;project-&gt;language-&gt;transcript-&gt;regenerate($projectId, $languageId) -> ?DubbingRegenerateResponse</code></summary>
+<details><summary><code>$client-&gt;dubbing-&gt;project-&gt;language-&gt;transcript-&gt;regenerate($projectId, $languageId, $request) -> ?DubbingRegenerateResponse</code></summary>
 <dl>
 <dd>
 
@@ -5305,6 +5305,7 @@ Enterprise only. Re-dub a target from its edited transcript, re-synthesizing onl
 $client->dubbing->project->language->transcript->regenerate(
     'proj_1601kwkyxp0hfzvtmyxwqxx6mcy3',
     'lang_1001kwkyxp0je6ktn4knsfrasx5s',
+    new BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost([]),
 );
 ```
 </dd>
@@ -14752,8 +14753,8 @@ $client->agents->users->list(
 </dl>
 </details>
 
-## TriageTickets
-<details><summary><code>$client-&gt;agents-&gt;triageTickets-&gt;list($agentId, $request) -> ?GetAgentConversationTicketsPageResponseModel</code></summary>
+## Issues
+<details><summary><code>$client-&gt;agents-&gt;issues-&gt;list($agentId, $request) -> ?GetAgentIssuesPageResponseModel</code></summary>
 <dl>
 <dd>
 
@@ -14765,7 +14766,7 @@ $client->agents->users->list(
 <dl>
 <dd>
 
-List an agent's issues, ordered by most recently created first unless sorted by priority. These are issues about the agent's own performance on a conversation (to work on with Architect), not tickets an agent opens for end users.
+List an agent's issues, ordered by most recently created first unless sorted by priority. These are issues about the agent's own performance on a conversation (to work on with Architect), not issues an agent opens for end users.
 </dd>
 </dl>
 </dd>
@@ -14780,22 +14781,23 @@ List an agent's issues, ordered by most recently created first unless sorted by 
 <dd>
 
 ```php
-$client->agents->triageTickets->list(
+$client->agents->issues->list(
     'agent_id',
-    new ListTriageTicketsRequest([
+    new ListIssuesRequest([
         'pageSize' => 1,
         'conversationId' => 'conversation_id',
-        'status' => AgentConversationTicketStatus::Open->value,
+        'status' => AgentIssueStatus::Open->value,
         'sources' => [
-            AgentConversationTicketSource::Qa->value,
+            AgentIssueSource::Qa->value,
         ],
         'priorities' => [
-            AgentConversationTicketPriority::Low->value,
+            AgentIssuePriority::Low->value,
         ],
-        'sortBy' => AgentConversationTicketSortBy::CreatedAt->value,
+        'sortBy' => AgentIssueSortBy::CreatedAt->value,
         'ownerUserId' => 'owner_user_id',
         'assigneeUserId' => 'assignee_user_id',
         'label' => 'label',
+        'mergedIntoIssueId' => 'merged_into_issue_id',
         'mergedIntoTicketId' => 'merged_into_ticket_id',
         'search' => 'search',
         'cursor' => 'cursor',
@@ -14839,7 +14841,7 @@ $client->agents->triageTickets->list(
 <dl>
 <dd>
 
-**$status:** `?AgentConversationTicketStatus` — Filter agent issues by status.
+**$status:** `?AgentIssueStatus` — Filter agent issues by status.
     
 </dd>
 </dl>
@@ -14863,7 +14865,7 @@ $client->agents->triageTickets->list(
 <dl>
 <dd>
 
-**$sortBy:** `?AgentConversationTicketSortBy` — Order by most recently created, by priority (most urgent first, then most recently created), by most recently reported (the newest report merged into the agent issue, else its creation), or by report count (most reports merged into the agent issue first, then most recently created).
+**$sortBy:** `?AgentIssueSortBy` — Order by most recently created, by priority (most urgent first, then most recently created), by most recently reported (the newest report merged into the agent issue, else its creation), or by report count (most reports merged into the agent issue first, then most recently created).
     
 </dd>
 </dl>
@@ -14895,7 +14897,15 @@ $client->agents->triageTickets->list(
 <dl>
 <dd>
 
-**$mergedIntoTicketId:** `?string` — Filter agent issues merged into this issue.
+**$mergedIntoIssueId:** `?string` — Filter agent issues merged into this issue.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$mergedIntoTicketId:** `?string` — Deprecated: use `merged_into_issue_id`.
     
 </dd>
 </dl>
@@ -14923,7 +14933,7 @@ $client->agents->triageTickets->list(
 </dl>
 </details>
 
-<details><summary><code>$client-&gt;agents-&gt;triageTickets-&gt;createManual($agentId, $request) -> ?AgentConversationTicketResponseModel</code></summary>
+<details><summary><code>$client-&gt;agents-&gt;issues-&gt;createManual($agentId, $request) -> ?AgentIssueResponseModel</code></summary>
 <dl>
 <dd>
 
@@ -14950,9 +14960,9 @@ Manually raise a follow-up issue against an agent, not tied to any conversation 
 <dd>
 
 ```php
-$client->agents->triageTickets->createManual(
+$client->agents->issues->createManual(
     'agent_id',
-    new CreateManualTicketRequestModel([
+    new CreateManualIssueRequestModel([
         'qaComment' => 'qa_comment',
     ]),
 );
@@ -14994,7 +15004,7 @@ $client->agents->triageTickets->createManual(
 <dl>
 <dd>
 
-**$priority:** `?AgentConversationTicketPriority` — How urgently the agent issue needs attention.
+**$priority:** `?AgentIssuePriority` — How urgently the agent issue needs attention.
     
 </dd>
 </dl>
@@ -15006,7 +15016,7 @@ $client->agents->triageTickets->createManual(
 </dl>
 </details>
 
-<details><summary><code>$client-&gt;agents-&gt;triageTickets-&gt;listForWorkspace($request) -> ?GetAgentConversationTicketsPageResponseModel</code></summary>
+<details><summary><code>$client-&gt;agents-&gt;issues-&gt;listForWorkspace($request) -> ?GetAgentIssuesPageResponseModel</code></summary>
 <dl>
 <dd>
 
@@ -15033,21 +15043,23 @@ List agent issues across every agent in the workspace, ordered by most recently 
 <dd>
 
 ```php
-$client->agents->triageTickets->listForWorkspace(
-    new ListForWorkspaceTriageTicketsRequest([
+$client->agents->issues->listForWorkspace(
+    new ListForWorkspaceIssuesRequest([
         'pageSize' => 1,
         'agentId' => 'agent_id',
-        'status' => AgentConversationTicketStatus::Open->value,
+        'conversationId' => 'conversation_id',
+        'status' => AgentIssueStatus::Open->value,
         'sources' => [
-            AgentConversationTicketSource::Qa->value,
+            AgentIssueSource::Qa->value,
         ],
         'priorities' => [
-            AgentConversationTicketPriority::Low->value,
+            AgentIssuePriority::Low->value,
         ],
-        'sortBy' => AgentConversationTicketSortBy::CreatedAt->value,
+        'sortBy' => AgentIssueSortBy::CreatedAt->value,
         'ownerUserId' => 'owner_user_id',
         'assigneeUserId' => 'assignee_user_id',
         'label' => 'label',
+        'mergedIntoIssueId' => 'merged_into_issue_id',
         'mergedIntoTicketId' => 'merged_into_ticket_id',
         'search' => 'search',
         'cursor' => 'cursor',
@@ -15083,7 +15095,15 @@ $client->agents->triageTickets->listForWorkspace(
 <dl>
 <dd>
 
-**$status:** `?AgentConversationTicketStatus` — Filter agent issues by status.
+**$conversationId:** `?string` — Filter agent issues by conversation id.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$status:** `?AgentIssueStatus` — Filter agent issues by status.
     
 </dd>
 </dl>
@@ -15107,7 +15127,7 @@ $client->agents->triageTickets->listForWorkspace(
 <dl>
 <dd>
 
-**$sortBy:** `?AgentConversationTicketSortBy` — Order by most recently created, by priority (most urgent first, then most recently created), by most recently reported (the newest report merged into the agent issue, else its creation), or by report count (most reports merged into the agent issue first, then most recently created).
+**$sortBy:** `?AgentIssueSortBy` — Order by most recently created, by priority (most urgent first, then most recently created), by most recently reported (the newest report merged into the agent issue, else its creation), or by report count (most reports merged into the agent issue first, then most recently created).
     
 </dd>
 </dl>
@@ -15139,7 +15159,15 @@ $client->agents->triageTickets->listForWorkspace(
 <dl>
 <dd>
 
-**$mergedIntoTicketId:** `?string` — Filter agent issues merged into this issue.
+**$mergedIntoIssueId:** `?string` — Filter agent issues merged into this issue.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$mergedIntoTicketId:** `?string` — Deprecated: use `merged_into_issue_id`.
     
 </dd>
 </dl>
@@ -15167,7 +15195,7 @@ $client->agents->triageTickets->listForWorkspace(
 </dl>
 </details>
 
-<details><summary><code>$client-&gt;agents-&gt;triageTickets-&gt;create($request) -> ?AgentConversationTicketResponseModel</code></summary>
+<details><summary><code>$client-&gt;agents-&gt;issues-&gt;create($request) -> ?AgentIssueResponseModel</code></summary>
 <dl>
 <dd>
 
@@ -15194,8 +15222,8 @@ Raise an issue about an agent's performance on a conversation, to work on with A
 <dd>
 
 ```php
-$client->agents->triageTickets->create(
-    new CreateAgentConversationTicketRequestModel([
+$client->agents->issues->create(
+    new CreateAgentIssueRequestModel([
         'conversationId' => 'conversation_id',
     ]),
 );
@@ -15245,7 +15273,1024 @@ $client->agents->triageTickets->create(
 <dl>
 <dd>
 
-**$priority:** `?AgentConversationTicketPriority` — How urgently the agent issue needs attention. If the conversation already has an open issue, it is raised to this priority when lower.
+**$priority:** `?AgentIssuePriority` — How urgently the agent issue needs attention. If the conversation already has an open issue, it is raised to this priority when lower.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;agents-&gt;issues-&gt;listAssignableUsers($agentId) -> ?array</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+All non-service-account workspace members, each flagged with whether they currently have at least viewer access to the agent. Members without access are included (not filtered out) so the UI can offer them as an assignee and prompt to grant access first.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->agents->issues->listAssignableUsers(
+    'agent_id',
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$agentId:** `string` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;agents-&gt;issues-&gt;get($issueId) -> ?AgentIssueResponseModel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get an agent issue by ID.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->agents->issues->get(
+    'issue_id',
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$issueId:** `string` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;agents-&gt;issues-&gt;update($issueId, $request) -> ?AgentIssueResponseModel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->agents->issues->update(
+    'issue_id',
+    new PatchAgentIssueRequestModel([]),
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$issueId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$title:** `?string` — If provided, updates the agent issue's title. Omit to leave unchanged.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$qaComment:** `?string` — If provided, updates the agent issue's description. Omit to leave unchanged.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$status:** `?AgentIssueStatus` — If provided, updates the agent issue's status. Omit to leave unchanged.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$assigneeUserId:** `?string` — If provided, updates who is responsible for resolving this agent issue. Must be a workspace member with at least viewer access to the agent. Pass null to unassign. Omit to leave unchanged.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$priority:** `?AgentIssuePriority` — If provided, updates how urgently the agent issue needs attention. Pass null to clear it. Omit to leave unchanged.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;agents-&gt;issues-&gt;delete($issueId)</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Delete an agent issue. Restricted to the issue creator or a workspace admin.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->agents->issues->delete(
+    'issue_id',
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$issueId:** `string` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;agents-&gt;issues-&gt;addComment($issueId, $request) -> ?AgentIssueResponseModel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Append a comment discussing how to resolve the agent issue. Requires viewer access to the issue's agent.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->agents->issues->addComment(
+    'issue_id',
+    new AddIssueCommentRequestModel([
+        'comment' => 'comment',
+    ]),
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$issueId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$comment:** `string` — A comment discussing how to resolve the agent issue.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;agents-&gt;issues-&gt;merge($issueId, $request) -> ?AgentIssueResponseModel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Merge other open issues of the same agent into this pending, in-progress, or resolved one. Their conversations move onto this issue, its priority is raised to the highest among them, and they are kept with status 'merged'. Requires viewer access to the issue's agent.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->agents->issues->merge(
+    'issue_id',
+    new MergeAgentIssuesRequestModel([
+        'sourceIssueIds' => [
+            'source_issue_ids',
+        ],
+    ]),
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$issueId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$sourceIssueIds:** `array` — Open issues of the same agent to fold into this one. They are kept with status 'merged', pointing at this issue.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$sourceTicketIds:** `?array` — Deprecated: use `source_issue_ids`.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;agents-&gt;issues-&gt;addTurnComment($issueId, $request) -> ?AgentIssueResponseModel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Append a turn-level comment to an agent issue. Requires viewer access to the issue's agent.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->agents->issues->addTurnComment(
+    'issue_id',
+    new AddTurnCommentRequestModel([
+        'turnIndex' => 1,
+        'comment' => 'comment',
+    ]),
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$issueId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$turnIndex:** `int` — Zero-based index of the transcript turn this comment refers to.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$comment:** `string` — What went wrong at this turn.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## TriageTickets
+<details><summary><code>$client-&gt;agents-&gt;triageTickets-&gt;list($agentId, $request) -> ?GetAgentIssuesPageResponseModel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+List an agent's issues, ordered by most recently created first unless sorted by priority. These are issues about the agent's own performance on a conversation (to work on with Architect), not issues an agent opens for end users.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->agents->triageTickets->list(
+    'agent_id',
+    new ListTriageTicketsRequest([
+        'pageSize' => 1,
+        'conversationId' => 'conversation_id',
+        'status' => AgentIssueStatus::Open->value,
+        'sources' => [
+            AgentIssueSource::Qa->value,
+        ],
+        'priorities' => [
+            AgentIssuePriority::Low->value,
+        ],
+        'sortBy' => AgentIssueSortBy::CreatedAt->value,
+        'ownerUserId' => 'owner_user_id',
+        'assigneeUserId' => 'assignee_user_id',
+        'label' => 'label',
+        'mergedIntoIssueId' => 'merged_into_issue_id',
+        'mergedIntoTicketId' => 'merged_into_ticket_id',
+        'search' => 'search',
+        'cursor' => 'cursor',
+    ]),
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$agentId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$pageSize:** `?int` — How many agent issues to return. Can not exceed 100.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$conversationId:** `?string` — Filter agent issues by conversation id.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$status:** `?AgentIssueStatus` — Filter agent issues by status.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$sources:** `?array` — Filter agent issues by how they were raised (qa, agent, manual). Repeat the parameter to filter by multiple sources.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$priorities:** `?array` — Filter agent issues by priority. Repeat the parameter to filter by multiple priorities.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$sortBy:** `?AgentIssueSortBy` — Order by most recently created, by priority (most urgent first, then most recently created), by most recently reported (the newest report merged into the agent issue, else its creation), or by report count (most reports merged into the agent issue first, then most recently created).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$ownerUserId:** `?string` — Filter agent issues by creator. Use 'agent' for agent-raised issues.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$assigneeUserId:** `?string` — Filter agent issues by assignee. Use 'unassigned' for issues with no assignee.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$label:** `?string` — Filter agent issues by an exact label.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$mergedIntoIssueId:** `?string` — Filter agent issues merged into this issue.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$mergedIntoTicketId:** `?string` — Deprecated: use `merged_into_issue_id`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$search:** `?string` — Case-insensitive free-text search across the agent issue's title, description, comments, and turn comments.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$cursor:** `?string` — Used for fetching next page. Cursor is returned in the response.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;agents-&gt;triageTickets-&gt;createManual($agentId, $request) -> ?AgentIssueResponseModel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Manually raise a follow-up issue against an agent, not tied to any conversation (for example a task like 'add the KB about X'). Without a title, one is derived from the comment. Requires viewer access to the agent.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->agents->triageTickets->createManual(
+    'agent_id',
+    new CreateManualIssueRequestModel([
+        'qaComment' => 'qa_comment',
+    ]),
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$agentId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$title:** `?string` — One-line headline shown in the issues list. Defaults to one derived from qa_comment.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$qaComment:** `string` — What the agent issue is about, e.g. a follow-up task for the agent.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$priority:** `?AgentIssuePriority` — How urgently the agent issue needs attention.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;agents-&gt;triageTickets-&gt;listForWorkspace($request) -> ?GetAgentIssuesPageResponseModel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+List agent issues across every agent in the workspace, ordered by most recently created first. Use this to build a workspace-wide view (for example, issues assigned to the caller). Supports the same filters, sorting and search as the per-agent endpoint. Issues for agents the caller cannot access are omitted.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->agents->triageTickets->listForWorkspace(
+    new ListForWorkspaceTriageTicketsRequest([
+        'pageSize' => 1,
+        'agentId' => 'agent_id',
+        'conversationId' => 'conversation_id',
+        'status' => AgentIssueStatus::Open->value,
+        'sources' => [
+            AgentIssueSource::Qa->value,
+        ],
+        'priorities' => [
+            AgentIssuePriority::Low->value,
+        ],
+        'sortBy' => AgentIssueSortBy::CreatedAt->value,
+        'ownerUserId' => 'owner_user_id',
+        'assigneeUserId' => 'assignee_user_id',
+        'label' => 'label',
+        'mergedIntoIssueId' => 'merged_into_issue_id',
+        'mergedIntoTicketId' => 'merged_into_ticket_id',
+        'search' => 'search',
+        'cursor' => 'cursor',
+    ]),
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$pageSize:** `?int` — How many agent issues to return. Can not exceed 100.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$agentId:** `?string` — Only issues for this agent.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$conversationId:** `?string` — Filter agent issues by conversation id.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$status:** `?AgentIssueStatus` — Filter agent issues by status.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$sources:** `?array` — Filter agent issues by how they were raised (qa, agent, manual). Repeat the parameter to filter by multiple sources.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$priorities:** `?array` — Filter agent issues by priority. Repeat the parameter to filter by multiple priorities.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$sortBy:** `?AgentIssueSortBy` — Order by most recently created, by priority (most urgent first, then most recently created), by most recently reported (the newest report merged into the agent issue, else its creation), or by report count (most reports merged into the agent issue first, then most recently created).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$ownerUserId:** `?string` — Filter agent issues by creator. Use 'agent' for agent-raised issues.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$assigneeUserId:** `?string` — Filter agent issues by assignee. Use 'unassigned' for issues with no assignee.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$label:** `?string` — Filter agent issues by an exact label.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$mergedIntoIssueId:** `?string` — Filter agent issues merged into this issue.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$mergedIntoTicketId:** `?string` — Deprecated: use `merged_into_issue_id`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$search:** `?string` — Case-insensitive free-text search across the agent issue's title, description, comments, and turn comments.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$cursor:** `?string` — Used for fetching next page. Cursor is returned in the response.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;agents-&gt;triageTickets-&gt;create($request) -> ?AgentIssueResponseModel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Raise an issue about an agent's performance on a conversation, to work on with Architect. Provide an overall comment and/or turn-level comments describing what went wrong.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->agents->triageTickets->create(
+    new CreateAgentIssueRequestModel([
+        'conversationId' => 'conversation_id',
+    ]),
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$conversationId:** `string` — Conversation this agent issue is about.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$title:** `?string` — One-line headline shown in the issues list. Defaults to one derived from the comments, falling back to the conversation's summary title. Ignored when the comment is added to the conversation's open issue.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$qaComment:** `?string` — The problem this agent issue is about, covering the whole conversation rather than a single turn.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$turnComments:** `?array` — Optional turn-level comments on what went wrong.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$priority:** `?AgentIssuePriority` — How urgently the agent issue needs attention. If the conversation already has an open issue, it is raised to this priority when lower.
     
 </dd>
 </dl>
@@ -15313,7 +16358,7 @@ $client->agents->triageTickets->listAssignableUsers(
 </dl>
 </details>
 
-<details><summary><code>$client-&gt;agents-&gt;triageTickets-&gt;get($agentqaTicketId) -> ?AgentConversationTicketResponseModel</code></summary>
+<details><summary><code>$client-&gt;agents-&gt;triageTickets-&gt;get($agentqaTicketId) -> ?AgentIssueResponseModel</code></summary>
 <dl>
 <dd>
 
@@ -15369,7 +16414,7 @@ $client->agents->triageTickets->get(
 </dl>
 </details>
 
-<details><summary><code>$client-&gt;agents-&gt;triageTickets-&gt;update($agentqaTicketId, $request) -> ?AgentConversationTicketResponseModel</code></summary>
+<details><summary><code>$client-&gt;agents-&gt;triageTickets-&gt;update($agentqaTicketId, $request) -> ?AgentIssueResponseModel</code></summary>
 <dl>
 <dd>
 
@@ -15398,7 +16443,7 @@ Update an agent issue's title, comment, status, priority, and/or assignee. Requi
 ```php
 $client->agents->triageTickets->update(
     'agentqa_ticket_id',
-    new PatchAgentConversationTicketRequestModel([]),
+    new PatchAgentIssueRequestModel([]),
 );
 ```
 </dd>
@@ -15438,7 +16483,7 @@ $client->agents->triageTickets->update(
 <dl>
 <dd>
 
-**$status:** `?AgentConversationTicketStatus` — If provided, updates the agent issue's status. Omit to leave unchanged.
+**$status:** `?AgentIssueStatus` — If provided, updates the agent issue's status. Omit to leave unchanged.
     
 </dd>
 </dl>
@@ -15454,7 +16499,7 @@ $client->agents->triageTickets->update(
 <dl>
 <dd>
 
-**$priority:** `?AgentConversationTicketPriority` — If provided, updates how urgently the agent issue needs attention. Pass null to clear it. Omit to leave unchanged.
+**$priority:** `?AgentIssuePriority` — If provided, updates how urgently the agent issue needs attention. Pass null to clear it. Omit to leave unchanged.
     
 </dd>
 </dl>
@@ -15522,7 +16567,7 @@ $client->agents->triageTickets->delete(
 </dl>
 </details>
 
-<details><summary><code>$client-&gt;agents-&gt;triageTickets-&gt;addComment($agentqaTicketId, $request) -> ?AgentConversationTicketResponseModel</code></summary>
+<details><summary><code>$client-&gt;agents-&gt;triageTickets-&gt;addComment($agentqaTicketId, $request) -> ?AgentIssueResponseModel</code></summary>
 <dl>
 <dd>
 
@@ -15551,7 +16596,7 @@ Append a comment discussing how to resolve the agent issue. Requires viewer acce
 ```php
 $client->agents->triageTickets->addComment(
     'agentqa_ticket_id',
-    new AddTicketCommentRequestModel([
+    new AddIssueCommentRequestModel([
         'comment' => 'comment',
     ]),
 );
@@ -15589,7 +16634,7 @@ $client->agents->triageTickets->addComment(
 </dl>
 </details>
 
-<details><summary><code>$client-&gt;agents-&gt;triageTickets-&gt;merge($agentqaTicketId, $request) -> ?AgentConversationTicketResponseModel</code></summary>
+<details><summary><code>$client-&gt;agents-&gt;triageTickets-&gt;merge($agentqaTicketId, $request) -> ?AgentIssueResponseModel</code></summary>
 <dl>
 <dd>
 
@@ -15618,9 +16663,9 @@ Merge other open issues of the same agent into this pending, in-progress, or res
 ```php
 $client->agents->triageTickets->merge(
     'agentqa_ticket_id',
-    new MergeAgentConversationTicketsRequestModel([
-        'sourceTicketIds' => [
-            'source_ticket_ids',
+    new MergeAgentIssuesRequestModel([
+        'sourceIssueIds' => [
+            'source_issue_ids',
         ],
     ]),
 );
@@ -15646,7 +16691,15 @@ $client->agents->triageTickets->merge(
 <dl>
 <dd>
 
-**$sourceTicketIds:** `array` — Open issues of the same agent to fold into this one. They are kept with status 'merged', pointing at this issue.
+**$sourceIssueIds:** `array` — Open issues of the same agent to fold into this one. They are kept with status 'merged', pointing at this issue.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$sourceTicketIds:** `?array` — Deprecated: use `source_issue_ids`.
     
 </dd>
 </dl>
@@ -15658,7 +16711,7 @@ $client->agents->triageTickets->merge(
 </dl>
 </details>
 
-<details><summary><code>$client-&gt;agents-&gt;triageTickets-&gt;addTurnComment($agentqaTicketId, $request) -> ?AgentConversationTicketResponseModel</code></summary>
+<details><summary><code>$client-&gt;agents-&gt;triageTickets-&gt;addTurnComment($agentqaTicketId, $request) -> ?AgentIssueResponseModel</code></summary>
 <dl>
 <dd>
 
@@ -19895,6 +20948,14 @@ $client->agents->sipTrunk->outboundCall(
     
 </dd>
 </dl>
+
+<dl>
+<dd>
+
+**$async:** `?bool` — Return as soon as the call is dispatched, without waiting for it to be answered. The response then carries the `conversation_id` and `sip_call_id`; busy, no-answer and errors are reported on the conversation and through the `call_initiation_failure` webhook.
+    
+</dd>
+</dl>
 </dd>
 </dl>
 
@@ -21266,13 +22327,9 @@ $client->agents->drafts->create(
             ],
             'nodes' => [
                 'entry_node' => AgentWorkflowRequestModelNodesValue::start(new WorkflowStartNodeModelInput([])),
-                'failure_node' => AgentWorkflowRequestModelNodesValue::overrideAgent(new WorkflowOverrideAgentNodeModelInput([
-                    'label' => 'label',
-                ])),
+                'failure_node' => AgentWorkflowRequestModelNodesValue::start(new WorkflowStartNodeModelInput([])),
                 'start_node' => AgentWorkflowRequestModelNodesValue::start(new WorkflowStartNodeModelInput([])),
-                'success_conversation' => AgentWorkflowRequestModelNodesValue::overrideAgent(new WorkflowOverrideAgentNodeModelInput([
-                    'label' => 'label',
-                ])),
+                'success_conversation' => AgentWorkflowRequestModelNodesValue::start(new WorkflowStartNodeModelInput([])),
                 'success_end' => AgentWorkflowRequestModelNodesValue::start(new WorkflowStartNodeModelInput([])),
                 'success_phone' => AgentWorkflowRequestModelNodesValue::phoneNumber(new WorkflowPhoneNumberNodeModelInput([
                     'transferDestination' => WorkflowPhoneNumberNodeModelInputTransferDestination::phone(new PhoneNumberTransferDestination([
@@ -22405,7 +23462,15 @@ $client->agents->mergeProposals->create(
 <dl>
 <dd>
 
-**$triageTicketId:** `?string` — Issue of this agent that the merge_proposal resolves. Merging it resolves the issue if still open.
+**$issueId:** `?string` — Issue of this agent that the merge_proposal resolves. Merging it resolves the issue if still open.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$triageTicketId:** `?string` — Deprecated: use `issue_id`.
     
 </dd>
 </dl>
@@ -28640,7 +29705,7 @@ while (!$response->eof()) {
 </details>
 
 ## User
-<details><summary><code>$client-&gt;user-&gt;get() -> ?User</code></summary>
+<details><summary><code>$client-&gt;user-&gt;get($request) -> ?User</code></summary>
 <dl>
 <dd>
 
@@ -28667,8 +29732,27 @@ Gets information about the user
 <dd>
 
 ```php
-$client->user->get();
+$client->user->get(
+    new GetUserRequest([
+        'includePicture' => true,
+    ]),
+);
 ```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$includePicture:** `?bool` — Whether to include `picture`, the photo from the user's sign-in provider.
+    
 </dd>
 </dl>
 </dd>
@@ -33847,9 +34931,11 @@ Email an invite to join the workspace. A pending invite takes a seat, so this is
 
 ```php
 $client->reception->team->invites->create(
-    new CreateTeamInviteRequest([
+    new CreateInvitesRequest([
         'xiWorkspaceId' => 'xi-workspace-id',
-        'email' => 'sam@example.com',
+        'body' => new CreateTeamInviteRequest([
+            'email' => 'sam@example.com',
+        ]),
     ]),
 );
 ```
@@ -38782,6 +39868,22 @@ $client->reception->workspaces->create(
 <dl>
 <dd>
 
+**$businessCountry:** `?string` — The country the business starts in, as a two-letter ISO 3166-1 code (`GB` for the United Kingdom, not `UK`). For a country Reception has a language for, the receptionist starts in its most common one unless `language` is given, and the business's own prices use the country's currency. A `phone_number` has to be from this country. The owner can change it in sign-up.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$language:** `?string` — The language the receptionist starts in, as one of Reception's language codes, such as `fr`, or `pt-br` for Brazilian Portuguese; not a locale like `fr-CA` or a name like `French`. Needs `business_country`. A language set by your default template takes precedence.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **$chargeCustomer:** `?bool` — Bill the workspace's own customer instead of the reseller: it checks out and sees its billing itself, and the reseller earns a commission. Only for a reseller on standard billing.
     
 </dd>
@@ -38952,6 +40054,337 @@ $client->reception->workspaces->completeOnboarding(
 <dd>
 
 **$workspaceId:** `string` — ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Team
+<details><summary><code>$client-&gt;reception-&gt;workspaces-&gt;team-&gt;get($workspaceId) -> ?ReceptionResellerWorkspaceTeamResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+The workspace's members, pending invites and team cap.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->reception->workspaces->team->get(
+    '3f2c9a7e1b4d4c8e9a6f0b2d5e7c1a93',
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$workspaceId:** `string` — ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;reception-&gt;workspaces-&gt;team-&gt;invite($workspaceId, $request) -> ?ReceptionResellerWorkspaceTeamResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Email an invite to join the workspace, within the plan's team limit. Returns the updated team.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->reception->workspaces->team->invite(
+    '3f2c9a7e1b4d4c8e9a6f0b2d5e7c1a93',
+    new CreateTeamInviteRequest([
+        'email' => 'sam@example.com',
+    ]),
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$workspaceId:** `string` — ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$email:** `string` — The email address to invite.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$role:** `?CreateTeamInviteRequestRole` — The role the invitee joins with: 'workspace_admin' or 'workspace_member'.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;reception-&gt;workspaces-&gt;team-&gt;resendInvite($workspaceId, $request) -> ?ReceptionResellerWorkspaceTeamResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Email a pending invite again. Returns the updated team.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->reception->workspaces->team->resendInvite(
+    '3f2c9a7e1b4d4c8e9a6f0b2d5e7c1a93',
+    new BodySmbResellerResendWorkspaceInvite([
+        'email' => 'email',
+    ]),
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$workspaceId:** `string` — ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$email:** `string` — Email address the invite was sent to.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;reception-&gt;workspaces-&gt;team-&gt;revokeInvite($workspaceId, $request) -> ?ReceptionResellerWorkspaceTeamResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Cancel a pending invite, freeing its seat. Returns the updated team.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->reception->workspaces->team->revokeInvite(
+    '3f2c9a7e1b4d4c8e9a6f0b2d5e7c1a93',
+    new BodySmbResellerRevokeWorkspaceInvite([
+        'email' => 'email',
+    ]),
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$workspaceId:** `string` — ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$email:** `string` — Email address the invite was sent to.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;reception-&gt;workspaces-&gt;team-&gt;removeMember($workspaceId, $userId) -> ?ReceptionResellerWorkspaceTeamResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Remove a member from the workspace. Their seat goes to a suspended member, if any. Returns the updated team.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->reception->workspaces->team->removeMember(
+    '3f2c9a7e1b4d4c8e9a6f0b2d5e7c1a93',
+    'user_id',
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$workspaceId:** `string` — ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$userId:** `string` — User ID of the member to remove
     
 </dd>
 </dl>
@@ -39338,6 +40771,357 @@ $client->reception->tiers->list();
 </dl>
 </details>
 
+## EmailBranding
+<details><summary><code>$client-&gt;reception-&gt;emailBranding-&gt;get() -> ?ResellerEmailBranding</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+The language and colors of the emails sent for you
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->reception->emailBranding->get();
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;reception-&gt;emailBranding-&gt;update($request) -> ?ResellerEmailBranding</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Update the language and colors of the emails sent for you. Fields left out keep their stored values; send null to clear a color. The support email has its own route (PUT /reseller/support-email). Refused while branding is off, when every email is Reception's, in English.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->reception->emailBranding->update(
+    new ResellerEmailBrandingUpdate([]),
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$brandColor:** `?string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$buttonTextColor:** `?string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$language:** `?ResellerEmailBrandingUpdateLanguage` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## WelcomeEmail
+<details><summary><code>$client-&gt;reception-&gt;welcomeEmail-&gt;get($request) -> ?ResellerWelcomeEmailResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+The welcome email sent to businesses you create for `language` (the current email language when left out), and whether it is the default
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->reception->welcomeEmail->get(
+    new GetWelcomeEmailRequest([
+        'language' => GetWelcomeEmailRequestLanguage::En->value,
+    ]),
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$language:** `?GetWelcomeEmailRequestLanguage` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;reception-&gt;welcomeEmail-&gt;update($request) -> ?ResellerWelcomeEmailResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Replace the welcome email sent to businesses you create, for `language` (the current email language when left out). Each language keeps its own text.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->reception->welcomeEmail->update(
+    new ResellerWelcomeCopyRequest([
+        'language' => UpdateWelcomeEmailRequestLanguage::En->value,
+    ]),
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$language:** `?UpdateWelcomeEmailRequestLanguage` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$detailsTable:** `?array` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$subject:** `?array` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$heading:** `?array` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$greeting:** `?array` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$intro:** `?array` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$body:** `?array` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$ctaLabel:** `?array` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$closing:** `?array` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;reception-&gt;welcomeEmail-&gt;reset($request) -> ?ResellerWelcomeEmailResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Go back to the default welcome email for `language` (the current email language when left out)
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->reception->welcomeEmail->reset(
+    new ResetWelcomeEmailRequest([
+        'language' => ResetWelcomeEmailRequestLanguage::En->value,
+    ]),
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$language:** `?ResetWelcomeEmailRequestLanguage` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Billing
 <details><summary><code>$client-&gt;reception-&gt;billing-&gt;listInvoices($request) -> ?ResellerInvoicesResponse</code></summary>
 <dl>
@@ -39491,6 +41275,210 @@ List the next workspace renewals the reseller's card will be charged for, soones
 ```php
 $client->reception->billing->listUpcomingPayments();
 ```
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## BulkOperations
+<details><summary><code>$client-&gt;reception-&gt;bulkOperations-&gt;list($request) -> ?BulkOperationsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+The reseller's bulk operations, newest first, without their rows.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->reception->bulkOperations->list(
+    new ListBulkOperationsRequest([
+        'cursor' => 'cursor',
+        'pageSize' => 1,
+    ]),
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$cursor:** `?string` — Pagination cursor from previous response
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$pageSize:** `?int` — Number of bulk operations per page
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;reception-&gt;bulkOperations-&gt;create($request) -> ?BulkOperationResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Run one operation over up to 250 rows. Every row is checked first; then the batch runs in the background. Poll it for each row's outcome. `provision_workspace` rows take the body of `POST /v1/reception/reseller/workspaces`, without `idempotency_key`.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->reception->bulkOperations->create(
+    new CreateBulkOperationRequest([
+        'operation' => 'operation',
+        'idempotencyKey' => 'idempotency_key',
+        'rows' => [
+            [
+                'key' => "value",
+            ],
+        ],
+    ]),
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$operation:** `string` — Which bulk operation each row runs.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$idempotencyKey:** `string` — Client-generated key for this batch. Submitting the same key and rows again returns the batch already started; the same key with other rows gets 400 `idempotency_key_reused`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$rows:** `array` — Every row is checked before any runs: one invalid row refuses the batch with a 400 listing each row's problem.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;reception-&gt;bulkOperations-&gt;get($batchId) -> ?BulkOperationResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+A bulk operation's status and every row's outcome.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->reception->bulkOperations->get(
+    'batch_id',
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$batchId:** `string` — ID of the bulk operation.
+    
 </dd>
 </dl>
 </dd>
@@ -40622,6 +42610,73 @@ $client->workspace->groups->search(
 </dl>
 </details>
 
+<details><summary><code>$client-&gt;workspace-&gt;groups-&gt;updateUsageLimit($groupId, $request) -> ?UpdateWorkspaceGroupUsageLimitResponseModel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Sets the monthly credit usage limit of a billing group, or removes it with `unlimited`. Requires admin access.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->workspace->groups->updateUsageLimit(
+    'group_id',
+    new UpdateWorkspaceGroupUsageLimitRequestModel([
+        'usageLimit' => UsageLimit2::Unlimited->value,
+    ]),
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$groupId:** `string` — The ID of the target group.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$usageLimit:** `UpdateWorkspaceGroupUsageLimitRequestModelUsageLimit` — Monthly credit usage limit shared by the billing group. Use `unlimited` to remove the limit.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Members
 <details><summary><code>$client-&gt;workspace-&gt;groups-&gt;members-&gt;remove($groupId, $request) -> ?DeleteWorkspaceGroupMemberResponseModel</code></summary>
 <dl>
@@ -40887,6 +42942,62 @@ $client->workspace->members->update(
 </dl>
 </details>
 
+<details><summary><code>$client-&gt;workspace-&gt;members-&gt;getUsageLimit($userId) -> ?GetMemberUsageLimitResponseModel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns the monthly credit usage limit of a workspace member or service account. Limited to workspace administrators and to service accounts with the `usage_limits_manage` workspace permission.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->workspace->members->getUsageLimit(
+    'user_id',
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$userId:** `string` — User ID of the target user.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>$client-&gt;workspace-&gt;members-&gt;updateUsageLimit($userId, $request) -> ?UpdateMemberUsageLimitResponseModel</code></summary>
 <dl>
 <dd>
@@ -40899,7 +43010,7 @@ $client->workspace->members->update(
 <dl>
 <dd>
 
-Sets or clears the monthly credit usage limit of a workspace member or service account. This endpoint may only be called by workspace administrators.
+Sets or clears the monthly credit usage limit of a workspace member or service account. Limited to workspace administrators and to service accounts with the `usage_limits_manage` workspace permission.
 </dd>
 </dl>
 </dd>
@@ -42139,1495 +44250,6 @@ $client->webhooks->redeliver(
 <dd>
 
 **$deliveryId:** `string` — The ID of the delivery to send again.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-## Music
-<details><summary><code>$client-&gt;music-&gt;videoToMusic($request) -> StreamInterface</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Generate background music from one or more video files. Videos are combined in order. Optional description and style tags influence the generated music.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 📤 Returns
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-A `Psr\Http\Message\StreamInterface` over the response body, read as it arrives: call `read()` until `eof()`. `getContents()` or `(string) $stream` returns the whole body in one call. Call `close()` if you stop reading early.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```php
-$response = $client->music->videoToMusic(
-    new BodyVideoToMusicV1MusicVideoToMusicPost([
-        'outputFormat' => AllowedOutputFormats::Mp32205032->value,
-        'enableLogging' => true,
-        'videos' => [
-            File::createFromString("example_videos", "example_videos"),
-        ],
-    ]),
-);
-while (!$response->eof()) {
-    echo $response->read(8192);
-}
-// $response->getContents() returns the whole body in one call.
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**$outputFormat:** `?AllowedOutputFormats` — Output format of the generated audio. Formatted as codec_sample_rate_bitrate. So an mp3 with 22.05kHz sample rate at 32kbs is represented as mp3_22050_32. MP3 with 192kbps bitrate requires you to be subscribed to Creator tier or above. PCM with 44.1kHz sample rate requires you to be subscribed to Pro tier or above. Note that the μ-law format (sometimes written mu-law, often approximated as u-law) is commonly used for Twilio audio inputs.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$enableLogging:** `?bool` — When enable_logging is set to false zero retention mode will be used for the request. Zero retention mode may only be used by enterprise customers.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$videos:** `array` 
-
-One or more video files sent via FormData array (multipart/form-data). They will be combined into one codec in order.
-            A maximum of 10 videos is allowed, where the total size of the combined video is limited to 200MB.
-            In total, the video can be up to 600 seconds long. Note that combining multiple videos may increase the request duration significantly. If possible, combine the videos beforehand.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$description:** `?string` — Optional text description of the music you want. A maximum of 4100 characters is allowed.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$tags:** `?array` — Optional list of style tags (e.g. ['upbeat', 'cinematic']). A maximum of 10 tags is allowed.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$modelId:** `?MusicModelId` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$addSfx:** `?bool` — When true, incorporate SFX cues from the video.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$separateTracks:** `?bool` — When true, return a ZIP with separate music and SFX audio tracks instead of a single mixed file. Use this for more flexibility to layer the tracks.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$useAudioAsReference:** `?bool` — When true, analyze the video's audio track and use its genres, BPM, instrumentation, mood, and arc as reference characteristics for music generation.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$signWithC2Pa:** `?bool` — Whether to sign the generated song with C2PA. Applicable only for mp3 files.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>$client-&gt;music-&gt;compose($request) -> StreamInterface</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Compose a song from a prompt or a composition plan.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 📤 Returns
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-A `Psr\Http\Message\StreamInterface` over the response body, read as it arrives: call `read()` until `eof()`. `getContents()` or `(string) $stream` returns the whole body in one call. Call `close()` if you stop reading early.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```php
-$response = $client->music->compose(
-    new BodyComposeMusicV1MusicPost([
-        'outputFormat' => ComposeMusicRequestOutputFormat::Auto->value,
-        'enableLogging' => true,
-    ]),
-);
-while (!$response->eof()) {
-    echo $response->read(8192);
-}
-// $response->getContents() returns the whole body in one call.
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**$outputFormat:** `?ComposeMusicRequestOutputFormat` — Output format of the generated audio. Formatted as codec_sample_rate_bitrate. Use "auto" (the default) to let the API pick the best format for the selected model: mp3_44100_128 for v1 models and mp3_48000_192 for v2 models.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$enableLogging:** `?bool` — When enable_logging is set to false zero retention mode will be used for the request. Zero retention mode may only be used by enterprise customers.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$prompt:** `?string` — A simple text prompt to generate a song from. Cannot be used in conjunction with `composition_plan`.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$compositionPlan:** `?BodyComposeMusicV1MusicPostCompositionPlan` — A detailed composition plan to guide music generation. Cannot be used in conjunction with `prompt`.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$musicLengthMs:** `?int` — The length of the song to generate in milliseconds. Used only in conjunction with `prompt`. Must be between 3000ms and 600000ms. Optional - if not provided, the model will choose a length based on the prompt.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$modelId:** `?MusicModelId` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$seed:** `?int` — Random seed to initialize the music generation process. Providing the same seed with the same parameters can help achieve more consistent results, but exact reproducibility is not guaranteed and outputs may change across system updates. Cannot be used in conjunction with prompt.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$forceInstrumental:** `?bool` — If true, guarantees that the generated song will be instrumental. If false, the song may or may not be instrumental depending on the `prompt`. Can only be used with `prompt`.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$finetuneId:** `?string` — The ID of the finetune to use for the generation
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$respectSectionsDurations:** `?bool` — Controls how strictly section durations in the `composition_plan` are enforced. Only used with `composition_plan` and only applies to `music_v1`; for `music_v2` and `music_v2_5` section durations are always enforced and this is ignored. When false for `music_v1`, the model may adjust individual section durations for better quality and latency, while preserving the total song duration from the plan.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$storeForInpainting:** `?bool` — Whether to store the generated song for inpainting.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$signWithC2Pa:** `?bool` — Whether to sign the generated song with C2PA. Applicable only for mp3 files.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>$client-&gt;music-&gt;composeDetailed($request) -> StreamInterface</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Compose a song from a prompt or a composition plan.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 📤 Returns
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-A `Psr\Http\Message\StreamInterface` over the response body, read as it arrives: call `read()` until `eof()`. `getContents()` or `(string) $stream` returns the whole body in one call. Call `close()` if you stop reading early.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```php
-$response = $client->music->composeDetailed(
-    new BodyComposeMusicWithADetailedResponseV1MusicDetailedPost([
-        'outputFormat' => ComposeDetailedMusicRequestOutputFormat::Auto->value,
-        'enableLogging' => true,
-        'prompt' => 'A prompt for music generation',
-        'musicLengthMs' => 10000,
-    ]),
-);
-while (!$response->eof()) {
-    echo $response->read(8192);
-}
-// $response->getContents() returns the whole body in one call.
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**$outputFormat:** `?ComposeDetailedMusicRequestOutputFormat` — Output format of the generated audio. Formatted as codec_sample_rate_bitrate. Use "auto" (the default) to let the API pick the best format for the selected model: mp3_44100_128 for v1 models and mp3_48000_192 for v2 models.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$enableLogging:** `?bool` — When enable_logging is set to false zero retention mode will be used for the request. Zero retention mode may only be used by enterprise customers.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$prompt:** `?string` — A simple text prompt to generate a song from. Cannot be used in conjunction with `composition_plan`.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$compositionPlan:** `?BodyComposeMusicWithADetailedResponseV1MusicDetailedPostCompositionPlan` — A detailed composition plan to guide music generation. Cannot be used in conjunction with `prompt`.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$musicLengthMs:** `?int` — The length of the song to generate in milliseconds. Used only in conjunction with `prompt`. Must be between 3000ms and 600000ms. Optional - if not provided, the model will choose a length based on the prompt.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$modelId:** `?MusicModelId` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$seed:** `?int` — Random seed to initialize the music generation process. Providing the same seed with the same parameters can help achieve more consistent results, but exact reproducibility is not guaranteed and outputs may change across system updates. Cannot be used in conjunction with prompt.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$forceInstrumental:** `?bool` — If true, guarantees that the generated song will be instrumental. If false, the song may or may not be instrumental depending on the `prompt`. Can only be used with `prompt`.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$finetuneId:** `?string` — The ID of the finetune to use for the generation
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$respectSectionsDurations:** `?bool` — Controls how strictly section durations in the `composition_plan` are enforced. Only used with `composition_plan` and only applies to `music_v1`; for `music_v2` and `music_v2_5` section durations are always enforced and this is ignored. When false for `music_v1`, the model may adjust individual section durations for better quality and latency, while preserving the total song duration from the plan.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$storeForInpainting:** `?bool` — Whether to store the generated song for inpainting.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$withTimestamps:** `?bool` — Whether to return the timestamps of the words in the generated song.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$withWaveformVisual:** `?bool` — Whether to return the visual waveform of the generated song.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$signWithC2Pa:** `?bool` — Whether to sign the generated song with C2PA. Applicable only for mp3 files.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>$client-&gt;music-&gt;composeDetailedStream($request) -> string</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Stream a song and its detailed metadata using Server-Sent Events (SSE).
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```php
-$client->music->composeDetailedStream(
-    new BodyStreamComposedMusicWithADetailedResponseV1MusicDetailedStreamPost([
-        'outputFormat' => ComposeDetailedStreamMusicRequestOutputFormat::Auto->value,
-        'enableLogging' => true,
-    ]),
-);
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**$outputFormat:** `?ComposeDetailedStreamMusicRequestOutputFormat` — Output format of the generated audio. Formatted as codec_sample_rate_bitrate. Use "auto" (the default) to let the API pick the best format for the selected model: mp3_44100_128 for v1 models and mp3_48000_192 for v2 models.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$enableLogging:** `?bool` — When enable_logging is set to false zero retention mode will be used for the request. Zero retention mode may only be used by enterprise customers.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$prompt:** `?string` — A simple text prompt to generate a song from. Cannot be used in conjunction with `composition_plan`.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$compositionPlan:** `?BodyStreamComposedMusicWithADetailedResponseV1MusicDetailedStreamPostCompositionPlan` — A detailed composition plan to guide music generation. Cannot be used in conjunction with `prompt`.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$musicLengthMs:** `?int` — The length of the song to generate in milliseconds. Used only in conjunction with `prompt`. Must be between 3000ms and 600000ms. Optional - if not provided, the model will choose a length based on the prompt.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$modelId:** `?MusicModelId` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$seed:** `?int` — Random seed to initialize the music generation process. Providing the same seed with the same parameters can help achieve more consistent results, but exact reproducibility is not guaranteed and outputs may change across system updates. Cannot be used in conjunction with prompt.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$forceInstrumental:** `?bool` — If true, guarantees that the generated song will be instrumental. If false, the song may or may not be instrumental depending on the `prompt`. Can only be used with `prompt`.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$finetuneId:** `?string` — The ID of the finetune to use for the generation
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$storeForInpainting:** `?bool` — Whether to store the generated song for inpainting.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$withTimestamps:** `?bool` — Whether to return the timestamps of the words in the generated song.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$withWaveformVisual:** `?bool` — Whether to return the visual waveform of the generated song.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>$client-&gt;music-&gt;stream($request) -> StreamInterface</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Stream a composed song from a prompt or a composition plan.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 📤 Returns
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-A `Psr\Http\Message\StreamInterface` over the response body, read as it arrives: call `read()` until `eof()`. `getContents()` or `(string) $stream` returns the whole body in one call. Call `close()` if you stop reading early.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```php
-$response = $client->music->stream(
-    new BodyStreamComposedMusicV1MusicStreamPost([
-        'outputFormat' => StreamMusicRequestOutputFormat::Auto->value,
-        'enableLogging' => true,
-    ]),
-);
-while (!$response->eof()) {
-    echo $response->read(8192);
-}
-// $response->getContents() returns the whole body in one call.
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**$outputFormat:** `?StreamMusicRequestOutputFormat` — Output format of the generated audio. Formatted as codec_sample_rate_bitrate. Use "auto" (the default) to let the API pick the best format for the selected model: mp3_44100_128 for v1 models and mp3_48000_192 for v2 models.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$enableLogging:** `?bool` — When enable_logging is set to false zero retention mode will be used for the request. Zero retention mode may only be used by enterprise customers.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$prompt:** `?string` — A simple text prompt to generate a song from. Cannot be used in conjunction with `composition_plan`.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$compositionPlan:** `?BodyStreamComposedMusicV1MusicStreamPostCompositionPlan` — A detailed composition plan to guide music generation. Cannot be used in conjunction with `prompt`.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$musicLengthMs:** `?int` — The length of the song to generate in milliseconds. Used only in conjunction with `prompt`. Must be between 3000ms and 600000ms. Optional - if not provided, the model will choose a length based on the prompt.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$modelId:** `?MusicModelId` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$seed:** `?int` — Random seed to initialize the music generation process. Providing the same seed with the same parameters can help achieve more consistent results, but exact reproducibility is not guaranteed and outputs may change across system updates. Cannot be used in conjunction with prompt.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$forceInstrumental:** `?bool` — If true, guarantees that the generated song will be instrumental. If false, the song may or may not be instrumental depending on the `prompt`. Can only be used with `prompt`.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$finetuneId:** `?string` — The ID of the finetune to use for the generation
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$storeForInpainting:** `?bool` — Whether to store the generated song for inpainting.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>$client-&gt;music-&gt;upload($request) -> ?MusicUploadResponse</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Upload a music file to be later used for inpainting. Price for uploading is the same as the one for song generation. All uploaded content gets inspected for copyright infringement. If copyrighted content is detected, half of the request cost is still charged.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```php
-$client->music->upload(
-    new BodyUploadMusicV1MusicUploadPost([
-        'file' => File::createFromString("example_file", "example_file"),
-    ]),
-);
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**$file:** `mixed` — The audio file to upload.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$extractCompositionPlan:** `?UploadMusicRequestExtractCompositionPlan` — Whether to generate and return the composition plan for the uploaded song. Pass a model id (`music_v1`, `music_v2` or `music_v2_5`) to control which composition plan format is returned. Passing `true`/`false` is deprecated; `true` defaults to the `music_v1` plan format. Enabling this will increase the latency.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$withTimestamps:** `?bool` — Whether to transcribe the uploaded song and return word-level timestamps. If True, the response will include words_timestamps but will increase the latency.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$withWaveformVisual:** `?bool` — Whether to return the visual waveform of the uploaded song.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>$client-&gt;music-&gt;separateStems($request) -> StreamInterface</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Separate an audio file into individual stems. This endpoint might have high latency, depending on the length of the audio file.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 📤 Returns
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-A `Psr\Http\Message\StreamInterface` over the response body, read as it arrives: call `read()` until `eof()`. `getContents()` or `(string) $stream` returns the whole body in one call. Call `close()` if you stop reading early.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```php
-$response = $client->music->separateStems(
-    new BodyStemSeparationV1MusicStemSeparationPost([
-        'outputFormat' => AllowedOutputFormats::Mp32205032->value,
-        'enableLogging' => true,
-        'file' => File::createFromString("example_file", "example_file"),
-    ]),
-);
-while (!$response->eof()) {
-    echo $response->read(8192);
-}
-// $response->getContents() returns the whole body in one call.
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**$outputFormat:** `?AllowedOutputFormats` — Output format of the generated audio. Formatted as codec_sample_rate_bitrate. So an mp3 with 22.05kHz sample rate at 32kbs is represented as mp3_22050_32. MP3 with 192kbps bitrate requires you to be subscribed to Creator tier or above. PCM with 44.1kHz sample rate requires you to be subscribed to Pro tier or above. Note that the μ-law format (sometimes written mu-law, often approximated as u-law) is commonly used for Twilio audio inputs.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$enableLogging:** `?bool` — When enable_logging is set to false zero retention mode will be used for the request. Zero retention mode may only be used by enterprise customers.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$file:** `mixed` — The audio file to separate into stems.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$stemVariationId:** `?SeparateStemsMusicRequestStemVariationId` — The id of the stem variation to use.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$signWithC2Pa:** `?bool` — Whether to sign the generated song with C2PA. Applicable only for mp3 files.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-## CompositionPlan
-<details><summary><code>$client-&gt;music-&gt;compositionPlan-&gt;create($request) -> MusicPrompt|CompositionPlan|null</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Create a composition plan for music generation. Usage of this endpoint does not cost any credits but is subject to rate limiting depending on your tier.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```php
-$client->music->compositionPlan->create(
-    new BodyGenerateCompositionPlanV1MusicPlanPost([
-        'enableLogging' => true,
-        'prompt' => 'prompt',
-    ]),
-);
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**$enableLogging:** `?bool` — When enable_logging is set to false zero retention mode will be used for the request. Zero retention mode may only be used by enterprise customers.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$prompt:** `string` — A simple text prompt to compose a plan from.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$musicLengthMs:** `?int` — The length of the composition plan to generate in milliseconds. Must be between 3000ms and 600000ms. Optional - if not provided, the model will choose a length based on the prompt.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$sourceCompositionPlan:** `?BodyGenerateCompositionPlanV1MusicPlanPostSourceCompositionPlan` — An optional composition plan to use as a source for the new composition plan.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$modelId:** `?MusicModelId` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-## Finetunes
-<details><summary><code>$client-&gt;music-&gt;finetunes-&gt;list($request) -> ?MusicFinetunePageResponseModel</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-List music finetunes accessible to you (your own, workspace-shared, and ElevenLabs-curated), with optional filtering, sorting, and cursor pagination.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```php
-$client->music->finetunes->list(
-    new ListFinetunesRequest([
-        'cursor' => 'cursor',
-        'pageSize' => 1,
-        'visibility' => FinetuneVisibility::Private_->value,
-        'createdBy' => FinetuneCreatedBy::Self->value,
-        'sort' => ListFinetunesRequestSort::CreatedAt->value,
-        'sortDirection' => ListFinetunesRequestSortDirection::Asc->value,
-    ]),
-);
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**$cursor:** `?string` — Used for fetching the next page. Cursor is returned in the response.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$pageSize:** `?int` — How many finetunes to return. Max 150, default 50.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$visibility:** `?FinetuneVisibility` — Filter by visibility. 'private' returns private finetunes; 'workspace' returns workspace-shared finetunes; 'public' returns public finetunes, which are currently ElevenLabs curated finetunes. Omit to return all accessible finetunes.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$createdBy:** `?FinetuneCreatedBy` — Filter by creator. 'self' returns finetunes you created; 'workspace' returns finetunes created by workspace teammates; 'elevenlabs' returns ElevenLabs curated finetunes. Omit to return finetunes from all creators.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$sort:** `?ListFinetunesRequestSort` — Sort by field (created_at or name)
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$sortDirection:** `?ListFinetunesRequestSortDirection` — Sort direction (asc or desc)
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>$client-&gt;music-&gt;finetunes-&gt;create($request) -> ?MusicFinetuneResponseModel</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Create a new music finetune
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```php
-$client->music->finetunes->create(
-    new BodyCreateMusicFinetuneV1MusicFinetunesPost([
-        'name' => 'name',
-        'primaryGenre' => 'primary_genre',
-    ]),
-);
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**$name:** `string` — Name for the finetune (5-200 characters).
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$primaryGenre:** `string` — Primary musical genre of the finetune.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$files:** `?array` — Audio files to train on.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$tags:** `?array` — Tags to associate with the finetune.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$visibility:** `?CreateFinetunesRequestVisibility` — Finetune visibility. Only 'private' and 'workspace' can be set.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$modelId:** `?MusicModelId` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>$client-&gt;music-&gt;finetunes-&gt;get($finetuneId) -> ?MusicFinetuneResponseModel</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Get a music finetune.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```php
-$client->music->finetunes->get(
-    'finetune_id',
-);
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**$finetuneId:** `string` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>$client-&gt;music-&gt;finetunes-&gt;update($finetuneId, $request) -> ?MusicFinetuneResponseModel</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Update a music finetune.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```php
-$client->music->finetunes->update(
-    'finetune_id',
-    new UpdateMusicFinetuneRequestModel([]),
-);
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**$finetuneId:** `string` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$name:** `?string` — Updated name for the finetune.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$tags:** `?array` — Replacement set of tags.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$primaryGenre:** `?string` — Updated primary musical genre.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$visibility:** `?UpdateMusicFinetuneRequestModelVisibility` — Finetune visibility. Only 'private' and 'workspace' can be set.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>$client-&gt;music-&gt;finetunes-&gt;delete($finetuneId) -> ?MusicFinetuneResponseModel</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Delete a music finetune
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```php
-$client->music->finetunes->delete(
-    'finetune_id',
-);
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**$finetuneId:** `string` 
     
 </dd>
 </dl>
@@ -46158,6 +46780,1495 @@ $client->environments->delete(
 <dd>
 
 **$environment:** `string` — Name of the environment to delete, e.g. 'staging'.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Music
+<details><summary><code>$client-&gt;music-&gt;videoToMusic($request) -> StreamInterface</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Generate background music from one or more video files. Videos are combined in order. Optional description and style tags influence the generated music.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 📤 Returns
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+A `Psr\Http\Message\StreamInterface` over the response body, read as it arrives: call `read()` until `eof()`. `getContents()` or `(string) $stream` returns the whole body in one call. Call `close()` if you stop reading early.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$response = $client->music->videoToMusic(
+    new BodyVideoToMusicV1MusicVideoToMusicPost([
+        'outputFormat' => AllowedOutputFormats::Mp32205032->value,
+        'enableLogging' => true,
+        'videos' => [
+            File::createFromString("example_videos", "example_videos"),
+        ],
+    ]),
+);
+while (!$response->eof()) {
+    echo $response->read(8192);
+}
+// $response->getContents() returns the whole body in one call.
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$outputFormat:** `?AllowedOutputFormats` — Output format of the generated audio. Formatted as codec_sample_rate_bitrate. So an mp3 with 22.05kHz sample rate at 32kbs is represented as mp3_22050_32. MP3 with 192kbps bitrate requires you to be subscribed to Creator tier or above. PCM with 44.1kHz sample rate requires you to be subscribed to Pro tier or above. Note that the μ-law format (sometimes written mu-law, often approximated as u-law) is commonly used for Twilio audio inputs.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$enableLogging:** `?bool` — When enable_logging is set to false zero retention mode will be used for the request. Zero retention mode may only be used by enterprise customers.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$videos:** `array` 
+
+One or more video files sent via FormData array (multipart/form-data). They will be combined into one codec in order.
+            A maximum of 10 videos is allowed, where the total size of the combined video is limited to 200MB.
+            In total, the video can be up to 600 seconds long. Note that combining multiple videos may increase the request duration significantly. If possible, combine the videos beforehand.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$description:** `?string` — Optional text description of the music you want. A maximum of 4100 characters is allowed.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$tags:** `?array` — Optional list of style tags (e.g. ['upbeat', 'cinematic']). A maximum of 10 tags is allowed.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$modelId:** `?MusicModelId` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$addSfx:** `?bool` — When true, incorporate SFX cues from the video.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$separateTracks:** `?bool` — When true, return a ZIP with separate music and SFX audio tracks instead of a single mixed file. Use this for more flexibility to layer the tracks.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$useAudioAsReference:** `?bool` — When true, analyze the video's audio track and use its genres, BPM, instrumentation, mood, and arc as reference characteristics for music generation.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$signWithC2Pa:** `?bool` — Whether to sign the generated song with C2PA. Applicable only for mp3 files.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;music-&gt;compose($request) -> StreamInterface</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Compose a song from a prompt or a composition plan.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 📤 Returns
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+A `Psr\Http\Message\StreamInterface` over the response body, read as it arrives: call `read()` until `eof()`. `getContents()` or `(string) $stream` returns the whole body in one call. Call `close()` if you stop reading early.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$response = $client->music->compose(
+    new BodyComposeMusicV1MusicPost([
+        'outputFormat' => ComposeMusicRequestOutputFormat::Auto->value,
+        'enableLogging' => true,
+    ]),
+);
+while (!$response->eof()) {
+    echo $response->read(8192);
+}
+// $response->getContents() returns the whole body in one call.
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$outputFormat:** `?ComposeMusicRequestOutputFormat` — Output format of the generated audio. Formatted as codec_sample_rate_bitrate. Use "auto" (the default) to let the API pick the best format for the selected model: mp3_44100_128 for v1 models and mp3_48000_192 for v2 models.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$enableLogging:** `?bool` — When enable_logging is set to false zero retention mode will be used for the request. Zero retention mode may only be used by enterprise customers.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$prompt:** `?string` — A simple text prompt to generate a song from. Cannot be used in conjunction with `composition_plan`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$compositionPlan:** `?BodyComposeMusicV1MusicPostCompositionPlan` — A detailed composition plan to guide music generation. Cannot be used in conjunction with `prompt`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$musicLengthMs:** `?int` — The length of the song to generate in milliseconds. Used only in conjunction with `prompt`. Must be between 3000ms and 600000ms. Optional - if not provided, the model will choose a length based on the prompt.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$modelId:** `?MusicModelId` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$seed:** `?int` — Random seed to initialize the music generation process. Providing the same seed with the same parameters can help achieve more consistent results, but exact reproducibility is not guaranteed and outputs may change across system updates. Cannot be used in conjunction with prompt.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$forceInstrumental:** `?bool` — If true, guarantees that the generated song will be instrumental. If false, the song may or may not be instrumental depending on the `prompt`. Can only be used with `prompt`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$finetuneId:** `?string` — The ID of the finetune to use for the generation
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$respectSectionsDurations:** `?bool` — Controls how strictly section durations in the `composition_plan` are enforced. Only used with `composition_plan` and only applies to `music_v1`; for `music_v2` and `music_v2_5` section durations are always enforced and this is ignored. When false for `music_v1`, the model may adjust individual section durations for better quality and latency, while preserving the total song duration from the plan.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$storeForInpainting:** `?bool` — Whether to store the generated song for inpainting.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$signWithC2Pa:** `?bool` — Whether to sign the generated song with C2PA. Applicable only for mp3 files.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;music-&gt;composeDetailed($request) -> StreamInterface</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Compose a song from a prompt or a composition plan.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 📤 Returns
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+A `Psr\Http\Message\StreamInterface` over the response body, read as it arrives: call `read()` until `eof()`. `getContents()` or `(string) $stream` returns the whole body in one call. Call `close()` if you stop reading early.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$response = $client->music->composeDetailed(
+    new BodyComposeMusicWithADetailedResponseV1MusicDetailedPost([
+        'outputFormat' => ComposeDetailedMusicRequestOutputFormat::Auto->value,
+        'enableLogging' => true,
+        'prompt' => 'A prompt for music generation',
+        'musicLengthMs' => 10000,
+    ]),
+);
+while (!$response->eof()) {
+    echo $response->read(8192);
+}
+// $response->getContents() returns the whole body in one call.
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$outputFormat:** `?ComposeDetailedMusicRequestOutputFormat` — Output format of the generated audio. Formatted as codec_sample_rate_bitrate. Use "auto" (the default) to let the API pick the best format for the selected model: mp3_44100_128 for v1 models and mp3_48000_192 for v2 models.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$enableLogging:** `?bool` — When enable_logging is set to false zero retention mode will be used for the request. Zero retention mode may only be used by enterprise customers.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$prompt:** `?string` — A simple text prompt to generate a song from. Cannot be used in conjunction with `composition_plan`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$compositionPlan:** `?BodyComposeMusicWithADetailedResponseV1MusicDetailedPostCompositionPlan` — A detailed composition plan to guide music generation. Cannot be used in conjunction with `prompt`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$musicLengthMs:** `?int` — The length of the song to generate in milliseconds. Used only in conjunction with `prompt`. Must be between 3000ms and 600000ms. Optional - if not provided, the model will choose a length based on the prompt.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$modelId:** `?MusicModelId` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$seed:** `?int` — Random seed to initialize the music generation process. Providing the same seed with the same parameters can help achieve more consistent results, but exact reproducibility is not guaranteed and outputs may change across system updates. Cannot be used in conjunction with prompt.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$forceInstrumental:** `?bool` — If true, guarantees that the generated song will be instrumental. If false, the song may or may not be instrumental depending on the `prompt`. Can only be used with `prompt`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$finetuneId:** `?string` — The ID of the finetune to use for the generation
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$respectSectionsDurations:** `?bool` — Controls how strictly section durations in the `composition_plan` are enforced. Only used with `composition_plan` and only applies to `music_v1`; for `music_v2` and `music_v2_5` section durations are always enforced and this is ignored. When false for `music_v1`, the model may adjust individual section durations for better quality and latency, while preserving the total song duration from the plan.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$storeForInpainting:** `?bool` — Whether to store the generated song for inpainting.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$withTimestamps:** `?bool` — Whether to return the timestamps of the words in the generated song.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$withWaveformVisual:** `?bool` — Whether to return the visual waveform of the generated song.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$signWithC2Pa:** `?bool` — Whether to sign the generated song with C2PA. Applicable only for mp3 files.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;music-&gt;composeDetailedStream($request) -> string</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Stream a song and its detailed metadata using Server-Sent Events (SSE).
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->music->composeDetailedStream(
+    new BodyStreamComposedMusicWithADetailedResponseV1MusicDetailedStreamPost([
+        'outputFormat' => ComposeDetailedStreamMusicRequestOutputFormat::Auto->value,
+        'enableLogging' => true,
+    ]),
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$outputFormat:** `?ComposeDetailedStreamMusicRequestOutputFormat` — Output format of the generated audio. Formatted as codec_sample_rate_bitrate. Use "auto" (the default) to let the API pick the best format for the selected model: mp3_44100_128 for v1 models and mp3_48000_192 for v2 models.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$enableLogging:** `?bool` — When enable_logging is set to false zero retention mode will be used for the request. Zero retention mode may only be used by enterprise customers.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$prompt:** `?string` — A simple text prompt to generate a song from. Cannot be used in conjunction with `composition_plan`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$compositionPlan:** `?BodyStreamComposedMusicWithADetailedResponseV1MusicDetailedStreamPostCompositionPlan` — A detailed composition plan to guide music generation. Cannot be used in conjunction with `prompt`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$musicLengthMs:** `?int` — The length of the song to generate in milliseconds. Used only in conjunction with `prompt`. Must be between 3000ms and 600000ms. Optional - if not provided, the model will choose a length based on the prompt.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$modelId:** `?MusicModelId` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$seed:** `?int` — Random seed to initialize the music generation process. Providing the same seed with the same parameters can help achieve more consistent results, but exact reproducibility is not guaranteed and outputs may change across system updates. Cannot be used in conjunction with prompt.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$forceInstrumental:** `?bool` — If true, guarantees that the generated song will be instrumental. If false, the song may or may not be instrumental depending on the `prompt`. Can only be used with `prompt`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$finetuneId:** `?string` — The ID of the finetune to use for the generation
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$storeForInpainting:** `?bool` — Whether to store the generated song for inpainting.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$withTimestamps:** `?bool` — Whether to return the timestamps of the words in the generated song.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$withWaveformVisual:** `?bool` — Whether to return the visual waveform of the generated song.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;music-&gt;stream($request) -> StreamInterface</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Stream a composed song from a prompt or a composition plan.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 📤 Returns
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+A `Psr\Http\Message\StreamInterface` over the response body, read as it arrives: call `read()` until `eof()`. `getContents()` or `(string) $stream` returns the whole body in one call. Call `close()` if you stop reading early.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$response = $client->music->stream(
+    new BodyStreamComposedMusicV1MusicStreamPost([
+        'outputFormat' => StreamMusicRequestOutputFormat::Auto->value,
+        'enableLogging' => true,
+    ]),
+);
+while (!$response->eof()) {
+    echo $response->read(8192);
+}
+// $response->getContents() returns the whole body in one call.
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$outputFormat:** `?StreamMusicRequestOutputFormat` — Output format of the generated audio. Formatted as codec_sample_rate_bitrate. Use "auto" (the default) to let the API pick the best format for the selected model: mp3_44100_128 for v1 models and mp3_48000_192 for v2 models.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$enableLogging:** `?bool` — When enable_logging is set to false zero retention mode will be used for the request. Zero retention mode may only be used by enterprise customers.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$prompt:** `?string` — A simple text prompt to generate a song from. Cannot be used in conjunction with `composition_plan`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$compositionPlan:** `?BodyStreamComposedMusicV1MusicStreamPostCompositionPlan` — A detailed composition plan to guide music generation. Cannot be used in conjunction with `prompt`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$musicLengthMs:** `?int` — The length of the song to generate in milliseconds. Used only in conjunction with `prompt`. Must be between 3000ms and 600000ms. Optional - if not provided, the model will choose a length based on the prompt.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$modelId:** `?MusicModelId` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$seed:** `?int` — Random seed to initialize the music generation process. Providing the same seed with the same parameters can help achieve more consistent results, but exact reproducibility is not guaranteed and outputs may change across system updates. Cannot be used in conjunction with prompt.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$forceInstrumental:** `?bool` — If true, guarantees that the generated song will be instrumental. If false, the song may or may not be instrumental depending on the `prompt`. Can only be used with `prompt`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$finetuneId:** `?string` — The ID of the finetune to use for the generation
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$storeForInpainting:** `?bool` — Whether to store the generated song for inpainting.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;music-&gt;upload($request) -> ?MusicUploadResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Upload a music file to be later used for inpainting. Price for uploading is the same as the one for song generation. All uploaded content gets inspected for copyright infringement. If copyrighted content is detected, half of the request cost is still charged.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->music->upload(
+    new BodyUploadMusicV1MusicUploadPost([
+        'file' => File::createFromString("example_file", "example_file"),
+    ]),
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$file:** `mixed` — The audio file to upload.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$extractCompositionPlan:** `?UploadMusicRequestExtractCompositionPlan` — Whether to generate and return the composition plan for the uploaded song. Pass a model id (`music_v1`, `music_v2` or `music_v2_5`) to control which composition plan format is returned. Passing `true`/`false` is deprecated; `true` defaults to the `music_v1` plan format. Enabling this will increase the latency.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$withTimestamps:** `?bool` — Whether to transcribe the uploaded song and return word-level timestamps. If True, the response will include words_timestamps but will increase the latency.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$withWaveformVisual:** `?bool` — Whether to return the visual waveform of the uploaded song.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;music-&gt;separateStems($request) -> StreamInterface</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Separate an audio file into individual stems. This endpoint might have high latency, depending on the length of the audio file.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 📤 Returns
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+A `Psr\Http\Message\StreamInterface` over the response body, read as it arrives: call `read()` until `eof()`. `getContents()` or `(string) $stream` returns the whole body in one call. Call `close()` if you stop reading early.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$response = $client->music->separateStems(
+    new BodyStemSeparationV1MusicStemSeparationPost([
+        'outputFormat' => AllowedOutputFormats::Mp32205032->value,
+        'enableLogging' => true,
+        'file' => File::createFromString("example_file", "example_file"),
+    ]),
+);
+while (!$response->eof()) {
+    echo $response->read(8192);
+}
+// $response->getContents() returns the whole body in one call.
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$outputFormat:** `?AllowedOutputFormats` — Output format of the generated audio. Formatted as codec_sample_rate_bitrate. So an mp3 with 22.05kHz sample rate at 32kbs is represented as mp3_22050_32. MP3 with 192kbps bitrate requires you to be subscribed to Creator tier or above. PCM with 44.1kHz sample rate requires you to be subscribed to Pro tier or above. Note that the μ-law format (sometimes written mu-law, often approximated as u-law) is commonly used for Twilio audio inputs.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$enableLogging:** `?bool` — When enable_logging is set to false zero retention mode will be used for the request. Zero retention mode may only be used by enterprise customers.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$file:** `mixed` — The audio file to separate into stems.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$stemVariationId:** `?SeparateStemsMusicRequestStemVariationId` — The id of the stem variation to use.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$signWithC2Pa:** `?bool` — Whether to sign the generated song with C2PA. Applicable only for mp3 files.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## CompositionPlan
+<details><summary><code>$client-&gt;music-&gt;compositionPlan-&gt;create($request) -> MusicPrompt|CompositionPlan|null</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Create a composition plan for music generation. Usage of this endpoint does not cost any credits but is subject to rate limiting depending on your tier.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->music->compositionPlan->create(
+    new BodyGenerateCompositionPlanV1MusicPlanPost([
+        'enableLogging' => true,
+        'prompt' => 'prompt',
+    ]),
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$enableLogging:** `?bool` — When enable_logging is set to false zero retention mode will be used for the request. Zero retention mode may only be used by enterprise customers.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$prompt:** `string` — A simple text prompt to compose a plan from.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$musicLengthMs:** `?int` — The length of the composition plan to generate in milliseconds. Must be between 3000ms and 600000ms. Optional - if not provided, the model will choose a length based on the prompt.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$sourceCompositionPlan:** `?BodyGenerateCompositionPlanV1MusicPlanPostSourceCompositionPlan` — An optional composition plan to use as a source for the new composition plan.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$modelId:** `?MusicModelId` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Finetunes
+<details><summary><code>$client-&gt;music-&gt;finetunes-&gt;list($request) -> ?MusicFinetunePageResponseModel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+List music finetunes accessible to you (your own, workspace-shared, and ElevenLabs-curated), with optional filtering, sorting, and cursor pagination.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->music->finetunes->list(
+    new ListFinetunesRequest([
+        'cursor' => 'cursor',
+        'pageSize' => 1,
+        'visibility' => FinetuneVisibility::Private_->value,
+        'createdBy' => FinetuneCreatedBy::Self->value,
+        'sort' => ListFinetunesRequestSort::CreatedAt->value,
+        'sortDirection' => ListFinetunesRequestSortDirection::Asc->value,
+    ]),
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$cursor:** `?string` — Used for fetching the next page. Cursor is returned in the response.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$pageSize:** `?int` — How many finetunes to return. Max 150, default 50.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$visibility:** `?FinetuneVisibility` — Filter by visibility. 'private' returns private finetunes; 'workspace' returns workspace-shared finetunes; 'public' returns public finetunes, which are currently ElevenLabs curated finetunes. Omit to return all accessible finetunes.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$createdBy:** `?FinetuneCreatedBy` — Filter by creator. 'self' returns finetunes you created; 'workspace' returns finetunes created by workspace teammates; 'elevenlabs' returns ElevenLabs curated finetunes. Omit to return finetunes from all creators.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$sort:** `?ListFinetunesRequestSort` — Sort by field (created_at or name)
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$sortDirection:** `?ListFinetunesRequestSortDirection` — Sort direction (asc or desc)
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;music-&gt;finetunes-&gt;create($request) -> ?MusicFinetuneResponseModel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Create a new music finetune
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->music->finetunes->create(
+    new BodyCreateMusicFinetuneV1MusicFinetunesPost([
+        'name' => 'name',
+        'primaryGenre' => 'primary_genre',
+    ]),
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$name:** `string` — Name for the finetune (5-200 characters).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$primaryGenre:** `string` — Primary musical genre of the finetune.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$files:** `?array` — Audio files to train on.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$tags:** `?array` — Tags to associate with the finetune.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$visibility:** `?CreateFinetunesRequestVisibility` — Finetune visibility. Only 'private' and 'workspace' can be set.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$modelId:** `?MusicModelId` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;music-&gt;finetunes-&gt;get($finetuneId) -> ?MusicFinetuneResponseModel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get a music finetune.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->music->finetunes->get(
+    'finetune_id',
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$finetuneId:** `string` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;music-&gt;finetunes-&gt;update($finetuneId, $request) -> ?MusicFinetuneResponseModel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Update a music finetune.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->music->finetunes->update(
+    'finetune_id',
+    new UpdateMusicFinetuneRequestModel([]),
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$finetuneId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$name:** `?string` — Updated name for the finetune.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$tags:** `?array` — Replacement set of tags.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$primaryGenre:** `?string` — Updated primary musical genre.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$visibility:** `?UpdateMusicFinetuneRequestModelVisibility` — Finetune visibility. Only 'private' and 'workspace' can be set.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;music-&gt;finetunes-&gt;delete($finetuneId) -> ?MusicFinetuneResponseModel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Delete a music finetune
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->music->finetunes->delete(
+    'finetune_id',
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$finetuneId:** `string` 
     
 </dd>
 </dl>

@@ -13,7 +13,8 @@ class ScribeThrottledErrorTest extends TestCase
     $json = <<<'JSON'
     {
         "message_type": "commit_throttled",
-        "error": "test-value"
+        "error": "test-value",
+        "channel_index": 1
     }
     JSON;
 

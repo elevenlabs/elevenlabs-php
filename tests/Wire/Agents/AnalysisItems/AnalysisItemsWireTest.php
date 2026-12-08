@@ -57,7 +57,7 @@ class AnalysisItemsWireTest extends TestCase
     $sdk->agents->analysisItems->list(
       request: new \ElevenLabs\Agents\AnalysisItems\Requests\ListAnalysisItemsRequest([
         'search' => 'search',
-        'pageSize' => 14,
+        'pageSize' => 50,
         'kind' => $kind->value,
         'analysisItemIds' => ['analysis_item_ids'],
         'createdByUserId' => 'created_by_user_id',
@@ -132,7 +132,7 @@ class AnalysisItemsWireTest extends TestCase
       'llm' => $llm,
       'kind' => $userEvaluationAnalysisItemKind,
       'conversationGoalPrompt' => 'conversation_goal_prompt',
-      'useKnowledgeBase' => false,
+      'useKnowledgeBase' => true,
       'scoring' => $userEvaluationAnalysisItemScoring
     ]);
     $sdk->agents->analysisItems->create(request: $request);
@@ -301,7 +301,7 @@ class AnalysisItemsWireTest extends TestCase
       'llm' => $llm,
       'kind' => $userEvaluationAnalysisItemKind,
       'conversationGoalPrompt' => 'conversation_goal_prompt',
-      'useKnowledgeBase' => false,
+      'useKnowledgeBase' => true,
       'scoring' => $userEvaluationAnalysisItemScoring
     ]);
     $sdk->agents->analysisItems->update(request: $request, analysisItemId: 'analysis_item_id');

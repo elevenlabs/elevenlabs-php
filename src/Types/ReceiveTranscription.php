@@ -19,7 +19,7 @@ use ElevenLabs\Core\Json\JsonSerializableType;
 class ReceiveTranscription extends JsonSerializableType
 {
   /**
-   * @var \ElevenLabs\Types\SessionStarted|\ElevenLabs\Types\PartialTranscript|\ElevenLabs\Types\CommittedTranscript|\ElevenLabs\Types\DiarizedTranscript|\ElevenLabs\Types\SpeakersMerged|\ElevenLabs\Types\SpeakerNames|\ElevenLabs\Types\CommittedTranscriptWithTimestamps|\ElevenLabs\Types\CommittedTranscriptEntities|\ElevenLabs\Types\RedactedTranscript|\ElevenLabs\Types\EditedTranscript|\ElevenLabs\Types\ScribeWarning|\ElevenLabs\Types\ScribeError|\ElevenLabs\Types\ScribeAuthError|\ElevenLabs\Types\ScribeQuotaExceededError|\ElevenLabs\Types\ScribeThrottledError|\ElevenLabs\Types\ScribeUnacceptedTermsError|\ElevenLabs\Types\ScribeRateLimitedError|\ElevenLabs\Types\ScribeQueueOverflowError|\ElevenLabs\Types\ScribeResourceExhaustedError|\ElevenLabs\Types\ScribeSessionTimeLimitExceededError|\ElevenLabs\Types\ScribeInputError|\ElevenLabs\Types\ScribeInvalidRequestError|\ElevenLabs\Types\ScribeChunkSizeExceededError|\ElevenLabs\Types\ScribeInsufficientAudioActivityError|\ElevenLabs\Types\ScribeTranscriberError The value, exactly one of the variant types
+   * @var \ElevenLabs\Types\SessionStarted|\ElevenLabs\Types\PartialTranscript|\ElevenLabs\Types\CommittedTranscript|\ElevenLabs\Types\DiarizedTranscript|\ElevenLabs\Types\SpeakersMerged|\ElevenLabs\Types\SpeakerNames|\ElevenLabs\Types\CommittedTranscriptWithTimestamps|\ElevenLabs\Types\CommittedTranscriptEntities|\ElevenLabs\Types\RedactedTranscript|\ElevenLabs\Types\EditedTranscript|\ElevenLabs\Types\ScribeWarning|\ElevenLabs\Types\KeytermsUpdated|\ElevenLabs\Types\KeytermsUpdateRejected|\ElevenLabs\Types\ScribeError|\ElevenLabs\Types\ScribeAuthError|\ElevenLabs\Types\ScribeQuotaExceededError|\ElevenLabs\Types\ScribeThrottledError|\ElevenLabs\Types\ScribeUnacceptedTermsError|\ElevenLabs\Types\ScribeRateLimitedError|\ElevenLabs\Types\ScribeQueueOverflowError|\ElevenLabs\Types\ScribeResourceExhaustedError|\ElevenLabs\Types\ScribeSessionTimeLimitExceededError|\ElevenLabs\Types\ScribeInputError|\ElevenLabs\Types\ScribeInvalidRequestError|\ElevenLabs\Types\ScribeChunkSizeExceededError|\ElevenLabs\Types\ScribeInsufficientAudioActivityError|\ElevenLabs\Types\ScribeTranscriberError The value, exactly one of the variant types
    */
   public readonly mixed $value;
 
@@ -30,7 +30,7 @@ class ReceiveTranscription extends JsonSerializableType
 
   /**
    * Private constructor - use factory methods to create instances
-   * @param \ElevenLabs\Types\SessionStarted|\ElevenLabs\Types\PartialTranscript|\ElevenLabs\Types\CommittedTranscript|\ElevenLabs\Types\DiarizedTranscript|\ElevenLabs\Types\SpeakersMerged|\ElevenLabs\Types\SpeakerNames|\ElevenLabs\Types\CommittedTranscriptWithTimestamps|\ElevenLabs\Types\CommittedTranscriptEntities|\ElevenLabs\Types\RedactedTranscript|\ElevenLabs\Types\EditedTranscript|\ElevenLabs\Types\ScribeWarning|\ElevenLabs\Types\ScribeError|\ElevenLabs\Types\ScribeAuthError|\ElevenLabs\Types\ScribeQuotaExceededError|\ElevenLabs\Types\ScribeThrottledError|\ElevenLabs\Types\ScribeUnacceptedTermsError|\ElevenLabs\Types\ScribeRateLimitedError|\ElevenLabs\Types\ScribeQueueOverflowError|\ElevenLabs\Types\ScribeResourceExhaustedError|\ElevenLabs\Types\ScribeSessionTimeLimitExceededError|\ElevenLabs\Types\ScribeInputError|\ElevenLabs\Types\ScribeInvalidRequestError|\ElevenLabs\Types\ScribeChunkSizeExceededError|\ElevenLabs\Types\ScribeInsufficientAudioActivityError|\ElevenLabs\Types\ScribeTranscriberError $value
+   * @param \ElevenLabs\Types\SessionStarted|\ElevenLabs\Types\PartialTranscript|\ElevenLabs\Types\CommittedTranscript|\ElevenLabs\Types\DiarizedTranscript|\ElevenLabs\Types\SpeakersMerged|\ElevenLabs\Types\SpeakerNames|\ElevenLabs\Types\CommittedTranscriptWithTimestamps|\ElevenLabs\Types\CommittedTranscriptEntities|\ElevenLabs\Types\RedactedTranscript|\ElevenLabs\Types\EditedTranscript|\ElevenLabs\Types\ScribeWarning|\ElevenLabs\Types\KeytermsUpdated|\ElevenLabs\Types\KeytermsUpdateRejected|\ElevenLabs\Types\ScribeError|\ElevenLabs\Types\ScribeAuthError|\ElevenLabs\Types\ScribeQuotaExceededError|\ElevenLabs\Types\ScribeThrottledError|\ElevenLabs\Types\ScribeUnacceptedTermsError|\ElevenLabs\Types\ScribeRateLimitedError|\ElevenLabs\Types\ScribeQueueOverflowError|\ElevenLabs\Types\ScribeResourceExhaustedError|\ElevenLabs\Types\ScribeSessionTimeLimitExceededError|\ElevenLabs\Types\ScribeInputError|\ElevenLabs\Types\ScribeInvalidRequestError|\ElevenLabs\Types\ScribeChunkSizeExceededError|\ElevenLabs\Types\ScribeInsufficientAudioActivityError|\ElevenLabs\Types\ScribeTranscriberError $value
    */
   private function __construct($value, int $typeIndex)
   {
@@ -135,11 +135,28 @@ class ReceiveTranscription extends JsonSerializableType
   }
 
   /**
+   * Create a ReceiveTranscription instance containing a \ElevenLabs\Types\KeytermsUpdated
+   */
+  public static function keytermsUpdated(\ElevenLabs\Types\KeytermsUpdated $keytermsUpdated): self
+  {
+    return new self($keytermsUpdated, 11);
+  }
+
+  /**
+   * Create a ReceiveTranscription instance containing a \ElevenLabs\Types\KeytermsUpdateRejected
+   */
+  public static function keytermsUpdateRejected(
+    \ElevenLabs\Types\KeytermsUpdateRejected $keytermsUpdateRejected
+  ): self {
+    return new self($keytermsUpdateRejected, 12);
+  }
+
+  /**
    * Create a ReceiveTranscription instance containing a \ElevenLabs\Types\ScribeError
    */
   public static function scribeError(\ElevenLabs\Types\ScribeError $scribeError): self
   {
-    return new self($scribeError, 11);
+    return new self($scribeError, 13);
   }
 
   /**
@@ -147,7 +164,7 @@ class ReceiveTranscription extends JsonSerializableType
    */
   public static function scribeAuthError(\ElevenLabs\Types\ScribeAuthError $scribeAuthError): self
   {
-    return new self($scribeAuthError, 12);
+    return new self($scribeAuthError, 14);
   }
 
   /**
@@ -156,7 +173,7 @@ class ReceiveTranscription extends JsonSerializableType
   public static function scribeQuotaExceededError(
     \ElevenLabs\Types\ScribeQuotaExceededError $scribeQuotaExceededError
   ): self {
-    return new self($scribeQuotaExceededError, 13);
+    return new self($scribeQuotaExceededError, 15);
   }
 
   /**
@@ -165,7 +182,7 @@ class ReceiveTranscription extends JsonSerializableType
   public static function scribeThrottledError(
     \ElevenLabs\Types\ScribeThrottledError $scribeThrottledError
   ): self {
-    return new self($scribeThrottledError, 14);
+    return new self($scribeThrottledError, 16);
   }
 
   /**
@@ -174,7 +191,7 @@ class ReceiveTranscription extends JsonSerializableType
   public static function scribeUnacceptedTermsError(
     \ElevenLabs\Types\ScribeUnacceptedTermsError $scribeUnacceptedTermsError
   ): self {
-    return new self($scribeUnacceptedTermsError, 15);
+    return new self($scribeUnacceptedTermsError, 17);
   }
 
   /**
@@ -183,7 +200,7 @@ class ReceiveTranscription extends JsonSerializableType
   public static function scribeRateLimitedError(
     \ElevenLabs\Types\ScribeRateLimitedError $scribeRateLimitedError
   ): self {
-    return new self($scribeRateLimitedError, 16);
+    return new self($scribeRateLimitedError, 18);
   }
 
   /**
@@ -192,7 +209,7 @@ class ReceiveTranscription extends JsonSerializableType
   public static function scribeQueueOverflowError(
     \ElevenLabs\Types\ScribeQueueOverflowError $scribeQueueOverflowError
   ): self {
-    return new self($scribeQueueOverflowError, 17);
+    return new self($scribeQueueOverflowError, 19);
   }
 
   /**
@@ -201,7 +218,7 @@ class ReceiveTranscription extends JsonSerializableType
   public static function scribeResourceExhaustedError(
     \ElevenLabs\Types\ScribeResourceExhaustedError $scribeResourceExhaustedError
   ): self {
-    return new self($scribeResourceExhaustedError, 18);
+    return new self($scribeResourceExhaustedError, 20);
   }
 
   /**
@@ -210,7 +227,7 @@ class ReceiveTranscription extends JsonSerializableType
   public static function scribeSessionTimeLimitExceededError(
     \ElevenLabs\Types\ScribeSessionTimeLimitExceededError $scribeSessionTimeLimitExceededError
   ): self {
-    return new self($scribeSessionTimeLimitExceededError, 19);
+    return new self($scribeSessionTimeLimitExceededError, 21);
   }
 
   /**
@@ -219,7 +236,7 @@ class ReceiveTranscription extends JsonSerializableType
   public static function scribeInputError(
     \ElevenLabs\Types\ScribeInputError $scribeInputError
   ): self {
-    return new self($scribeInputError, 20);
+    return new self($scribeInputError, 22);
   }
 
   /**
@@ -228,7 +245,7 @@ class ReceiveTranscription extends JsonSerializableType
   public static function scribeInvalidRequestError(
     \ElevenLabs\Types\ScribeInvalidRequestError $scribeInvalidRequestError
   ): self {
-    return new self($scribeInvalidRequestError, 21);
+    return new self($scribeInvalidRequestError, 23);
   }
 
   /**
@@ -237,7 +254,7 @@ class ReceiveTranscription extends JsonSerializableType
   public static function scribeChunkSizeExceededError(
     \ElevenLabs\Types\ScribeChunkSizeExceededError $scribeChunkSizeExceededError
   ): self {
-    return new self($scribeChunkSizeExceededError, 22);
+    return new self($scribeChunkSizeExceededError, 24);
   }
 
   /**
@@ -246,7 +263,7 @@ class ReceiveTranscription extends JsonSerializableType
   public static function scribeInsufficientAudioActivityError(
     \ElevenLabs\Types\ScribeInsufficientAudioActivityError $scribeInsufficientAudioActivityError
   ): self {
-    return new self($scribeInsufficientAudioActivityError, 23);
+    return new self($scribeInsufficientAudioActivityError, 25);
   }
 
   /**
@@ -255,7 +272,7 @@ class ReceiveTranscription extends JsonSerializableType
   public static function scribeTranscriberError(
     \ElevenLabs\Types\ScribeTranscriberError $scribeTranscriberError
   ): self {
-    return new self($scribeTranscriberError, 24);
+    return new self($scribeTranscriberError, 26);
   }
 
   // Type checking methods
@@ -348,11 +365,27 @@ class ReceiveTranscription extends JsonSerializableType
   }
 
   /**
+   * Check if this ReceiveTranscription contains a \ElevenLabs\Types\KeytermsUpdated
+   */
+  public function isKeytermsUpdated(): bool
+  {
+    return $this->typeIndex === 11;
+  }
+
+  /**
+   * Check if this ReceiveTranscription contains a \ElevenLabs\Types\KeytermsUpdateRejected
+   */
+  public function isKeytermsUpdateRejected(): bool
+  {
+    return $this->typeIndex === 12;
+  }
+
+  /**
    * Check if this ReceiveTranscription contains a \ElevenLabs\Types\ScribeError
    */
   public function isScribeError(): bool
   {
-    return $this->typeIndex === 11;
+    return $this->typeIndex === 13;
   }
 
   /**
@@ -360,7 +393,7 @@ class ReceiveTranscription extends JsonSerializableType
    */
   public function isScribeAuthError(): bool
   {
-    return $this->typeIndex === 12;
+    return $this->typeIndex === 14;
   }
 
   /**
@@ -368,7 +401,7 @@ class ReceiveTranscription extends JsonSerializableType
    */
   public function isScribeQuotaExceededError(): bool
   {
-    return $this->typeIndex === 13;
+    return $this->typeIndex === 15;
   }
 
   /**
@@ -376,7 +409,7 @@ class ReceiveTranscription extends JsonSerializableType
    */
   public function isScribeThrottledError(): bool
   {
-    return $this->typeIndex === 14;
+    return $this->typeIndex === 16;
   }
 
   /**
@@ -384,7 +417,7 @@ class ReceiveTranscription extends JsonSerializableType
    */
   public function isScribeUnacceptedTermsError(): bool
   {
-    return $this->typeIndex === 15;
+    return $this->typeIndex === 17;
   }
 
   /**
@@ -392,7 +425,7 @@ class ReceiveTranscription extends JsonSerializableType
    */
   public function isScribeRateLimitedError(): bool
   {
-    return $this->typeIndex === 16;
+    return $this->typeIndex === 18;
   }
 
   /**
@@ -400,7 +433,7 @@ class ReceiveTranscription extends JsonSerializableType
    */
   public function isScribeQueueOverflowError(): bool
   {
-    return $this->typeIndex === 17;
+    return $this->typeIndex === 19;
   }
 
   /**
@@ -408,7 +441,7 @@ class ReceiveTranscription extends JsonSerializableType
    */
   public function isScribeResourceExhaustedError(): bool
   {
-    return $this->typeIndex === 18;
+    return $this->typeIndex === 20;
   }
 
   /**
@@ -416,7 +449,7 @@ class ReceiveTranscription extends JsonSerializableType
    */
   public function isScribeSessionTimeLimitExceededError(): bool
   {
-    return $this->typeIndex === 19;
+    return $this->typeIndex === 21;
   }
 
   /**
@@ -424,7 +457,7 @@ class ReceiveTranscription extends JsonSerializableType
    */
   public function isScribeInputError(): bool
   {
-    return $this->typeIndex === 20;
+    return $this->typeIndex === 22;
   }
 
   /**
@@ -432,7 +465,7 @@ class ReceiveTranscription extends JsonSerializableType
    */
   public function isScribeInvalidRequestError(): bool
   {
-    return $this->typeIndex === 21;
+    return $this->typeIndex === 23;
   }
 
   /**
@@ -440,7 +473,7 @@ class ReceiveTranscription extends JsonSerializableType
    */
   public function isScribeChunkSizeExceededError(): bool
   {
-    return $this->typeIndex === 22;
+    return $this->typeIndex === 24;
   }
 
   /**
@@ -448,7 +481,7 @@ class ReceiveTranscription extends JsonSerializableType
    */
   public function isScribeInsufficientAudioActivityError(): bool
   {
-    return $this->typeIndex === 23;
+    return $this->typeIndex === 25;
   }
 
   /**
@@ -456,7 +489,7 @@ class ReceiveTranscription extends JsonSerializableType
    */
   public function isScribeTranscriberError(): bool
   {
-    return $this->typeIndex === 24;
+    return $this->typeIndex === 26;
   }
 
   // Throwing getters (fail-fast)
@@ -609,6 +642,34 @@ class ReceiveTranscription extends JsonSerializableType
     if (!$this->isScribeWarning()) {
       throw new \RuntimeException(
         'ReceiveTranscription does not contain \ElevenLabs\Types\ScribeWarning'
+      );
+    }
+    return $this->value;
+  }
+
+  /**
+   * Get the \ElevenLabs\Types\KeytermsUpdated value
+   * @throws \RuntimeException if this ReceiveTranscription does not contain a \ElevenLabs\Types\KeytermsUpdated
+   */
+  public function asKeytermsUpdated(): \ElevenLabs\Types\KeytermsUpdated
+  {
+    if (!$this->isKeytermsUpdated()) {
+      throw new \RuntimeException(
+        'ReceiveTranscription does not contain \ElevenLabs\Types\KeytermsUpdated'
+      );
+    }
+    return $this->value;
+  }
+
+  /**
+   * Get the \ElevenLabs\Types\KeytermsUpdateRejected value
+   * @throws \RuntimeException if this ReceiveTranscription does not contain a \ElevenLabs\Types\KeytermsUpdateRejected
+   */
+  public function asKeytermsUpdateRejected(): \ElevenLabs\Types\KeytermsUpdateRejected
+  {
+    if (!$this->isKeytermsUpdateRejected()) {
+      throw new \RuntimeException(
+        'ReceiveTranscription does not contain \ElevenLabs\Types\KeytermsUpdateRejected'
       );
     }
     return $this->value;
@@ -911,6 +972,24 @@ class ReceiveTranscription extends JsonSerializableType
   }
 
   /**
+   * Try to get the \ElevenLabs\Types\KeytermsUpdated value
+   * @return \ElevenLabs\Types\KeytermsUpdated|null Returns the value if this ReceiveTranscription contains a \ElevenLabs\Types\KeytermsUpdated, null otherwise
+   */
+  public function tryAsKeytermsUpdated(): ?\ElevenLabs\Types\KeytermsUpdated
+  {
+    return $this->isKeytermsUpdated() ? $this->value : null;
+  }
+
+  /**
+   * Try to get the \ElevenLabs\Types\KeytermsUpdateRejected value
+   * @return \ElevenLabs\Types\KeytermsUpdateRejected|null Returns the value if this ReceiveTranscription contains a \ElevenLabs\Types\KeytermsUpdateRejected, null otherwise
+   */
+  public function tryAsKeytermsUpdateRejected(): ?\ElevenLabs\Types\KeytermsUpdateRejected
+  {
+    return $this->isKeytermsUpdateRejected() ? $this->value : null;
+  }
+
+  /**
    * Try to get the \ElevenLabs\Types\ScribeError value
    * @return \ElevenLabs\Types\ScribeError|null Returns the value if this ReceiveTranscription contains a \ElevenLabs\Types\ScribeError, null otherwise
    */
@@ -1050,6 +1129,8 @@ class ReceiveTranscription extends JsonSerializableType
    * @param callable(\ElevenLabs\Types\RedactedTranscript): T $onRedactedTranscript
    * @param callable(\ElevenLabs\Types\EditedTranscript): T $onEditedTranscript
    * @param callable(\ElevenLabs\Types\ScribeWarning): T $onScribeWarning
+   * @param callable(\ElevenLabs\Types\KeytermsUpdated): T $onKeytermsUpdated
+   * @param callable(\ElevenLabs\Types\KeytermsUpdateRejected): T $onKeytermsUpdateRejected
    * @param callable(\ElevenLabs\Types\ScribeError): T $onScribeError
    * @param callable(\ElevenLabs\Types\ScribeAuthError): T $onScribeAuthError
    * @param callable(\ElevenLabs\Types\ScribeQuotaExceededError): T $onScribeQuotaExceededError
@@ -1078,6 +1159,8 @@ class ReceiveTranscription extends JsonSerializableType
     callable $onRedactedTranscript,
     callable $onEditedTranscript,
     callable $onScribeWarning,
+    callable $onKeytermsUpdated,
+    callable $onKeytermsUpdateRejected,
     callable $onScribeError,
     callable $onScribeAuthError,
     callable $onScribeQuotaExceededError,
@@ -1105,20 +1188,22 @@ class ReceiveTranscription extends JsonSerializableType
       8 => $onRedactedTranscript($this->value),
       9 => $onEditedTranscript($this->value),
       10 => $onScribeWarning($this->value),
-      11 => $onScribeError($this->value),
-      12 => $onScribeAuthError($this->value),
-      13 => $onScribeQuotaExceededError($this->value),
-      14 => $onScribeThrottledError($this->value),
-      15 => $onScribeUnacceptedTermsError($this->value),
-      16 => $onScribeRateLimitedError($this->value),
-      17 => $onScribeQueueOverflowError($this->value),
-      18 => $onScribeResourceExhaustedError($this->value),
-      19 => $onScribeSessionTimeLimitExceededError($this->value),
-      20 => $onScribeInputError($this->value),
-      21 => $onScribeInvalidRequestError($this->value),
-      22 => $onScribeChunkSizeExceededError($this->value),
-      23 => $onScribeInsufficientAudioActivityError($this->value),
-      24 => $onScribeTranscriberError($this->value),
+      11 => $onKeytermsUpdated($this->value),
+      12 => $onKeytermsUpdateRejected($this->value),
+      13 => $onScribeError($this->value),
+      14 => $onScribeAuthError($this->value),
+      15 => $onScribeQuotaExceededError($this->value),
+      16 => $onScribeThrottledError($this->value),
+      17 => $onScribeUnacceptedTermsError($this->value),
+      18 => $onScribeRateLimitedError($this->value),
+      19 => $onScribeQueueOverflowError($this->value),
+      20 => $onScribeResourceExhaustedError($this->value),
+      21 => $onScribeSessionTimeLimitExceededError($this->value),
+      22 => $onScribeInputError($this->value),
+      23 => $onScribeInvalidRequestError($this->value),
+      24 => $onScribeChunkSizeExceededError($this->value),
+      25 => $onScribeInsufficientAudioActivityError($this->value),
+      26 => $onScribeTranscriberError($this->value),
       default => throw new \UnexpectedValueException("Unknown type index: $this->typeIndex")
     };
   }
@@ -1275,10 +1360,34 @@ class ReceiveTranscription extends JsonSerializableType
     }
 
     try {
-      $candidate = \ElevenLabs\Types\ScribeError::fromArray($data);
+      $candidate = \ElevenLabs\Types\KeytermsUpdated::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
       $candidates[] = ['instance' => $candidate, 'idx' => 11, 'score' => $score];
+    } catch (\Throwable $e) {
+      // Throwable, because under fernMode "this variant does not match" arrives as whatever
+      // the shared deserializer raises — a JsonException for a missing required field, not
+      // just a TypeError. Narrowing it turns a non-matching variant into a fatal.
+      // \ElevenLabs\Types\KeytermsUpdated didn't match, continue to next type
+    }
+
+    try {
+      $candidate = \ElevenLabs\Types\KeytermsUpdateRejected::fromArray($data);
+      // Keys the variant actually mapped = input keys minus the ones it could not place.
+      $score = count($data) - count($candidate->getAdditionalProperties());
+      $candidates[] = ['instance' => $candidate, 'idx' => 12, 'score' => $score];
+    } catch (\Throwable $e) {
+      // Throwable, because under fernMode "this variant does not match" arrives as whatever
+      // the shared deserializer raises — a JsonException for a missing required field, not
+      // just a TypeError. Narrowing it turns a non-matching variant into a fatal.
+      // \ElevenLabs\Types\KeytermsUpdateRejected didn't match, continue to next type
+    }
+
+    try {
+      $candidate = \ElevenLabs\Types\ScribeError::fromArray($data);
+      // Keys the variant actually mapped = input keys minus the ones it could not place.
+      $score = count($data) - count($candidate->getAdditionalProperties());
+      $candidates[] = ['instance' => $candidate, 'idx' => 13, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -1290,7 +1399,7 @@ class ReceiveTranscription extends JsonSerializableType
       $candidate = \ElevenLabs\Types\ScribeAuthError::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 12, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 14, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -1302,7 +1411,7 @@ class ReceiveTranscription extends JsonSerializableType
       $candidate = \ElevenLabs\Types\ScribeQuotaExceededError::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 13, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 15, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -1314,7 +1423,7 @@ class ReceiveTranscription extends JsonSerializableType
       $candidate = \ElevenLabs\Types\ScribeThrottledError::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 14, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 16, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -1326,7 +1435,7 @@ class ReceiveTranscription extends JsonSerializableType
       $candidate = \ElevenLabs\Types\ScribeUnacceptedTermsError::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 15, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 17, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -1338,7 +1447,7 @@ class ReceiveTranscription extends JsonSerializableType
       $candidate = \ElevenLabs\Types\ScribeRateLimitedError::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 16, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 18, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -1350,7 +1459,7 @@ class ReceiveTranscription extends JsonSerializableType
       $candidate = \ElevenLabs\Types\ScribeQueueOverflowError::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 17, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 19, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -1362,7 +1471,7 @@ class ReceiveTranscription extends JsonSerializableType
       $candidate = \ElevenLabs\Types\ScribeResourceExhaustedError::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 18, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 20, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -1374,7 +1483,7 @@ class ReceiveTranscription extends JsonSerializableType
       $candidate = \ElevenLabs\Types\ScribeSessionTimeLimitExceededError::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 19, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 21, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -1386,7 +1495,7 @@ class ReceiveTranscription extends JsonSerializableType
       $candidate = \ElevenLabs\Types\ScribeInputError::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 20, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 22, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -1398,7 +1507,7 @@ class ReceiveTranscription extends JsonSerializableType
       $candidate = \ElevenLabs\Types\ScribeInvalidRequestError::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 21, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 23, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -1410,7 +1519,7 @@ class ReceiveTranscription extends JsonSerializableType
       $candidate = \ElevenLabs\Types\ScribeChunkSizeExceededError::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 22, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 24, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -1422,7 +1531,7 @@ class ReceiveTranscription extends JsonSerializableType
       $candidate = \ElevenLabs\Types\ScribeInsufficientAudioActivityError::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 23, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 25, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -1434,7 +1543,7 @@ class ReceiveTranscription extends JsonSerializableType
       $candidate = \ElevenLabs\Types\ScribeTranscriberError::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 24, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 26, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not

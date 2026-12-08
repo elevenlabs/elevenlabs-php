@@ -35,6 +35,7 @@ class AgentWorkflowRequestModelTest extends TestCase
         "nodes": {
             "key": {
                 "type": "start",
+                "label": "test-value",
                 "position": {
                     "x": 1,
                     "y": 1

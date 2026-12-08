@@ -22,6 +22,12 @@ class EditedTranscript extends JsonSerializableType
   public ?string $messageType;
 
   /**
+   * Zero-based audio channel index, present on multichannel sessions.
+   */
+  #[JsonProperty('channel_index')]
+  public ?int $channelIndex;
+
+  /**
    * The committed transcript text the edit instruction was applied to.
    */
   #[JsonProperty('text', required: true)]
@@ -38,11 +44,13 @@ class EditedTranscript extends JsonSerializableType
    *   text: string,
    *   editedText: string,
    *   messageType?: ?string,
+   *   channelIndex?: ?int,
    * } $values
    */
   public function __construct(array $values)
   {
     $this->messageType = $values['messageType'] ?? null;
+    $this->channelIndex = $values['channelIndex'] ?? null;
     $this->text = $values['text'];
     $this->editedText = $values['editedText'];
 
@@ -53,6 +61,9 @@ class EditedTranscript extends JsonSerializableType
     if (array_key_exists('messageType', $values)) {
       $this->_dirtyFields['message_type'] = true;
     }
+    if (array_key_exists('channelIndex', $values)) {
+      $this->_dirtyFields['channel_index'] = true;
+    }
   }
 
   public function toMultipart(): array
@@ -62,6 +73,13 @@ class EditedTranscript extends JsonSerializableType
       $parts[] = [
         'name' => 'message_type',
         'contents' => $this->messageType
+      ];
+    }
+
+    if ($this->channelIndex !== null) {
+      $parts[] = [
+        'name' => 'channel_index',
+        'contents' => (string) $this->channelIndex
       ];
     }
 

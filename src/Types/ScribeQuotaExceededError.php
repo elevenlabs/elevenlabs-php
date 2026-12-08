@@ -28,20 +28,31 @@ class ScribeQuotaExceededError extends JsonSerializableType
   public string $error;
 
   /**
+   * Zero-based audio channel index, present on multichannel sessions.
+   */
+  #[JsonProperty('channel_index')]
+  public ?int $channelIndex;
+
+  /**
    * @param array{
    *   messageType: value-of<\ElevenLabs\Types\ScribeQuotaExceededErrorMessageType>,
    *   error: string,
+   *   channelIndex?: ?int,
    * } $values
    */
   public function __construct(array $values)
   {
     $this->messageType = $values['messageType'];
     $this->error = $values['error'];
+    $this->channelIndex = $values['channelIndex'] ?? null;
 
     $this->_dirtyFields = [
       'message_type' => true,
       'error' => true
     ];
+    if (array_key_exists('channelIndex', $values)) {
+      $this->_dirtyFields['channel_index'] = true;
+    }
   }
 
   public function toMultipart(): array
@@ -56,6 +67,13 @@ class ScribeQuotaExceededError extends JsonSerializableType
       'name' => 'error',
       'contents' => $this->error
     ];
+
+    if ($this->channelIndex !== null) {
+      $parts[] = [
+        'name' => 'channel_index',
+        'contents' => (string) $this->channelIndex
+      ];
+    }
 
     return $parts;
   }

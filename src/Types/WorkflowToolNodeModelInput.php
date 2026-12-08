@@ -25,6 +25,12 @@ class WorkflowToolNodeModelInput extends JsonSerializableType
   #[JsonProperty('type')]
   public ?string $type;
 
+  /**
+   * Human-readable label for the node used throughout the UI.
+   */
+  #[JsonProperty('label')]
+  public ?string $label;
+
   #[JsonProperty('position')]
   public ?\ElevenLabs\Types\PositionInput $position;
 
@@ -45,6 +51,7 @@ class WorkflowToolNodeModelInput extends JsonSerializableType
   /**
    * @param array{
    *   type?: ?value-of<\ElevenLabs\Types\WorkflowToolNodeModelInputType>,
+   *   label?: ?string,
    *   position?: ?\ElevenLabs\Types\PositionInput,
    *   edgeOrder?: string[]|null,
    *   tools?: \ElevenLabs\Types\WorkflowToolLocator[]|null,
@@ -53,12 +60,16 @@ class WorkflowToolNodeModelInput extends JsonSerializableType
   public function __construct(array $values = [])
   {
     $this->type = $values['type'] ?? 'tool';
+    $this->label = $values['label'] ?? null;
     $this->position = $values['position'] ?? null;
     $this->edgeOrder = $values['edgeOrder'] ?? null;
     $this->tools = $values['tools'] ?? null;
 
     if (array_key_exists('type', $values)) {
       $this->_dirtyFields['type'] = true;
+    }
+    if (array_key_exists('label', $values)) {
+      $this->_dirtyFields['label'] = true;
     }
     if (array_key_exists('position', $values)) {
       $this->_dirtyFields['position'] = true;
@@ -78,6 +89,13 @@ class WorkflowToolNodeModelInput extends JsonSerializableType
       $parts[] = [
         'name' => 'type',
         'contents' => $this->type
+      ];
+    }
+
+    if ($this->label !== null) {
+      $parts[] = [
+        'name' => 'label',
+        'contents' => $this->label
       ];
     }
 

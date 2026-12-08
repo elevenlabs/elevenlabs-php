@@ -126,7 +126,7 @@ class FinetunesWireTest extends TestCase
       \ElevenLabs\Music\Finetunes\Types\UpdateMusicFinetuneRequestModelVisibility::Private_->value;
 
     $request = new \ElevenLabs\Music\Finetunes\Requests\UpdateMusicFinetuneRequestModel([
-      'name' => 'et non nulla dolor adipisicing',
+      'name' => 'consectetur dolore',
       'tags' => [],
       'primaryGenre' => 'primary_genre',
       'visibility' => $updateMusicFinetuneRequestModelVisibility

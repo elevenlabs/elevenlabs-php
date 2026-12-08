@@ -25,6 +25,12 @@ class WorkflowSayNodeModelOutput extends JsonSerializableType
   #[JsonProperty('type', required: true)]
   public string $type;
 
+  /**
+   * Human-readable label for the node used throughout the UI.
+   */
+  #[JsonProperty('label', required: true)]
+  public ?string $label;
+
   #[JsonProperty('position', required: true)]
   public \ElevenLabs\Types\PositionOutput $position;
 
@@ -62,12 +68,6 @@ class WorkflowSayNodeModelOutput extends JsonSerializableType
   public array $additionalToolIds;
 
   /**
-   * Human-readable label for the node used throughout the UI.
-   */
-  #[JsonProperty('label', required: true)]
-  public string $label;
-
-  /**
    * Message spoken by this node. Use `literal` for exact text or `prompt` to have the LLM generate the message from a description.
    */
   #[JsonProperty('message', required: true)]
@@ -88,13 +88,13 @@ class WorkflowSayNodeModelOutput extends JsonSerializableType
   /**
    * @param array{
    *   type: value-of<\ElevenLabs\Types\WorkflowSayNodeModelOutputType>,
+   *   label: ?string,
    *   position: \ElevenLabs\Types\PositionOutput,
    *   edgeOrder: string[],
    *   conversationConfig: \ElevenLabs\Types\ConversationalConfigApiModelWorkflowOverrideOutput,
    *   additionalPrompt: string,
    *   additionalKnowledgeBase: \ElevenLabs\Types\KnowledgeBaseLocator[],
    *   additionalToolIds: string[],
-   *   label: string,
    *   message: \ElevenLabs\Types\WorkflowSayNodeModelOutputMessage,
    *   waitForSpeechCompletion: bool,
    *   waitForUserResponse: bool,
@@ -103,26 +103,26 @@ class WorkflowSayNodeModelOutput extends JsonSerializableType
   public function __construct(array $values)
   {
     $this->type = $values['type'];
+    $this->label = $values['label'];
     $this->position = $values['position'];
     $this->edgeOrder = $values['edgeOrder'];
     $this->conversationConfig = $values['conversationConfig'];
     $this->additionalPrompt = $values['additionalPrompt'];
     $this->additionalKnowledgeBase = $values['additionalKnowledgeBase'];
     $this->additionalToolIds = $values['additionalToolIds'];
-    $this->label = $values['label'];
     $this->message = $values['message'];
     $this->waitForSpeechCompletion = $values['waitForSpeechCompletion'];
     $this->waitForUserResponse = $values['waitForUserResponse'];
 
     $this->_dirtyFields = [
       'type' => true,
+      'label' => true,
       'position' => true,
       'edge_order' => true,
       'conversation_config' => true,
       'additional_prompt' => true,
       'additional_knowledge_base' => true,
       'additional_tool_ids' => true,
-      'label' => true,
       'message' => true,
       'wait_for_speech_completion' => true,
       'wait_for_user_response' => true
@@ -135,6 +135,11 @@ class WorkflowSayNodeModelOutput extends JsonSerializableType
     $parts[] = [
       'name' => 'type',
       'contents' => $this->type
+    ];
+
+    $parts[] = [
+      'name' => 'label',
+      'contents' => $this->label
     ];
 
     $parts[] = [
@@ -173,11 +178,6 @@ class WorkflowSayNodeModelOutput extends JsonSerializableType
         'contents' => $item
       ];
     }
-
-    $parts[] = [
-      'name' => 'label',
-      'contents' => $this->label
-    ];
 
     $parts[] = [
       'name' => 'message',

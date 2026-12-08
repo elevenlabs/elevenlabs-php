@@ -24,6 +24,9 @@ class MembersClient extends BaseService
   /** @var array|null Method-level configuration for update */
   protected ?array $updateConfig = null;
 
+  /** @var array|null Method-level configuration for getUsageLimit */
+  protected ?array $getUsageLimitConfig = null;
+
   /** @var array|null Method-level configuration for updateUsageLimit */
   protected ?array $updateUsageLimitConfig = null;
 
@@ -48,6 +51,18 @@ class MembersClient extends BaseService
   public function setUpdateConfig(array $config): static
   {
     $this->updateConfig = $config;
+    return $this;
+  }
+
+  /**
+   * Set method-level configuration for getUsageLimit.
+   *
+   * @param array $config Configuration overrides for this method
+   * @return $this
+   */
+  public function setGetUsageLimitConfig(array $config): static
+  {
+    $this->getUsageLimitConfig = $config;
     return $this;
   }
 
@@ -154,7 +169,54 @@ class MembersClient extends BaseService
   }
 
   /**
-   * Sets or clears the monthly credit usage limit of a workspace member or service account. This endpoint may only be called by workspace administrators.
+   * Returns the monthly credit usage limit of a workspace member or service account. Limited to workspace administrators and to service accounts with the `usage_limits_manage` workspace permission.
+   *
+   * @param string $userId User ID of the target user.
+   * @param ?array{
+   *   baseUrl?: string,
+   *   maxRetries?: int,
+   *   timeout?: float,
+   *   headers?: array<string, string>,
+   *   queryParameters?: array<string, mixed>,
+   *   bodyProperties?: array<string, mixed>,
+   * } $options
+   * @return ?\ElevenLabs\Types\GetMemberUsageLimitResponseModel
+   * @throws \ElevenLabs\Exceptions\ElevenlabsException
+   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   */
+  public function getUsageLimit(
+    string $userId,
+    ?array $options = null
+  ): ?\ElevenLabs\Types\GetMemberUsageLimitResponseModel {
+    $resolvedConfig = $this->getResolvedConfig($this->getUsageLimitConfig, $options);
+    $response = $this->sendJsonRequest(
+      new JsonApiRequest(
+        baseUrl: $this->getBaseUrl($resolvedConfig),
+        path: '/v1/workspace/members/' .
+          \ElevenLabs\Core\Client\RawClient::encodePathParam($userId) .
+          '/usage-limit',
+        method: HttpMethod::GET
+      ),
+      $resolvedConfig
+    );
+    $data = $response->getBody()->getContents();
+
+    try {
+      $result = Serializer::deserialize(
+        $data,
+        \ElevenLabs\Types\GetMemberUsageLimitResponseModel::class
+      );
+    } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
+      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+        message: "Failed to deserialize the response: {$e->getMessage()}",
+        previous: $e
+      );
+    }
+    return $result;
+  }
+
+  /**
+   * Sets or clears the monthly credit usage limit of a workspace member or service account. Limited to workspace administrators and to service accounts with the `usage_limits_manage` workspace permission.
    *
    * @param string $userId User ID of the target user.
    * @param \ElevenLabs\Workspace\Members\Requests\UpdateMemberUsageLimitRequestModel $request Request body

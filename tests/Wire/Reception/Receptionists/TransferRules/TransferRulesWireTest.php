@@ -23,7 +23,8 @@ class TransferRulesWireTest extends TestCase
           "condition": "test-value",
           "post_dial_digits": "test-value",
           "id": "test-value",
-          "created_at_unix": 1
+          "created_at_unix": 1,
+          "updated_at_unix": 1
       }
       JSON
     );
@@ -32,10 +33,10 @@ class TransferRulesWireTest extends TestCase
     $request = new \ElevenLabs\Reception\Receptionists\TransferRules\Requests\ReceptionCreateTransferRuleRequest(
       [
         'xiWorkspaceId' => 'xi-workspace-id',
-        'label' => 'sit incidi',
-        'phoneNumber' => 'deserunt Lor',
-        'condition' => 'ullamco exerci',
-        'postDialDigits' => 'w#2'
+        'label' => 'cupidatat ad',
+        'phoneNumber' => 'magna i',
+        'condition' => 'Lorem',
+        'postDialDigits' => '74*2'
       ]
     );
     $sdk->reception->receptionists->transferRules->create(
@@ -65,7 +66,8 @@ class TransferRulesWireTest extends TestCase
           "condition": "test-value",
           "post_dial_digits": "test-value",
           "id": "test-value",
-          "created_at_unix": 1
+          "created_at_unix": 1,
+          "updated_at_unix": 1
       }
       JSON
     );
@@ -74,10 +76,10 @@ class TransferRulesWireTest extends TestCase
     $request = new \ElevenLabs\Reception\Receptionists\TransferRules\Requests\ReceptionUpdateTransferRuleRequest(
       [
         'xiWorkspaceId' => 'xi-workspace-id',
-        'label' => 'minim ',
-        'phoneNumber' => 'etelit',
-        'condition' => 'Duis eu non ',
-        'postDialDigits' => '9'
+        'label' => 'estincidi',
+        'phoneNumber' => 'in reprehe',
+        'condition' => 'dolor',
+        'postDialDigits' => '*012W66#03'
       ]
     );
     $sdk->reception->receptionists->transferRules->update(

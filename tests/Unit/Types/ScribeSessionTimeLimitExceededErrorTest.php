@@ -13,7 +13,8 @@ class ScribeSessionTimeLimitExceededErrorTest extends TestCase
     $json = <<<'JSON'
     {
         "message_type": "session_time_limit_exceeded",
-        "error": "test-value"
+        "error": "test-value",
+        "channel_index": 1
     }
     JSON;
 
