@@ -26,6 +26,12 @@ class WorkflowUpdateStateNodeModelInput extends JsonSerializableType
   #[JsonProperty('type')]
   public ?string $type;
 
+  /**
+   * Human-readable label for the node used throughout the UI.
+   */
+  #[JsonProperty('label', required: true)]
+  public ?string $label;
+
   #[JsonProperty('position')]
   public ?\ElevenLabs\Types\PositionInput $position;
 
@@ -35,12 +41,6 @@ class WorkflowUpdateStateNodeModelInput extends JsonSerializableType
    */
   #[JsonProperty('edge_order'), ArrayType(['string'])]
   public ?array $edgeOrder;
-
-  /**
-   * Human-readable label for the node used throughout the UI.
-   */
-  #[JsonProperty('label', required: true)]
-  public string $label;
 
   /**
    * @var \ElevenLabs\Types\WorkflowStateUpdateInput[]
@@ -54,7 +54,7 @@ class WorkflowUpdateStateNodeModelInput extends JsonSerializableType
 
   /**
    * @param array{
-   *   label: string,
+   *   label: ?string,
    *   updates: \ElevenLabs\Types\WorkflowStateUpdateInput[],
    *   type?: ?value-of<\ElevenLabs\Types\WorkflowUpdateStateNodeModelInputType>,
    *   position?: ?\ElevenLabs\Types\PositionInput,
@@ -64,9 +64,9 @@ class WorkflowUpdateStateNodeModelInput extends JsonSerializableType
   public function __construct(array $values)
   {
     $this->type = $values['type'] ?? 'update_state';
+    $this->label = $values['label'];
     $this->position = $values['position'] ?? null;
     $this->edgeOrder = $values['edgeOrder'] ?? null;
-    $this->label = $values['label'];
     $this->updates = $values['updates'];
 
     $this->_dirtyFields = [
@@ -94,6 +94,11 @@ class WorkflowUpdateStateNodeModelInput extends JsonSerializableType
       ];
     }
 
+    $parts[] = [
+      'name' => 'label',
+      'contents' => $this->label
+    ];
+
     if ($this->position !== null) {
       $parts[] = [
         'name' => 'position',
@@ -110,11 +115,6 @@ class WorkflowUpdateStateNodeModelInput extends JsonSerializableType
         ];
       }
     }
-
-    $parts[] = [
-      'name' => 'label',
-      'contents' => $this->label
-    ];
 
     $parts[] = [
       'name' => 'updates',

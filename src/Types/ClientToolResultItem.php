@@ -7,6 +7,8 @@ namespace ElevenLabs\Types;
 use ElevenLabs\Core\Json\JsonSerializableType;
 use ElevenLabs\Core\Json\ReflectiveSerialization;
 use ElevenLabs\Core\Json\JsonProperty;
+use ElevenLabs\Core\Types\ArrayType;
+use ElevenLabs\Utils\Validator;
 
 /**
  * A `client_tool_result` whose `type` is required, so that it can share `input` with other items.
@@ -46,12 +48,20 @@ class ClientToolResultItem extends JsonSerializableType
   public ?string $errorType;
 
   /**
+   * @var \ElevenLabs\Types\FileContentPart[]|null
+   * Files that the tool returned, such as images, up to 5. The agent sees them with the tool result. They do not count toward the input size limit.
+   */
+  #[JsonProperty('files'), ArrayType([\ElevenLabs\Types\FileContentPart::class])]
+  public ?array $files;
+
+  /**
    * @param array{
    *   type: value-of<\ElevenLabs\Types\ClientToolResultItemType>,
    *   toolCallId: string,
    *   result: string,
    *   isError: bool,
    *   errorType?: ?value-of<\ElevenLabs\Types\ClientToolResultItemErrorType>,
+   *   files?: \ElevenLabs\Types\FileContentPart[]|null,
    * } $values
    */
   public function __construct(array $values)
@@ -61,6 +71,7 @@ class ClientToolResultItem extends JsonSerializableType
     $this->result = $values['result'];
     $this->isError = $values['isError'];
     $this->errorType = $values['errorType'] ?? null;
+    $this->files = $values['files'] ?? null;
 
     $this->_dirtyFields = [
       'type' => true,
@@ -70,6 +81,9 @@ class ClientToolResultItem extends JsonSerializableType
     ];
     if (array_key_exists('errorType', $values)) {
       $this->_dirtyFields['error_type'] = true;
+    }
+    if (array_key_exists('files', $values)) {
+      $this->_dirtyFields['files'] = true;
     }
   }
 
@@ -103,10 +117,22 @@ class ClientToolResultItem extends JsonSerializableType
       ];
     }
 
+    if ($this->files !== null) {
+      $parts[] = [
+        'name' => 'files',
+        'contents' => json_encode($this->files),
+        'headers' => ['Content-Type' => 'application/json']
+      ];
+    }
+
     return $parts;
   }
 
   public function validate(): void
   {
+    foreach ($this->files ?? [] as $item) {
+      $item->validate();
+    }
+    Validator::validateArray($this->files, 'files', maxItems: 5);
   }
 }

@@ -28,8 +28,8 @@ class SamplesWireTest extends TestCase
       [
         'removeBackgroundNoise' => true,
         'selectedSpeakerIds' => [],
-        'trimStartTime' => 2,
-        'trimEndTime' => 2,
+        'trimStartTime' => 5,
+        'trimEndTime' => 6,
         'fileName' => 'file_name'
       ]
     );

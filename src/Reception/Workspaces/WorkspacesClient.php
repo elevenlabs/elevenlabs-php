@@ -10,6 +10,8 @@ use ElevenLabs\Core\Client\HttpMethod;
 use ElevenLabs\Utils\Serializer;
 use ElevenLabs\Utils\Validator;
 
+use ElevenLabs\Reception\Workspaces\Team\TeamClient;
+
 /**
  * Service class containing API endpoint methods.
  *
@@ -19,6 +21,14 @@ use ElevenLabs\Utils\Validator;
  */
 class WorkspacesClient extends BaseService
 {
+  public TeamClient $team;
+
+  public function __construct(\ElevenLabs\Core\Client\RawClient $client, ?array $options = null)
+  {
+    parent::__construct($client, $options);
+    $this->team = new TeamClient($client, $options);
+  }
+
   /** @var array|null Method-level configuration for list */
   protected ?array $listConfig = null;
 

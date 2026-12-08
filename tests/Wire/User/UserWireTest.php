@@ -54,6 +54,8 @@ class UserWireTest extends TestCase
           "is_onboarding_checklist_completed": true,
           "show_compliance_terms": true,
           "first_name": "test-value",
+          "email": "test-value",
+          "picture": "test-value",
           "is_api_key_hashed": true,
           "xi_api_key_preview": "test-value",
           "referral_link_code": "test-value",
@@ -64,7 +66,11 @@ class UserWireTest extends TestCase
       JSON
     );
     $sdk = new ElevenLabs(options: ['client' => $transport]);
-    $sdk->user->get();
+    $sdk->user->get(
+      request: new \ElevenLabs\User\Requests\GetUserRequest([
+        'includePicture' => false
+      ])
+    );
 
     $this->assertCount(1, $transport->requests);
     $sent = $transport->requests[0];

@@ -13,7 +13,8 @@ class ScribeInputErrorTest extends TestCase
     $json = <<<'JSON'
     {
         "message_type": "input_error",
-        "error": "test-value"
+        "error": "test-value",
+        "channel_index": 1
     }
     JSON;
 

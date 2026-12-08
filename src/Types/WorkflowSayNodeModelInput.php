@@ -25,6 +25,12 @@ class WorkflowSayNodeModelInput extends JsonSerializableType
   #[JsonProperty('type')]
   public ?string $type;
 
+  /**
+   * Human-readable label for the node used throughout the UI.
+   */
+  #[JsonProperty('label', required: true)]
+  public ?string $label;
+
   #[JsonProperty('position')]
   public ?\ElevenLabs\Types\PositionInput $position;
 
@@ -62,12 +68,6 @@ class WorkflowSayNodeModelInput extends JsonSerializableType
   public ?array $additionalToolIds;
 
   /**
-   * Human-readable label for the node used throughout the UI.
-   */
-  #[JsonProperty('label', required: true)]
-  public string $label;
-
-  /**
    * Message spoken by this node. Use `literal` for exact text or `prompt` to have the LLM generate the message from a description.
    */
   #[JsonProperty('message', required: true)]
@@ -87,7 +87,7 @@ class WorkflowSayNodeModelInput extends JsonSerializableType
 
   /**
    * @param array{
-   *   label: string,
+   *   label: ?string,
    *   message: \ElevenLabs\Types\WorkflowSayNodeModelInputMessage,
    *   type?: ?value-of<\ElevenLabs\Types\WorkflowSayNodeModelInputType>,
    *   position?: ?\ElevenLabs\Types\PositionInput,
@@ -103,13 +103,13 @@ class WorkflowSayNodeModelInput extends JsonSerializableType
   public function __construct(array $values)
   {
     $this->type = $values['type'] ?? 'say';
+    $this->label = $values['label'];
     $this->position = $values['position'] ?? null;
     $this->edgeOrder = $values['edgeOrder'] ?? null;
     $this->conversationConfig = $values['conversationConfig'] ?? null;
     $this->additionalPrompt = $values['additionalPrompt'] ?? null;
     $this->additionalKnowledgeBase = $values['additionalKnowledgeBase'] ?? null;
     $this->additionalToolIds = $values['additionalToolIds'] ?? null;
-    $this->label = $values['label'];
     $this->message = $values['message'];
     $this->waitForSpeechCompletion = $values['waitForSpeechCompletion'] ?? null;
     $this->waitForUserResponse = $values['waitForUserResponse'] ?? null;
@@ -156,6 +156,11 @@ class WorkflowSayNodeModelInput extends JsonSerializableType
         'contents' => $this->type
       ];
     }
+
+    $parts[] = [
+      'name' => 'label',
+      'contents' => $this->label
+    ];
 
     if ($this->position !== null) {
       $parts[] = [
@@ -205,11 +210,6 @@ class WorkflowSayNodeModelInput extends JsonSerializableType
         ];
       }
     }
-
-    $parts[] = [
-      'name' => 'label',
-      'contents' => $this->label
-    ];
 
     $parts[] = [
       'name' => 'message',

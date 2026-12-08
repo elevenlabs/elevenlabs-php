@@ -70,6 +70,18 @@ class User extends JsonSerializableType
   public ?string $firstName;
 
   /**
+   * Email address of the user.
+   */
+  #[JsonProperty('email', required: true)]
+  public string $email;
+
+  /**
+   * URL of the photo from the user's sign-in provider, such as Google. Null unless requested with `include_picture`, and when there is none or it can't be read.
+   */
+  #[JsonProperty('picture')]
+  public ?string $picture;
+
+  /**
    * Whether the user's API key is hashed.
    */
   #[JsonProperty('is_api_key_hashed')]
@@ -115,10 +127,12 @@ class User extends JsonSerializableType
    *   canUseDelayedPaymentMethods: bool,
    *   isOnboardingCompleted: bool,
    *   isOnboardingChecklistCompleted: bool,
+   *   email: string,
    *   createdAt: int,
    *   seatType: value-of<\ElevenLabs\Types\SeatType>,
    *   showComplianceTerms?: ?bool,
    *   firstName?: ?string,
+   *   picture?: ?string,
    *   isApiKeyHashed?: ?bool,
    *   xiApiKeyPreview?: ?string,
    *   referralLinkCode?: ?string,
@@ -136,6 +150,8 @@ class User extends JsonSerializableType
     $this->isOnboardingChecklistCompleted = $values['isOnboardingChecklistCompleted'];
     $this->showComplianceTerms = $values['showComplianceTerms'] ?? null;
     $this->firstName = $values['firstName'] ?? null;
+    $this->email = $values['email'];
+    $this->picture = $values['picture'] ?? null;
     $this->isApiKeyHashed = $values['isApiKeyHashed'] ?? null;
     $this->xiApiKeyPreview = $values['xiApiKeyPreview'] ?? null;
     $this->referralLinkCode = $values['referralLinkCode'] ?? null;
@@ -151,6 +167,7 @@ class User extends JsonSerializableType
       'can_use_delayed_payment_methods' => true,
       'is_onboarding_completed' => true,
       'is_onboarding_checklist_completed' => true,
+      'email' => true,
       'created_at' => true,
       'seat_type' => true
     ];
@@ -159,6 +176,9 @@ class User extends JsonSerializableType
     }
     if (array_key_exists('firstName', $values)) {
       $this->_dirtyFields['first_name'] = true;
+    }
+    if (array_key_exists('picture', $values)) {
+      $this->_dirtyFields['picture'] = true;
     }
     if (array_key_exists('isApiKeyHashed', $values)) {
       $this->_dirtyFields['is_api_key_hashed'] = true;
@@ -224,6 +244,18 @@ class User extends JsonSerializableType
       $parts[] = [
         'name' => 'first_name',
         'contents' => $this->firstName
+      ];
+    }
+
+    $parts[] = [
+      'name' => 'email',
+      'contents' => $this->email
+    ];
+
+    if ($this->picture !== null) {
+      $parts[] = [
+        'name' => 'picture',
+        'contents' => $this->picture
       ];
     }
 

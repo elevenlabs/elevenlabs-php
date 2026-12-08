@@ -29,13 +29,13 @@ use ElevenLabs\Workspaces\WorkspacesClient;
 use ElevenLabs\ServiceAccounts\ServiceAccountsClient;
 use ElevenLabs\Workspace\WorkspaceClient;
 use ElevenLabs\Webhooks\WebhooksClient;
-use ElevenLabs\Music\MusicClient;
 use ElevenLabs\Tokens\TokensClient;
 use ElevenLabs\ForcedAlignment\ForcedAlignmentClient;
 use ElevenLabs\CustomerSupport\CustomerSupportClient;
 use ElevenLabs\SpeechEngine\SpeechEngineClient;
 use ElevenLabs\EnvironmentVariables\EnvironmentVariablesClient;
 use ElevenLabs\Environments\EnvironmentsClient;
+use ElevenLabs\Music\MusicClient;
 use ElevenLabs\Productions\ProductionsClient;
 use ElevenLabs\Assets\AssetsClient;
 use ElevenLabs\TextToDialogueMultiContext\TextToDialogueMultiContextClient;
@@ -79,13 +79,13 @@ class ElevenLabs
   public ServiceAccountsClient $serviceAccounts;
   public WorkspaceClient $workspace;
   public WebhooksClient $webhooks;
-  public MusicClient $music;
   public TokensClient $tokens;
   public ForcedAlignmentClient $forcedAlignment;
   public CustomerSupportClient $customerSupport;
   public SpeechEngineClient $speechEngine;
   public EnvironmentVariablesClient $environmentVariables;
   public EnvironmentsClient $environments;
+  public MusicClient $music;
   public ProductionsClient $productions;
   public AssetsClient $assets;
   public TextToDialogueMultiContextClient $textToDialogueMultiContext;
@@ -101,7 +101,9 @@ class ElevenLabs
     $apiKey ??= getenv('ELEVENLABS_API_KEY') ?: null;
     $defaultHeaders = [
       'X-Fern-Language' => 'PHP',
-      'X-Fern-SDK-Name' => 'ElevenLabs'
+      'X-Fern-SDK-Name' => 'ElevenLabs',
+      'X-Fern-SDK-Version' => '1.2.0',
+      'User-Agent' => 'elevenlabs/elevenlabs-php/1.2.0'
     ];
     if ($apiKey != null) {
       $defaultHeaders['xi-api-key'] = $apiKey;
@@ -141,13 +143,13 @@ class ElevenLabs
     $this->serviceAccounts = new ServiceAccountsClient($this->client, $this->options);
     $this->workspace = new WorkspaceClient($this->client, $this->options);
     $this->webhooks = new WebhooksClient($this->client, $this->options);
-    $this->music = new MusicClient($this->client, $this->options);
     $this->tokens = new TokensClient($this->client, $this->options);
     $this->forcedAlignment = new ForcedAlignmentClient($this->client, $this->options);
     $this->customerSupport = new CustomerSupportClient($this->client, $this->options);
     $this->speechEngine = new SpeechEngineClient($this->client, $this->options);
     $this->environmentVariables = new EnvironmentVariablesClient($this->client, $this->options);
     $this->environments = new EnvironmentsClient($this->client, $this->options);
+    $this->music = new MusicClient($this->client, $this->options);
     $this->productions = new ProductionsClient($this->client, $this->options);
     $this->assets = new AssetsClient($this->client, $this->options);
     $this->textToDialogueMultiContext = new TextToDialogueMultiContextClient(
@@ -231,6 +233,7 @@ class ElevenLabs
     $this->agents->tests->folders->setBaseUrl($url);
     $this->agents->tests->invocations->setBaseUrl($url);
     $this->agents->users->setBaseUrl($url);
+    $this->agents->issues->setBaseUrl($url);
     $this->agents->triageTickets->setBaseUrl($url);
     $this->agents->phoneNumbers->setBaseUrl($url);
     $this->agents->llm->setBaseUrl($url);
@@ -308,9 +311,13 @@ class ElevenLabs
     $this->reception->businessProfile->setBaseUrl($url);
     $this->reception->knowledgeSources->setBaseUrl($url);
     $this->reception->workspaces->setBaseUrl($url);
+    $this->reception->workspaces->team->setBaseUrl($url);
     $this->reception->subscriptions->setBaseUrl($url);
     $this->reception->tiers->setBaseUrl($url);
+    $this->reception->emailBranding->setBaseUrl($url);
+    $this->reception->welcomeEmail->setBaseUrl($url);
     $this->reception->billing->setBaseUrl($url);
+    $this->reception->bulkOperations->setBaseUrl($url);
     $this->workspaces->apiKeys->setBaseUrl($url);
     $this->serviceAccounts->setBaseUrl($url);
     $this->serviceAccounts->apiKeys->setBaseUrl($url);
@@ -325,9 +332,6 @@ class ElevenLabs
     $this->workspace->usage->setBaseUrl($url);
     $this->workspace->analytics->requests->setBaseUrl($url);
     $this->webhooks->setBaseUrl($url);
-    $this->music->setBaseUrl($url);
-    $this->music->compositionPlan->setBaseUrl($url);
-    $this->music->finetunes->setBaseUrl($url);
     $this->tokens->singleUse->setBaseUrl($url);
     $this->forcedAlignment->setBaseUrl($url);
     $this->customerSupport->tags->setBaseUrl($url);
@@ -337,6 +341,9 @@ class ElevenLabs
     $this->speechEngine->setBaseUrl($url);
     $this->environmentVariables->setBaseUrl($url);
     $this->environments->setBaseUrl($url);
+    $this->music->setBaseUrl($url);
+    $this->music->compositionPlan->setBaseUrl($url);
+    $this->music->finetunes->setBaseUrl($url);
     $this->productions->orders->setBaseUrl($url);
     $this->productions->orders->media->setBaseUrl($url);
     $this->productions->orders->items->setBaseUrl($url);

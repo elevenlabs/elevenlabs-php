@@ -46,12 +46,19 @@ class AgentRule extends JsonSerializableType
   public ?int $createdAtUnix;
 
   /**
+   * When the rule was last edited, as a Unix timestamp in seconds; unset until its first edit.
+   */
+  #[JsonProperty('updated_at_unix')]
+  public ?int $updatedAtUnix;
+
+  /**
    * @param array{
    *   title: string,
    *   description: string,
    *   priority?: ?value-of<\ElevenLabs\Types\RulePriority>,
    *   id?: ?string,
    *   createdAtUnix?: ?int,
+   *   updatedAtUnix?: ?int,
    * } $values
    */
   public function __construct(array $values)
@@ -61,6 +68,7 @@ class AgentRule extends JsonSerializableType
     $this->priority = $values['priority'] ?? null;
     $this->id = $values['id'] ?? null;
     $this->createdAtUnix = $values['createdAtUnix'] ?? null;
+    $this->updatedAtUnix = $values['updatedAtUnix'] ?? null;
 
     $this->_dirtyFields = [
       'title' => true,
@@ -74,6 +82,9 @@ class AgentRule extends JsonSerializableType
     }
     if (array_key_exists('createdAtUnix', $values)) {
       $this->_dirtyFields['created_at_unix'] = true;
+    }
+    if (array_key_exists('updatedAtUnix', $values)) {
+      $this->_dirtyFields['updated_at_unix'] = true;
     }
   }
 
@@ -108,6 +119,13 @@ class AgentRule extends JsonSerializableType
       $parts[] = [
         'name' => 'created_at_unix',
         'contents' => (string) $this->createdAtUnix
+      ];
+    }
+
+    if ($this->updatedAtUnix !== null) {
+      $parts[] = [
+        'name' => 'updated_at_unix',
+        'contents' => (string) $this->updatedAtUnix
       ];
     }
 

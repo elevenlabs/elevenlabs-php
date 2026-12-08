@@ -31,7 +31,7 @@ JSON);
         $sdk->customerSupport->tags->list(
   request: new \ElevenLabs\CustomerSupport\Tags\Requests\ListTagsRequest([
     'ids' => [],
-    'includeArchived' => true,
+    'includeArchived' => false,
     'pageSize' => 100,
     'cursor' => "cursor",
   ])
@@ -82,7 +82,7 @@ JSON);
 
 $request = new \ElevenLabs\CustomerSupport\Tags\Requests\UpdateTicketTagRequest([
   'name' => "name",
-  'archived' => false,
+  'archived' => true,
 ]);
         $sdk->customerSupport->tags->update(
   request: $request,

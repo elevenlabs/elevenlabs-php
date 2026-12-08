@@ -17,6 +17,7 @@ class ReceptionProcedureResponseTest extends TestCase
         "body": "test-value",
         "id": "test-value",
         "created_at_unix": 1,
+        "updated_at_unix": 1,
         "source_key": "test-value",
         "missing_tools": [
             "test-value"

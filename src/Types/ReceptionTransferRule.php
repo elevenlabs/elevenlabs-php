@@ -49,6 +49,12 @@ class ReceptionTransferRule extends JsonSerializableType
   public ?int $createdAtUnix;
 
   /**
+   * When the transfer rule was last edited, as a Unix timestamp in seconds; unset until its first edit.
+   */
+  #[JsonProperty('updated_at_unix')]
+  public ?int $updatedAtUnix;
+
+  /**
    * @param array{
    *   label: string,
    *   phoneNumber: string,
@@ -56,6 +62,7 @@ class ReceptionTransferRule extends JsonSerializableType
    *   postDialDigits?: ?string,
    *   id?: ?string,
    *   createdAtUnix?: ?int,
+   *   updatedAtUnix?: ?int,
    * } $values
    */
   public function __construct(array $values)
@@ -66,6 +73,7 @@ class ReceptionTransferRule extends JsonSerializableType
     $this->postDialDigits = $values['postDialDigits'] ?? null;
     $this->id = $values['id'] ?? null;
     $this->createdAtUnix = $values['createdAtUnix'] ?? null;
+    $this->updatedAtUnix = $values['updatedAtUnix'] ?? null;
 
     $this->_dirtyFields = [
       'label' => true,
@@ -80,6 +88,9 @@ class ReceptionTransferRule extends JsonSerializableType
     }
     if (array_key_exists('createdAtUnix', $values)) {
       $this->_dirtyFields['created_at_unix'] = true;
+    }
+    if (array_key_exists('updatedAtUnix', $values)) {
+      $this->_dirtyFields['updated_at_unix'] = true;
     }
   }
 
@@ -119,6 +130,13 @@ class ReceptionTransferRule extends JsonSerializableType
       $parts[] = [
         'name' => 'created_at_unix',
         'contents' => (string) $this->createdAtUnix
+      ];
+    }
+
+    if ($this->updatedAtUnix !== null) {
+      $parts[] = [
+        'name' => 'updated_at_unix',
+        'contents' => (string) $this->updatedAtUnix
       ];
     }
 

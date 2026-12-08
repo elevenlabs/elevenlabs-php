@@ -13,7 +13,8 @@ class ScribeInsufficientAudioActivityErrorTest extends TestCase
     $json = <<<'JSON'
     {
         "message_type": "insufficient_audio_activity",
-        "error": "test-value"
+        "error": "test-value",
+        "channel_index": 1
     }
     JSON;
 

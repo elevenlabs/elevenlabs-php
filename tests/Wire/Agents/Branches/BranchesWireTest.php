@@ -67,10 +67,10 @@ class BranchesWireTest extends TestCase
     $sdk = new ElevenLabs(options: ['client' => $transport]);
     $sdk->agents->branches->list(
       request: new \ElevenLabs\Agents\Branches\Requests\ListBranchesRequest([
-        'includeArchived' => true,
+        'includeArchived' => false,
         'limit' => 100,
         'page' => 1,
-        'includeCommitStatus' => false
+        'includeCommitStatus' => true
       ]),
       agentId: 'agent_3701k3ttaq12ewp8b7qv5rfyszkz'
     );
@@ -112,8 +112,8 @@ class BranchesWireTest extends TestCase
     );
 
     $positionInput = new \ElevenLabs\Types\PositionInput([
-      'x' => 1.14,
-      'y' => 7
+      'x' => 4.39,
+      'y' => 3.42
     ]);
 
     $workflowEdgeModelInput = new \ElevenLabs\Types\WorkflowEdgeModelInput([
@@ -129,6 +129,7 @@ class BranchesWireTest extends TestCase
 
     $workflowStartNodeModelInput = new \ElevenLabs\Types\WorkflowStartNodeModelInput([
       'type' => $workflowStartNodeModelInputType,
+      'label' => 'label',
       'position' => $positionInput,
       'edgeOrder' => []
     ]);
@@ -139,7 +140,7 @@ class BranchesWireTest extends TestCase
     $agentWorkflowRequestModel = new \ElevenLabs\Types\AgentWorkflowRequestModel([
       'edges' => [],
       'nodes' => [],
-      'preventSubagentLoops' => true
+      'preventSubagentLoops' => false
     ]);
 
     $request = new \ElevenLabs\Agents\Branches\Requests\BodyCreateANewBranchV1ConvaiAgentsAgentIdBranchesPost(
@@ -339,9 +340,9 @@ class BranchesWireTest extends TestCase
       [
         'name' => 'name',
         'description' => 'description',
-        'isArchived' => false,
+        'isArchived' => true,
         'protectionStatus' => $branchProtectionStatus,
-        'autoRebase' => false,
+        'autoRebase' => true,
         'syncBranchId' => 'sync_branch_id'
       ]
     );
@@ -682,6 +683,31 @@ class BranchesWireTest extends TestCase
                       "tool_ids_strict": true,
                       "built_in_tools": {
                           "transfer_to_agent": {
+                              "type": "system",
+                              "name": "test-value",
+                              "description": "test-value",
+                              "response_timeout_secs": 1,
+                              "disable_interruptions": true,
+                              "interruption_mode": "allow",
+                              "force_pre_tool_speech": true,
+                              "pre_tool_speech": "auto",
+                              "assignments": [
+                                  {
+                                      "source": "response",
+                                      "dynamic_variable": "test-value",
+                                      "value_path": "test-value",
+                                      "sanitize": true,
+                                      "preserve_native_type": true
+                                  }
+                              ],
+                              "tool_call_sound": "typing",
+                              "tool_call_sound_behavior": "auto",
+                              "tool_error_handling_mode": "auto",
+                              "params": {
+                                  "system_tool_type": "end_call"
+                              }
+                          },
+                          "update_state": {
                               "type": "system",
                               "name": "test-value",
                               "description": "test-value",
@@ -1197,6 +1223,7 @@ class BranchesWireTest extends TestCase
                   "default_expanded": true,
                   "always_expanded": true,
                   "dismissible": true,
+                  "start_collapsed": "never",
                   "show_agent_status": true,
                   "show_conversation_id": true,
                   "strip_audio_tags": true,
@@ -1291,6 +1318,16 @@ class BranchesWireTest extends TestCase
                       "accent_border": "test-value",
                       "accent_subtle": "test-value",
                       "accent_primary": "test-value",
+                      "launcher_base": "test-value",
+                      "launcher_base_hover": "test-value",
+                      "launcher_base_active": "test-value",
+                      "launcher_base_border": "test-value",
+                      "launcher_base_subtle": "test-value",
+                      "launcher_base_primary": "test-value",
+                      "launcher_accent": "test-value",
+                      "launcher_accent_hover": "test-value",
+                      "launcher_accent_active": "test-value",
+                      "launcher_accent_primary": "test-value",
                       "overlay_padding": 1,
                       "button_radius": 1,
                       "input_radius": 1,
@@ -1506,6 +1543,7 @@ class BranchesWireTest extends TestCase
                           "transcript"
                       ],
                       "transcript_format": "json",
+                      "include_envelope": true,
                       "exclude_transcript": true,
                       "send_audio": true
                   }
@@ -1577,6 +1615,7 @@ class BranchesWireTest extends TestCase
                                   "trigger_action": {
                                       "type": "end_call"
                                   },
+                                  "include_rationale": true,
                                   "evaluate_full_response_only": true
                               }
                           ]
@@ -1727,6 +1766,7 @@ class BranchesWireTest extends TestCase
               "nodes": {
                   "key": {
                       "type": "start",
+                      "label": "test-value",
                       "position": {
                           "x": 1,
                           "y": 1
@@ -1848,7 +1888,7 @@ class BranchesWireTest extends TestCase
       [
         'targetBranchId' => 'agtbrch_8901k4t9z5defmb8vh3e9361y7nj',
         'archiveSourceBranch' => true,
-        'force' => true,
+        'force' => false,
         'conflictResolutions' => [],
         'sourceTipId' => 'source_tip_id',
         'targetTipId' => 'target_tip_id'
@@ -2217,6 +2257,31 @@ class BranchesWireTest extends TestCase
                                   "system_tool_type": "end_call"
                               }
                           },
+                          "update_state": {
+                              "type": "system",
+                              "name": "test-value",
+                              "description": "test-value",
+                              "response_timeout_secs": 1,
+                              "disable_interruptions": true,
+                              "interruption_mode": "allow",
+                              "force_pre_tool_speech": true,
+                              "pre_tool_speech": "auto",
+                              "assignments": [
+                                  {
+                                      "source": "response",
+                                      "dynamic_variable": "test-value",
+                                      "value_path": "test-value",
+                                      "sanitize": true,
+                                      "preserve_native_type": true
+                                  }
+                              ],
+                              "tool_call_sound": "typing",
+                              "tool_call_sound_behavior": "auto",
+                              "tool_error_handling_mode": "auto",
+                              "params": {
+                                  "system_tool_type": "end_call"
+                              }
+                          },
                           "end_call": {
                               "type": "system",
                               "name": "test-value",
@@ -2708,6 +2773,7 @@ class BranchesWireTest extends TestCase
                   "default_expanded": true,
                   "always_expanded": true,
                   "dismissible": true,
+                  "start_collapsed": "never",
                   "show_agent_status": true,
                   "show_conversation_id": true,
                   "strip_audio_tags": true,
@@ -2802,6 +2868,16 @@ class BranchesWireTest extends TestCase
                       "accent_border": "test-value",
                       "accent_subtle": "test-value",
                       "accent_primary": "test-value",
+                      "launcher_base": "test-value",
+                      "launcher_base_hover": "test-value",
+                      "launcher_base_active": "test-value",
+                      "launcher_base_border": "test-value",
+                      "launcher_base_subtle": "test-value",
+                      "launcher_base_primary": "test-value",
+                      "launcher_accent": "test-value",
+                      "launcher_accent_hover": "test-value",
+                      "launcher_accent_active": "test-value",
+                      "launcher_accent_primary": "test-value",
                       "overlay_padding": 1,
                       "button_radius": 1,
                       "input_radius": 1,
@@ -3017,6 +3093,7 @@ class BranchesWireTest extends TestCase
                           "transcript"
                       ],
                       "transcript_format": "json",
+                      "include_envelope": true,
                       "exclude_transcript": true,
                       "send_audio": true
                   }
@@ -3088,6 +3165,7 @@ class BranchesWireTest extends TestCase
                                   "trigger_action": {
                                       "type": "end_call"
                                   },
+                                  "include_rationale": true,
                                   "evaluate_full_response_only": true
                               }
                           ]
@@ -3238,6 +3316,7 @@ class BranchesWireTest extends TestCase
               "nodes": {
                   "key": {
                       "type": "start",
+                      "label": "test-value",
                       "position": {
                           "x": 1,
                           "y": 1

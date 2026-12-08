@@ -348,6 +348,31 @@ class AdhocAgentConfigOverrideForTestRequestModelTest extends TestCase
                                 "system_tool_type": "end_call"
                             }
                         },
+                        "update_state": {
+                            "type": "system",
+                            "name": "test-value",
+                            "description": "test-value",
+                            "response_timeout_secs": 1,
+                            "disable_interruptions": true,
+                            "interruption_mode": "allow",
+                            "force_pre_tool_speech": true,
+                            "pre_tool_speech": "auto",
+                            "assignments": [
+                                {
+                                    "source": "response",
+                                    "dynamic_variable": "test-value",
+                                    "value_path": "test-value",
+                                    "sanitize": true,
+                                    "preserve_native_type": true
+                                }
+                            ],
+                            "tool_call_sound": "typing",
+                            "tool_call_sound_behavior": "auto",
+                            "tool_error_handling_mode": "auto",
+                            "params": {
+                                "system_tool_type": "end_call"
+                            }
+                        },
                         "end_call": {
                             "type": "system",
                             "name": "test-value",
@@ -835,6 +860,7 @@ class AdhocAgentConfigOverrideForTestRequestModelTest extends TestCase
                 "default_expanded": true,
                 "always_expanded": true,
                 "dismissible": true,
+                "start_collapsed": "never",
                 "show_agent_status": true,
                 "show_conversation_id": true,
                 "strip_audio_tags": true,
@@ -929,6 +955,16 @@ class AdhocAgentConfigOverrideForTestRequestModelTest extends TestCase
                     "accent_border": "test-value",
                     "accent_subtle": "test-value",
                     "accent_primary": "test-value",
+                    "launcher_base": "test-value",
+                    "launcher_base_hover": "test-value",
+                    "launcher_base_active": "test-value",
+                    "launcher_base_border": "test-value",
+                    "launcher_base_subtle": "test-value",
+                    "launcher_base_primary": "test-value",
+                    "launcher_accent": "test-value",
+                    "launcher_accent_hover": "test-value",
+                    "launcher_accent_active": "test-value",
+                    "launcher_accent_primary": "test-value",
                     "overlay_padding": 1,
                     "button_radius": 1,
                     "input_radius": 1,
@@ -1144,6 +1180,7 @@ class AdhocAgentConfigOverrideForTestRequestModelTest extends TestCase
                         "transcript"
                     ],
                     "transcript_format": "json",
+                    "include_envelope": true,
                     "exclude_transcript": true,
                     "send_audio": true
                 }
@@ -1215,6 +1252,7 @@ class AdhocAgentConfigOverrideForTestRequestModelTest extends TestCase
                                 "trigger_action": {
                                     "type": "end_call"
                                 },
+                                "include_rationale": true,
                                 "evaluate_full_response_only": true
                             }
                         ]
@@ -1328,6 +1366,7 @@ class AdhocAgentConfigOverrideForTestRequestModelTest extends TestCase
             "nodes": {
                 "key": {
                     "type": "start",
+                    "label": "test-value",
                     "position": {
                         "x": 1,
                         "y": 1

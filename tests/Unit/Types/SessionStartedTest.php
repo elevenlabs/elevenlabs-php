@@ -16,6 +16,7 @@ class SessionStartedTest extends TestCase
         "session_id": "test-value",
         "config": {
             "sample_rate": 1,
+            "num_channels": 1,
             "audio_format": "pcm_8000",
             "language_code": "test-value",
             "secondary_languages": [

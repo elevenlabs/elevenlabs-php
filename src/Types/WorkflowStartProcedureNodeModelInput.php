@@ -33,6 +33,12 @@ class WorkflowStartProcedureNodeModelInput extends JsonSerializableType
   #[JsonProperty('type')]
   public ?string $type;
 
+  /**
+   * Human-readable label for the node used throughout the UI.
+   */
+  #[JsonProperty('label')]
+  public ?string $label;
+
   #[JsonProperty('position')]
   public ?\ElevenLabs\Types\PositionInput $position;
 
@@ -53,6 +59,7 @@ class WorkflowStartProcedureNodeModelInput extends JsonSerializableType
    * @param array{
    *   procedureId: string,
    *   type?: ?value-of<\ElevenLabs\Types\WorkflowStartProcedureNodeModelInputType>,
+   *   label?: ?string,
    *   position?: ?\ElevenLabs\Types\PositionInput,
    *   edgeOrder?: string[]|null,
    * } $values
@@ -60,6 +67,7 @@ class WorkflowStartProcedureNodeModelInput extends JsonSerializableType
   public function __construct(array $values)
   {
     $this->type = $values['type'] ?? 'start_procedure';
+    $this->label = $values['label'] ?? null;
     $this->position = $values['position'] ?? null;
     $this->edgeOrder = $values['edgeOrder'] ?? null;
     $this->procedureId = $values['procedureId'];
@@ -69,6 +77,9 @@ class WorkflowStartProcedureNodeModelInput extends JsonSerializableType
     ];
     if (array_key_exists('type', $values)) {
       $this->_dirtyFields['type'] = true;
+    }
+    if (array_key_exists('label', $values)) {
+      $this->_dirtyFields['label'] = true;
     }
     if (array_key_exists('position', $values)) {
       $this->_dirtyFields['position'] = true;
@@ -85,6 +96,13 @@ class WorkflowStartProcedureNodeModelInput extends JsonSerializableType
       $parts[] = [
         'name' => 'type',
         'contents' => $this->type
+      ];
+    }
+
+    if ($this->label !== null) {
+      $parts[] = [
+        'name' => 'label',
+        'contents' => $this->label
       ];
     }
 

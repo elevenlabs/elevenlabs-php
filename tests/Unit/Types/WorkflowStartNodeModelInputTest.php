@@ -13,6 +13,7 @@ class WorkflowStartNodeModelInputTest extends TestCase
     $json = <<<'JSON'
     {
         "type": "start",
+        "label": "test-value",
         "position": {
             "x": 1,
             "y": 1

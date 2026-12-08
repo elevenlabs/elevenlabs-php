@@ -25,7 +25,7 @@ class ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult exten
   public readonly string $resultType;
 
   /**
-   * @var \ElevenLabs\Types\EndCallToolResultModel|\ElevenLabs\Types\LanguageDetectionToolResultModel|\ElevenLabs\Types\TransferToAgentToolResultSuccessModelOutput|\ElevenLabs\Types\TransferToAgentToolResultErrorModel|\ElevenLabs\Types\TransferToNumberResultTwilioSuccessModel|\ElevenLabs\Types\TransferToNumberResultSipSuccessModel|\ElevenLabs\Types\TransferToNumberResultExotelSuccessModel|\ElevenLabs\Types\TransferToNumberResultAmazonConnectSuccessModel|\ElevenLabs\Types\TransferToNumberResultErrorModel|\ElevenLabs\Types\SkipTurnToolResponseModel|\ElevenLabs\Types\PlayDtmfResultSuccessModel|\ElevenLabs\Types\PlayDtmfResultErrorModel|\ElevenLabs\Types\VoiceMailDetectionResultSuccessModel|\ElevenLabs\Types\TestToolResultModel|\ElevenLabs\Types\KnowledgeBaseRagToolResultModel|\ElevenLabs\Types\KnowledgeBaseToolResultModel|\ElevenLabs\Types\StartProcedureToolResultSuccessModel|\ElevenLabs\Types\StartProcedureToolResultErrorModel|\ElevenLabs\Types\EndProcedureToolResultSuccessModel|\ElevenLabs\Types\EndProcedureToolResultErrorModel|\ElevenLabs\Types\DummyToolResultModel|array<string, mixed> The value, exactly one of the variant types
+   * @var \ElevenLabs\Types\EndCallToolResultModel|\ElevenLabs\Types\LanguageDetectionToolResultModel|\ElevenLabs\Types\TransferToAgentToolResultSuccessModelOutput|\ElevenLabs\Types\TransferToAgentToolResultErrorModel|\ElevenLabs\Types\TransferToNumberResultTwilioSuccessModel|\ElevenLabs\Types\TransferToNumberResultSipSuccessModel|\ElevenLabs\Types\TransferToNumberResultExotelSuccessModel|\ElevenLabs\Types\TransferToNumberResultAmazonConnectSuccessModel|\ElevenLabs\Types\TransferToNumberResultErrorModel|\ElevenLabs\Types\SkipTurnToolResponseModel|\ElevenLabs\Types\PlayDtmfResultSuccessModel|\ElevenLabs\Types\PlayDtmfResultErrorModel|\ElevenLabs\Types\VoiceMailDetectionResultSuccessModel|\ElevenLabs\Types\TestToolResultModel|\ElevenLabs\Types\UpdateStateToolSuccessModelOutput|\ElevenLabs\Types\UpdateStateToolErrorModelOutput|\ElevenLabs\Types\KnowledgeBaseRagToolResultModel|\ElevenLabs\Types\KnowledgeBaseToolResultModel|\ElevenLabs\Types\StartProcedureToolResultSuccessModel|\ElevenLabs\Types\StartProcedureToolResultErrorModel|\ElevenLabs\Types\EndProcedureToolResultSuccessModel|\ElevenLabs\Types\EndProcedureToolResultErrorModel|\ElevenLabs\Types\DummyToolResultModel|array<string, mixed> The value, exactly one of the variant types
    */
   public readonly mixed $value;
 
@@ -70,7 +70,7 @@ class ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult exten
 
   /**
    * Private constructor - use factory methods to create instances
-   * @param \ElevenLabs\Types\EndCallToolResultModel|\ElevenLabs\Types\LanguageDetectionToolResultModel|\ElevenLabs\Types\TransferToAgentToolResultSuccessModelOutput|\ElevenLabs\Types\TransferToAgentToolResultErrorModel|\ElevenLabs\Types\TransferToNumberResultTwilioSuccessModel|\ElevenLabs\Types\TransferToNumberResultSipSuccessModel|\ElevenLabs\Types\TransferToNumberResultExotelSuccessModel|\ElevenLabs\Types\TransferToNumberResultAmazonConnectSuccessModel|\ElevenLabs\Types\TransferToNumberResultErrorModel|\ElevenLabs\Types\SkipTurnToolResponseModel|\ElevenLabs\Types\PlayDtmfResultSuccessModel|\ElevenLabs\Types\PlayDtmfResultErrorModel|\ElevenLabs\Types\VoiceMailDetectionResultSuccessModel|\ElevenLabs\Types\TestToolResultModel|\ElevenLabs\Types\KnowledgeBaseRagToolResultModel|\ElevenLabs\Types\KnowledgeBaseToolResultModel|\ElevenLabs\Types\StartProcedureToolResultSuccessModel|\ElevenLabs\Types\StartProcedureToolResultErrorModel|\ElevenLabs\Types\EndProcedureToolResultSuccessModel|\ElevenLabs\Types\EndProcedureToolResultErrorModel|\ElevenLabs\Types\DummyToolResultModel|array<string, mixed> $value
+   * @param \ElevenLabs\Types\EndCallToolResultModel|\ElevenLabs\Types\LanguageDetectionToolResultModel|\ElevenLabs\Types\TransferToAgentToolResultSuccessModelOutput|\ElevenLabs\Types\TransferToAgentToolResultErrorModel|\ElevenLabs\Types\TransferToNumberResultTwilioSuccessModel|\ElevenLabs\Types\TransferToNumberResultSipSuccessModel|\ElevenLabs\Types\TransferToNumberResultExotelSuccessModel|\ElevenLabs\Types\TransferToNumberResultAmazonConnectSuccessModel|\ElevenLabs\Types\TransferToNumberResultErrorModel|\ElevenLabs\Types\SkipTurnToolResponseModel|\ElevenLabs\Types\PlayDtmfResultSuccessModel|\ElevenLabs\Types\PlayDtmfResultErrorModel|\ElevenLabs\Types\VoiceMailDetectionResultSuccessModel|\ElevenLabs\Types\TestToolResultModel|\ElevenLabs\Types\UpdateStateToolSuccessModelOutput|\ElevenLabs\Types\UpdateStateToolErrorModelOutput|\ElevenLabs\Types\KnowledgeBaseRagToolResultModel|\ElevenLabs\Types\KnowledgeBaseToolResultModel|\ElevenLabs\Types\StartProcedureToolResultSuccessModel|\ElevenLabs\Types\StartProcedureToolResultErrorModel|\ElevenLabs\Types\EndProcedureToolResultSuccessModel|\ElevenLabs\Types\EndProcedureToolResultErrorModel|\ElevenLabs\Types\DummyToolResultModel|array<string, mixed> $value
    */
   private function __construct($value, int $typeIndex)
   {
@@ -91,13 +91,15 @@ class ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult exten
       11 => 'play_dtmf_error',
       12 => 'voicemail_detection_success',
       13 => 'testing_tool_result',
-      14 => 'knowledge_base_rag_success',
-      15 => 'knowledge_base_success',
-      16 => 'start_procedure_success',
-      17 => 'start_procedure_error',
-      18 => 'end_procedure_success',
-      19 => 'end_procedure_error',
-      20 => 'dummy',
+      14 => 'update_state_success',
+      15 => 'update_state_error',
+      16 => 'knowledge_base_rag_success',
+      17 => 'knowledge_base_success',
+      18 => 'start_procedure_success',
+      19 => 'start_procedure_error',
+      20 => 'end_procedure_success',
+      21 => 'end_procedure_error',
+      22 => 'dummy',
       self::UNKNOWN => '_unknown',
       default => throw new \UnexpectedValueException("Unknown type index: $typeIndex")
     };
@@ -231,12 +233,30 @@ class ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult exten
   }
 
   /**
+   * Create a ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult instance containing a \ElevenLabs\Types\UpdateStateToolSuccessModelOutput
+   */
+  public static function updateStateSuccess(
+    \ElevenLabs\Types\UpdateStateToolSuccessModelOutput $updateStateSuccess
+  ): self {
+    return new self($updateStateSuccess, 14);
+  }
+
+  /**
+   * Create a ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult instance containing a \ElevenLabs\Types\UpdateStateToolErrorModelOutput
+   */
+  public static function updateStateError(
+    \ElevenLabs\Types\UpdateStateToolErrorModelOutput $updateStateError
+  ): self {
+    return new self($updateStateError, 15);
+  }
+
+  /**
    * Create a ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult instance containing a \ElevenLabs\Types\KnowledgeBaseRagToolResultModel
    */
   public static function knowledgeBaseRagSuccess(
     \ElevenLabs\Types\KnowledgeBaseRagToolResultModel $knowledgeBaseRagSuccess
   ): self {
-    return new self($knowledgeBaseRagSuccess, 14);
+    return new self($knowledgeBaseRagSuccess, 16);
   }
 
   /**
@@ -245,7 +265,7 @@ class ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult exten
   public static function knowledgeBaseSuccess(
     \ElevenLabs\Types\KnowledgeBaseToolResultModel $knowledgeBaseSuccess
   ): self {
-    return new self($knowledgeBaseSuccess, 15);
+    return new self($knowledgeBaseSuccess, 17);
   }
 
   /**
@@ -254,7 +274,7 @@ class ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult exten
   public static function startProcedureSuccess(
     \ElevenLabs\Types\StartProcedureToolResultSuccessModel $startProcedureSuccess
   ): self {
-    return new self($startProcedureSuccess, 16);
+    return new self($startProcedureSuccess, 18);
   }
 
   /**
@@ -263,7 +283,7 @@ class ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult exten
   public static function startProcedureError(
     \ElevenLabs\Types\StartProcedureToolResultErrorModel $startProcedureError
   ): self {
-    return new self($startProcedureError, 17);
+    return new self($startProcedureError, 19);
   }
 
   /**
@@ -272,7 +292,7 @@ class ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult exten
   public static function endProcedureSuccess(
     \ElevenLabs\Types\EndProcedureToolResultSuccessModel $endProcedureSuccess
   ): self {
-    return new self($endProcedureSuccess, 18);
+    return new self($endProcedureSuccess, 20);
   }
 
   /**
@@ -281,7 +301,7 @@ class ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult exten
   public static function endProcedureError(
     \ElevenLabs\Types\EndProcedureToolResultErrorModel $endProcedureError
   ): self {
-    return new self($endProcedureError, 19);
+    return new self($endProcedureError, 21);
   }
 
   /**
@@ -289,7 +309,7 @@ class ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult exten
    */
   public static function dummy(\ElevenLabs\Types\DummyToolResultModel $dummy): self
   {
-    return new self($dummy, 20);
+    return new self($dummy, 22);
   }
 
   // Type checking methods
@@ -406,11 +426,27 @@ class ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult exten
   }
 
   /**
+   * Check if this ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult contains a \ElevenLabs\Types\UpdateStateToolSuccessModelOutput
+   */
+  public function isUpdateStateSuccess(): bool
+  {
+    return $this->typeIndex === 14;
+  }
+
+  /**
+   * Check if this ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult contains a \ElevenLabs\Types\UpdateStateToolErrorModelOutput
+   */
+  public function isUpdateStateError(): bool
+  {
+    return $this->typeIndex === 15;
+  }
+
+  /**
    * Check if this ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult contains a \ElevenLabs\Types\KnowledgeBaseRagToolResultModel
    */
   public function isKnowledgeBaseRagSuccess(): bool
   {
-    return $this->typeIndex === 14;
+    return $this->typeIndex === 16;
   }
 
   /**
@@ -418,7 +454,7 @@ class ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult exten
    */
   public function isKnowledgeBaseSuccess(): bool
   {
-    return $this->typeIndex === 15;
+    return $this->typeIndex === 17;
   }
 
   /**
@@ -426,7 +462,7 @@ class ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult exten
    */
   public function isStartProcedureSuccess(): bool
   {
-    return $this->typeIndex === 16;
+    return $this->typeIndex === 18;
   }
 
   /**
@@ -434,7 +470,7 @@ class ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult exten
    */
   public function isStartProcedureError(): bool
   {
-    return $this->typeIndex === 17;
+    return $this->typeIndex === 19;
   }
 
   /**
@@ -442,7 +478,7 @@ class ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult exten
    */
   public function isEndProcedureSuccess(): bool
   {
-    return $this->typeIndex === 18;
+    return $this->typeIndex === 20;
   }
 
   /**
@@ -450,7 +486,7 @@ class ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult exten
    */
   public function isEndProcedureError(): bool
   {
-    return $this->typeIndex === 19;
+    return $this->typeIndex === 21;
   }
 
   /**
@@ -458,7 +494,7 @@ class ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult exten
    */
   public function isDummy(): bool
   {
-    return $this->typeIndex === 20;
+    return $this->typeIndex === 22;
   }
 
   // Throwing getters (fail-fast)
@@ -653,6 +689,34 @@ class ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult exten
     if (!$this->isTestingToolResult()) {
       throw new \RuntimeException(
         'ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult does not contain \ElevenLabs\Types\TestToolResultModel'
+      );
+    }
+    return $this->value;
+  }
+
+  /**
+   * Get the \ElevenLabs\Types\UpdateStateToolSuccessModelOutput value
+   * @throws \RuntimeException if this ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult does not contain a \ElevenLabs\Types\UpdateStateToolSuccessModelOutput
+   */
+  public function asUpdateStateSuccess(): \ElevenLabs\Types\UpdateStateToolSuccessModelOutput
+  {
+    if (!$this->isUpdateStateSuccess()) {
+      throw new \RuntimeException(
+        'ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult does not contain \ElevenLabs\Types\UpdateStateToolSuccessModelOutput'
+      );
+    }
+    return $this->value;
+  }
+
+  /**
+   * Get the \ElevenLabs\Types\UpdateStateToolErrorModelOutput value
+   * @throws \RuntimeException if this ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult does not contain a \ElevenLabs\Types\UpdateStateToolErrorModelOutput
+   */
+  public function asUpdateStateError(): \ElevenLabs\Types\UpdateStateToolErrorModelOutput
+  {
+    if (!$this->isUpdateStateError()) {
+      throw new \RuntimeException(
+        'ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult does not contain \ElevenLabs\Types\UpdateStateToolErrorModelOutput'
       );
     }
     return $this->value;
@@ -884,6 +948,24 @@ class ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult exten
   }
 
   /**
+   * Try to get the \ElevenLabs\Types\UpdateStateToolSuccessModelOutput value
+   * @return \ElevenLabs\Types\UpdateStateToolSuccessModelOutput|null Returns the value if this ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult contains a \ElevenLabs\Types\UpdateStateToolSuccessModelOutput, null otherwise
+   */
+  public function tryAsUpdateStateSuccess(): ?\ElevenLabs\Types\UpdateStateToolSuccessModelOutput
+  {
+    return $this->isUpdateStateSuccess() ? $this->value : null;
+  }
+
+  /**
+   * Try to get the \ElevenLabs\Types\UpdateStateToolErrorModelOutput value
+   * @return \ElevenLabs\Types\UpdateStateToolErrorModelOutput|null Returns the value if this ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult contains a \ElevenLabs\Types\UpdateStateToolErrorModelOutput, null otherwise
+   */
+  public function tryAsUpdateStateError(): ?\ElevenLabs\Types\UpdateStateToolErrorModelOutput
+  {
+    return $this->isUpdateStateError() ? $this->value : null;
+  }
+
+  /**
    * Try to get the \ElevenLabs\Types\KnowledgeBaseRagToolResultModel value
    * @return \ElevenLabs\Types\KnowledgeBaseRagToolResultModel|null Returns the value if this ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult contains a \ElevenLabs\Types\KnowledgeBaseRagToolResultModel, null otherwise
    */
@@ -963,6 +1045,8 @@ class ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult exten
    * @param callable(\ElevenLabs\Types\PlayDtmfResultErrorModel): T $onPlayDtmfError
    * @param callable(\ElevenLabs\Types\VoiceMailDetectionResultSuccessModel): T $onVoicemailDetectionSuccess
    * @param callable(\ElevenLabs\Types\TestToolResultModel): T $onTestingToolResult
+   * @param callable(\ElevenLabs\Types\UpdateStateToolSuccessModelOutput): T $onUpdateStateSuccess
+   * @param callable(\ElevenLabs\Types\UpdateStateToolErrorModelOutput): T $onUpdateStateError
    * @param callable(\ElevenLabs\Types\KnowledgeBaseRagToolResultModel): T $onKnowledgeBaseRagSuccess
    * @param callable(\ElevenLabs\Types\KnowledgeBaseToolResultModel): T $onKnowledgeBaseSuccess
    * @param callable(\ElevenLabs\Types\StartProcedureToolResultSuccessModel): T $onStartProcedureSuccess
@@ -987,6 +1071,8 @@ class ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult exten
     callable $onPlayDtmfError,
     callable $onVoicemailDetectionSuccess,
     callable $onTestingToolResult,
+    callable $onUpdateStateSuccess,
+    callable $onUpdateStateError,
     callable $onKnowledgeBaseRagSuccess,
     callable $onKnowledgeBaseSuccess,
     callable $onStartProcedureSuccess,
@@ -1010,13 +1096,15 @@ class ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult exten
       11 => $onPlayDtmfError($this->value),
       12 => $onVoicemailDetectionSuccess($this->value),
       13 => $onTestingToolResult($this->value),
-      14 => $onKnowledgeBaseRagSuccess($this->value),
-      15 => $onKnowledgeBaseSuccess($this->value),
-      16 => $onStartProcedureSuccess($this->value),
-      17 => $onStartProcedureError($this->value),
-      18 => $onEndProcedureSuccess($this->value),
-      19 => $onEndProcedureError($this->value),
-      20 => $onDummy($this->value),
+      14 => $onUpdateStateSuccess($this->value),
+      15 => $onUpdateStateError($this->value),
+      16 => $onKnowledgeBaseRagSuccess($this->value),
+      17 => $onKnowledgeBaseSuccess($this->value),
+      18 => $onStartProcedureSuccess($this->value),
+      19 => $onStartProcedureError($this->value),
+      20 => $onEndProcedureSuccess($this->value),
+      21 => $onEndProcedureError($this->value),
+      22 => $onDummy($this->value),
       default => throw new \UnexpectedValueException("Unknown type index: $this->typeIndex")
     };
   }
@@ -1043,20 +1131,20 @@ class ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult exten
     if (is_array($data) && isset($data['result_type']) && is_string($data['result_type'])) {
       switch ($data['result_type']) {
         case 'dummy':
-          return new self(\ElevenLabs\Types\DummyToolResultModel::fromArray($data), 20);
+          return new self(\ElevenLabs\Types\DummyToolResultModel::fromArray($data), 22);
         case 'end_call_success':
           return new self(\ElevenLabs\Types\EndCallToolResultModel::fromArray($data), 0);
         case 'end_procedure_error':
-          return new self(\ElevenLabs\Types\EndProcedureToolResultErrorModel::fromArray($data), 19);
+          return new self(\ElevenLabs\Types\EndProcedureToolResultErrorModel::fromArray($data), 21);
         case 'end_procedure_success':
           return new self(
             \ElevenLabs\Types\EndProcedureToolResultSuccessModel::fromArray($data),
-            18
+            20
           );
         case 'knowledge_base_rag_success':
-          return new self(\ElevenLabs\Types\KnowledgeBaseRagToolResultModel::fromArray($data), 14);
+          return new self(\ElevenLabs\Types\KnowledgeBaseRagToolResultModel::fromArray($data), 16);
         case 'knowledge_base_success':
-          return new self(\ElevenLabs\Types\KnowledgeBaseToolResultModel::fromArray($data), 15);
+          return new self(\ElevenLabs\Types\KnowledgeBaseToolResultModel::fromArray($data), 17);
         case 'language_detection_success':
           return new self(\ElevenLabs\Types\LanguageDetectionToolResultModel::fromArray($data), 1);
         case 'play_dtmf_error':
@@ -1068,12 +1156,12 @@ class ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult exten
         case 'start_procedure_error':
           return new self(
             \ElevenLabs\Types\StartProcedureToolResultErrorModel::fromArray($data),
-            17
+            19
           );
         case 'start_procedure_success':
           return new self(
             \ElevenLabs\Types\StartProcedureToolResultSuccessModel::fromArray($data),
-            16
+            18
           );
         case 'testing_tool_result':
           return new self(\ElevenLabs\Types\TestToolResultModel::fromArray($data), 13);
@@ -1108,6 +1196,13 @@ class ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult exten
           return new self(
             \ElevenLabs\Types\TransferToNumberResultTwilioSuccessModel::fromArray($data),
             4
+          );
+        case 'update_state_error':
+          return new self(\ElevenLabs\Types\UpdateStateToolErrorModelOutput::fromArray($data), 15);
+        case 'update_state_success':
+          return new self(
+            \ElevenLabs\Types\UpdateStateToolSuccessModelOutput::fromArray($data),
+            14
           );
         case 'voicemail_detection_success':
           return new self(
@@ -1293,10 +1388,34 @@ class ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult exten
     }
 
     try {
-      $candidate = \ElevenLabs\Types\KnowledgeBaseRagToolResultModel::fromArray($data);
+      $candidate = \ElevenLabs\Types\UpdateStateToolSuccessModelOutput::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
       $candidates[] = ['instance' => $candidate, 'idx' => 14, 'score' => $score];
+    } catch (\Throwable $e) {
+      // Throwable, because under fernMode "this variant does not match" arrives as whatever
+      // the shared deserializer raises — a JsonException for a missing required field, not
+      // just a TypeError. Narrowing it turns a non-matching variant into a fatal.
+      // \ElevenLabs\Types\UpdateStateToolSuccessModelOutput didn't match, continue to next type
+    }
+
+    try {
+      $candidate = \ElevenLabs\Types\UpdateStateToolErrorModelOutput::fromArray($data);
+      // Keys the variant actually mapped = input keys minus the ones it could not place.
+      $score = count($data) - count($candidate->getAdditionalProperties());
+      $candidates[] = ['instance' => $candidate, 'idx' => 15, 'score' => $score];
+    } catch (\Throwable $e) {
+      // Throwable, because under fernMode "this variant does not match" arrives as whatever
+      // the shared deserializer raises — a JsonException for a missing required field, not
+      // just a TypeError. Narrowing it turns a non-matching variant into a fatal.
+      // \ElevenLabs\Types\UpdateStateToolErrorModelOutput didn't match, continue to next type
+    }
+
+    try {
+      $candidate = \ElevenLabs\Types\KnowledgeBaseRagToolResultModel::fromArray($data);
+      // Keys the variant actually mapped = input keys minus the ones it could not place.
+      $score = count($data) - count($candidate->getAdditionalProperties());
+      $candidates[] = ['instance' => $candidate, 'idx' => 16, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -1308,7 +1427,7 @@ class ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult exten
       $candidate = \ElevenLabs\Types\KnowledgeBaseToolResultModel::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 15, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 17, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -1320,7 +1439,7 @@ class ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult exten
       $candidate = \ElevenLabs\Types\StartProcedureToolResultSuccessModel::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 16, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 18, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -1332,7 +1451,7 @@ class ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult exten
       $candidate = \ElevenLabs\Types\StartProcedureToolResultErrorModel::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 17, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 19, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -1344,7 +1463,7 @@ class ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult exten
       $candidate = \ElevenLabs\Types\EndProcedureToolResultSuccessModel::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 18, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 20, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -1356,7 +1475,7 @@ class ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult exten
       $candidate = \ElevenLabs\Types\EndProcedureToolResultErrorModel::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 19, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 21, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -1368,7 +1487,7 @@ class ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult exten
       $candidate = \ElevenLabs\Types\DummyToolResultModel::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 20, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 22, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not

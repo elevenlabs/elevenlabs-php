@@ -185,7 +185,7 @@ class TriageTicketsClient extends BaseService
   }
 
   /**
-   * List an agent's issues, ordered by most recently created first unless sorted by priority. These are issues about the agent's own performance on a conversation (to work on with Architect), not tickets an agent opens for end users.
+   * List an agent's issues, ordered by most recently created first unless sorted by priority. These are issues about the agent's own performance on a conversation (to work on with Architect), not issues an agent opens for end users.
    *
    * @param string $agentId
    * @param \ElevenLabs\Agents\TriageTickets\Requests\ListTriageTicketsRequest $request Request parameters
@@ -197,7 +197,7 @@ class TriageTicketsClient extends BaseService
    *   queryParameters?: array<string, mixed>,
    *   bodyProperties?: array<string, mixed>,
    * } $options
-   * @return ?\ElevenLabs\Types\GetAgentConversationTicketsPageResponseModel
+   * @return ?\ElevenLabs\Types\GetAgentIssuesPageResponseModel
    * @throws \ElevenLabs\Exceptions\ElevenlabsException
    * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
    */
@@ -205,7 +205,7 @@ class TriageTicketsClient extends BaseService
     string $agentId,
     \ElevenLabs\Agents\TriageTickets\Requests\ListTriageTicketsRequest $request = new \ElevenLabs\Agents\TriageTickets\Requests\ListTriageTicketsRequest(),
     ?array $options = null
-  ): ?\ElevenLabs\Types\GetAgentConversationTicketsPageResponseModel {
+  ): ?\ElevenLabs\Types\GetAgentIssuesPageResponseModel {
     $pageSize = $request->pageSize;
     $conversationId = $request->conversationId;
     $status = $request->status;
@@ -215,6 +215,7 @@ class TriageTicketsClient extends BaseService
     $ownerUserId = $request->ownerUserId;
     $assigneeUserId = $request->assigneeUserId;
     $label = $request->label;
+    $mergedIntoIssueId = $request->mergedIntoIssueId;
     $mergedIntoTicketId = $request->mergedIntoTicketId;
     $search = $request->search;
     $cursor = $request->cursor;
@@ -240,6 +241,7 @@ class TriageTicketsClient extends BaseService
           'owner_user_id' => $ownerUserId,
           'assignee_user_id' => $assigneeUserId,
           'label' => $label,
+          'merged_into_issue_id' => $mergedIntoIssueId,
           'merged_into_ticket_id' => $mergedIntoTicketId,
           'search' => $search,
           'cursor' => $cursor
@@ -252,7 +254,7 @@ class TriageTicketsClient extends BaseService
     try {
       $result = Serializer::deserialize(
         $data,
-        \ElevenLabs\Types\GetAgentConversationTicketsPageResponseModel::class
+        \ElevenLabs\Types\GetAgentIssuesPageResponseModel::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
@@ -267,7 +269,7 @@ class TriageTicketsClient extends BaseService
    * Manually raise a follow-up issue against an agent, not tied to any conversation (for example a task like 'add the KB about X'). Without a title, one is derived from the comment. Requires viewer access to the agent.
    *
    * @param string $agentId
-   * @param \ElevenLabs\Agents\TriageTickets\Requests\CreateManualTicketRequestModel $request Request body
+   * @param \ElevenLabs\Types\CreateManualIssueRequestModel $request Request body
    * @param ?array{
    *   baseUrl?: string,
    *   maxRetries?: int,
@@ -276,15 +278,15 @@ class TriageTicketsClient extends BaseService
    *   queryParameters?: array<string, mixed>,
    *   bodyProperties?: array<string, mixed>,
    * } $options
-   * @return ?\ElevenLabs\Types\AgentConversationTicketResponseModel
+   * @return ?\ElevenLabs\Types\AgentIssueResponseModel
    * @throws \ElevenLabs\Exceptions\ElevenlabsException
    * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
    */
   public function createManual(
     string $agentId,
-    \ElevenLabs\Agents\TriageTickets\Requests\CreateManualTicketRequestModel $request,
+    \ElevenLabs\Types\CreateManualIssueRequestModel $request,
     ?array $options = null
-  ): ?\ElevenLabs\Types\AgentConversationTicketResponseModel {
+  ): ?\ElevenLabs\Types\AgentIssueResponseModel {
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->createManualConfig, $options);
@@ -302,10 +304,7 @@ class TriageTicketsClient extends BaseService
     $data = $response->getBody()->getContents();
 
     try {
-      $result = Serializer::deserialize(
-        $data,
-        \ElevenLabs\Types\AgentConversationTicketResponseModel::class
-      );
+      $result = Serializer::deserialize($data, \ElevenLabs\Types\AgentIssueResponseModel::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -327,16 +326,17 @@ class TriageTicketsClient extends BaseService
    *   queryParameters?: array<string, mixed>,
    *   bodyProperties?: array<string, mixed>,
    * } $options
-   * @return ?\ElevenLabs\Types\GetAgentConversationTicketsPageResponseModel
+   * @return ?\ElevenLabs\Types\GetAgentIssuesPageResponseModel
    * @throws \ElevenLabs\Exceptions\ElevenlabsException
    * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
    */
   public function listForWorkspace(
     \ElevenLabs\Agents\TriageTickets\Requests\ListForWorkspaceTriageTicketsRequest $request = new \ElevenLabs\Agents\TriageTickets\Requests\ListForWorkspaceTriageTicketsRequest(),
     ?array $options = null
-  ): ?\ElevenLabs\Types\GetAgentConversationTicketsPageResponseModel {
+  ): ?\ElevenLabs\Types\GetAgentIssuesPageResponseModel {
     $pageSize = $request->pageSize;
     $agentId = $request->agentId;
+    $conversationId = $request->conversationId;
     $status = $request->status;
     $sources = $request->sources;
     $priorities = $request->priorities;
@@ -344,6 +344,7 @@ class TriageTicketsClient extends BaseService
     $ownerUserId = $request->ownerUserId;
     $assigneeUserId = $request->assigneeUserId;
     $label = $request->label;
+    $mergedIntoIssueId = $request->mergedIntoIssueId;
     $mergedIntoTicketId = $request->mergedIntoTicketId;
     $search = $request->search;
     $cursor = $request->cursor;
@@ -360,6 +361,7 @@ class TriageTicketsClient extends BaseService
         query: [
           'page_size' => $pageSize,
           'agent_id' => $agentId,
+          'conversation_id' => $conversationId,
           'status' => $status,
           'sources' => $sources,
           'priorities' => $priorities,
@@ -367,6 +369,7 @@ class TriageTicketsClient extends BaseService
           'owner_user_id' => $ownerUserId,
           'assignee_user_id' => $assigneeUserId,
           'label' => $label,
+          'merged_into_issue_id' => $mergedIntoIssueId,
           'merged_into_ticket_id' => $mergedIntoTicketId,
           'search' => $search,
           'cursor' => $cursor
@@ -379,7 +382,7 @@ class TriageTicketsClient extends BaseService
     try {
       $result = Serializer::deserialize(
         $data,
-        \ElevenLabs\Types\GetAgentConversationTicketsPageResponseModel::class
+        \ElevenLabs\Types\GetAgentIssuesPageResponseModel::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
@@ -393,7 +396,7 @@ class TriageTicketsClient extends BaseService
   /**
    * Raise an issue about an agent's performance on a conversation, to work on with Architect. Provide an overall comment and/or turn-level comments describing what went wrong.
    *
-   * @param \ElevenLabs\Agents\TriageTickets\Requests\CreateAgentConversationTicketRequestModel $request Request body
+   * @param \ElevenLabs\Types\CreateAgentIssueRequestModel $request Request body
    * @param ?array{
    *   baseUrl?: string,
    *   maxRetries?: int,
@@ -402,14 +405,14 @@ class TriageTicketsClient extends BaseService
    *   queryParameters?: array<string, mixed>,
    *   bodyProperties?: array<string, mixed>,
    * } $options
-   * @return ?\ElevenLabs\Types\AgentConversationTicketResponseModel
+   * @return ?\ElevenLabs\Types\AgentIssueResponseModel
    * @throws \ElevenLabs\Exceptions\ElevenlabsException
    * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
    */
   public function create(
-    \ElevenLabs\Agents\TriageTickets\Requests\CreateAgentConversationTicketRequestModel $request,
+    \ElevenLabs\Types\CreateAgentIssueRequestModel $request,
     ?array $options = null
-  ): ?\ElevenLabs\Types\AgentConversationTicketResponseModel {
+  ): ?\ElevenLabs\Types\AgentIssueResponseModel {
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->createConfig, $options);
@@ -425,10 +428,7 @@ class TriageTicketsClient extends BaseService
     $data = $response->getBody()->getContents();
 
     try {
-      $result = Serializer::deserialize(
-        $data,
-        \ElevenLabs\Types\AgentConversationTicketResponseModel::class
-      );
+      $result = Serializer::deserialize($data, \ElevenLabs\Types\AgentIssueResponseModel::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -495,14 +495,14 @@ class TriageTicketsClient extends BaseService
    *   queryParameters?: array<string, mixed>,
    *   bodyProperties?: array<string, mixed>,
    * } $options
-   * @return ?\ElevenLabs\Types\AgentConversationTicketResponseModel
+   * @return ?\ElevenLabs\Types\AgentIssueResponseModel
    * @throws \ElevenLabs\Exceptions\ElevenlabsException
    * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
    */
   public function get(
     string $agentqaTicketId,
     ?array $options = null
-  ): ?\ElevenLabs\Types\AgentConversationTicketResponseModel {
+  ): ?\ElevenLabs\Types\AgentIssueResponseModel {
     $resolvedConfig = $this->getResolvedConfig($this->getConfig, $options);
     $response = $this->sendJsonRequest(
       new JsonApiRequest(
@@ -516,10 +516,7 @@ class TriageTicketsClient extends BaseService
     $data = $response->getBody()->getContents();
 
     try {
-      $result = Serializer::deserialize(
-        $data,
-        \ElevenLabs\Types\AgentConversationTicketResponseModel::class
-      );
+      $result = Serializer::deserialize($data, \ElevenLabs\Types\AgentIssueResponseModel::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -533,7 +530,7 @@ class TriageTicketsClient extends BaseService
    * Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.
    *
    * @param string $agentqaTicketId
-   * @param \ElevenLabs\Agents\TriageTickets\Requests\PatchAgentConversationTicketRequestModel $request Request body
+   * @param \ElevenLabs\Types\PatchAgentIssueRequestModel $request Request body
    * @param ?array{
    *   baseUrl?: string,
    *   maxRetries?: int,
@@ -542,15 +539,15 @@ class TriageTicketsClient extends BaseService
    *   queryParameters?: array<string, mixed>,
    *   bodyProperties?: array<string, mixed>,
    * } $options
-   * @return ?\ElevenLabs\Types\AgentConversationTicketResponseModel
+   * @return ?\ElevenLabs\Types\AgentIssueResponseModel
    * @throws \ElevenLabs\Exceptions\ElevenlabsException
    * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
    */
   public function update(
     string $agentqaTicketId,
-    \ElevenLabs\Agents\TriageTickets\Requests\PatchAgentConversationTicketRequestModel $request = new \ElevenLabs\Agents\TriageTickets\Requests\PatchAgentConversationTicketRequestModel(),
+    \ElevenLabs\Types\PatchAgentIssueRequestModel $request,
     ?array $options = null
-  ): ?\ElevenLabs\Types\AgentConversationTicketResponseModel {
+  ): ?\ElevenLabs\Types\AgentIssueResponseModel {
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->updateConfig, $options);
@@ -567,10 +564,7 @@ class TriageTicketsClient extends BaseService
     $data = $response->getBody()->getContents();
 
     try {
-      $result = Serializer::deserialize(
-        $data,
-        \ElevenLabs\Types\AgentConversationTicketResponseModel::class
-      );
+      $result = Serializer::deserialize($data, \ElevenLabs\Types\AgentIssueResponseModel::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -614,7 +608,7 @@ class TriageTicketsClient extends BaseService
    * Append a comment discussing how to resolve the agent issue. Requires viewer access to the issue's agent.
    *
    * @param string $agentqaTicketId
-   * @param \ElevenLabs\Agents\TriageTickets\Requests\AddTicketCommentRequestModel $request Request body
+   * @param \ElevenLabs\Types\AddIssueCommentRequestModel $request Request body
    * @param ?array{
    *   baseUrl?: string,
    *   maxRetries?: int,
@@ -623,15 +617,15 @@ class TriageTicketsClient extends BaseService
    *   queryParameters?: array<string, mixed>,
    *   bodyProperties?: array<string, mixed>,
    * } $options
-   * @return ?\ElevenLabs\Types\AgentConversationTicketResponseModel
+   * @return ?\ElevenLabs\Types\AgentIssueResponseModel
    * @throws \ElevenLabs\Exceptions\ElevenlabsException
    * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
    */
   public function addComment(
     string $agentqaTicketId,
-    \ElevenLabs\Agents\TriageTickets\Requests\AddTicketCommentRequestModel $request,
+    \ElevenLabs\Types\AddIssueCommentRequestModel $request,
     ?array $options = null
-  ): ?\ElevenLabs\Types\AgentConversationTicketResponseModel {
+  ): ?\ElevenLabs\Types\AgentIssueResponseModel {
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->addCommentConfig, $options);
@@ -649,10 +643,7 @@ class TriageTicketsClient extends BaseService
     $data = $response->getBody()->getContents();
 
     try {
-      $result = Serializer::deserialize(
-        $data,
-        \ElevenLabs\Types\AgentConversationTicketResponseModel::class
-      );
+      $result = Serializer::deserialize($data, \ElevenLabs\Types\AgentIssueResponseModel::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -666,7 +657,7 @@ class TriageTicketsClient extends BaseService
    * Merge other open issues of the same agent into this pending, in-progress, or resolved one. Their conversations move onto this issue, its priority is raised to the highest among them, and they are kept with status 'merged'. Requires viewer access to the issue's agent.
    *
    * @param string $agentqaTicketId
-   * @param \ElevenLabs\Agents\TriageTickets\Requests\MergeAgentConversationTicketsRequestModel $request Request body
+   * @param \ElevenLabs\Types\MergeAgentIssuesRequestModel $request Request body
    * @param ?array{
    *   baseUrl?: string,
    *   maxRetries?: int,
@@ -675,15 +666,15 @@ class TriageTicketsClient extends BaseService
    *   queryParameters?: array<string, mixed>,
    *   bodyProperties?: array<string, mixed>,
    * } $options
-   * @return ?\ElevenLabs\Types\AgentConversationTicketResponseModel
+   * @return ?\ElevenLabs\Types\AgentIssueResponseModel
    * @throws \ElevenLabs\Exceptions\ElevenlabsException
    * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
    */
   public function merge(
     string $agentqaTicketId,
-    \ElevenLabs\Agents\TriageTickets\Requests\MergeAgentConversationTicketsRequestModel $request,
+    \ElevenLabs\Types\MergeAgentIssuesRequestModel $request,
     ?array $options = null
-  ): ?\ElevenLabs\Types\AgentConversationTicketResponseModel {
+  ): ?\ElevenLabs\Types\AgentIssueResponseModel {
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->mergeConfig, $options);
@@ -701,10 +692,7 @@ class TriageTicketsClient extends BaseService
     $data = $response->getBody()->getContents();
 
     try {
-      $result = Serializer::deserialize(
-        $data,
-        \ElevenLabs\Types\AgentConversationTicketResponseModel::class
-      );
+      $result = Serializer::deserialize($data, \ElevenLabs\Types\AgentIssueResponseModel::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -718,7 +706,7 @@ class TriageTicketsClient extends BaseService
    * Append a turn-level comment to an agent issue. Requires viewer access to the issue's agent.
    *
    * @param string $agentqaTicketId
-   * @param \ElevenLabs\Agents\TriageTickets\Requests\AddTurnCommentRequestModel $request Request body
+   * @param \ElevenLabs\Types\AddTurnCommentRequestModel $request Request body
    * @param ?array{
    *   baseUrl?: string,
    *   maxRetries?: int,
@@ -727,15 +715,15 @@ class TriageTicketsClient extends BaseService
    *   queryParameters?: array<string, mixed>,
    *   bodyProperties?: array<string, mixed>,
    * } $options
-   * @return ?\ElevenLabs\Types\AgentConversationTicketResponseModel
+   * @return ?\ElevenLabs\Types\AgentIssueResponseModel
    * @throws \ElevenLabs\Exceptions\ElevenlabsException
    * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
    */
   public function addTurnComment(
     string $agentqaTicketId,
-    \ElevenLabs\Agents\TriageTickets\Requests\AddTurnCommentRequestModel $request,
+    \ElevenLabs\Types\AddTurnCommentRequestModel $request,
     ?array $options = null
-  ): ?\ElevenLabs\Types\AgentConversationTicketResponseModel {
+  ): ?\ElevenLabs\Types\AgentIssueResponseModel {
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->addTurnCommentConfig, $options);
@@ -753,10 +741,7 @@ class TriageTicketsClient extends BaseService
     $data = $response->getBody()->getContents();
 
     try {
-      $result = Serializer::deserialize(
-        $data,
-        \ElevenLabs\Types\AgentConversationTicketResponseModel::class
-      );
+      $result = Serializer::deserialize($data, \ElevenLabs\Types\AgentIssueResponseModel::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",

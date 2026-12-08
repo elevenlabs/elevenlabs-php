@@ -109,13 +109,13 @@ class AssetsWireTest extends TestCase
     $sdk = new ElevenLabs(options: ['client' => $transport]);
 
     $receptionGroupMembership = new \ElevenLabs\Types\ReceptionGroupMembership([
-      'label' => 'Ut id l',
-      'rank' => 9
+      'label' => 'aliquip ',
+      'rank' => 10
     ]);
 
     $timeRangeModel = new \ElevenLabs\Types\TimeRangeModel([
       'startHour' => 9,
-      'startMinute' => 9,
+      'startMinute' => 6,
       'endHour' => 17,
       'endMinute' => 30
     ]);
@@ -128,14 +128,14 @@ class AssetsWireTest extends TestCase
     $request = new \ElevenLabs\Reception\Assets\Requests\ReceptionCreateAssetRequest([
       'xiWorkspaceId' => 'xi-workspace-id',
       'groups' => [],
-      'ungroupedRank' => 4,
-      'name' => 'culpa non d',
-      'description' => 'ad amet',
+      'ungroupedRank' => 5,
+      'name' => 'in et',
+      'description' => 'quis con',
       'isActive' => true,
       'availableHours' => $workingHours,
       'photoUrl' => 'https://male-coal.com/',
       'locationId' => 'location_id',
-      'customerFacingName' => 'minim Dui'
+      'customerFacingName' => 'dolor'
     ]);
     $sdk->reception->assets->create(request: $request);
 
@@ -246,13 +246,13 @@ class AssetsWireTest extends TestCase
     $sdk = new ElevenLabs(options: ['client' => $transport]);
 
     $receptionGroupMembership = new \ElevenLabs\Types\ReceptionGroupMembership([
-      'label' => 'Ut id l',
-      'rank' => 9
+      'label' => 'aliquip ',
+      'rank' => 10
     ]);
 
     $timeRangeModel = new \ElevenLabs\Types\TimeRangeModel([
       'startHour' => 9,
-      'startMinute' => 9,
+      'startMinute' => 6,
       'endHour' => 17,
       'endMinute' => 30
     ]);
@@ -265,14 +265,14 @@ class AssetsWireTest extends TestCase
     $request = new \ElevenLabs\Reception\Assets\Requests\ReceptionUpdateAssetRequestPatch([
       'xiWorkspaceId' => 'xi-workspace-id',
       'groups' => [],
-      'ungroupedRank' => 1,
-      'name' => 'eu laboris',
-      'description' => 'reprehend',
-      'isActive' => false,
+      'ungroupedRank' => 3,
+      'name' => 'cillum esse e',
+      'description' => 'adipisicing in',
+      'isActive' => true,
       'availableHours' => $workingHours,
       'photoUrl' => 'https://male-coal.com/',
       'locationId' => 'location_id',
-      'customerFacingName' => 'nisiadipisicin'
+      'customerFacingName' => 'fugiat el'
     ]);
     $sdk->reception->assets->update(
       request: $request,

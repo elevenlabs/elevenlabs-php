@@ -31,6 +31,18 @@ class ReceptionProvisionResellerWorkspaceRequest extends JsonSerializableType
   public ?string $vertical;
 
   /**
+   * The country the business starts in, as a two-letter ISO 3166-1 code (`GB` for the United Kingdom, not `UK`). For a country Reception has a language for, the receptionist starts in its most common one unless `language` is given, and the business's own prices use the country's currency. A `phone_number` has to be from this country. The owner can change it in sign-up.
+   */
+  #[JsonProperty('business_country')]
+  public ?string $businessCountry;
+
+  /**
+   * The language the receptionist starts in, as one of Reception's language codes, such as `fr`, or `pt-br` for Brazilian Portuguese; not a locale like `fr-CA` or a name like `French`. Needs `business_country`. A language set by your default template takes precedence.
+   */
+  #[JsonProperty('language')]
+  public ?string $language;
+
+  /**
    * Bill the workspace's own customer instead of the reseller: it checks out and sees its billing itself, and the reseller earns a commission. Only for a reseller on standard billing.
    */
   #[JsonProperty('charge_customer')]
@@ -78,6 +90,8 @@ class ReceptionProvisionResellerWorkspaceRequest extends JsonSerializableType
    * @param array{
    *   businessName: string,
    *   vertical?: ?value-of<\ElevenLabs\Types\ReceptionVertical>,
+   *   businessCountry?: ?string,
+   *   language?: ?string,
    *   chargeCustomer?: ?bool,
    *   subscription?: ?\ElevenLabs\Types\ProvisionResellerWorkspaceSubscription,
    *   phoneNumber?: ?string,
@@ -91,6 +105,8 @@ class ReceptionProvisionResellerWorkspaceRequest extends JsonSerializableType
   {
     $this->businessName = $values['businessName'];
     $this->vertical = $values['vertical'] ?? null;
+    $this->businessCountry = $values['businessCountry'] ?? null;
+    $this->language = $values['language'] ?? null;
     $this->chargeCustomer = $values['chargeCustomer'] ?? null;
     $this->subscription = $values['subscription'] ?? null;
     $this->phoneNumber = $values['phoneNumber'] ?? null;
@@ -104,6 +120,12 @@ class ReceptionProvisionResellerWorkspaceRequest extends JsonSerializableType
     ];
     if (array_key_exists('vertical', $values)) {
       $this->_dirtyFields['vertical'] = true;
+    }
+    if (array_key_exists('businessCountry', $values)) {
+      $this->_dirtyFields['business_country'] = true;
+    }
+    if (array_key_exists('language', $values)) {
+      $this->_dirtyFields['language'] = true;
     }
     if (array_key_exists('chargeCustomer', $values)) {
       $this->_dirtyFields['charge_customer'] = true;
@@ -140,6 +162,20 @@ class ReceptionProvisionResellerWorkspaceRequest extends JsonSerializableType
       $parts[] = [
         'name' => 'vertical',
         'contents' => $this->vertical
+      ];
+    }
+
+    if ($this->businessCountry !== null) {
+      $parts[] = [
+        'name' => 'business_country',
+        'contents' => $this->businessCountry
+      ];
+    }
+
+    if ($this->language !== null) {
+      $parts[] = [
+        'name' => 'language',
+        'contents' => $this->language
       ];
     }
 

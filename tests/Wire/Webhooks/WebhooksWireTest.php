@@ -45,7 +45,7 @@ class WebhooksWireTest extends TestCase
     $sdk = new ElevenLabs(options: ['client' => $transport]);
     $sdk->webhooks->list(
       request: new \ElevenLabs\Webhooks\Requests\ListWebhooksRequest([
-        'includeUsages' => true
+        'includeUsages' => false
       ])
     );
 
@@ -114,7 +114,7 @@ class WebhooksWireTest extends TestCase
       [
         'isDisabled' => true,
         'name' => 'My Callback Webhook',
-        'retryEnabled' => false,
+        'retryEnabled' => true,
         'requestHeaders' => [],
         'events' => [],
         'logRedactedFields' => []

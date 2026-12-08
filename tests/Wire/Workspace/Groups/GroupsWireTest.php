@@ -92,6 +92,38 @@ class GroupsWireTest extends TestCase
     $this->assertArrayHasKey('name', $query);
   }
 
+  public function testUpdateUsageLimitSendsWireRequest(): void
+  {
+    $transport = $this->transport(
+      200,
+      <<<'JSON'
+      {
+          "status": "test-value"
+      }
+      JSON
+    );
+    $sdk = new ElevenLabs(options: ['client' => $transport]);
+    $updateWorkspaceGroupUsageLimitRequestModelUsageLimit =
+      \ElevenLabs\Workspace\Groups\Types\UsageLimit2::Unlimited->value;
+
+    $request = new \ElevenLabs\Workspace\Groups\Requests\UpdateWorkspaceGroupUsageLimitRequestModel(
+      [
+        'usageLimit' => $updateWorkspaceGroupUsageLimitRequestModelUsageLimit
+      ]
+    );
+    $sdk->workspace->groups->updateUsageLimit(request: $request, groupId: 'group_id');
+
+    $this->assertCount(1, $transport->requests);
+    $sent = $transport->requests[0];
+    $this->assertSame('PUT', $sent->getMethod());
+    $this->assertMatchesRegularExpression(
+      '#/v1/workspace/groups/[^/]+/usage-limit$#',
+      rawurldecode($sent->getUri()->getPath())
+    );
+    $this->assertStringStartsWith('application/json', $sent->getHeaderLine('Content-Type'));
+    $this->assertNotNull(json_decode((string) $sent->getBody(), true));
+  }
+
   /**
    * @return ClientInterface&object{requests: list<RequestInterface>}
    */

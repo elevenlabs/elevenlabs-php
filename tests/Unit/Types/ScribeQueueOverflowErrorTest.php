@@ -13,7 +13,8 @@ class ScribeQueueOverflowErrorTest extends TestCase
     $json = <<<'JSON'
     {
         "message_type": "queue_overflow",
-        "error": "test-value"
+        "error": "test-value",
+        "channel_index": 1
     }
     JSON;
 

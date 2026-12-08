@@ -16,7 +16,18 @@ class ClientToolResultItemTest extends TestCase
         "tool_call_id": "test-value",
         "result": "test-value",
         "is_error": true,
-        "error_type": "user_rejected"
+        "error_type": "user_rejected",
+        "files": [
+            {
+                "type": "file",
+                "source": {
+                    "type": "base64",
+                    "filename": "test-value",
+                    "media_type": "image/png",
+                    "data": "test-value"
+                }
+            }
+        ]
     }
     JSON;
 

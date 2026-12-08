@@ -24,7 +24,7 @@ class StreamEnvelopeEvent extends JsonSerializableType
   public readonly string $type;
 
   /**
-   * @var \ElevenLabs\Types\StreamEndedEvent|\ElevenLabs\Types\AgentChatResponsePartClientEvent|\ElevenLabs\Types\AgentReasoningResponsePartClientEvent|\ElevenLabs\Types\AgentResponseClientEvent|\ElevenLabs\Types\AgentToolRequestStreamedEvent|\ElevenLabs\Types\AgentToolResponseStreamedEvent|\ElevenLabs\Types\ClientToolCallEvent|array<string, mixed> The value, exactly one of the variant types
+   * @var \ElevenLabs\Types\StreamEndedEvent|\ElevenLabs\Types\AgentChatResponsePartClientEvent|\ElevenLabs\Types\AgentReasoningResponsePartClientEvent|\ElevenLabs\Types\AgentResponseClientEvent|\ElevenLabs\Types\AgentToolRequestStreamedEvent|\ElevenLabs\Types\AgentToolResponseStreamedEvent|\ElevenLabs\Types\ClientToolCallEvent|\ElevenLabs\Types\ContextUsageClientEvent|\ElevenLabs\Types\McpToolCallClientEvent|\ElevenLabs\Types\AgentToolResponseFullPayloadStreamedEvent|\ElevenLabs\Types\AgentResponseMetadataStreamedEvent|array<string, mixed> The value, exactly one of the variant types
    */
   public readonly mixed $value;
 
@@ -67,7 +67,7 @@ class StreamEnvelopeEvent extends JsonSerializableType
 
   /**
    * Private constructor - use factory methods to create instances
-   * @param \ElevenLabs\Types\StreamEndedEvent|\ElevenLabs\Types\AgentChatResponsePartClientEvent|\ElevenLabs\Types\AgentReasoningResponsePartClientEvent|\ElevenLabs\Types\AgentResponseClientEvent|\ElevenLabs\Types\AgentToolRequestStreamedEvent|\ElevenLabs\Types\AgentToolResponseStreamedEvent|\ElevenLabs\Types\ClientToolCallEvent|array<string, mixed> $value
+   * @param \ElevenLabs\Types\StreamEndedEvent|\ElevenLabs\Types\AgentChatResponsePartClientEvent|\ElevenLabs\Types\AgentReasoningResponsePartClientEvent|\ElevenLabs\Types\AgentResponseClientEvent|\ElevenLabs\Types\AgentToolRequestStreamedEvent|\ElevenLabs\Types\AgentToolResponseStreamedEvent|\ElevenLabs\Types\ClientToolCallEvent|\ElevenLabs\Types\ContextUsageClientEvent|\ElevenLabs\Types\McpToolCallClientEvent|\ElevenLabs\Types\AgentToolResponseFullPayloadStreamedEvent|\ElevenLabs\Types\AgentResponseMetadataStreamedEvent|array<string, mixed> $value
    */
   private function __construct($value, int $typeIndex)
   {
@@ -81,6 +81,10 @@ class StreamEnvelopeEvent extends JsonSerializableType
       4 => 'agent_tool_request',
       5 => 'agent_tool_response',
       6 => 'client_tool_call',
+      7 => 'context_usage',
+      8 => 'mcp_tool_call',
+      9 => 'agent_tool_response_full_payload',
+      10 => 'agent_response_metadata',
       self::UNKNOWN => '_unknown',
       default => throw new \UnexpectedValueException("Unknown type index: $typeIndex")
     };
@@ -148,6 +152,40 @@ class StreamEnvelopeEvent extends JsonSerializableType
     return new self($clientToolCall, 6);
   }
 
+  /**
+   * Create a StreamEnvelopeEvent instance containing a \ElevenLabs\Types\ContextUsageClientEvent
+   */
+  public static function contextUsage(\ElevenLabs\Types\ContextUsageClientEvent $contextUsage): self
+  {
+    return new self($contextUsage, 7);
+  }
+
+  /**
+   * Create a StreamEnvelopeEvent instance containing a \ElevenLabs\Types\McpToolCallClientEvent
+   */
+  public static function mcpToolCall(\ElevenLabs\Types\McpToolCallClientEvent $mcpToolCall): self
+  {
+    return new self($mcpToolCall, 8);
+  }
+
+  /**
+   * Create a StreamEnvelopeEvent instance containing a \ElevenLabs\Types\AgentToolResponseFullPayloadStreamedEvent
+   */
+  public static function agentToolResponseFullPayload(
+    \ElevenLabs\Types\AgentToolResponseFullPayloadStreamedEvent $agentToolResponseFullPayload
+  ): self {
+    return new self($agentToolResponseFullPayload, 9);
+  }
+
+  /**
+   * Create a StreamEnvelopeEvent instance containing a \ElevenLabs\Types\AgentResponseMetadataStreamedEvent
+   */
+  public static function agentResponseMetadata(
+    \ElevenLabs\Types\AgentResponseMetadataStreamedEvent $agentResponseMetadata
+  ): self {
+    return new self($agentResponseMetadata, 10);
+  }
+
   // Type checking methods
   /**
    * Check if this StreamEnvelopeEvent contains a \ElevenLabs\Types\StreamEndedEvent
@@ -203,6 +241,38 @@ class StreamEnvelopeEvent extends JsonSerializableType
   public function isClientToolCall(): bool
   {
     return $this->typeIndex === 6;
+  }
+
+  /**
+   * Check if this StreamEnvelopeEvent contains a \ElevenLabs\Types\ContextUsageClientEvent
+   */
+  public function isContextUsage(): bool
+  {
+    return $this->typeIndex === 7;
+  }
+
+  /**
+   * Check if this StreamEnvelopeEvent contains a \ElevenLabs\Types\McpToolCallClientEvent
+   */
+  public function isMcpToolCall(): bool
+  {
+    return $this->typeIndex === 8;
+  }
+
+  /**
+   * Check if this StreamEnvelopeEvent contains a \ElevenLabs\Types\AgentToolResponseFullPayloadStreamedEvent
+   */
+  public function isAgentToolResponseFullPayload(): bool
+  {
+    return $this->typeIndex === 9;
+  }
+
+  /**
+   * Check if this StreamEnvelopeEvent contains a \ElevenLabs\Types\AgentResponseMetadataStreamedEvent
+   */
+  public function isAgentResponseMetadata(): bool
+  {
+    return $this->typeIndex === 10;
   }
 
   // Throwing getters (fail-fast)
@@ -304,6 +374,62 @@ class StreamEnvelopeEvent extends JsonSerializableType
     return $this->value;
   }
 
+  /**
+   * Get the \ElevenLabs\Types\ContextUsageClientEvent value
+   * @throws \RuntimeException if this StreamEnvelopeEvent does not contain a \ElevenLabs\Types\ContextUsageClientEvent
+   */
+  public function asContextUsage(): \ElevenLabs\Types\ContextUsageClientEvent
+  {
+    if (!$this->isContextUsage()) {
+      throw new \RuntimeException(
+        'StreamEnvelopeEvent does not contain \ElevenLabs\Types\ContextUsageClientEvent'
+      );
+    }
+    return $this->value;
+  }
+
+  /**
+   * Get the \ElevenLabs\Types\McpToolCallClientEvent value
+   * @throws \RuntimeException if this StreamEnvelopeEvent does not contain a \ElevenLabs\Types\McpToolCallClientEvent
+   */
+  public function asMcpToolCall(): \ElevenLabs\Types\McpToolCallClientEvent
+  {
+    if (!$this->isMcpToolCall()) {
+      throw new \RuntimeException(
+        'StreamEnvelopeEvent does not contain \ElevenLabs\Types\McpToolCallClientEvent'
+      );
+    }
+    return $this->value;
+  }
+
+  /**
+   * Get the \ElevenLabs\Types\AgentToolResponseFullPayloadStreamedEvent value
+   * @throws \RuntimeException if this StreamEnvelopeEvent does not contain a \ElevenLabs\Types\AgentToolResponseFullPayloadStreamedEvent
+   */
+  public function asAgentToolResponseFullPayload(): \ElevenLabs\Types\AgentToolResponseFullPayloadStreamedEvent
+  {
+    if (!$this->isAgentToolResponseFullPayload()) {
+      throw new \RuntimeException(
+        'StreamEnvelopeEvent does not contain \ElevenLabs\Types\AgentToolResponseFullPayloadStreamedEvent'
+      );
+    }
+    return $this->value;
+  }
+
+  /**
+   * Get the \ElevenLabs\Types\AgentResponseMetadataStreamedEvent value
+   * @throws \RuntimeException if this StreamEnvelopeEvent does not contain a \ElevenLabs\Types\AgentResponseMetadataStreamedEvent
+   */
+  public function asAgentResponseMetadata(): \ElevenLabs\Types\AgentResponseMetadataStreamedEvent
+  {
+    if (!$this->isAgentResponseMetadata()) {
+      throw new \RuntimeException(
+        'StreamEnvelopeEvent does not contain \ElevenLabs\Types\AgentResponseMetadataStreamedEvent'
+      );
+    }
+    return $this->value;
+  }
+
   // Safe getters (return null)
   /**
    * Try to get the \ElevenLabs\Types\StreamEndedEvent value
@@ -369,6 +495,42 @@ class StreamEnvelopeEvent extends JsonSerializableType
   }
 
   /**
+   * Try to get the \ElevenLabs\Types\ContextUsageClientEvent value
+   * @return \ElevenLabs\Types\ContextUsageClientEvent|null Returns the value if this StreamEnvelopeEvent contains a \ElevenLabs\Types\ContextUsageClientEvent, null otherwise
+   */
+  public function tryAsContextUsage(): ?\ElevenLabs\Types\ContextUsageClientEvent
+  {
+    return $this->isContextUsage() ? $this->value : null;
+  }
+
+  /**
+   * Try to get the \ElevenLabs\Types\McpToolCallClientEvent value
+   * @return \ElevenLabs\Types\McpToolCallClientEvent|null Returns the value if this StreamEnvelopeEvent contains a \ElevenLabs\Types\McpToolCallClientEvent, null otherwise
+   */
+  public function tryAsMcpToolCall(): ?\ElevenLabs\Types\McpToolCallClientEvent
+  {
+    return $this->isMcpToolCall() ? $this->value : null;
+  }
+
+  /**
+   * Try to get the \ElevenLabs\Types\AgentToolResponseFullPayloadStreamedEvent value
+   * @return \ElevenLabs\Types\AgentToolResponseFullPayloadStreamedEvent|null Returns the value if this StreamEnvelopeEvent contains a \ElevenLabs\Types\AgentToolResponseFullPayloadStreamedEvent, null otherwise
+   */
+  public function tryAsAgentToolResponseFullPayload(): ?\ElevenLabs\Types\AgentToolResponseFullPayloadStreamedEvent
+  {
+    return $this->isAgentToolResponseFullPayload() ? $this->value : null;
+  }
+
+  /**
+   * Try to get the \ElevenLabs\Types\AgentResponseMetadataStreamedEvent value
+   * @return \ElevenLabs\Types\AgentResponseMetadataStreamedEvent|null Returns the value if this StreamEnvelopeEvent contains a \ElevenLabs\Types\AgentResponseMetadataStreamedEvent, null otherwise
+   */
+  public function tryAsAgentResponseMetadata(): ?\ElevenLabs\Types\AgentResponseMetadataStreamedEvent
+  {
+    return $this->isAgentResponseMetadata() ? $this->value : null;
+  }
+
+  /**
    * Pattern matching for exhaustive type handling
    * @template T
    * @param callable(\ElevenLabs\Types\StreamEndedEvent): T $onStreamEnded
@@ -378,6 +540,10 @@ class StreamEnvelopeEvent extends JsonSerializableType
    * @param callable(\ElevenLabs\Types\AgentToolRequestStreamedEvent): T $onAgentToolRequest
    * @param callable(\ElevenLabs\Types\AgentToolResponseStreamedEvent): T $onAgentToolResponse
    * @param callable(\ElevenLabs\Types\ClientToolCallEvent): T $onClientToolCall
+   * @param callable(\ElevenLabs\Types\ContextUsageClientEvent): T $onContextUsage
+   * @param callable(\ElevenLabs\Types\McpToolCallClientEvent): T $onMcpToolCall
+   * @param callable(\ElevenLabs\Types\AgentToolResponseFullPayloadStreamedEvent): T $onAgentToolResponseFullPayload
+   * @param callable(\ElevenLabs\Types\AgentResponseMetadataStreamedEvent): T $onAgentResponseMetadata
    * @return T
    */
   public function match(
@@ -387,7 +553,11 @@ class StreamEnvelopeEvent extends JsonSerializableType
     callable $onAgentResponse,
     callable $onAgentToolRequest,
     callable $onAgentToolResponse,
-    callable $onClientToolCall
+    callable $onClientToolCall,
+    callable $onContextUsage,
+    callable $onMcpToolCall,
+    callable $onAgentToolResponseFullPayload,
+    callable $onAgentResponseMetadata
   ): mixed {
     return match ($this->typeIndex) {
       0 => $onStreamEnded($this->value),
@@ -397,6 +567,10 @@ class StreamEnvelopeEvent extends JsonSerializableType
       4 => $onAgentToolRequest($this->value),
       5 => $onAgentToolResponse($this->value),
       6 => $onClientToolCall($this->value),
+      7 => $onContextUsage($this->value),
+      8 => $onMcpToolCall($this->value),
+      9 => $onAgentToolResponseFullPayload($this->value),
+      10 => $onAgentResponseMetadata($this->value),
       default => throw new \UnexpectedValueException("Unknown type index: $this->typeIndex")
     };
   }
@@ -431,12 +605,26 @@ class StreamEnvelopeEvent extends JsonSerializableType
           );
         case 'agent_response':
           return new self(\ElevenLabs\Types\AgentResponseClientEvent::fromArray($data), 3);
+        case 'agent_response_metadata':
+          return new self(
+            \ElevenLabs\Types\AgentResponseMetadataStreamedEvent::fromArray($data),
+            10
+          );
         case 'agent_tool_request':
           return new self(\ElevenLabs\Types\AgentToolRequestStreamedEvent::fromArray($data), 4);
         case 'agent_tool_response':
           return new self(\ElevenLabs\Types\AgentToolResponseStreamedEvent::fromArray($data), 5);
+        case 'agent_tool_response_full_payload':
+          return new self(
+            \ElevenLabs\Types\AgentToolResponseFullPayloadStreamedEvent::fromArray($data),
+            9
+          );
         case 'client_tool_call':
           return new self(\ElevenLabs\Types\ClientToolCallEvent::fromArray($data), 6);
+        case 'context_usage':
+          return new self(\ElevenLabs\Types\ContextUsageClientEvent::fromArray($data), 7);
+        case 'mcp_tool_call':
+          return new self(\ElevenLabs\Types\McpToolCallClientEvent::fromArray($data), 8);
         case 'stream_ended':
           return new self(\ElevenLabs\Types\StreamEndedEvent::fromArray($data), 0);
         default:
@@ -529,6 +717,54 @@ class StreamEnvelopeEvent extends JsonSerializableType
       // the shared deserializer raises — a JsonException for a missing required field, not
       // just a TypeError. Narrowing it turns a non-matching variant into a fatal.
       // \ElevenLabs\Types\ClientToolCallEvent didn't match, continue to next type
+    }
+
+    try {
+      $candidate = \ElevenLabs\Types\ContextUsageClientEvent::fromArray($data);
+      // Keys the variant actually mapped = input keys minus the ones it could not place.
+      $score = count($data) - count($candidate->getAdditionalProperties());
+      $candidates[] = ['instance' => $candidate, 'idx' => 7, 'score' => $score];
+    } catch (\Throwable $e) {
+      // Throwable, because under fernMode "this variant does not match" arrives as whatever
+      // the shared deserializer raises — a JsonException for a missing required field, not
+      // just a TypeError. Narrowing it turns a non-matching variant into a fatal.
+      // \ElevenLabs\Types\ContextUsageClientEvent didn't match, continue to next type
+    }
+
+    try {
+      $candidate = \ElevenLabs\Types\McpToolCallClientEvent::fromArray($data);
+      // Keys the variant actually mapped = input keys minus the ones it could not place.
+      $score = count($data) - count($candidate->getAdditionalProperties());
+      $candidates[] = ['instance' => $candidate, 'idx' => 8, 'score' => $score];
+    } catch (\Throwable $e) {
+      // Throwable, because under fernMode "this variant does not match" arrives as whatever
+      // the shared deserializer raises — a JsonException for a missing required field, not
+      // just a TypeError. Narrowing it turns a non-matching variant into a fatal.
+      // \ElevenLabs\Types\McpToolCallClientEvent didn't match, continue to next type
+    }
+
+    try {
+      $candidate = \ElevenLabs\Types\AgentToolResponseFullPayloadStreamedEvent::fromArray($data);
+      // Keys the variant actually mapped = input keys minus the ones it could not place.
+      $score = count($data) - count($candidate->getAdditionalProperties());
+      $candidates[] = ['instance' => $candidate, 'idx' => 9, 'score' => $score];
+    } catch (\Throwable $e) {
+      // Throwable, because under fernMode "this variant does not match" arrives as whatever
+      // the shared deserializer raises — a JsonException for a missing required field, not
+      // just a TypeError. Narrowing it turns a non-matching variant into a fatal.
+      // \ElevenLabs\Types\AgentToolResponseFullPayloadStreamedEvent didn't match, continue to next type
+    }
+
+    try {
+      $candidate = \ElevenLabs\Types\AgentResponseMetadataStreamedEvent::fromArray($data);
+      // Keys the variant actually mapped = input keys minus the ones it could not place.
+      $score = count($data) - count($candidate->getAdditionalProperties());
+      $candidates[] = ['instance' => $candidate, 'idx' => 10, 'score' => $score];
+    } catch (\Throwable $e) {
+      // Throwable, because under fernMode "this variant does not match" arrives as whatever
+      // the shared deserializer raises — a JsonException for a missing required field, not
+      // just a TypeError. Narrowing it turns a non-matching variant into a fatal.
+      // \ElevenLabs\Types\AgentResponseMetadataStreamedEvent didn't match, continue to next type
     }
 
     if (count($candidates) === 0) {

@@ -13,6 +13,7 @@ class WorkflowEndNodeModelOutputTest extends TestCase
     $json = <<<'JSON'
     {
         "type": "end",
+        "label": "test-value",
         "position": {
             "x": 1,
             "y": 1

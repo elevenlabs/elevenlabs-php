@@ -71,6 +71,12 @@ class CustomGuardrailConfig extends JsonSerializableType
   public ?\ElevenLabs\Types\CustomGuardrailConfigTriggerAction $triggerAction;
 
   /**
+   * Have the LLM write a rationale before each decision. This improves accuracy and records why the guardrail triggered, but adds latency and token cost. Disabling is recommended only for simple rules or models with adaptive reasoning.
+   */
+  #[JsonProperty('include_rationale')]
+  public ?bool $includeRationale;
+
+  /**
    * Evaluate once against the complete non-TTS response instead of cumulative partials. Requires blocking mode.
    */
   #[JsonProperty('evaluate_full_response_only')]
@@ -86,6 +92,7 @@ class CustomGuardrailConfig extends JsonSerializableType
    *   serviceTier?: ?value-of<\ElevenLabs\Types\LlmServiceTier>,
    *   historyMessageCount?: ?int,
    *   triggerAction?: ?\ElevenLabs\Types\CustomGuardrailConfigTriggerAction,
+   *   includeRationale?: ?bool,
    *   evaluateFullResponseOnly?: ?bool,
    * } $values
    */
@@ -99,6 +106,7 @@ class CustomGuardrailConfig extends JsonSerializableType
     $this->serviceTier = $values['serviceTier'] ?? null;
     $this->historyMessageCount = $values['historyMessageCount'] ?? null;
     $this->triggerAction = $values['triggerAction'] ?? null;
+    $this->includeRationale = $values['includeRationale'] ?? null;
     $this->evaluateFullResponseOnly = $values['evaluateFullResponseOnly'] ?? null;
 
     $this->_dirtyFields = [
@@ -122,6 +130,9 @@ class CustomGuardrailConfig extends JsonSerializableType
     }
     if (array_key_exists('triggerAction', $values)) {
       $this->_dirtyFields['trigger_action'] = true;
+    }
+    if (array_key_exists('includeRationale', $values)) {
+      $this->_dirtyFields['include_rationale'] = true;
     }
     if (array_key_exists('evaluateFullResponseOnly', $values)) {
       $this->_dirtyFields['evaluate_full_response_only'] = true;
@@ -181,6 +192,13 @@ class CustomGuardrailConfig extends JsonSerializableType
         'name' => 'trigger_action',
         'contents' => json_encode($this->triggerAction),
         'headers' => ['Content-Type' => 'application/json']
+      ];
+    }
+
+    if ($this->includeRationale !== null) {
+      $parts[] = [
+        'name' => 'include_rationale',
+        'contents' => $this->includeRationale ? 'true' : 'false'
       ];
     }
 

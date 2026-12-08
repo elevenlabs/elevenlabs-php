@@ -56,7 +56,8 @@ class ClientSecretResponseTest extends TestCase
                     "description": "test-value",
                     "parameters": {
                         "key": "test-value"
-                    }
+                    },
+                    "response_timeout_secs": 1
                 }
             ],
             "tool_choice": "test-value",

@@ -13,6 +13,7 @@ class CommittedTranscriptEntitiesTest extends TestCase
     $json = <<<'JSON'
     {
         "message_type": "committed_transcript_entities",
+        "channel_index": 1,
         "text": "test-value",
         "entities": [
             {

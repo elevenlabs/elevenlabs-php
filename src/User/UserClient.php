@@ -46,6 +46,7 @@ class UserClient extends BaseService
   /**
    * Gets information about the user
    *
+   * @param \ElevenLabs\User\Requests\GetUserRequest $request Request parameters
    * @param ?array{
    *   baseUrl?: string,
    *   maxRetries?: int,
@@ -58,14 +59,21 @@ class UserClient extends BaseService
    * @throws \ElevenLabs\Exceptions\ElevenlabsException
    * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
    */
-  public function get(?array $options = null): ?\ElevenLabs\Types\User
-  {
+  public function get(
+    \ElevenLabs\User\Requests\GetUserRequest $request = new \ElevenLabs\User\Requests\GetUserRequest(),
+    ?array $options = null
+  ): ?\ElevenLabs\Types\User {
+    $includePicture = $request->includePicture;
+
     $resolvedConfig = $this->getResolvedConfig($this->getConfig, $options);
     $response = $this->sendJsonRequest(
       new JsonApiRequest(
         baseUrl: $this->getBaseUrl($resolvedConfig),
         path: '/v1/user',
-        method: HttpMethod::GET
+        method: HttpMethod::GET,
+        query: [
+          'include_picture' => $includePicture
+        ]
       ),
       $resolvedConfig
     );

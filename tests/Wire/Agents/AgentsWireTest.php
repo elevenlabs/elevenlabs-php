@@ -46,8 +46,8 @@ class AgentsWireTest extends TestCase
       'timeoutSeconds' => -1,
       'message' => 'Hhmmmm...yeah.',
       'additionalSoftTimeoutMessages' => [],
-      'useLlmGeneratedMessage' => false,
-      'randomizeFillers' => false,
+      'useLlmGeneratedMessage' => true,
+      'randomizeFillers' => true,
       'maxSoftTimeoutsPerGeneration' => 1,
       'pauseAfterFiller' => false,
       'llmGeneratedMessagePromptOverride' => 'llm_generated_message_prompt_override',
@@ -56,17 +56,17 @@ class AgentsWireTest extends TestCase
 
     $turnConfig = new \ElevenLabs\Types\TurnConfig([
       'turnTimeout' => 7,
-      'initialWaitTime' => 3.2,
+      'initialWaitTime' => 7.78,
       'silenceEndCallTimeout' => -1,
       'turnEagerness' => $turnEagerness,
       'spellingPatience' => $spellingPatience,
       'speculativeTurn' => true,
-      'retranscribeOnTurnTimeout' => true,
+      'retranscribeOnTurnTimeout' => false,
       'turnModel' => $turnModel,
       'interruptionIgnoreTerms' => [],
       'interruptionIgnoreTermLanguages' => [],
-      'mergeWithDefaultIgnoreTerms' => false,
-      'transcribeOnDisabledInterruptions' => false,
+      'mergeWithDefaultIgnoreTerms' => true,
+      'transcribeOnDisabledInterruptions' => true,
       'softTimeoutConfig' => $softTimeoutConfig,
       'noisyEnvironmentDetection' => true,
       'noisyEnvironmentMessage' =>
@@ -86,10 +86,10 @@ class AgentsWireTest extends TestCase
       'language' => 'language',
       'modelFamily' => $ttsModelFamily,
       'optimizeStreamingLatency' => $ttsOptimizeStreamingLatency,
-      'stability' => 0.47,
-      'speed' => 0.95,
-      'similarityBoost' => 0.79,
-      'cloneStrength' => 0.58
+      'stability' => 0.96,
+      'speed' => 1.01,
+      'similarityBoost' => 0.66,
+      'cloneStrength' => 0.51
     ]);
 
     $suggestedAudioTag = new \ElevenLabs\Types\SuggestedAudioTag([
@@ -112,11 +112,11 @@ class AgentsWireTest extends TestCase
 
     $effectsSpecOutput = new \ElevenLabs\Types\EffectsSpecOutput([
       'filterPresetId' => 'filter_preset_id',
-      'distance' => 0.62,
+      'distance' => 0.35,
       'environmentId' => 'environment_id',
       'backgroundNoiseId' => 'background_noise_id',
       'sendLevel' => 1,
-      'pan' => 0.41
+      'pan' => -0.81
     ]);
 
     $ttsConversationalConfigOutput = new \ElevenLabs\Types\TtsConversationalConfigOutput([
@@ -130,7 +130,7 @@ class AgentsWireTest extends TestCase
       'stability' => 0.5,
       'speed' => 1,
       'similarityBoost' => 0.8,
-      'cloneStrength' => 0.07,
+      'cloneStrength' => 0.08,
       'textNormalisationType' => $textNormalisationType,
       'pronunciationDictionaryLocators' => [],
       'enablePhonemeTags' => true,
@@ -165,14 +165,14 @@ class AgentsWireTest extends TestCase
     $conversationConfigOutput = new \ElevenLabs\Types\ConversationConfigOutput([
       'textOnly' => true,
       'maxDurationSeconds' => 600,
-      'maxDurationWarningSeconds' => 9,
+      'maxDurationWarningSeconds' => 1,
       'clientEvents' => [],
       'fileInput' => $fileInputConfig,
       'monitoringEnabled' => true,
       'monitoringEvents' => [],
       'dtmfInputSettings' => $dtmfInputConfig,
       'backgroundSound' => $backgroundSoundConfig,
-      'sourceAttribution' => true
+      'sourceAttribution' => false
     ]);
 
     $asrConversationalConfigOverride = new \ElevenLabs\Types\AsrConversationalConfigOverride([
@@ -193,16 +193,16 @@ class AgentsWireTest extends TestCase
       'modelId' => $ttsConversationalModel,
       'voiceId' => 'voice_id',
       'supportedVoices' => [],
-      'stability' => 6.75,
-      'speed' => 0.68,
-      'similarityBoost' => 4.59,
-      'cloneStrength' => 6.04,
+      'stability' => 5.19,
+      'speed' => 6.34,
+      'similarityBoost' => 0.19,
+      'cloneStrength' => 6.62,
       'pronunciationDictionaryLocators' => []
     ]);
 
     $conversationConfigOverride = new \ElevenLabs\Types\ConversationConfigOverride([
       'textOnly' => false,
-      'maxDurationSeconds' => 2
+      'maxDurationSeconds' => 1
     ]);
 
     $llm = \ElevenLabs\Types\Llm::Gpt4OMini->value;
@@ -284,7 +284,7 @@ class AgentsWireTest extends TestCase
       'dynamicVariable' => 'dynamic_variable'
     ]);
 
-    $literalJsonSchemaPropertyConstantValue = 'cillu';
+    $literalJsonSchemaPropertyConstantValue = 'aliquip do';
 
     $objectJsonSchemaPropertyOutputPropertiesValue = new \ElevenLabs\Types\LiteralJsonSchemaProperty(
       [
@@ -296,7 +296,7 @@ class AgentsWireTest extends TestCase
         'allowedValues' => $allowedValues,
         'allowedValuesDynamicVariable' => 'allowed_values_dynamic_variable',
         'constantValue' => $literalJsonSchemaPropertyConstantValue,
-        'isOmitted' => true
+        'isOmitted' => false
       ]
     );
 
@@ -319,7 +319,7 @@ class AgentsWireTest extends TestCase
         'allowedValues' => $allowedValues,
         'allowedValuesDynamicVariable' => 'allowed_values_dynamic_variable',
         'constantValue' => $literalJsonSchemaPropertyConstantValue,
-        'isOmitted' => true
+        'isOmitted' => false
       ]
     );
 
@@ -327,7 +327,7 @@ class AgentsWireTest extends TestCase
       'description' => 'description',
       'dynamicVariable' => 'dynamic_variable',
       'constantValue' => [],
-      'isOmitted' => false,
+      'isOmitted' => true,
       'type' => $objectJsonSchemaPropertyOutputType,
       'required' => [],
       'properties' => [],
@@ -373,7 +373,7 @@ class AgentsWireTest extends TestCase
       'dynamicVariable' => 'dynamic_variable',
       'valuePath' => 'value_path',
       'sanitize' => true,
-      'preserveNativeType' => true
+      'preserveNativeType' => false
     ]);
 
     $toolCallSoundType = \ElevenLabs\Types\ToolCallSoundType::Typing->value;
@@ -399,7 +399,7 @@ class AgentsWireTest extends TestCase
       'responseTimeoutSecs' => 20,
       'disableInterruptions' => true,
       'interruptionMode' => $toolInterruptionMode,
-      'forcePreToolSpeech' => true,
+      'forcePreToolSpeech' => false,
       'preToolSpeech' => $preToolSpeechMode,
       'assignments' => [],
       'toolCallSound' => $toolCallSoundType,
@@ -410,6 +410,7 @@ class AgentsWireTest extends TestCase
 
     $builtInToolsOutput = new \ElevenLabs\Types\BuiltInToolsOutput([
       'transferToAgent' => $systemToolConfigOutput,
+      'updateState' => $systemToolConfigOutput,
       'endCall' => $systemToolConfigOutput,
       'languageDetection' => $systemToolConfigOutput,
       'transferToNumber' => $systemToolConfigOutput,
@@ -461,7 +462,7 @@ class AgentsWireTest extends TestCase
       'maxVectorDistance' => 0.5,
       'maxDocumentsLength' => 50000,
       'maxRetrievedRagChunksCount' => 5,
-      'numCandidates' => 9145,
+      'numCandidates' => 5223,
       'queryRewritePromptOverride' => 'query_rewrite_prompt_override',
       'knowledgeBaseToolInfo' => $knowledgeBaseToolInfo
     ]);
@@ -501,7 +502,7 @@ class AgentsWireTest extends TestCase
       'allowedValues' => $allowedValues,
       'allowedValuesDynamicVariable' => 'allowed_values_dynamic_variable',
       'constantValue' => $literalJsonSchemaPropertyConstantValue,
-      'isOmitted' => true
+      'isOmitted' => false
     ]);
 
     $queryParamsJsonSchemaOutputPropertiesValue = new \ElevenLabs\Types\LiteralJsonSchemaProperty([
@@ -513,7 +514,7 @@ class AgentsWireTest extends TestCase
       'allowedValues' => $allowedValues,
       'allowedValuesDynamicVariable' => 'allowed_values_dynamic_variable',
       'constantValue' => $literalJsonSchemaPropertyConstantValue,
-      'isOmitted' => true
+      'isOmitted' => false
     ]);
 
     $queryParamsJsonSchemaOutput = new \ElevenLabs\Types\QueryParamsJsonSchemaOutput([
@@ -558,9 +559,9 @@ class AgentsWireTest extends TestCase
       'name' => 'name',
       'description' => 'description',
       'responseTimeoutSecs' => 20,
-      'disableInterruptions' => false,
+      'disableInterruptions' => true,
       'interruptionMode' => $toolInterruptionMode,
-      'forcePreToolSpeech' => true,
+      'forcePreToolSpeech' => false,
       'preToolSpeech' => $preToolSpeechMode,
       'assignments' => [],
       'toolCallSound' => $toolCallSoundType,
@@ -569,7 +570,7 @@ class AgentsWireTest extends TestCase
       'dynamicVariables' => $dynamicVariablesConfig,
       'executionMode' => $toolExecutionMode,
       'apiSchema' => $webhookToolApiSchemaConfigOutput,
-      'followRedirects' => true,
+      'followRedirects' => false,
       'followRedirectsAllowedDomains' => []
     ]);
     $promptAgentApiModelOutputToolsItem = \ElevenLabs\Types\PromptAgentApiModelOutputToolsItem::webhook(
@@ -581,12 +582,12 @@ class AgentsWireTest extends TestCase
       'llm' => $llm,
       'reasoningEffort' => $llmReasoningEffort,
       'serviceTier' => $llmServiceTier,
-      'thinkingBudget' => 10,
+      'thinkingBudget' => 0,
       'enableReasoningSummary' => true,
-      'temperature' => 1.77,
+      'temperature' => 3.6,
       'maxTokens' => -1,
       'toolIds' => [],
-      'toolIdsStrict' => false,
+      'toolIdsStrict' => true,
       'builtInTools' => $builtInToolsOutput,
       'enableParallelToolCalls' => true,
       'mcpServerIds' => [],
@@ -604,9 +605,9 @@ class AgentsWireTest extends TestCase
     $agentConfig = new \ElevenLabs\Types\AgentConfig([
       'firstMessage' => 'first_message',
       'language' => 'en',
-      'hinglishMode' => true,
+      'hinglishMode' => false,
       'dynamicVariables' => [],
-      'disableFirstMessageInterruptions' => false,
+      'disableFirstMessageInterruptions' => true,
       'maxConversationDurationMessage' => 'max_conversation_duration_message',
       'textBehaviorOverrides' => [],
       'subagentConfig' => $subagentConfigOutput,
@@ -634,7 +635,7 @@ class AgentsWireTest extends TestCase
       'name' => 'name',
       'type' => $promptEvaluationCriteriaType,
       'conversationGoalPrompt' => 'conversation_goal_prompt',
-      'useKnowledgeBase' => true,
+      'useKnowledgeBase' => false,
       'scope' => $analysisScope,
       'llm' => $llm,
       'scoringMode' => $criteriaScoringMode,
@@ -672,6 +673,8 @@ class AgentsWireTest extends TestCase
     $allowlistItem = new \ElevenLabs\Types\AllowlistItem([
       'hostname' => 'hostname'
     ]);
+
+    $widgetStartCollapsed = \ElevenLabs\Types\WidgetStartCollapsed::Never->value;
 
     $widgetConfigSyntaxHighlightTheme =
       \ElevenLabs\Types\WidgetConfigSyntaxHighlightTheme::Light->value;
@@ -767,13 +770,23 @@ class AgentsWireTest extends TestCase
       'accentBorder' => 'accent_border',
       'accentSubtle' => 'accent_subtle',
       'accentPrimary' => 'accent_primary',
-      'overlayPadding' => 9.69,
-      'buttonRadius' => 0.88,
-      'inputRadius' => 9.98,
-      'bubbleRadius' => 1.86,
-      'sheetRadius' => 0.53,
-      'compactSheetRadius' => 5.76,
-      'dropdownSheetRadius' => 5.88
+      'launcherBase' => 'launcher_base',
+      'launcherBaseHover' => 'launcher_base_hover',
+      'launcherBaseActive' => 'launcher_base_active',
+      'launcherBaseBorder' => 'launcher_base_border',
+      'launcherBaseSubtle' => 'launcher_base_subtle',
+      'launcherBasePrimary' => 'launcher_base_primary',
+      'launcherAccent' => 'launcher_accent',
+      'launcherAccentHover' => 'launcher_accent_hover',
+      'launcherAccentActive' => 'launcher_accent_active',
+      'launcherAccentPrimary' => 'launcher_accent_primary',
+      'overlayPadding' => 4.94,
+      'buttonRadius' => 1.85,
+      'inputRadius' => 9.99,
+      'bubbleRadius' => 3.81,
+      'sheetRadius' => 2.75,
+      'compactSheetRadius' => 6.36,
+      'dropdownSheetRadius' => 0.22
     ]);
 
     $widgetLayout = \ElevenLabs\Types\WidgetLayout::Default_->value;
@@ -810,8 +823,8 @@ class AgentsWireTest extends TestCase
       'btnTextColor' => '#ffffff',
       'borderColor' => '#e1e1e1',
       'focusColor' => '#000000',
-      'borderRadius' => 2,
-      'btnRadius' => 6,
+      'borderRadius' => 7,
+      'btnRadius' => 9,
       'actionText' => 'action_text',
       'startCallText' => 'start_call_text',
       'endCallText' => 'end_call_text',
@@ -823,7 +836,7 @@ class AgentsWireTest extends TestCase
       'termsText' => 'terms_text',
       'termsHtml' => 'terms_html',
       'termsKey' => 'terms_key',
-      'showAvatarWhenCollapsed' => true,
+      'showAvatarWhenCollapsed' => false,
       'disableBanner' => false,
       'overrideLink' => 'override_link',
       'markdownLinkAllowedHosts' => [],
@@ -833,10 +846,11 @@ class AgentsWireTest extends TestCase
       'transcriptEnabled' => true,
       'textInputEnabled' => true,
       'conversationModeToggleEnabled' => true,
-      'defaultExpanded' => true,
+      'defaultExpanded' => false,
       'alwaysExpanded' => false,
-      'dismissible' => false,
-      'showAgentStatus' => false,
+      'dismissible' => true,
+      'startCollapsed' => $widgetStartCollapsed,
+      'showAgentStatus' => true,
       'showConversationId' => true,
       'stripAudioTags' => true,
       'syntaxHighlightTheme' => $widgetConfigSyntaxHighlightTheme,
@@ -847,7 +861,7 @@ class AgentsWireTest extends TestCase
       'mobileFullscreen' => true,
       'transcriptSpeechSyncEnabled' => true,
       'layout' => $widgetLayout,
-      'languageSelector' => false,
+      'languageSelector' => true,
       'supportsTextOnly' => true,
       'customAvatarPath' => 'custom_avatar_path',
       'languagePresets' => []
@@ -855,18 +869,18 @@ class AgentsWireTest extends TestCase
 
     $analysisPropertyType = \ElevenLabs\Types\AnalysisPropertyType::Boolean->value;
 
-    $analysisPropertyConstantValue = 'occaecat';
+    $analysisPropertyConstantValue = 'exercitation e';
 
     $analysisProperty = new \ElevenLabs\Types\AnalysisProperty([
       'type' => $analysisPropertyType,
       'description' => 'description',
       'enum' => [],
-      'isSystemProvided' => true,
+      'isSystemProvided' => false,
       'dynamicVariable' => 'dynamic_variable',
       'allowedValues' => $allowedValues,
       'allowedValuesDynamicVariable' => 'allowed_values_dynamic_variable',
       'constantValue' => $analysisPropertyConstantValue,
-      'isOmitted' => false,
+      'isOmitted' => true,
       'name' => 'name',
       'llm' => $llm
     ]);
@@ -882,7 +896,7 @@ class AgentsWireTest extends TestCase
       'versionId' => 'latest',
       'additionalVersionIds' => [],
       'scope' => $analysisScope,
-      'weight' => 7.38
+      'weight' => 3.8
     ]);
     $agentAnalysisItemsInputEvaluationCriteriaItem = \ElevenLabs\Types\AgentAnalysisItemsInputEvaluationCriteriaItem::user(
       $attachedUserEvaluationRef
@@ -919,17 +933,17 @@ class AgentsWireTest extends TestCase
 
     $turnConfigOverrideConfig = new \ElevenLabs\Types\TurnConfigOverrideConfig([
       'softTimeoutConfig' => $softTimeoutConfigOverrideConfig,
-      'noisyEnvironmentMessage' => true
+      'noisyEnvironmentMessage' => false
     ]);
 
     $ttsConversationalConfigOverrideConfig = new \ElevenLabs\Types\TtsConversationalConfigOverrideConfig(
       [
         'modelId' => true,
-        'voiceId' => false,
-        'supportedVoices' => true,
+        'voiceId' => true,
+        'supportedVoices' => false,
         'stability' => true,
-        'speed' => false,
-        'similarityBoost' => true,
+        'speed' => true,
+        'similarityBoost' => false,
         'cloneStrength' => false,
         'pronunciationDictionaryLocators' => true
       ]
@@ -937,23 +951,23 @@ class AgentsWireTest extends TestCase
 
     $conversationConfigOverrideConfig = new \ElevenLabs\Types\ConversationConfigOverrideConfig([
       'textOnly' => true,
-      'maxDurationSeconds' => true
+      'maxDurationSeconds' => false
     ]);
 
     $promptAgentApiModelOverrideConfig = new \ElevenLabs\Types\PromptAgentApiModelOverrideConfig([
-      'prompt' => true,
-      'llm' => false,
-      'reasoningEffort' => true,
+      'prompt' => false,
+      'llm' => true,
+      'reasoningEffort' => false,
       'toolIds' => true,
       'toolIdsStrict' => false,
-      'nativeMcpServerIds' => true,
+      'nativeMcpServerIds' => false,
       'knowledgeBase' => true
     ]);
 
     $agentConfigOverrideConfig = new \ElevenLabs\Types\AgentConfigOverrideConfig([
-      'firstMessage' => false,
-      'language' => true,
-      'maxConversationDurationMessage' => false,
+      'firstMessage' => true,
+      'language' => false,
+      'maxConversationDurationMessage' => true,
       'prompt' => $promptAgentApiModelOverrideConfig
     ]);
 
@@ -972,7 +986,7 @@ class AgentsWireTest extends TestCase
         'conversationConfigOverride' => $conversationConfigClientOverrideConfigInput,
         'customLlmExtraBody' => false,
         'enableConversationInitiationClientDataFromWebhook' => true,
-        'enableStartingWorkflowNodeIdFromClient' => false,
+        'enableStartingWorkflowNodeIdFromClient' => true,
         'enableProcedureIdsFromClient' => true
       ]
     );
@@ -998,8 +1012,9 @@ class AgentsWireTest extends TestCase
       'postCallWebhookId' => 'post_call_webhook_id',
       'events' => [],
       'transcriptFormat' => $webhookTranscriptFormat,
+      'includeEnvelope' => true,
       'excludeTranscript' => true,
-      'sendAudio' => false
+      'sendAudio' => true
     ]);
 
     $agentWorkspaceOverridesInput = new \ElevenLabs\Types\AgentWorkspaceOverridesInput([
@@ -1019,7 +1034,7 @@ class AgentsWireTest extends TestCase
     $guardrailsV1InputVersion = \ElevenLabs\Types\GuardrailsV1InputVersion::One->value;
 
     $focusGuardrail = new \ElevenLabs\Types\FocusGuardrail([
-      'isEnabled' => false
+      'isEnabled' => true
     ]);
 
     $promptInjectionGuardrail = new \ElevenLabs\Types\PromptInjectionGuardrail([
@@ -1031,7 +1046,7 @@ class AgentsWireTest extends TestCase
     $contentThresholdGuardrailThreshold = \ElevenLabs\Types\Threshold2::Low->value;
 
     $contentThresholdGuardrail = new \ElevenLabs\Types\ContentThresholdGuardrail([
-      'isEnabled' => false,
+      'isEnabled' => true,
       'threshold' => $contentThresholdGuardrailThreshold
     ]);
 
@@ -1068,15 +1083,16 @@ class AgentsWireTest extends TestCase
     );
 
     $customGuardrailConfig = new \ElevenLabs\Types\CustomGuardrailConfig([
-      'isEnabled' => false,
+      'isEnabled' => true,
       'name' => 'name',
       'prompt' => 'prompt',
       'executionMode' => $guardrailExecutionMode,
       'model' => $customGuardrailConfigModel,
       'serviceTier' => $llmServiceTier,
-      'historyMessageCount' => 26,
+      'historyMessageCount' => 41,
       'triggerAction' => $customGuardrailConfigTriggerAction,
-      'evaluateFullResponseOnly' => false
+      'includeRationale' => true,
+      'evaluateFullResponseOnly' => true
     ]);
 
     $customGuardrailsConfigInput = new \ElevenLabs\Types\CustomGuardrailsConfigInput([
@@ -1112,8 +1128,8 @@ class AgentsWireTest extends TestCase
       'audioPath' => 'audio_path',
       'audioUrl' => 'audio_url',
       'originalFilename' => 'original_filename',
-      'durationSecs' => 2.6,
-      'sizeBytes' => 4
+      'durationSecs' => 2.4,
+      'sizeBytes' => 6
     ]);
 
     $agentQueueingConfig = new \ElevenLabs\Types\AgentQueueingConfig([
@@ -1125,7 +1141,7 @@ class AgentsWireTest extends TestCase
     $configEntityType = \ElevenLabs\Types\ConfigEntityType::Name->value;
 
     $conversationHistoryRedactionConfig = new \ElevenLabs\Types\ConversationHistoryRedactionConfig([
-      'enabled' => true,
+      'enabled' => false,
       'entities' => [],
       'excludedDataCollectionIds' => []
     ]);
@@ -1151,10 +1167,10 @@ class AgentsWireTest extends TestCase
     $privacyConfigInput = new \ElevenLabs\Types\PrivacyConfigInput([
       'recordVoice' => true,
       'retentionDays' => -1,
-      'deleteTranscriptAndPii' => true,
+      'deleteTranscriptAndPii' => false,
       'deleteAudio' => true,
       'applyToExistingConversations' => true,
-      'zeroRetentionMode' => true,
+      'zeroRetentionMode' => false,
       'conversationHistoryRedaction' => $conversationHistoryRedactionConfig,
       'userMemory' => $userMemorySettingsInput
     ]);
@@ -1166,14 +1182,14 @@ class AgentsWireTest extends TestCase
     $sentimentAnalysisSettings = new \ElevenLabs\Types\SentimentAnalysisSettings();
 
     $alertingMonitorConfig = new \ElevenLabs\Types\AlertingMonitorConfig([
-      'enabled' => true,
-      'threshold' => 0.76,
-      'relativeIncreaseThreshold' => 5.44,
-      'minFailureCount' => 3,
-      'minHistoryBucketCount' => 2,
-      'minSampleCount' => 4,
-      'suspectTriggerThreshold' => 3,
-      'autoResolveAfterInactiveMinutes' => 6
+      'enabled' => false,
+      'threshold' => 0.08,
+      'relativeIncreaseThreshold' => 2.65,
+      'minFailureCount' => 7,
+      'minHistoryBucketCount' => 5,
+      'minSampleCount' => 9,
+      'suspectTriggerThreshold' => 5,
+      'autoResolveAfterInactiveMinutes' => 4
     ]);
 
     $alertingWebhookNotifierType = \ElevenLabs\Types\AlertingWebhookNotifierType::Webhook->value;
@@ -1188,7 +1204,7 @@ class AgentsWireTest extends TestCase
 
     $alertingSettings = new \ElevenLabs\Types\AlertingSettings([
       'monitorConfigs' => [],
-      'autoResolveAfterInactiveMinutes' => 2,
+      'autoResolveAfterInactiveMinutes' => 7,
       'environments' => ['environments'],
       'notifiers' => []
     ]);
@@ -1202,10 +1218,10 @@ class AgentsWireTest extends TestCase
       'overrides' => $conversationInitiationClientDataConfigInput,
       'workspaceOverrides' => $agentWorkspaceOverridesInput,
       'testing' => $agentTestingSettings,
-      'archived' => false,
+      'archived' => true,
       'guardrails' => $guardrailsV1Input,
       'summaryLanguage' => 'summary_language',
-      'autoTranslateTranscriptToAppLanguage' => false,
+      'autoTranslateTranscriptToAppLanguage' => true,
       'auth' => $authSettings,
       'callLimits' => $agentCallLimits,
       'queueingConfig' => $agentQueueingConfig,
@@ -1233,8 +1249,8 @@ class AgentsWireTest extends TestCase
     );
 
     $positionInput = new \ElevenLabs\Types\PositionInput([
-      'x' => 1.14,
-      'y' => 7
+      'x' => 4.39,
+      'y' => 3.42
     ]);
 
     $workflowEdgeModelInput = new \ElevenLabs\Types\WorkflowEdgeModelInput([
@@ -1250,6 +1266,7 @@ class AgentsWireTest extends TestCase
 
     $workflowStartNodeModelInput = new \ElevenLabs\Types\WorkflowStartNodeModelInput([
       'type' => $workflowStartNodeModelInputType,
+      'label' => 'label',
       'position' => $positionInput,
       'edgeOrder' => []
     ]);
@@ -1260,7 +1277,7 @@ class AgentsWireTest extends TestCase
     $agentWorkflowRequestModel = new \ElevenLabs\Types\AgentWorkflowRequestModel([
       'edges' => [],
       'nodes' => [],
-      'preventSubagentLoops' => true
+      'preventSubagentLoops' => false
     ]);
 
     $request = new \ElevenLabs\Agents\Requests\BodyCreateAgentV1ConvaiAgentsCreatePost([
@@ -1604,6 +1621,31 @@ class AgentsWireTest extends TestCase
                       "tool_ids_strict": true,
                       "built_in_tools": {
                           "transfer_to_agent": {
+                              "type": "system",
+                              "name": "test-value",
+                              "description": "test-value",
+                              "response_timeout_secs": 1,
+                              "disable_interruptions": true,
+                              "interruption_mode": "allow",
+                              "force_pre_tool_speech": true,
+                              "pre_tool_speech": "auto",
+                              "assignments": [
+                                  {
+                                      "source": "response",
+                                      "dynamic_variable": "test-value",
+                                      "value_path": "test-value",
+                                      "sanitize": true,
+                                      "preserve_native_type": true
+                                  }
+                              ],
+                              "tool_call_sound": "typing",
+                              "tool_call_sound_behavior": "auto",
+                              "tool_error_handling_mode": "auto",
+                              "params": {
+                                  "system_tool_type": "end_call"
+                              }
+                          },
+                          "update_state": {
                               "type": "system",
                               "name": "test-value",
                               "description": "test-value",
@@ -2119,6 +2161,7 @@ class AgentsWireTest extends TestCase
                   "default_expanded": true,
                   "always_expanded": true,
                   "dismissible": true,
+                  "start_collapsed": "never",
                   "show_agent_status": true,
                   "show_conversation_id": true,
                   "strip_audio_tags": true,
@@ -2213,6 +2256,16 @@ class AgentsWireTest extends TestCase
                       "accent_border": "test-value",
                       "accent_subtle": "test-value",
                       "accent_primary": "test-value",
+                      "launcher_base": "test-value",
+                      "launcher_base_hover": "test-value",
+                      "launcher_base_active": "test-value",
+                      "launcher_base_border": "test-value",
+                      "launcher_base_subtle": "test-value",
+                      "launcher_base_primary": "test-value",
+                      "launcher_accent": "test-value",
+                      "launcher_accent_hover": "test-value",
+                      "launcher_accent_active": "test-value",
+                      "launcher_accent_primary": "test-value",
                       "overlay_padding": 1,
                       "button_radius": 1,
                       "input_radius": 1,
@@ -2428,6 +2481,7 @@ class AgentsWireTest extends TestCase
                           "transcript"
                       ],
                       "transcript_format": "json",
+                      "include_envelope": true,
                       "exclude_transcript": true,
                       "send_audio": true
                   }
@@ -2499,6 +2553,7 @@ class AgentsWireTest extends TestCase
                                   "trigger_action": {
                                       "type": "end_call"
                                   },
+                                  "include_rationale": true,
                                   "evaluate_full_response_only": true
                               }
                           ]
@@ -2649,6 +2704,7 @@ class AgentsWireTest extends TestCase
               "nodes": {
                   "key": {
                       "type": "start",
+                      "label": "test-value",
                       "position": {
                           "x": 1,
                           "y": 1
@@ -3072,6 +3128,31 @@ class AgentsWireTest extends TestCase
                                   "system_tool_type": "end_call"
                               }
                           },
+                          "update_state": {
+                              "type": "system",
+                              "name": "test-value",
+                              "description": "test-value",
+                              "response_timeout_secs": 1,
+                              "disable_interruptions": true,
+                              "interruption_mode": "allow",
+                              "force_pre_tool_speech": true,
+                              "pre_tool_speech": "auto",
+                              "assignments": [
+                                  {
+                                      "source": "response",
+                                      "dynamic_variable": "test-value",
+                                      "value_path": "test-value",
+                                      "sanitize": true,
+                                      "preserve_native_type": true
+                                  }
+                              ],
+                              "tool_call_sound": "typing",
+                              "tool_call_sound_behavior": "auto",
+                              "tool_error_handling_mode": "auto",
+                              "params": {
+                                  "system_tool_type": "end_call"
+                              }
+                          },
                           "end_call": {
                               "type": "system",
                               "name": "test-value",
@@ -3563,6 +3644,7 @@ class AgentsWireTest extends TestCase
                   "default_expanded": true,
                   "always_expanded": true,
                   "dismissible": true,
+                  "start_collapsed": "never",
                   "show_agent_status": true,
                   "show_conversation_id": true,
                   "strip_audio_tags": true,
@@ -3657,6 +3739,16 @@ class AgentsWireTest extends TestCase
                       "accent_border": "test-value",
                       "accent_subtle": "test-value",
                       "accent_primary": "test-value",
+                      "launcher_base": "test-value",
+                      "launcher_base_hover": "test-value",
+                      "launcher_base_active": "test-value",
+                      "launcher_base_border": "test-value",
+                      "launcher_base_subtle": "test-value",
+                      "launcher_base_primary": "test-value",
+                      "launcher_accent": "test-value",
+                      "launcher_accent_hover": "test-value",
+                      "launcher_accent_active": "test-value",
+                      "launcher_accent_primary": "test-value",
                       "overlay_padding": 1,
                       "button_radius": 1,
                       "input_radius": 1,
@@ -3872,6 +3964,7 @@ class AgentsWireTest extends TestCase
                           "transcript"
                       ],
                       "transcript_format": "json",
+                      "include_envelope": true,
                       "exclude_transcript": true,
                       "send_audio": true
                   }
@@ -3943,6 +4036,7 @@ class AgentsWireTest extends TestCase
                                   "trigger_action": {
                                       "type": "end_call"
                                   },
+                                  "include_rationale": true,
                                   "evaluate_full_response_only": true
                               }
                           ]
@@ -4093,6 +4187,7 @@ class AgentsWireTest extends TestCase
               "nodes": {
                   "key": {
                       "type": "start",
+                      "label": "test-value",
                       "position": {
                           "x": 1,
                           "y": 1
@@ -4177,8 +4272,8 @@ class AgentsWireTest extends TestCase
       'timeoutSeconds' => -1,
       'message' => 'Hhmmmm...yeah.',
       'additionalSoftTimeoutMessages' => [],
-      'useLlmGeneratedMessage' => false,
-      'randomizeFillers' => false,
+      'useLlmGeneratedMessage' => true,
+      'randomizeFillers' => true,
       'maxSoftTimeoutsPerGeneration' => 1,
       'pauseAfterFiller' => false,
       'llmGeneratedMessagePromptOverride' => 'llm_generated_message_prompt_override',
@@ -4187,17 +4282,17 @@ class AgentsWireTest extends TestCase
 
     $turnConfig = new \ElevenLabs\Types\TurnConfig([
       'turnTimeout' => 7,
-      'initialWaitTime' => 3.2,
+      'initialWaitTime' => 7.78,
       'silenceEndCallTimeout' => -1,
       'turnEagerness' => $turnEagerness,
       'spellingPatience' => $spellingPatience,
       'speculativeTurn' => true,
-      'retranscribeOnTurnTimeout' => true,
+      'retranscribeOnTurnTimeout' => false,
       'turnModel' => $turnModel,
       'interruptionIgnoreTerms' => [],
       'interruptionIgnoreTermLanguages' => [],
-      'mergeWithDefaultIgnoreTerms' => false,
-      'transcribeOnDisabledInterruptions' => false,
+      'mergeWithDefaultIgnoreTerms' => true,
+      'transcribeOnDisabledInterruptions' => true,
       'softTimeoutConfig' => $softTimeoutConfig,
       'noisyEnvironmentDetection' => true,
       'noisyEnvironmentMessage' =>
@@ -4217,10 +4312,10 @@ class AgentsWireTest extends TestCase
       'language' => 'language',
       'modelFamily' => $ttsModelFamily,
       'optimizeStreamingLatency' => $ttsOptimizeStreamingLatency,
-      'stability' => 0.47,
-      'speed' => 0.95,
-      'similarityBoost' => 0.79,
-      'cloneStrength' => 0.58
+      'stability' => 0.96,
+      'speed' => 1.01,
+      'similarityBoost' => 0.66,
+      'cloneStrength' => 0.51
     ]);
 
     $suggestedAudioTag = new \ElevenLabs\Types\SuggestedAudioTag([
@@ -4243,11 +4338,11 @@ class AgentsWireTest extends TestCase
 
     $effectsSpecOutput = new \ElevenLabs\Types\EffectsSpecOutput([
       'filterPresetId' => 'filter_preset_id',
-      'distance' => 0.62,
+      'distance' => 0.35,
       'environmentId' => 'environment_id',
       'backgroundNoiseId' => 'background_noise_id',
       'sendLevel' => 1,
-      'pan' => 0.41
+      'pan' => -0.81
     ]);
 
     $ttsConversationalConfigOutput = new \ElevenLabs\Types\TtsConversationalConfigOutput([
@@ -4261,7 +4356,7 @@ class AgentsWireTest extends TestCase
       'stability' => 0.5,
       'speed' => 1,
       'similarityBoost' => 0.8,
-      'cloneStrength' => 0.07,
+      'cloneStrength' => 0.08,
       'textNormalisationType' => $textNormalisationType,
       'pronunciationDictionaryLocators' => [],
       'enablePhonemeTags' => true,
@@ -4296,14 +4391,14 @@ class AgentsWireTest extends TestCase
     $conversationConfigOutput = new \ElevenLabs\Types\ConversationConfigOutput([
       'textOnly' => true,
       'maxDurationSeconds' => 600,
-      'maxDurationWarningSeconds' => 9,
+      'maxDurationWarningSeconds' => 1,
       'clientEvents' => [],
       'fileInput' => $fileInputConfig,
       'monitoringEnabled' => true,
       'monitoringEvents' => [],
       'dtmfInputSettings' => $dtmfInputConfig,
       'backgroundSound' => $backgroundSoundConfig,
-      'sourceAttribution' => true
+      'sourceAttribution' => false
     ]);
 
     $asrConversationalConfigOverride = new \ElevenLabs\Types\AsrConversationalConfigOverride([
@@ -4324,16 +4419,16 @@ class AgentsWireTest extends TestCase
       'modelId' => $ttsConversationalModel,
       'voiceId' => 'voice_id',
       'supportedVoices' => [],
-      'stability' => 6.75,
-      'speed' => 0.68,
-      'similarityBoost' => 4.59,
-      'cloneStrength' => 6.04,
+      'stability' => 5.19,
+      'speed' => 6.34,
+      'similarityBoost' => 0.19,
+      'cloneStrength' => 6.62,
       'pronunciationDictionaryLocators' => []
     ]);
 
     $conversationConfigOverride = new \ElevenLabs\Types\ConversationConfigOverride([
       'textOnly' => false,
-      'maxDurationSeconds' => 2
+      'maxDurationSeconds' => 1
     ]);
 
     $llm = \ElevenLabs\Types\Llm::Gpt4OMini->value;
@@ -4415,7 +4510,7 @@ class AgentsWireTest extends TestCase
       'dynamicVariable' => 'dynamic_variable'
     ]);
 
-    $literalJsonSchemaPropertyConstantValue = 'cillu';
+    $literalJsonSchemaPropertyConstantValue = 'aliquip do';
 
     $objectJsonSchemaPropertyOutputPropertiesValue = new \ElevenLabs\Types\LiteralJsonSchemaProperty(
       [
@@ -4427,7 +4522,7 @@ class AgentsWireTest extends TestCase
         'allowedValues' => $allowedValues,
         'allowedValuesDynamicVariable' => 'allowed_values_dynamic_variable',
         'constantValue' => $literalJsonSchemaPropertyConstantValue,
-        'isOmitted' => true
+        'isOmitted' => false
       ]
     );
 
@@ -4450,7 +4545,7 @@ class AgentsWireTest extends TestCase
         'allowedValues' => $allowedValues,
         'allowedValuesDynamicVariable' => 'allowed_values_dynamic_variable',
         'constantValue' => $literalJsonSchemaPropertyConstantValue,
-        'isOmitted' => true
+        'isOmitted' => false
       ]
     );
 
@@ -4458,7 +4553,7 @@ class AgentsWireTest extends TestCase
       'description' => 'description',
       'dynamicVariable' => 'dynamic_variable',
       'constantValue' => [],
-      'isOmitted' => false,
+      'isOmitted' => true,
       'type' => $objectJsonSchemaPropertyOutputType,
       'required' => [],
       'properties' => [],
@@ -4504,7 +4599,7 @@ class AgentsWireTest extends TestCase
       'dynamicVariable' => 'dynamic_variable',
       'valuePath' => 'value_path',
       'sanitize' => true,
-      'preserveNativeType' => true
+      'preserveNativeType' => false
     ]);
 
     $toolCallSoundType = \ElevenLabs\Types\ToolCallSoundType::Typing->value;
@@ -4530,7 +4625,7 @@ class AgentsWireTest extends TestCase
       'responseTimeoutSecs' => 20,
       'disableInterruptions' => true,
       'interruptionMode' => $toolInterruptionMode,
-      'forcePreToolSpeech' => true,
+      'forcePreToolSpeech' => false,
       'preToolSpeech' => $preToolSpeechMode,
       'assignments' => [],
       'toolCallSound' => $toolCallSoundType,
@@ -4541,6 +4636,7 @@ class AgentsWireTest extends TestCase
 
     $builtInToolsOutput = new \ElevenLabs\Types\BuiltInToolsOutput([
       'transferToAgent' => $systemToolConfigOutput,
+      'updateState' => $systemToolConfigOutput,
       'endCall' => $systemToolConfigOutput,
       'languageDetection' => $systemToolConfigOutput,
       'transferToNumber' => $systemToolConfigOutput,
@@ -4592,7 +4688,7 @@ class AgentsWireTest extends TestCase
       'maxVectorDistance' => 0.5,
       'maxDocumentsLength' => 50000,
       'maxRetrievedRagChunksCount' => 5,
-      'numCandidates' => 9145,
+      'numCandidates' => 5223,
       'queryRewritePromptOverride' => 'query_rewrite_prompt_override',
       'knowledgeBaseToolInfo' => $knowledgeBaseToolInfo
     ]);
@@ -4632,7 +4728,7 @@ class AgentsWireTest extends TestCase
       'allowedValues' => $allowedValues,
       'allowedValuesDynamicVariable' => 'allowed_values_dynamic_variable',
       'constantValue' => $literalJsonSchemaPropertyConstantValue,
-      'isOmitted' => true
+      'isOmitted' => false
     ]);
 
     $queryParamsJsonSchemaOutputPropertiesValue = new \ElevenLabs\Types\LiteralJsonSchemaProperty([
@@ -4644,7 +4740,7 @@ class AgentsWireTest extends TestCase
       'allowedValues' => $allowedValues,
       'allowedValuesDynamicVariable' => 'allowed_values_dynamic_variable',
       'constantValue' => $literalJsonSchemaPropertyConstantValue,
-      'isOmitted' => true
+      'isOmitted' => false
     ]);
 
     $queryParamsJsonSchemaOutput = new \ElevenLabs\Types\QueryParamsJsonSchemaOutput([
@@ -4689,9 +4785,9 @@ class AgentsWireTest extends TestCase
       'name' => 'name',
       'description' => 'description',
       'responseTimeoutSecs' => 20,
-      'disableInterruptions' => false,
+      'disableInterruptions' => true,
       'interruptionMode' => $toolInterruptionMode,
-      'forcePreToolSpeech' => true,
+      'forcePreToolSpeech' => false,
       'preToolSpeech' => $preToolSpeechMode,
       'assignments' => [],
       'toolCallSound' => $toolCallSoundType,
@@ -4700,7 +4796,7 @@ class AgentsWireTest extends TestCase
       'dynamicVariables' => $dynamicVariablesConfig,
       'executionMode' => $toolExecutionMode,
       'apiSchema' => $webhookToolApiSchemaConfigOutput,
-      'followRedirects' => true,
+      'followRedirects' => false,
       'followRedirectsAllowedDomains' => []
     ]);
     $promptAgentApiModelOutputToolsItem = \ElevenLabs\Types\PromptAgentApiModelOutputToolsItem::webhook(
@@ -4712,12 +4808,12 @@ class AgentsWireTest extends TestCase
       'llm' => $llm,
       'reasoningEffort' => $llmReasoningEffort,
       'serviceTier' => $llmServiceTier,
-      'thinkingBudget' => 10,
+      'thinkingBudget' => 0,
       'enableReasoningSummary' => true,
-      'temperature' => 1.77,
+      'temperature' => 3.6,
       'maxTokens' => -1,
       'toolIds' => [],
-      'toolIdsStrict' => false,
+      'toolIdsStrict' => true,
       'builtInTools' => $builtInToolsOutput,
       'enableParallelToolCalls' => true,
       'mcpServerIds' => [],
@@ -4735,9 +4831,9 @@ class AgentsWireTest extends TestCase
     $agentConfig = new \ElevenLabs\Types\AgentConfig([
       'firstMessage' => 'first_message',
       'language' => 'en',
-      'hinglishMode' => true,
+      'hinglishMode' => false,
       'dynamicVariables' => [],
-      'disableFirstMessageInterruptions' => false,
+      'disableFirstMessageInterruptions' => true,
       'maxConversationDurationMessage' => 'max_conversation_duration_message',
       'textBehaviorOverrides' => [],
       'subagentConfig' => $subagentConfigOutput,
@@ -4765,7 +4861,7 @@ class AgentsWireTest extends TestCase
       'name' => 'name',
       'type' => $promptEvaluationCriteriaType,
       'conversationGoalPrompt' => 'conversation_goal_prompt',
-      'useKnowledgeBase' => true,
+      'useKnowledgeBase' => false,
       'scope' => $analysisScope,
       'llm' => $llm,
       'scoringMode' => $criteriaScoringMode,
@@ -4803,6 +4899,8 @@ class AgentsWireTest extends TestCase
     $allowlistItem = new \ElevenLabs\Types\AllowlistItem([
       'hostname' => 'hostname'
     ]);
+
+    $widgetStartCollapsed = \ElevenLabs\Types\WidgetStartCollapsed::Never->value;
 
     $widgetConfigSyntaxHighlightTheme =
       \ElevenLabs\Types\WidgetConfigSyntaxHighlightTheme::Light->value;
@@ -4898,13 +4996,23 @@ class AgentsWireTest extends TestCase
       'accentBorder' => 'accent_border',
       'accentSubtle' => 'accent_subtle',
       'accentPrimary' => 'accent_primary',
-      'overlayPadding' => 9.69,
-      'buttonRadius' => 0.88,
-      'inputRadius' => 9.98,
-      'bubbleRadius' => 1.86,
-      'sheetRadius' => 0.53,
-      'compactSheetRadius' => 5.76,
-      'dropdownSheetRadius' => 5.88
+      'launcherBase' => 'launcher_base',
+      'launcherBaseHover' => 'launcher_base_hover',
+      'launcherBaseActive' => 'launcher_base_active',
+      'launcherBaseBorder' => 'launcher_base_border',
+      'launcherBaseSubtle' => 'launcher_base_subtle',
+      'launcherBasePrimary' => 'launcher_base_primary',
+      'launcherAccent' => 'launcher_accent',
+      'launcherAccentHover' => 'launcher_accent_hover',
+      'launcherAccentActive' => 'launcher_accent_active',
+      'launcherAccentPrimary' => 'launcher_accent_primary',
+      'overlayPadding' => 4.94,
+      'buttonRadius' => 1.85,
+      'inputRadius' => 9.99,
+      'bubbleRadius' => 3.81,
+      'sheetRadius' => 2.75,
+      'compactSheetRadius' => 6.36,
+      'dropdownSheetRadius' => 0.22
     ]);
 
     $widgetLayout = \ElevenLabs\Types\WidgetLayout::Default_->value;
@@ -4941,8 +5049,8 @@ class AgentsWireTest extends TestCase
       'btnTextColor' => '#ffffff',
       'borderColor' => '#e1e1e1',
       'focusColor' => '#000000',
-      'borderRadius' => 2,
-      'btnRadius' => 6,
+      'borderRadius' => 7,
+      'btnRadius' => 9,
       'actionText' => 'action_text',
       'startCallText' => 'start_call_text',
       'endCallText' => 'end_call_text',
@@ -4954,7 +5062,7 @@ class AgentsWireTest extends TestCase
       'termsText' => 'terms_text',
       'termsHtml' => 'terms_html',
       'termsKey' => 'terms_key',
-      'showAvatarWhenCollapsed' => true,
+      'showAvatarWhenCollapsed' => false,
       'disableBanner' => false,
       'overrideLink' => 'override_link',
       'markdownLinkAllowedHosts' => [],
@@ -4964,10 +5072,11 @@ class AgentsWireTest extends TestCase
       'transcriptEnabled' => true,
       'textInputEnabled' => true,
       'conversationModeToggleEnabled' => true,
-      'defaultExpanded' => true,
+      'defaultExpanded' => false,
       'alwaysExpanded' => false,
-      'dismissible' => false,
-      'showAgentStatus' => false,
+      'dismissible' => true,
+      'startCollapsed' => $widgetStartCollapsed,
+      'showAgentStatus' => true,
       'showConversationId' => true,
       'stripAudioTags' => true,
       'syntaxHighlightTheme' => $widgetConfigSyntaxHighlightTheme,
@@ -4978,7 +5087,7 @@ class AgentsWireTest extends TestCase
       'mobileFullscreen' => true,
       'transcriptSpeechSyncEnabled' => true,
       'layout' => $widgetLayout,
-      'languageSelector' => false,
+      'languageSelector' => true,
       'supportsTextOnly' => true,
       'customAvatarPath' => 'custom_avatar_path',
       'languagePresets' => []
@@ -4986,18 +5095,18 @@ class AgentsWireTest extends TestCase
 
     $analysisPropertyType = \ElevenLabs\Types\AnalysisPropertyType::Boolean->value;
 
-    $analysisPropertyConstantValue = 'occaecat';
+    $analysisPropertyConstantValue = 'exercitation e';
 
     $analysisProperty = new \ElevenLabs\Types\AnalysisProperty([
       'type' => $analysisPropertyType,
       'description' => 'description',
       'enum' => [],
-      'isSystemProvided' => true,
+      'isSystemProvided' => false,
       'dynamicVariable' => 'dynamic_variable',
       'allowedValues' => $allowedValues,
       'allowedValuesDynamicVariable' => 'allowed_values_dynamic_variable',
       'constantValue' => $analysisPropertyConstantValue,
-      'isOmitted' => false,
+      'isOmitted' => true,
       'name' => 'name',
       'llm' => $llm
     ]);
@@ -5013,7 +5122,7 @@ class AgentsWireTest extends TestCase
       'versionId' => 'latest',
       'additionalVersionIds' => [],
       'scope' => $analysisScope,
-      'weight' => 7.38
+      'weight' => 3.8
     ]);
     $agentAnalysisItemsInputEvaluationCriteriaItem = \ElevenLabs\Types\AgentAnalysisItemsInputEvaluationCriteriaItem::user(
       $attachedUserEvaluationRef
@@ -5050,17 +5159,17 @@ class AgentsWireTest extends TestCase
 
     $turnConfigOverrideConfig = new \ElevenLabs\Types\TurnConfigOverrideConfig([
       'softTimeoutConfig' => $softTimeoutConfigOverrideConfig,
-      'noisyEnvironmentMessage' => true
+      'noisyEnvironmentMessage' => false
     ]);
 
     $ttsConversationalConfigOverrideConfig = new \ElevenLabs\Types\TtsConversationalConfigOverrideConfig(
       [
         'modelId' => true,
-        'voiceId' => false,
-        'supportedVoices' => true,
+        'voiceId' => true,
+        'supportedVoices' => false,
         'stability' => true,
-        'speed' => false,
-        'similarityBoost' => true,
+        'speed' => true,
+        'similarityBoost' => false,
         'cloneStrength' => false,
         'pronunciationDictionaryLocators' => true
       ]
@@ -5068,23 +5177,23 @@ class AgentsWireTest extends TestCase
 
     $conversationConfigOverrideConfig = new \ElevenLabs\Types\ConversationConfigOverrideConfig([
       'textOnly' => true,
-      'maxDurationSeconds' => true
+      'maxDurationSeconds' => false
     ]);
 
     $promptAgentApiModelOverrideConfig = new \ElevenLabs\Types\PromptAgentApiModelOverrideConfig([
-      'prompt' => true,
-      'llm' => false,
-      'reasoningEffort' => true,
+      'prompt' => false,
+      'llm' => true,
+      'reasoningEffort' => false,
       'toolIds' => true,
       'toolIdsStrict' => false,
-      'nativeMcpServerIds' => true,
+      'nativeMcpServerIds' => false,
       'knowledgeBase' => true
     ]);
 
     $agentConfigOverrideConfig = new \ElevenLabs\Types\AgentConfigOverrideConfig([
-      'firstMessage' => false,
-      'language' => true,
-      'maxConversationDurationMessage' => false,
+      'firstMessage' => true,
+      'language' => false,
+      'maxConversationDurationMessage' => true,
       'prompt' => $promptAgentApiModelOverrideConfig
     ]);
 
@@ -5103,7 +5212,7 @@ class AgentsWireTest extends TestCase
         'conversationConfigOverride' => $conversationConfigClientOverrideConfigInput,
         'customLlmExtraBody' => false,
         'enableConversationInitiationClientDataFromWebhook' => true,
-        'enableStartingWorkflowNodeIdFromClient' => false,
+        'enableStartingWorkflowNodeIdFromClient' => true,
         'enableProcedureIdsFromClient' => true
       ]
     );
@@ -5129,8 +5238,9 @@ class AgentsWireTest extends TestCase
       'postCallWebhookId' => 'post_call_webhook_id',
       'events' => [],
       'transcriptFormat' => $webhookTranscriptFormat,
+      'includeEnvelope' => true,
       'excludeTranscript' => true,
-      'sendAudio' => false
+      'sendAudio' => true
     ]);
 
     $agentWorkspaceOverridesInput = new \ElevenLabs\Types\AgentWorkspaceOverridesInput([
@@ -5150,7 +5260,7 @@ class AgentsWireTest extends TestCase
     $guardrailsV1InputVersion = \ElevenLabs\Types\GuardrailsV1InputVersion::One->value;
 
     $focusGuardrail = new \ElevenLabs\Types\FocusGuardrail([
-      'isEnabled' => false
+      'isEnabled' => true
     ]);
 
     $promptInjectionGuardrail = new \ElevenLabs\Types\PromptInjectionGuardrail([
@@ -5162,7 +5272,7 @@ class AgentsWireTest extends TestCase
     $contentThresholdGuardrailThreshold = \ElevenLabs\Types\Threshold2::Low->value;
 
     $contentThresholdGuardrail = new \ElevenLabs\Types\ContentThresholdGuardrail([
-      'isEnabled' => false,
+      'isEnabled' => true,
       'threshold' => $contentThresholdGuardrailThreshold
     ]);
 
@@ -5199,15 +5309,16 @@ class AgentsWireTest extends TestCase
     );
 
     $customGuardrailConfig = new \ElevenLabs\Types\CustomGuardrailConfig([
-      'isEnabled' => false,
+      'isEnabled' => true,
       'name' => 'name',
       'prompt' => 'prompt',
       'executionMode' => $guardrailExecutionMode,
       'model' => $customGuardrailConfigModel,
       'serviceTier' => $llmServiceTier,
-      'historyMessageCount' => 26,
+      'historyMessageCount' => 41,
       'triggerAction' => $customGuardrailConfigTriggerAction,
-      'evaluateFullResponseOnly' => false
+      'includeRationale' => true,
+      'evaluateFullResponseOnly' => true
     ]);
 
     $customGuardrailsConfigInput = new \ElevenLabs\Types\CustomGuardrailsConfigInput([
@@ -5243,8 +5354,8 @@ class AgentsWireTest extends TestCase
       'audioPath' => 'audio_path',
       'audioUrl' => 'audio_url',
       'originalFilename' => 'original_filename',
-      'durationSecs' => 2.6,
-      'sizeBytes' => 4
+      'durationSecs' => 2.4,
+      'sizeBytes' => 6
     ]);
 
     $agentQueueingConfig = new \ElevenLabs\Types\AgentQueueingConfig([
@@ -5256,7 +5367,7 @@ class AgentsWireTest extends TestCase
     $configEntityType = \ElevenLabs\Types\ConfigEntityType::Name->value;
 
     $conversationHistoryRedactionConfig = new \ElevenLabs\Types\ConversationHistoryRedactionConfig([
-      'enabled' => true,
+      'enabled' => false,
       'entities' => [],
       'excludedDataCollectionIds' => []
     ]);
@@ -5282,10 +5393,10 @@ class AgentsWireTest extends TestCase
     $privacyConfigInput = new \ElevenLabs\Types\PrivacyConfigInput([
       'recordVoice' => true,
       'retentionDays' => -1,
-      'deleteTranscriptAndPii' => true,
+      'deleteTranscriptAndPii' => false,
       'deleteAudio' => true,
       'applyToExistingConversations' => true,
-      'zeroRetentionMode' => true,
+      'zeroRetentionMode' => false,
       'conversationHistoryRedaction' => $conversationHistoryRedactionConfig,
       'userMemory' => $userMemorySettingsInput
     ]);
@@ -5297,14 +5408,14 @@ class AgentsWireTest extends TestCase
     $sentimentAnalysisSettings = new \ElevenLabs\Types\SentimentAnalysisSettings();
 
     $alertingMonitorConfig = new \ElevenLabs\Types\AlertingMonitorConfig([
-      'enabled' => true,
-      'threshold' => 0.76,
-      'relativeIncreaseThreshold' => 5.44,
-      'minFailureCount' => 3,
-      'minHistoryBucketCount' => 2,
-      'minSampleCount' => 4,
-      'suspectTriggerThreshold' => 3,
-      'autoResolveAfterInactiveMinutes' => 6
+      'enabled' => false,
+      'threshold' => 0.08,
+      'relativeIncreaseThreshold' => 2.65,
+      'minFailureCount' => 7,
+      'minHistoryBucketCount' => 5,
+      'minSampleCount' => 9,
+      'suspectTriggerThreshold' => 5,
+      'autoResolveAfterInactiveMinutes' => 4
     ]);
 
     $alertingWebhookNotifierType = \ElevenLabs\Types\AlertingWebhookNotifierType::Webhook->value;
@@ -5319,7 +5430,7 @@ class AgentsWireTest extends TestCase
 
     $alertingSettings = new \ElevenLabs\Types\AlertingSettings([
       'monitorConfigs' => [],
-      'autoResolveAfterInactiveMinutes' => 2,
+      'autoResolveAfterInactiveMinutes' => 7,
       'environments' => ['environments'],
       'notifiers' => []
     ]);
@@ -5333,10 +5444,10 @@ class AgentsWireTest extends TestCase
       'overrides' => $conversationInitiationClientDataConfigInput,
       'workspaceOverrides' => $agentWorkspaceOverridesInput,
       'testing' => $agentTestingSettings,
-      'archived' => false,
+      'archived' => true,
       'guardrails' => $guardrailsV1Input,
       'summaryLanguage' => 'summary_language',
-      'autoTranslateTranscriptToAppLanguage' => false,
+      'autoTranslateTranscriptToAppLanguage' => true,
       'auth' => $authSettings,
       'callLimits' => $agentCallLimits,
       'queueingConfig' => $agentQueueingConfig,
@@ -5364,8 +5475,8 @@ class AgentsWireTest extends TestCase
     );
 
     $positionInput = new \ElevenLabs\Types\PositionInput([
-      'x' => 1.14,
-      'y' => 7
+      'x' => 4.39,
+      'y' => 3.42
     ]);
 
     $workflowEdgeModelInput = new \ElevenLabs\Types\WorkflowEdgeModelInput([
@@ -5381,6 +5492,7 @@ class AgentsWireTest extends TestCase
 
     $workflowStartNodeModelInput = new \ElevenLabs\Types\WorkflowStartNodeModelInput([
       'type' => $workflowStartNodeModelInputType,
+      'label' => 'label',
       'position' => $positionInput,
       'edgeOrder' => []
     ]);
@@ -5391,7 +5503,7 @@ class AgentsWireTest extends TestCase
     $agentWorkflowRequestModel = new \ElevenLabs\Types\AgentWorkflowRequestModel([
       'edges' => [],
       'nodes' => [],
-      'preventSubagentLoops' => true
+      'preventSubagentLoops' => false
     ]);
 
     $procedureVersionRef = new \ElevenLabs\Types\ProcedureVersionRef([
@@ -5484,8 +5596,8 @@ class AgentsWireTest extends TestCase
       request: new \ElevenLabs\Agents\Requests\ListAgentsRequest([
         'pageSize' => 30,
         'search' => 'search',
-        'archived' => false,
-        'showOnlyOwnedAgents' => false,
+        'archived' => true,
+        'showOnlyOwnedAgents' => true,
         'createdByUserId' => 'created_by_user_id',
         'tags' => [],
         'sortDirection' => $sortDirection->value,
@@ -6266,8 +6378,8 @@ class AgentsWireTest extends TestCase
       'timeoutSeconds' => -1,
       'message' => 'Hhmmmm...yeah.',
       'additionalSoftTimeoutMessages' => [],
-      'useLlmGeneratedMessage' => false,
-      'randomizeFillers' => false,
+      'useLlmGeneratedMessage' => true,
+      'randomizeFillers' => true,
       'maxSoftTimeoutsPerGeneration' => 1,
       'pauseAfterFiller' => false,
       'llmGeneratedMessagePromptOverride' => 'llm_generated_message_prompt_override',
@@ -6276,17 +6388,17 @@ class AgentsWireTest extends TestCase
 
     $turnConfig = new \ElevenLabs\Types\TurnConfig([
       'turnTimeout' => 7,
-      'initialWaitTime' => 3.2,
+      'initialWaitTime' => 7.78,
       'silenceEndCallTimeout' => -1,
       'turnEagerness' => $turnEagerness,
       'spellingPatience' => $spellingPatience,
       'speculativeTurn' => true,
-      'retranscribeOnTurnTimeout' => true,
+      'retranscribeOnTurnTimeout' => false,
       'turnModel' => $turnModel,
       'interruptionIgnoreTerms' => [],
       'interruptionIgnoreTermLanguages' => [],
-      'mergeWithDefaultIgnoreTerms' => false,
-      'transcribeOnDisabledInterruptions' => false,
+      'mergeWithDefaultIgnoreTerms' => true,
+      'transcribeOnDisabledInterruptions' => true,
       'softTimeoutConfig' => $softTimeoutConfig,
       'noisyEnvironmentDetection' => true,
       'noisyEnvironmentMessage' =>
@@ -6306,10 +6418,10 @@ class AgentsWireTest extends TestCase
       'language' => 'language',
       'modelFamily' => $ttsModelFamily,
       'optimizeStreamingLatency' => $ttsOptimizeStreamingLatency,
-      'stability' => 0.47,
-      'speed' => 0.95,
-      'similarityBoost' => 0.79,
-      'cloneStrength' => 0.58
+      'stability' => 0.96,
+      'speed' => 1.01,
+      'similarityBoost' => 0.66,
+      'cloneStrength' => 0.51
     ]);
 
     $suggestedAudioTag = new \ElevenLabs\Types\SuggestedAudioTag([
@@ -6332,11 +6444,11 @@ class AgentsWireTest extends TestCase
 
     $effectsSpecOutput = new \ElevenLabs\Types\EffectsSpecOutput([
       'filterPresetId' => 'filter_preset_id',
-      'distance' => 0.62,
+      'distance' => 0.35,
       'environmentId' => 'environment_id',
       'backgroundNoiseId' => 'background_noise_id',
       'sendLevel' => 1,
-      'pan' => 0.41
+      'pan' => -0.81
     ]);
 
     $ttsConversationalConfigOutput = new \ElevenLabs\Types\TtsConversationalConfigOutput([
@@ -6350,7 +6462,7 @@ class AgentsWireTest extends TestCase
       'stability' => 0.5,
       'speed' => 1,
       'similarityBoost' => 0.8,
-      'cloneStrength' => 0.07,
+      'cloneStrength' => 0.08,
       'textNormalisationType' => $textNormalisationType,
       'pronunciationDictionaryLocators' => [],
       'enablePhonemeTags' => true,
@@ -6385,14 +6497,14 @@ class AgentsWireTest extends TestCase
     $conversationConfigOutput = new \ElevenLabs\Types\ConversationConfigOutput([
       'textOnly' => true,
       'maxDurationSeconds' => 600,
-      'maxDurationWarningSeconds' => 9,
+      'maxDurationWarningSeconds' => 1,
       'clientEvents' => [],
       'fileInput' => $fileInputConfig,
       'monitoringEnabled' => true,
       'monitoringEvents' => [],
       'dtmfInputSettings' => $dtmfInputConfig,
       'backgroundSound' => $backgroundSoundConfig,
-      'sourceAttribution' => true
+      'sourceAttribution' => false
     ]);
 
     $asrConversationalConfigOverride = new \ElevenLabs\Types\AsrConversationalConfigOverride([
@@ -6413,16 +6525,16 @@ class AgentsWireTest extends TestCase
       'modelId' => $ttsConversationalModel,
       'voiceId' => 'voice_id',
       'supportedVoices' => [],
-      'stability' => 6.75,
-      'speed' => 0.68,
-      'similarityBoost' => 4.59,
-      'cloneStrength' => 6.04,
+      'stability' => 5.19,
+      'speed' => 6.34,
+      'similarityBoost' => 0.19,
+      'cloneStrength' => 6.62,
       'pronunciationDictionaryLocators' => []
     ]);
 
     $conversationConfigOverride = new \ElevenLabs\Types\ConversationConfigOverride([
       'textOnly' => false,
-      'maxDurationSeconds' => 2
+      'maxDurationSeconds' => 1
     ]);
 
     $llm = \ElevenLabs\Types\Llm::Gpt4OMini->value;
@@ -6504,7 +6616,7 @@ class AgentsWireTest extends TestCase
       'dynamicVariable' => 'dynamic_variable'
     ]);
 
-    $literalJsonSchemaPropertyConstantValue = 'cillu';
+    $literalJsonSchemaPropertyConstantValue = 'aliquip do';
 
     $objectJsonSchemaPropertyOutputPropertiesValue = new \ElevenLabs\Types\LiteralJsonSchemaProperty(
       [
@@ -6516,7 +6628,7 @@ class AgentsWireTest extends TestCase
         'allowedValues' => $allowedValues,
         'allowedValuesDynamicVariable' => 'allowed_values_dynamic_variable',
         'constantValue' => $literalJsonSchemaPropertyConstantValue,
-        'isOmitted' => true
+        'isOmitted' => false
       ]
     );
 
@@ -6539,7 +6651,7 @@ class AgentsWireTest extends TestCase
         'allowedValues' => $allowedValues,
         'allowedValuesDynamicVariable' => 'allowed_values_dynamic_variable',
         'constantValue' => $literalJsonSchemaPropertyConstantValue,
-        'isOmitted' => true
+        'isOmitted' => false
       ]
     );
 
@@ -6547,7 +6659,7 @@ class AgentsWireTest extends TestCase
       'description' => 'description',
       'dynamicVariable' => 'dynamic_variable',
       'constantValue' => [],
-      'isOmitted' => false,
+      'isOmitted' => true,
       'type' => $objectJsonSchemaPropertyOutputType,
       'required' => [],
       'properties' => [],
@@ -6593,7 +6705,7 @@ class AgentsWireTest extends TestCase
       'dynamicVariable' => 'dynamic_variable',
       'valuePath' => 'value_path',
       'sanitize' => true,
-      'preserveNativeType' => true
+      'preserveNativeType' => false
     ]);
 
     $toolCallSoundType = \ElevenLabs\Types\ToolCallSoundType::Typing->value;
@@ -6619,7 +6731,7 @@ class AgentsWireTest extends TestCase
       'responseTimeoutSecs' => 20,
       'disableInterruptions' => true,
       'interruptionMode' => $toolInterruptionMode,
-      'forcePreToolSpeech' => true,
+      'forcePreToolSpeech' => false,
       'preToolSpeech' => $preToolSpeechMode,
       'assignments' => [],
       'toolCallSound' => $toolCallSoundType,
@@ -6630,6 +6742,7 @@ class AgentsWireTest extends TestCase
 
     $builtInToolsOutput = new \ElevenLabs\Types\BuiltInToolsOutput([
       'transferToAgent' => $systemToolConfigOutput,
+      'updateState' => $systemToolConfigOutput,
       'endCall' => $systemToolConfigOutput,
       'languageDetection' => $systemToolConfigOutput,
       'transferToNumber' => $systemToolConfigOutput,
@@ -6681,7 +6794,7 @@ class AgentsWireTest extends TestCase
       'maxVectorDistance' => 0.5,
       'maxDocumentsLength' => 50000,
       'maxRetrievedRagChunksCount' => 5,
-      'numCandidates' => 9145,
+      'numCandidates' => 5223,
       'queryRewritePromptOverride' => 'query_rewrite_prompt_override',
       'knowledgeBaseToolInfo' => $knowledgeBaseToolInfo
     ]);
@@ -6721,7 +6834,7 @@ class AgentsWireTest extends TestCase
       'allowedValues' => $allowedValues,
       'allowedValuesDynamicVariable' => 'allowed_values_dynamic_variable',
       'constantValue' => $literalJsonSchemaPropertyConstantValue,
-      'isOmitted' => true
+      'isOmitted' => false
     ]);
 
     $queryParamsJsonSchemaOutputPropertiesValue = new \ElevenLabs\Types\LiteralJsonSchemaProperty([
@@ -6733,7 +6846,7 @@ class AgentsWireTest extends TestCase
       'allowedValues' => $allowedValues,
       'allowedValuesDynamicVariable' => 'allowed_values_dynamic_variable',
       'constantValue' => $literalJsonSchemaPropertyConstantValue,
-      'isOmitted' => true
+      'isOmitted' => false
     ]);
 
     $queryParamsJsonSchemaOutput = new \ElevenLabs\Types\QueryParamsJsonSchemaOutput([
@@ -6778,9 +6891,9 @@ class AgentsWireTest extends TestCase
       'name' => 'name',
       'description' => 'description',
       'responseTimeoutSecs' => 20,
-      'disableInterruptions' => false,
+      'disableInterruptions' => true,
       'interruptionMode' => $toolInterruptionMode,
-      'forcePreToolSpeech' => true,
+      'forcePreToolSpeech' => false,
       'preToolSpeech' => $preToolSpeechMode,
       'assignments' => [],
       'toolCallSound' => $toolCallSoundType,
@@ -6789,7 +6902,7 @@ class AgentsWireTest extends TestCase
       'dynamicVariables' => $dynamicVariablesConfig,
       'executionMode' => $toolExecutionMode,
       'apiSchema' => $webhookToolApiSchemaConfigOutput,
-      'followRedirects' => true,
+      'followRedirects' => false,
       'followRedirectsAllowedDomains' => []
     ]);
     $promptAgentApiModelOutputToolsItem = \ElevenLabs\Types\PromptAgentApiModelOutputToolsItem::webhook(
@@ -6801,12 +6914,12 @@ class AgentsWireTest extends TestCase
       'llm' => $llm,
       'reasoningEffort' => $llmReasoningEffort,
       'serviceTier' => $llmServiceTier,
-      'thinkingBudget' => 10,
+      'thinkingBudget' => 0,
       'enableReasoningSummary' => true,
-      'temperature' => 1.77,
+      'temperature' => 3.6,
       'maxTokens' => -1,
       'toolIds' => [],
-      'toolIdsStrict' => false,
+      'toolIdsStrict' => true,
       'builtInTools' => $builtInToolsOutput,
       'enableParallelToolCalls' => true,
       'mcpServerIds' => [],
@@ -6824,9 +6937,9 @@ class AgentsWireTest extends TestCase
     $agentConfig = new \ElevenLabs\Types\AgentConfig([
       'firstMessage' => 'first_message',
       'language' => 'en',
-      'hinglishMode' => true,
+      'hinglishMode' => false,
       'dynamicVariables' => [],
-      'disableFirstMessageInterruptions' => false,
+      'disableFirstMessageInterruptions' => true,
       'maxConversationDurationMessage' => 'max_conversation_duration_message',
       'textBehaviorOverrides' => [],
       'subagentConfig' => $subagentConfigOutput,
@@ -6854,7 +6967,7 @@ class AgentsWireTest extends TestCase
       'name' => 'name',
       'type' => $promptEvaluationCriteriaType,
       'conversationGoalPrompt' => 'conversation_goal_prompt',
-      'useKnowledgeBase' => true,
+      'useKnowledgeBase' => false,
       'scope' => $analysisScope,
       'llm' => $llm,
       'scoringMode' => $criteriaScoringMode,
@@ -6892,6 +7005,8 @@ class AgentsWireTest extends TestCase
     $allowlistItem = new \ElevenLabs\Types\AllowlistItem([
       'hostname' => 'hostname'
     ]);
+
+    $widgetStartCollapsed = \ElevenLabs\Types\WidgetStartCollapsed::Never->value;
 
     $widgetConfigSyntaxHighlightTheme =
       \ElevenLabs\Types\WidgetConfigSyntaxHighlightTheme::Light->value;
@@ -6987,13 +7102,23 @@ class AgentsWireTest extends TestCase
       'accentBorder' => 'accent_border',
       'accentSubtle' => 'accent_subtle',
       'accentPrimary' => 'accent_primary',
-      'overlayPadding' => 9.69,
-      'buttonRadius' => 0.88,
-      'inputRadius' => 9.98,
-      'bubbleRadius' => 1.86,
-      'sheetRadius' => 0.53,
-      'compactSheetRadius' => 5.76,
-      'dropdownSheetRadius' => 5.88
+      'launcherBase' => 'launcher_base',
+      'launcherBaseHover' => 'launcher_base_hover',
+      'launcherBaseActive' => 'launcher_base_active',
+      'launcherBaseBorder' => 'launcher_base_border',
+      'launcherBaseSubtle' => 'launcher_base_subtle',
+      'launcherBasePrimary' => 'launcher_base_primary',
+      'launcherAccent' => 'launcher_accent',
+      'launcherAccentHover' => 'launcher_accent_hover',
+      'launcherAccentActive' => 'launcher_accent_active',
+      'launcherAccentPrimary' => 'launcher_accent_primary',
+      'overlayPadding' => 4.94,
+      'buttonRadius' => 1.85,
+      'inputRadius' => 9.99,
+      'bubbleRadius' => 3.81,
+      'sheetRadius' => 2.75,
+      'compactSheetRadius' => 6.36,
+      'dropdownSheetRadius' => 0.22
     ]);
 
     $widgetLayout = \ElevenLabs\Types\WidgetLayout::Default_->value;
@@ -7030,8 +7155,8 @@ class AgentsWireTest extends TestCase
       'btnTextColor' => '#ffffff',
       'borderColor' => '#e1e1e1',
       'focusColor' => '#000000',
-      'borderRadius' => 2,
-      'btnRadius' => 6,
+      'borderRadius' => 7,
+      'btnRadius' => 9,
       'actionText' => 'action_text',
       'startCallText' => 'start_call_text',
       'endCallText' => 'end_call_text',
@@ -7043,7 +7168,7 @@ class AgentsWireTest extends TestCase
       'termsText' => 'terms_text',
       'termsHtml' => 'terms_html',
       'termsKey' => 'terms_key',
-      'showAvatarWhenCollapsed' => true,
+      'showAvatarWhenCollapsed' => false,
       'disableBanner' => false,
       'overrideLink' => 'override_link',
       'markdownLinkAllowedHosts' => [],
@@ -7053,10 +7178,11 @@ class AgentsWireTest extends TestCase
       'transcriptEnabled' => true,
       'textInputEnabled' => true,
       'conversationModeToggleEnabled' => true,
-      'defaultExpanded' => true,
+      'defaultExpanded' => false,
       'alwaysExpanded' => false,
-      'dismissible' => false,
-      'showAgentStatus' => false,
+      'dismissible' => true,
+      'startCollapsed' => $widgetStartCollapsed,
+      'showAgentStatus' => true,
       'showConversationId' => true,
       'stripAudioTags' => true,
       'syntaxHighlightTheme' => $widgetConfigSyntaxHighlightTheme,
@@ -7067,7 +7193,7 @@ class AgentsWireTest extends TestCase
       'mobileFullscreen' => true,
       'transcriptSpeechSyncEnabled' => true,
       'layout' => $widgetLayout,
-      'languageSelector' => false,
+      'languageSelector' => true,
       'supportsTextOnly' => true,
       'customAvatarPath' => 'custom_avatar_path',
       'languagePresets' => []
@@ -7075,18 +7201,18 @@ class AgentsWireTest extends TestCase
 
     $analysisPropertyType = \ElevenLabs\Types\AnalysisPropertyType::Boolean->value;
 
-    $analysisPropertyConstantValue = 'occaecat';
+    $analysisPropertyConstantValue = 'exercitation e';
 
     $analysisProperty = new \ElevenLabs\Types\AnalysisProperty([
       'type' => $analysisPropertyType,
       'description' => 'description',
       'enum' => [],
-      'isSystemProvided' => true,
+      'isSystemProvided' => false,
       'dynamicVariable' => 'dynamic_variable',
       'allowedValues' => $allowedValues,
       'allowedValuesDynamicVariable' => 'allowed_values_dynamic_variable',
       'constantValue' => $analysisPropertyConstantValue,
-      'isOmitted' => false,
+      'isOmitted' => true,
       'name' => 'name',
       'llm' => $llm
     ]);
@@ -7102,7 +7228,7 @@ class AgentsWireTest extends TestCase
       'versionId' => 'latest',
       'additionalVersionIds' => [],
       'scope' => $analysisScope,
-      'weight' => 7.38
+      'weight' => 3.8
     ]);
     $agentAnalysisItemsInputEvaluationCriteriaItem = \ElevenLabs\Types\AgentAnalysisItemsInputEvaluationCriteriaItem::user(
       $attachedUserEvaluationRef
@@ -7139,17 +7265,17 @@ class AgentsWireTest extends TestCase
 
     $turnConfigOverrideConfig = new \ElevenLabs\Types\TurnConfigOverrideConfig([
       'softTimeoutConfig' => $softTimeoutConfigOverrideConfig,
-      'noisyEnvironmentMessage' => true
+      'noisyEnvironmentMessage' => false
     ]);
 
     $ttsConversationalConfigOverrideConfig = new \ElevenLabs\Types\TtsConversationalConfigOverrideConfig(
       [
         'modelId' => true,
-        'voiceId' => false,
-        'supportedVoices' => true,
+        'voiceId' => true,
+        'supportedVoices' => false,
         'stability' => true,
-        'speed' => false,
-        'similarityBoost' => true,
+        'speed' => true,
+        'similarityBoost' => false,
         'cloneStrength' => false,
         'pronunciationDictionaryLocators' => true
       ]
@@ -7157,23 +7283,23 @@ class AgentsWireTest extends TestCase
 
     $conversationConfigOverrideConfig = new \ElevenLabs\Types\ConversationConfigOverrideConfig([
       'textOnly' => true,
-      'maxDurationSeconds' => true
+      'maxDurationSeconds' => false
     ]);
 
     $promptAgentApiModelOverrideConfig = new \ElevenLabs\Types\PromptAgentApiModelOverrideConfig([
-      'prompt' => true,
-      'llm' => false,
-      'reasoningEffort' => true,
+      'prompt' => false,
+      'llm' => true,
+      'reasoningEffort' => false,
       'toolIds' => true,
       'toolIdsStrict' => false,
-      'nativeMcpServerIds' => true,
+      'nativeMcpServerIds' => false,
       'knowledgeBase' => true
     ]);
 
     $agentConfigOverrideConfig = new \ElevenLabs\Types\AgentConfigOverrideConfig([
-      'firstMessage' => false,
-      'language' => true,
-      'maxConversationDurationMessage' => false,
+      'firstMessage' => true,
+      'language' => false,
+      'maxConversationDurationMessage' => true,
       'prompt' => $promptAgentApiModelOverrideConfig
     ]);
 
@@ -7192,7 +7318,7 @@ class AgentsWireTest extends TestCase
         'conversationConfigOverride' => $conversationConfigClientOverrideConfigInput,
         'customLlmExtraBody' => false,
         'enableConversationInitiationClientDataFromWebhook' => true,
-        'enableStartingWorkflowNodeIdFromClient' => false,
+        'enableStartingWorkflowNodeIdFromClient' => true,
         'enableProcedureIdsFromClient' => true
       ]
     );
@@ -7218,8 +7344,9 @@ class AgentsWireTest extends TestCase
       'postCallWebhookId' => 'post_call_webhook_id',
       'events' => [],
       'transcriptFormat' => $webhookTranscriptFormat,
+      'includeEnvelope' => true,
       'excludeTranscript' => true,
-      'sendAudio' => false
+      'sendAudio' => true
     ]);
 
     $agentWorkspaceOverridesInput = new \ElevenLabs\Types\AgentWorkspaceOverridesInput([
@@ -7239,7 +7366,7 @@ class AgentsWireTest extends TestCase
     $guardrailsV1InputVersion = \ElevenLabs\Types\GuardrailsV1InputVersion::One->value;
 
     $focusGuardrail = new \ElevenLabs\Types\FocusGuardrail([
-      'isEnabled' => false
+      'isEnabled' => true
     ]);
 
     $promptInjectionGuardrail = new \ElevenLabs\Types\PromptInjectionGuardrail([
@@ -7251,7 +7378,7 @@ class AgentsWireTest extends TestCase
     $contentThresholdGuardrailThreshold = \ElevenLabs\Types\Threshold2::Low->value;
 
     $contentThresholdGuardrail = new \ElevenLabs\Types\ContentThresholdGuardrail([
-      'isEnabled' => false,
+      'isEnabled' => true,
       'threshold' => $contentThresholdGuardrailThreshold
     ]);
 
@@ -7288,15 +7415,16 @@ class AgentsWireTest extends TestCase
     );
 
     $customGuardrailConfig = new \ElevenLabs\Types\CustomGuardrailConfig([
-      'isEnabled' => false,
+      'isEnabled' => true,
       'name' => 'name',
       'prompt' => 'prompt',
       'executionMode' => $guardrailExecutionMode,
       'model' => $customGuardrailConfigModel,
       'serviceTier' => $llmServiceTier,
-      'historyMessageCount' => 26,
+      'historyMessageCount' => 41,
       'triggerAction' => $customGuardrailConfigTriggerAction,
-      'evaluateFullResponseOnly' => false
+      'includeRationale' => true,
+      'evaluateFullResponseOnly' => true
     ]);
 
     $customGuardrailsConfigInput = new \ElevenLabs\Types\CustomGuardrailsConfigInput([
@@ -7332,8 +7460,8 @@ class AgentsWireTest extends TestCase
       'audioPath' => 'audio_path',
       'audioUrl' => 'audio_url',
       'originalFilename' => 'original_filename',
-      'durationSecs' => 2.6,
-      'sizeBytes' => 4
+      'durationSecs' => 2.4,
+      'sizeBytes' => 6
     ]);
 
     $agentQueueingConfig = new \ElevenLabs\Types\AgentQueueingConfig([
@@ -7345,7 +7473,7 @@ class AgentsWireTest extends TestCase
     $configEntityType = \ElevenLabs\Types\ConfigEntityType::Name->value;
 
     $conversationHistoryRedactionConfig = new \ElevenLabs\Types\ConversationHistoryRedactionConfig([
-      'enabled' => true,
+      'enabled' => false,
       'entities' => [],
       'excludedDataCollectionIds' => []
     ]);
@@ -7371,10 +7499,10 @@ class AgentsWireTest extends TestCase
     $privacyConfigInput = new \ElevenLabs\Types\PrivacyConfigInput([
       'recordVoice' => true,
       'retentionDays' => -1,
-      'deleteTranscriptAndPii' => true,
+      'deleteTranscriptAndPii' => false,
       'deleteAudio' => true,
       'applyToExistingConversations' => true,
-      'zeroRetentionMode' => true,
+      'zeroRetentionMode' => false,
       'conversationHistoryRedaction' => $conversationHistoryRedactionConfig,
       'userMemory' => $userMemorySettingsInput
     ]);
@@ -7386,14 +7514,14 @@ class AgentsWireTest extends TestCase
     $sentimentAnalysisSettings = new \ElevenLabs\Types\SentimentAnalysisSettings();
 
     $alertingMonitorConfig = new \ElevenLabs\Types\AlertingMonitorConfig([
-      'enabled' => true,
-      'threshold' => 0.76,
-      'relativeIncreaseThreshold' => 5.44,
-      'minFailureCount' => 3,
-      'minHistoryBucketCount' => 2,
-      'minSampleCount' => 4,
-      'suspectTriggerThreshold' => 3,
-      'autoResolveAfterInactiveMinutes' => 6
+      'enabled' => false,
+      'threshold' => 0.08,
+      'relativeIncreaseThreshold' => 2.65,
+      'minFailureCount' => 7,
+      'minHistoryBucketCount' => 5,
+      'minSampleCount' => 9,
+      'suspectTriggerThreshold' => 5,
+      'autoResolveAfterInactiveMinutes' => 4
     ]);
 
     $alertingWebhookNotifierType = \ElevenLabs\Types\AlertingWebhookNotifierType::Webhook->value;
@@ -7408,7 +7536,7 @@ class AgentsWireTest extends TestCase
 
     $alertingSettings = new \ElevenLabs\Types\AlertingSettings([
       'monitorConfigs' => [],
-      'autoResolveAfterInactiveMinutes' => 2,
+      'autoResolveAfterInactiveMinutes' => 7,
       'environments' => ['environments'],
       'notifiers' => []
     ]);
@@ -7422,10 +7550,10 @@ class AgentsWireTest extends TestCase
       'overrides' => $conversationInitiationClientDataConfigInput,
       'workspaceOverrides' => $agentWorkspaceOverridesInput,
       'testing' => $agentTestingSettings,
-      'archived' => false,
+      'archived' => true,
       'guardrails' => $guardrailsV1Input,
       'summaryLanguage' => 'summary_language',
-      'autoTranslateTranscriptToAppLanguage' => false,
+      'autoTranslateTranscriptToAppLanguage' => true,
       'auth' => $authSettings,
       'callLimits' => $agentCallLimits,
       'queueingConfig' => $agentQueueingConfig,
@@ -7453,8 +7581,8 @@ class AgentsWireTest extends TestCase
     );
 
     $positionInput = new \ElevenLabs\Types\PositionInput([
-      'x' => 1.14,
-      'y' => 7
+      'x' => 4.39,
+      'y' => 3.42
     ]);
 
     $workflowEdgeModelInput = new \ElevenLabs\Types\WorkflowEdgeModelInput([
@@ -7470,6 +7598,7 @@ class AgentsWireTest extends TestCase
 
     $workflowStartNodeModelInput = new \ElevenLabs\Types\WorkflowStartNodeModelInput([
       'type' => $workflowStartNodeModelInputType,
+      'label' => 'label',
       'position' => $positionInput,
       'edgeOrder' => []
     ]);
@@ -7480,7 +7609,7 @@ class AgentsWireTest extends TestCase
     $agentWorkflowRequestModel = new \ElevenLabs\Types\AgentWorkflowRequestModel([
       'edges' => [],
       'nodes' => [],
-      'preventSubagentLoops' => true
+      'preventSubagentLoops' => false
     ]);
 
     $adhocAgentConfigOverrideForTestRequestModel = new \ElevenLabs\Types\AdhocAgentConfigOverrideForTestRequestModel(

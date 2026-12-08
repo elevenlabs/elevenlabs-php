@@ -13,7 +13,8 @@ class ScribeResourceExhaustedErrorTest extends TestCase
     $json = <<<'JSON'
     {
         "message_type": "resource_exhausted",
-        "error": "test-value"
+        "error": "test-value",
+        "channel_index": 1
     }
     JSON;
 

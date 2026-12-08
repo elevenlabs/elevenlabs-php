@@ -19,7 +19,10 @@ use ElevenLabs\Reception\KnowledgeSources\KnowledgeSourcesClient;
 use ElevenLabs\Reception\Workspaces\WorkspacesClient;
 use ElevenLabs\Reception\Subscriptions\SubscriptionsClient;
 use ElevenLabs\Reception\Tiers\TiersClient;
+use ElevenLabs\Reception\EmailBranding\EmailBrandingClient;
+use ElevenLabs\Reception\WelcomeEmail\WelcomeEmailClient;
 use ElevenLabs\Reception\Billing\BillingClient;
+use ElevenLabs\Reception\BulkOperations\BulkOperationsClient;
 
 /**
  * Groups the `reception` resources.
@@ -44,7 +47,10 @@ class ReceptionClient
   public WorkspacesClient $workspaces;
   public SubscriptionsClient $subscriptions;
   public TiersClient $tiers;
+  public EmailBrandingClient $emailBranding;
+  public WelcomeEmailClient $welcomeEmail;
   public BillingClient $billing;
+  public BulkOperationsClient $bulkOperations;
 
   public function __construct(\ElevenLabs\Core\Client\RawClient $client, ?array $options = null)
   {
@@ -63,6 +69,9 @@ class ReceptionClient
     $this->workspaces = new WorkspacesClient($client, $options);
     $this->subscriptions = new SubscriptionsClient($client, $options);
     $this->tiers = new TiersClient($client, $options);
+    $this->emailBranding = new EmailBrandingClient($client, $options);
+    $this->welcomeEmail = new WelcomeEmailClient($client, $options);
     $this->billing = new BillingClient($client, $options);
+    $this->bulkOperations = new BulkOperationsClient($client, $options);
   }
 }

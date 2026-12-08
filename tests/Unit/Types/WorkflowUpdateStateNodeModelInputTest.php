@@ -13,6 +13,7 @@ class WorkflowUpdateStateNodeModelInputTest extends TestCase
     $json = <<<'JSON'
     {
         "type": "update_state",
+        "label": "test-value",
         "position": {
             "x": 1,
             "y": 1
@@ -20,7 +21,6 @@ class WorkflowUpdateStateNodeModelInputTest extends TestCase
         "edge_order": [
             "test-value"
         ],
-        "label": "test-value",
         "updates": [
             {
                 "type": "dynamic_variable",

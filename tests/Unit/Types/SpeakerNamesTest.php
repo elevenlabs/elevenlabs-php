@@ -13,6 +13,7 @@ class SpeakerNamesTest extends TestCase
     $json = <<<'JSON'
     {
         "message_type": "speaker_names",
+        "channel_index": 1,
         "speaker_names": {
             "key": "test-value"
         }

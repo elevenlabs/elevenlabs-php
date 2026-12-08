@@ -55,14 +55,18 @@ class InvitesWireTest extends TestCase
     );
     $sdk = new ElevenLabs(options: ['client' => $transport]);
     $createTeamInviteRequestRole =
-      \ElevenLabs\Reception\Team\Invites\Types\CreateTeamInviteRequestRole::WorkspaceAdmin->value;
+      \ElevenLabs\Types\CreateTeamInviteRequestRole::WorkspaceAdmin->value;
 
-    $request = new \ElevenLabs\Reception\Team\Invites\Requests\CreateTeamInviteRequest([
-      'xiWorkspaceId' => 'xi-workspace-id',
+    $request = new \ElevenLabs\Types\CreateTeamInviteRequest([
       'email' => 'sam@example.com',
       'role' => $createTeamInviteRequestRole
     ]);
-    $sdk->reception->team->invites->create(request: $request);
+    $sdk->reception->team->invites->create(
+      request: new \ElevenLabs\Reception\Team\Invites\Requests\CreateInvitesRequest([
+        'body' => $request,
+        'xiWorkspaceId' => 'xi-workspace-id'
+      ])
+    );
 
     $this->assertCount(1, $transport->requests);
     $sent = $transport->requests[0];

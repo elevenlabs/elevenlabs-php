@@ -24,6 +24,12 @@ class CommittedTranscript extends JsonSerializableType
   #[JsonProperty('message_type')]
   public ?string $messageType;
 
+  /**
+   * Zero-based audio channel index, present on multichannel sessions.
+   */
+  #[JsonProperty('channel_index')]
+  public ?int $channelIndex;
+
   #[JsonProperty('text', required: true)]
   public string $text;
 
@@ -37,12 +43,14 @@ class CommittedTranscript extends JsonSerializableType
    * @param array{
    *   text: string,
    *   messageType?: ?value-of<\ElevenLabs\Types\CommittedTranscriptMessageType>,
+   *   channelIndex?: ?int,
    *   segmentIndex?: ?int,
    * } $values
    */
   public function __construct(array $values)
   {
     $this->messageType = $values['messageType'] ?? 'committed_transcript';
+    $this->channelIndex = $values['channelIndex'] ?? null;
     $this->text = $values['text'];
     $this->segmentIndex = $values['segmentIndex'] ?? null;
 
@@ -51,6 +59,9 @@ class CommittedTranscript extends JsonSerializableType
     ];
     if (array_key_exists('messageType', $values)) {
       $this->_dirtyFields['message_type'] = true;
+    }
+    if (array_key_exists('channelIndex', $values)) {
+      $this->_dirtyFields['channel_index'] = true;
     }
     if (array_key_exists('segmentIndex', $values)) {
       $this->_dirtyFields['segment_index'] = true;
@@ -64,6 +75,13 @@ class CommittedTranscript extends JsonSerializableType
       $parts[] = [
         'name' => 'message_type',
         'contents' => $this->messageType
+      ];
+    }
+
+    if ($this->channelIndex !== null) {
+      $parts[] = [
+        'name' => 'channel_index',
+        'contents' => (string) $this->channelIndex
       ];
     }
 

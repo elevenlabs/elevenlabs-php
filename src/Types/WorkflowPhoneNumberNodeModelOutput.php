@@ -63,6 +63,12 @@ class WorkflowPhoneNumberNodeModelOutput extends JsonSerializableType
   #[JsonProperty('type', required: true)]
   public string $type;
 
+  /**
+   * Human-readable label for the node used throughout the UI.
+   */
+  #[JsonProperty('label', required: true)]
+  public ?string $label;
+
   #[JsonProperty('position', required: true)]
   public \ElevenLabs\Types\PositionOutput $position;
 
@@ -92,6 +98,7 @@ class WorkflowPhoneNumberNodeModelOutput extends JsonSerializableType
    *   uui: ?\ElevenLabs\Types\UuiTransferConfig,
    *   postDialDigits: ?\ElevenLabs\Types\WorkflowPhoneNumberNodeModelOutputPostDialDigits,
    *   type: value-of<\ElevenLabs\Types\WorkflowPhoneNumberNodeModelOutputType>,
+   *   label: ?string,
    *   position: \ElevenLabs\Types\PositionOutput,
    *   edgeOrder: string[],
    *   providerConfigs: \ElevenLabs\Types\WorkflowPhoneNumberNodeModelOutputProviderConfigsItem[],
@@ -106,6 +113,7 @@ class WorkflowPhoneNumberNodeModelOutput extends JsonSerializableType
     $this->uui = $values['uui'];
     $this->postDialDigits = $values['postDialDigits'];
     $this->type = $values['type'];
+    $this->label = $values['label'];
     $this->position = $values['position'];
     $this->edgeOrder = $values['edgeOrder'];
     $this->providerConfigs = $values['providerConfigs'];
@@ -118,6 +126,7 @@ class WorkflowPhoneNumberNodeModelOutput extends JsonSerializableType
       'uui' => true,
       'post_dial_digits' => true,
       'type' => true,
+      'label' => true,
       'position' => true,
       'edge_order' => true,
       'provider_configs' => true
@@ -164,6 +173,11 @@ class WorkflowPhoneNumberNodeModelOutput extends JsonSerializableType
     $parts[] = [
       'name' => 'type',
       'contents' => $this->type
+    ];
+
+    $parts[] = [
+      'name' => 'label',
+      'contents' => $this->label
     ];
 
     $parts[] = [

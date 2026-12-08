@@ -24,6 +24,12 @@ class RedactedTranscript extends JsonSerializableType
   #[JsonProperty('message_type')]
   public ?string $messageType;
 
+  /**
+   * Zero-based audio channel index, present on multichannel sessions.
+   */
+  #[JsonProperty('channel_index')]
+  public ?int $channelIndex;
+
   #[JsonProperty('text', required: true)]
   public string $text;
 
@@ -35,11 +41,13 @@ class RedactedTranscript extends JsonSerializableType
    *   text: string,
    *   redactedText: string,
    *   messageType?: ?value-of<\ElevenLabs\Types\RedactedTranscriptMessageType>,
+   *   channelIndex?: ?int,
    * } $values
    */
   public function __construct(array $values)
   {
     $this->messageType = $values['messageType'] ?? 'redacted_transcript';
+    $this->channelIndex = $values['channelIndex'] ?? null;
     $this->text = $values['text'];
     $this->redactedText = $values['redactedText'];
 
@@ -50,6 +58,9 @@ class RedactedTranscript extends JsonSerializableType
     if (array_key_exists('messageType', $values)) {
       $this->_dirtyFields['message_type'] = true;
     }
+    if (array_key_exists('channelIndex', $values)) {
+      $this->_dirtyFields['channel_index'] = true;
+    }
   }
 
   public function toMultipart(): array
@@ -59,6 +70,13 @@ class RedactedTranscript extends JsonSerializableType
       $parts[] = [
         'name' => 'message_type',
         'contents' => $this->messageType
+      ];
+    }
+
+    if ($this->channelIndex !== null) {
+      $parts[] = [
+        'name' => 'channel_index',
+        'contents' => (string) $this->channelIndex
       ];
     }
 

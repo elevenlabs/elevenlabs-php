@@ -28,6 +28,7 @@ class ResellerWorkspaceSummaryTest extends TestCase
             "pending_downgrade_at_unix": 1
         },
         "charge_customer": true,
+        "can_delete": true,
         "has_payment_issue": true,
         "owner_email": "test-value",
         "onboarding_completed_at_unix": 1,

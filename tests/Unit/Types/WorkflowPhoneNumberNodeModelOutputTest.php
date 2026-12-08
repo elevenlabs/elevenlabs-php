@@ -35,6 +35,7 @@ class WorkflowPhoneNumberNodeModelOutputTest extends TestCase
             "value": "test-value"
         },
         "type": "phone_number",
+        "label": "test-value",
         "position": {
             "x": 1,
             "y": 1

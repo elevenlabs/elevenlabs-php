@@ -25,6 +25,12 @@ class PartialTranscript extends JsonSerializableType
   #[JsonProperty('message_type')]
   public ?string $messageType;
 
+  /**
+   * Zero-based audio channel index, present on multichannel sessions.
+   */
+  #[JsonProperty('channel_index')]
+  public ?int $channelIndex;
+
   #[JsonProperty('text', required: true)]
   public string $text;
 
@@ -51,6 +57,7 @@ class PartialTranscript extends JsonSerializableType
    * @param array{
    *   text: string,
    *   messageType?: ?value-of<\ElevenLabs\Types\PartialTranscriptMessageType>,
+   *   channelIndex?: ?int,
    *   turnProbability?: ?float,
    *   languageCode?: ?string,
    *   words?: \ElevenLabs\Types\PartialTranscriptWordsItem[]|null,
@@ -59,6 +66,7 @@ class PartialTranscript extends JsonSerializableType
   public function __construct(array $values)
   {
     $this->messageType = $values['messageType'] ?? 'partial_transcript';
+    $this->channelIndex = $values['channelIndex'] ?? null;
     $this->text = $values['text'];
     $this->turnProbability = $values['turnProbability'] ?? null;
     $this->languageCode = $values['languageCode'] ?? null;
@@ -69,6 +77,9 @@ class PartialTranscript extends JsonSerializableType
     ];
     if (array_key_exists('messageType', $values)) {
       $this->_dirtyFields['message_type'] = true;
+    }
+    if (array_key_exists('channelIndex', $values)) {
+      $this->_dirtyFields['channel_index'] = true;
     }
     if (array_key_exists('turnProbability', $values)) {
       $this->_dirtyFields['turn_probability'] = true;
@@ -88,6 +99,13 @@ class PartialTranscript extends JsonSerializableType
       $parts[] = [
         'name' => 'message_type',
         'contents' => $this->messageType
+      ];
+    }
+
+    if ($this->channelIndex !== null) {
+      $parts[] = [
+        'name' => 'channel_index',
+        'contents' => (string) $this->channelIndex
       ];
     }
 

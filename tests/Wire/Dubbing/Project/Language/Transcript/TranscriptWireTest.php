@@ -154,7 +154,10 @@ class TranscriptWireTest extends TestCase
       JSON
     );
     $sdk = new ElevenLabs(options: ['client' => $transport]);
+
+    $request = new \ElevenLabs\Dubbing\Project\Language\Transcript\Requests\BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost();
     $sdk->dubbing->project->language->transcript->regenerate(
+      request: $request,
       projectId: 'project_id',
       languageId: 'language_id'
     );
@@ -166,6 +169,8 @@ class TranscriptWireTest extends TestCase
       '#/v1/dubbing/project/[^/]+/language/[^/]+/transcript/regenerate$#',
       rawurldecode($sent->getUri()->getPath())
     );
+    $this->assertStringStartsWith('application/json', $sent->getHeaderLine('Content-Type'));
+    $this->assertNotNull(json_decode((string) $sent->getBody(), true));
   }
 
   /**

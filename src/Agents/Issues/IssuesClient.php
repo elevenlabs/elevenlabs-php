@@ -1,0 +1,750 @@
+<?php
+
+declare(strict_types=1);
+
+namespace ElevenLabs\Agents\Issues;
+
+use ElevenLabs\Services\BaseService;
+use ElevenLabs\Core\Json\JsonApiRequest;
+use ElevenLabs\Core\Client\HttpMethod;
+use ElevenLabs\Utils\Serializer;
+use ElevenLabs\Utils\Validator;
+
+/**
+ * Service class containing API endpoint methods.
+ *
+ * This class extends the base service to provide typed methods for specific API operations.
+ * Each method corresponds to an API endpoint and handles request serialization,
+ * execution, and response deserialization.
+ */
+class IssuesClient extends BaseService
+{
+  /** @var array|null Method-level configuration for list */
+  protected ?array $listConfig = null;
+
+  /** @var array|null Method-level configuration for createManual */
+  protected ?array $createManualConfig = null;
+
+  /** @var array|null Method-level configuration for listForWorkspace */
+  protected ?array $listForWorkspaceConfig = null;
+
+  /** @var array|null Method-level configuration for create */
+  protected ?array $createConfig = null;
+
+  /** @var array|null Method-level configuration for listAssignableUsers */
+  protected ?array $listAssignableUsersConfig = null;
+
+  /** @var array|null Method-level configuration for get */
+  protected ?array $getConfig = null;
+
+  /** @var array|null Method-level configuration for update */
+  protected ?array $updateConfig = null;
+
+  /** @var array|null Method-level configuration for delete */
+  protected ?array $deleteConfig = null;
+
+  /** @var array|null Method-level configuration for addComment */
+  protected ?array $addCommentConfig = null;
+
+  /** @var array|null Method-level configuration for merge */
+  protected ?array $mergeConfig = null;
+
+  /** @var array|null Method-level configuration for addTurnComment */
+  protected ?array $addTurnCommentConfig = null;
+
+  /**
+   * Set method-level configuration for list.
+   *
+   * @param array $config Configuration overrides for this method
+   * @return $this
+   */
+  public function setListConfig(array $config): static
+  {
+    $this->listConfig = $config;
+    return $this;
+  }
+
+  /**
+   * Set method-level configuration for createManual.
+   *
+   * @param array $config Configuration overrides for this method
+   * @return $this
+   */
+  public function setCreateManualConfig(array $config): static
+  {
+    $this->createManualConfig = $config;
+    return $this;
+  }
+
+  /**
+   * Set method-level configuration for listForWorkspace.
+   *
+   * @param array $config Configuration overrides for this method
+   * @return $this
+   */
+  public function setListForWorkspaceConfig(array $config): static
+  {
+    $this->listForWorkspaceConfig = $config;
+    return $this;
+  }
+
+  /**
+   * Set method-level configuration for create.
+   *
+   * @param array $config Configuration overrides for this method
+   * @return $this
+   */
+  public function setCreateConfig(array $config): static
+  {
+    $this->createConfig = $config;
+    return $this;
+  }
+
+  /**
+   * Set method-level configuration for listAssignableUsers.
+   *
+   * @param array $config Configuration overrides for this method
+   * @return $this
+   */
+  public function setListAssignableUsersConfig(array $config): static
+  {
+    $this->listAssignableUsersConfig = $config;
+    return $this;
+  }
+
+  /**
+   * Set method-level configuration for get.
+   *
+   * @param array $config Configuration overrides for this method
+   * @return $this
+   */
+  public function setGetConfig(array $config): static
+  {
+    $this->getConfig = $config;
+    return $this;
+  }
+
+  /**
+   * Set method-level configuration for update.
+   *
+   * @param array $config Configuration overrides for this method
+   * @return $this
+   */
+  public function setUpdateConfig(array $config): static
+  {
+    $this->updateConfig = $config;
+    return $this;
+  }
+
+  /**
+   * Set method-level configuration for delete.
+   *
+   * @param array $config Configuration overrides for this method
+   * @return $this
+   */
+  public function setDeleteConfig(array $config): static
+  {
+    $this->deleteConfig = $config;
+    return $this;
+  }
+
+  /**
+   * Set method-level configuration for addComment.
+   *
+   * @param array $config Configuration overrides for this method
+   * @return $this
+   */
+  public function setAddCommentConfig(array $config): static
+  {
+    $this->addCommentConfig = $config;
+    return $this;
+  }
+
+  /**
+   * Set method-level configuration for merge.
+   *
+   * @param array $config Configuration overrides for this method
+   * @return $this
+   */
+  public function setMergeConfig(array $config): static
+  {
+    $this->mergeConfig = $config;
+    return $this;
+  }
+
+  /**
+   * Set method-level configuration for addTurnComment.
+   *
+   * @param array $config Configuration overrides for this method
+   * @return $this
+   */
+  public function setAddTurnCommentConfig(array $config): static
+  {
+    $this->addTurnCommentConfig = $config;
+    return $this;
+  }
+
+  /**
+   * List an agent's issues, ordered by most recently created first unless sorted by priority. These are issues about the agent's own performance on a conversation (to work on with Architect), not issues an agent opens for end users.
+   *
+   * @param string $agentId
+   * @param \ElevenLabs\Agents\Issues\Requests\ListIssuesRequest $request Request parameters
+   * @param ?array{
+   *   baseUrl?: string,
+   *   maxRetries?: int,
+   *   timeout?: float,
+   *   headers?: array<string, string>,
+   *   queryParameters?: array<string, mixed>,
+   *   bodyProperties?: array<string, mixed>,
+   * } $options
+   * @return ?\ElevenLabs\Types\GetAgentIssuesPageResponseModel
+   * @throws \ElevenLabs\Exceptions\ElevenlabsException
+   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   */
+  public function list(
+    string $agentId,
+    \ElevenLabs\Agents\Issues\Requests\ListIssuesRequest $request = new \ElevenLabs\Agents\Issues\Requests\ListIssuesRequest(),
+    ?array $options = null
+  ): ?\ElevenLabs\Types\GetAgentIssuesPageResponseModel {
+    $pageSize = $request->pageSize;
+    $conversationId = $request->conversationId;
+    $status = $request->status;
+    $sources = $request->sources;
+    $priorities = $request->priorities;
+    $sortBy = $request->sortBy;
+    $ownerUserId = $request->ownerUserId;
+    $assigneeUserId = $request->assigneeUserId;
+    $label = $request->label;
+    $mergedIntoIssueId = $request->mergedIntoIssueId;
+    $mergedIntoTicketId = $request->mergedIntoTicketId;
+    $search = $request->search;
+    $cursor = $request->cursor;
+
+    Validator::validateNumber($pageSize, 'page_size', min: 1, max: 100);
+    Validator::validateString($search, 'search', maxLength: 200);
+
+    $resolvedConfig = $this->getResolvedConfig($this->listConfig, $options);
+    $response = $this->sendJsonRequest(
+      new JsonApiRequest(
+        baseUrl: $this->getBaseUrl($resolvedConfig),
+        path: '/v1/convai/agents/' .
+          \ElevenLabs\Core\Client\RawClient::encodePathParam($agentId) .
+          '/issues',
+        method: HttpMethod::GET,
+        query: [
+          'page_size' => $pageSize,
+          'conversation_id' => $conversationId,
+          'status' => $status,
+          'sources' => $sources,
+          'priorities' => $priorities,
+          'sort_by' => $sortBy,
+          'owner_user_id' => $ownerUserId,
+          'assignee_user_id' => $assigneeUserId,
+          'label' => $label,
+          'merged_into_issue_id' => $mergedIntoIssueId,
+          'merged_into_ticket_id' => $mergedIntoTicketId,
+          'search' => $search,
+          'cursor' => $cursor
+        ]
+      ),
+      $resolvedConfig
+    );
+    $data = $response->getBody()->getContents();
+
+    try {
+      $result = Serializer::deserialize(
+        $data,
+        \ElevenLabs\Types\GetAgentIssuesPageResponseModel::class
+      );
+    } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
+      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+        message: "Failed to deserialize the response: {$e->getMessage()}",
+        previous: $e
+      );
+    }
+    return $result;
+  }
+
+  /**
+   * Manually raise a follow-up issue against an agent, not tied to any conversation (for example a task like 'add the KB about X'). Without a title, one is derived from the comment. Requires viewer access to the agent.
+   *
+   * @param string $agentId
+   * @param \ElevenLabs\Types\CreateManualIssueRequestModel $request Request body
+   * @param ?array{
+   *   baseUrl?: string,
+   *   maxRetries?: int,
+   *   timeout?: float,
+   *   headers?: array<string, string>,
+   *   queryParameters?: array<string, mixed>,
+   *   bodyProperties?: array<string, mixed>,
+   * } $options
+   * @return ?\ElevenLabs\Types\AgentIssueResponseModel
+   * @throws \ElevenLabs\Exceptions\ElevenlabsException
+   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   */
+  public function createManual(
+    string $agentId,
+    \ElevenLabs\Types\CreateManualIssueRequestModel $request,
+    ?array $options = null
+  ): ?\ElevenLabs\Types\AgentIssueResponseModel {
+    $request->validate();
+
+    $resolvedConfig = $this->getResolvedConfig($this->createManualConfig, $options);
+    $response = $this->sendJsonRequest(
+      new JsonApiRequest(
+        baseUrl: $this->getBaseUrl($resolvedConfig),
+        path: '/v1/convai/agents/' .
+          \ElevenLabs\Core\Client\RawClient::encodePathParam($agentId) .
+          '/issues',
+        method: HttpMethod::POST,
+        body: $request
+      ),
+      $resolvedConfig
+    );
+    $data = $response->getBody()->getContents();
+
+    try {
+      $result = Serializer::deserialize($data, \ElevenLabs\Types\AgentIssueResponseModel::class);
+    } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
+      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+        message: "Failed to deserialize the response: {$e->getMessage()}",
+        previous: $e
+      );
+    }
+    return $result;
+  }
+
+  /**
+   * List agent issues across every agent in the workspace, ordered by most recently created first. Use this to build a workspace-wide view (for example, issues assigned to the caller). Supports the same filters, sorting and search as the per-agent endpoint. Issues for agents the caller cannot access are omitted.
+   *
+   * @param \ElevenLabs\Agents\Issues\Requests\ListForWorkspaceIssuesRequest $request Request parameters
+   * @param ?array{
+   *   baseUrl?: string,
+   *   maxRetries?: int,
+   *   timeout?: float,
+   *   headers?: array<string, string>,
+   *   queryParameters?: array<string, mixed>,
+   *   bodyProperties?: array<string, mixed>,
+   * } $options
+   * @return ?\ElevenLabs\Types\GetAgentIssuesPageResponseModel
+   * @throws \ElevenLabs\Exceptions\ElevenlabsException
+   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   */
+  public function listForWorkspace(
+    \ElevenLabs\Agents\Issues\Requests\ListForWorkspaceIssuesRequest $request = new \ElevenLabs\Agents\Issues\Requests\ListForWorkspaceIssuesRequest(),
+    ?array $options = null
+  ): ?\ElevenLabs\Types\GetAgentIssuesPageResponseModel {
+    $pageSize = $request->pageSize;
+    $agentId = $request->agentId;
+    $conversationId = $request->conversationId;
+    $status = $request->status;
+    $sources = $request->sources;
+    $priorities = $request->priorities;
+    $sortBy = $request->sortBy;
+    $ownerUserId = $request->ownerUserId;
+    $assigneeUserId = $request->assigneeUserId;
+    $label = $request->label;
+    $mergedIntoIssueId = $request->mergedIntoIssueId;
+    $mergedIntoTicketId = $request->mergedIntoTicketId;
+    $search = $request->search;
+    $cursor = $request->cursor;
+
+    Validator::validateNumber($pageSize, 'page_size', min: 1, max: 100);
+    Validator::validateString($search, 'search', maxLength: 200);
+
+    $resolvedConfig = $this->getResolvedConfig($this->listForWorkspaceConfig, $options);
+    $response = $this->sendJsonRequest(
+      new JsonApiRequest(
+        baseUrl: $this->getBaseUrl($resolvedConfig),
+        path: '/v1/convai/issues',
+        method: HttpMethod::GET,
+        query: [
+          'page_size' => $pageSize,
+          'agent_id' => $agentId,
+          'conversation_id' => $conversationId,
+          'status' => $status,
+          'sources' => $sources,
+          'priorities' => $priorities,
+          'sort_by' => $sortBy,
+          'owner_user_id' => $ownerUserId,
+          'assignee_user_id' => $assigneeUserId,
+          'label' => $label,
+          'merged_into_issue_id' => $mergedIntoIssueId,
+          'merged_into_ticket_id' => $mergedIntoTicketId,
+          'search' => $search,
+          'cursor' => $cursor
+        ]
+      ),
+      $resolvedConfig
+    );
+    $data = $response->getBody()->getContents();
+
+    try {
+      $result = Serializer::deserialize(
+        $data,
+        \ElevenLabs\Types\GetAgentIssuesPageResponseModel::class
+      );
+    } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
+      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+        message: "Failed to deserialize the response: {$e->getMessage()}",
+        previous: $e
+      );
+    }
+    return $result;
+  }
+
+  /**
+   * Raise an issue about an agent's performance on a conversation, to work on with Architect. Provide an overall comment and/or turn-level comments describing what went wrong.
+   *
+   * @param \ElevenLabs\Types\CreateAgentIssueRequestModel $request Request body
+   * @param ?array{
+   *   baseUrl?: string,
+   *   maxRetries?: int,
+   *   timeout?: float,
+   *   headers?: array<string, string>,
+   *   queryParameters?: array<string, mixed>,
+   *   bodyProperties?: array<string, mixed>,
+   * } $options
+   * @return ?\ElevenLabs\Types\AgentIssueResponseModel
+   * @throws \ElevenLabs\Exceptions\ElevenlabsException
+   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   */
+  public function create(
+    \ElevenLabs\Types\CreateAgentIssueRequestModel $request,
+    ?array $options = null
+  ): ?\ElevenLabs\Types\AgentIssueResponseModel {
+    $request->validate();
+
+    $resolvedConfig = $this->getResolvedConfig($this->createConfig, $options);
+    $response = $this->sendJsonRequest(
+      new JsonApiRequest(
+        baseUrl: $this->getBaseUrl($resolvedConfig),
+        path: '/v1/convai/issues',
+        method: HttpMethod::POST,
+        body: $request
+      ),
+      $resolvedConfig
+    );
+    $data = $response->getBody()->getContents();
+
+    try {
+      $result = Serializer::deserialize($data, \ElevenLabs\Types\AgentIssueResponseModel::class);
+    } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
+      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+        message: "Failed to deserialize the response: {$e->getMessage()}",
+        previous: $e
+      );
+    }
+    return $result;
+  }
+
+  /**
+   * All non-service-account workspace members, each flagged with whether they currently have at least viewer access to the agent. Members without access are included (not filtered out) so the UI can offer them as an assignee and prompt to grant access first.
+   *
+   * @param string $agentId
+   * @param ?array{
+   *   baseUrl?: string,
+   *   maxRetries?: int,
+   *   timeout?: float,
+   *   headers?: array<string, string>,
+   *   queryParameters?: array<string, mixed>,
+   *   bodyProperties?: array<string, mixed>,
+   * } $options
+   * @return ?array<\ElevenLabs\Types\AssignableUserResponseModel>
+   * @throws \ElevenLabs\Exceptions\ElevenlabsException
+   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   */
+  public function listAssignableUsers(string $agentId, ?array $options = null): ?array
+  {
+    $resolvedConfig = $this->getResolvedConfig($this->listAssignableUsersConfig, $options);
+    $response = $this->sendJsonRequest(
+      new JsonApiRequest(
+        baseUrl: $this->getBaseUrl($resolvedConfig),
+        path: '/v1/convai/agents/' .
+          \ElevenLabs\Core\Client\RawClient::encodePathParam($agentId) .
+          '/issues/assignable-users',
+        method: HttpMethod::GET
+      ),
+      $resolvedConfig
+    );
+    $data = $response->getBody()->getContents();
+
+    try {
+      $result = Serializer::deserialize(
+        $data,
+        \ElevenLabs\Types\AssignableUserResponseModel::class . '[]'
+      );
+    } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
+      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+        message: "Failed to deserialize the response: {$e->getMessage()}",
+        previous: $e
+      );
+    }
+    return $result;
+  }
+
+  /**
+   * Get an agent issue by ID.
+   *
+   * @param string $issueId
+   * @param ?array{
+   *   baseUrl?: string,
+   *   maxRetries?: int,
+   *   timeout?: float,
+   *   headers?: array<string, string>,
+   *   queryParameters?: array<string, mixed>,
+   *   bodyProperties?: array<string, mixed>,
+   * } $options
+   * @return ?\ElevenLabs\Types\AgentIssueResponseModel
+   * @throws \ElevenLabs\Exceptions\ElevenlabsException
+   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   */
+  public function get(
+    string $issueId,
+    ?array $options = null
+  ): ?\ElevenLabs\Types\AgentIssueResponseModel {
+    $resolvedConfig = $this->getResolvedConfig($this->getConfig, $options);
+    $response = $this->sendJsonRequest(
+      new JsonApiRequest(
+        baseUrl: $this->getBaseUrl($resolvedConfig),
+        path: '/v1/convai/issues/' . \ElevenLabs\Core\Client\RawClient::encodePathParam($issueId),
+        method: HttpMethod::GET
+      ),
+      $resolvedConfig
+    );
+    $data = $response->getBody()->getContents();
+
+    try {
+      $result = Serializer::deserialize($data, \ElevenLabs\Types\AgentIssueResponseModel::class);
+    } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
+      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+        message: "Failed to deserialize the response: {$e->getMessage()}",
+        previous: $e
+      );
+    }
+    return $result;
+  }
+
+  /**
+   * Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.
+   *
+   * @param string $issueId
+   * @param \ElevenLabs\Types\PatchAgentIssueRequestModel $request Request body
+   * @param ?array{
+   *   baseUrl?: string,
+   *   maxRetries?: int,
+   *   timeout?: float,
+   *   headers?: array<string, string>,
+   *   queryParameters?: array<string, mixed>,
+   *   bodyProperties?: array<string, mixed>,
+   * } $options
+   * @return ?\ElevenLabs\Types\AgentIssueResponseModel
+   * @throws \ElevenLabs\Exceptions\ElevenlabsException
+   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   */
+  public function update(
+    string $issueId,
+    \ElevenLabs\Types\PatchAgentIssueRequestModel $request,
+    ?array $options = null
+  ): ?\ElevenLabs\Types\AgentIssueResponseModel {
+    $request->validate();
+
+    $resolvedConfig = $this->getResolvedConfig($this->updateConfig, $options);
+    $response = $this->sendJsonRequest(
+      new JsonApiRequest(
+        baseUrl: $this->getBaseUrl($resolvedConfig),
+        path: '/v1/convai/issues/' . \ElevenLabs\Core\Client\RawClient::encodePathParam($issueId),
+        method: HttpMethod::PATCH,
+        body: $request
+      ),
+      $resolvedConfig
+    );
+    $data = $response->getBody()->getContents();
+
+    try {
+      $result = Serializer::deserialize($data, \ElevenLabs\Types\AgentIssueResponseModel::class);
+    } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
+      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+        message: "Failed to deserialize the response: {$e->getMessage()}",
+        previous: $e
+      );
+    }
+    return $result;
+  }
+
+  /**
+   * Delete an agent issue. Restricted to the issue creator or a workspace admin.
+   *
+   * @param string $issueId
+   * @param ?array{
+   *   baseUrl?: string,
+   *   maxRetries?: int,
+   *   timeout?: float,
+   *   headers?: array<string, string>,
+   *   queryParameters?: array<string, mixed>,
+   *   bodyProperties?: array<string, mixed>,
+   * } $options
+   * @return void
+   * @throws \ElevenLabs\Exceptions\ElevenlabsException
+   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   */
+  public function delete(string $issueId, ?array $options = null): void
+  {
+    $resolvedConfig = $this->getResolvedConfig($this->deleteConfig, $options);
+    $response = $this->sendJsonRequest(
+      new JsonApiRequest(
+        baseUrl: $this->getBaseUrl($resolvedConfig),
+        path: '/v1/convai/issues/' . \ElevenLabs\Core\Client\RawClient::encodePathParam($issueId),
+        method: HttpMethod::DELETE
+      ),
+      $resolvedConfig
+    );
+  }
+
+  /**
+   * Append a comment discussing how to resolve the agent issue. Requires viewer access to the issue's agent.
+   *
+   * @param string $issueId
+   * @param \ElevenLabs\Types\AddIssueCommentRequestModel $request Request body
+   * @param ?array{
+   *   baseUrl?: string,
+   *   maxRetries?: int,
+   *   timeout?: float,
+   *   headers?: array<string, string>,
+   *   queryParameters?: array<string, mixed>,
+   *   bodyProperties?: array<string, mixed>,
+   * } $options
+   * @return ?\ElevenLabs\Types\AgentIssueResponseModel
+   * @throws \ElevenLabs\Exceptions\ElevenlabsException
+   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   */
+  public function addComment(
+    string $issueId,
+    \ElevenLabs\Types\AddIssueCommentRequestModel $request,
+    ?array $options = null
+  ): ?\ElevenLabs\Types\AgentIssueResponseModel {
+    $request->validate();
+
+    $resolvedConfig = $this->getResolvedConfig($this->addCommentConfig, $options);
+    $response = $this->sendJsonRequest(
+      new JsonApiRequest(
+        baseUrl: $this->getBaseUrl($resolvedConfig),
+        path: '/v1/convai/issues/' .
+          \ElevenLabs\Core\Client\RawClient::encodePathParam($issueId) .
+          '/comments',
+        method: HttpMethod::POST,
+        body: $request
+      ),
+      $resolvedConfig
+    );
+    $data = $response->getBody()->getContents();
+
+    try {
+      $result = Serializer::deserialize($data, \ElevenLabs\Types\AgentIssueResponseModel::class);
+    } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
+      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+        message: "Failed to deserialize the response: {$e->getMessage()}",
+        previous: $e
+      );
+    }
+    return $result;
+  }
+
+  /**
+   * Merge other open issues of the same agent into this pending, in-progress, or resolved one. Their conversations move onto this issue, its priority is raised to the highest among them, and they are kept with status 'merged'. Requires viewer access to the issue's agent.
+   *
+   * @param string $issueId
+   * @param \ElevenLabs\Types\MergeAgentIssuesRequestModel $request Request body
+   * @param ?array{
+   *   baseUrl?: string,
+   *   maxRetries?: int,
+   *   timeout?: float,
+   *   headers?: array<string, string>,
+   *   queryParameters?: array<string, mixed>,
+   *   bodyProperties?: array<string, mixed>,
+   * } $options
+   * @return ?\ElevenLabs\Types\AgentIssueResponseModel
+   * @throws \ElevenLabs\Exceptions\ElevenlabsException
+   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   */
+  public function merge(
+    string $issueId,
+    \ElevenLabs\Types\MergeAgentIssuesRequestModel $request,
+    ?array $options = null
+  ): ?\ElevenLabs\Types\AgentIssueResponseModel {
+    $request->validate();
+
+    $resolvedConfig = $this->getResolvedConfig($this->mergeConfig, $options);
+    $response = $this->sendJsonRequest(
+      new JsonApiRequest(
+        baseUrl: $this->getBaseUrl($resolvedConfig),
+        path: '/v1/convai/issues/' .
+          \ElevenLabs\Core\Client\RawClient::encodePathParam($issueId) .
+          '/merge',
+        method: HttpMethod::POST,
+        body: $request
+      ),
+      $resolvedConfig
+    );
+    $data = $response->getBody()->getContents();
+
+    try {
+      $result = Serializer::deserialize($data, \ElevenLabs\Types\AgentIssueResponseModel::class);
+    } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
+      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+        message: "Failed to deserialize the response: {$e->getMessage()}",
+        previous: $e
+      );
+    }
+    return $result;
+  }
+
+  /**
+   * Append a turn-level comment to an agent issue. Requires viewer access to the issue's agent.
+   *
+   * @param string $issueId
+   * @param \ElevenLabs\Types\AddTurnCommentRequestModel $request Request body
+   * @param ?array{
+   *   baseUrl?: string,
+   *   maxRetries?: int,
+   *   timeout?: float,
+   *   headers?: array<string, string>,
+   *   queryParameters?: array<string, mixed>,
+   *   bodyProperties?: array<string, mixed>,
+   * } $options
+   * @return ?\ElevenLabs\Types\AgentIssueResponseModel
+   * @throws \ElevenLabs\Exceptions\ElevenlabsException
+   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   */
+  public function addTurnComment(
+    string $issueId,
+    \ElevenLabs\Types\AddTurnCommentRequestModel $request,
+    ?array $options = null
+  ): ?\ElevenLabs\Types\AgentIssueResponseModel {
+    $request->validate();
+
+    $resolvedConfig = $this->getResolvedConfig($this->addTurnCommentConfig, $options);
+    $response = $this->sendJsonRequest(
+      new JsonApiRequest(
+        baseUrl: $this->getBaseUrl($resolvedConfig),
+        path: '/v1/convai/issues/' .
+          \ElevenLabs\Core\Client\RawClient::encodePathParam($issueId) .
+          '/turn-comments',
+        method: HttpMethod::POST,
+        body: $request
+      ),
+      $resolvedConfig
+    );
+    $data = $response->getBody()->getContents();
+
+    try {
+      $result = Serializer::deserialize($data, \ElevenLabs\Types\AgentIssueResponseModel::class);
+    } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
+      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+        message: "Failed to deserialize the response: {$e->getMessage()}",
+        previous: $e
+      );
+    }
+    return $result;
+  }
+}

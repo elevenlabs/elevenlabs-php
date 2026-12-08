@@ -13,7 +13,8 @@ class ScribeAuthErrorTest extends TestCase
     $json = <<<'JSON'
     {
         "message_type": "auth_error",
-        "error": "test-value"
+        "error": "test-value",
+        "channel_index": 1
     }
     JSON;
 

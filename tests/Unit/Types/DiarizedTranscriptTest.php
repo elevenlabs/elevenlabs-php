@@ -13,6 +13,7 @@ class DiarizedTranscriptTest extends TestCase
     $json = <<<'JSON'
     {
         "message_type": "diarized_transcript",
+        "channel_index": 1,
         "segment_index": 1,
         "text": "test-value",
         "words": [

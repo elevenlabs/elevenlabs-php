@@ -24,7 +24,7 @@ class ImageGenerationRequest extends JsonSerializableType
   public readonly string $modelId;
 
   /**
-   * @var \ElevenLabs\Types\GptImage1Request|\ElevenLabs\Types\GptImage15Request|\ElevenLabs\Types\GptImage2Request|\ElevenLabs\Types\GptImage25SunburstRequest|\ElevenLabs\Types\GptImage25FlareRequest|\ElevenLabs\Types\Gemini25FlashImageRequest|\ElevenLabs\Types\Gemini3ProImageRequest|\ElevenLabs\Types\Gemini31FlashImageRequest|\ElevenLabs\Types\Gemini31FlashLiteImageRequest|\ElevenLabs\Types\BytedanceSeedream5LiteRequest|\ElevenLabs\Types\BytedanceSeedream5ProRequest|array<string, mixed> The value, exactly one of the variant types
+   * @var \ElevenLabs\Types\GptImage1Request|\ElevenLabs\Types\GptImage15Request|\ElevenLabs\Types\GptImage2Request|\ElevenLabs\Types\GptImage25SunburstRequest|\ElevenLabs\Types\GptImage25FlareRequest|\ElevenLabs\Types\GptImage26SunburstRequest|\ElevenLabs\Types\GptImage26FlareRequest|\ElevenLabs\Types\Gemini25FlashImageRequest|\ElevenLabs\Types\Gemini3ProImageRequest|\ElevenLabs\Types\Gemini31FlashImageRequest|\ElevenLabs\Types\Gemini31FlashLiteImageRequest|\ElevenLabs\Types\BytedanceSeedream5LiteRequest|\ElevenLabs\Types\BytedanceSeedream5ProRequest|array<string, mixed> The value, exactly one of the variant types
    */
   public readonly mixed $value;
 
@@ -67,7 +67,7 @@ class ImageGenerationRequest extends JsonSerializableType
 
   /**
    * Private constructor - use factory methods to create instances
-   * @param \ElevenLabs\Types\GptImage1Request|\ElevenLabs\Types\GptImage15Request|\ElevenLabs\Types\GptImage2Request|\ElevenLabs\Types\GptImage25SunburstRequest|\ElevenLabs\Types\GptImage25FlareRequest|\ElevenLabs\Types\Gemini25FlashImageRequest|\ElevenLabs\Types\Gemini3ProImageRequest|\ElevenLabs\Types\Gemini31FlashImageRequest|\ElevenLabs\Types\Gemini31FlashLiteImageRequest|\ElevenLabs\Types\BytedanceSeedream5LiteRequest|\ElevenLabs\Types\BytedanceSeedream5ProRequest|array<string, mixed> $value
+   * @param \ElevenLabs\Types\GptImage1Request|\ElevenLabs\Types\GptImage15Request|\ElevenLabs\Types\GptImage2Request|\ElevenLabs\Types\GptImage25SunburstRequest|\ElevenLabs\Types\GptImage25FlareRequest|\ElevenLabs\Types\GptImage26SunburstRequest|\ElevenLabs\Types\GptImage26FlareRequest|\ElevenLabs\Types\Gemini25FlashImageRequest|\ElevenLabs\Types\Gemini3ProImageRequest|\ElevenLabs\Types\Gemini31FlashImageRequest|\ElevenLabs\Types\Gemini31FlashLiteImageRequest|\ElevenLabs\Types\BytedanceSeedream5LiteRequest|\ElevenLabs\Types\BytedanceSeedream5ProRequest|array<string, mixed> $value
    */
   private function __construct($value, int $typeIndex)
   {
@@ -79,12 +79,14 @@ class ImageGenerationRequest extends JsonSerializableType
       2 => 'gpt-image-2',
       3 => 'gpt-image-2.5-sunburst',
       4 => 'gpt-image-2.5-flare',
-      5 => 'gemini-2.5-flash-image',
-      6 => 'gemini-3-pro-image',
-      7 => 'gemini-3.1-flash-image',
-      8 => 'gemini-3.1-flash-lite-image',
-      9 => 'bytedance-seedream-5-lite',
-      10 => 'bytedance-seedream-5-pro',
+      5 => 'gpt-image-2.6-sunburst',
+      6 => 'gpt-image-2.6-flare',
+      7 => 'gemini-2.5-flash-image',
+      8 => 'gemini-3-pro-image',
+      9 => 'gemini-3.1-flash-image',
+      10 => 'gemini-3.1-flash-lite-image',
+      11 => 'bytedance-seedream-5-lite',
+      12 => 'bytedance-seedream-5-pro',
       self::UNKNOWN => '_unknown',
       default => throw new \UnexpectedValueException("Unknown type index: $typeIndex")
     };
@@ -134,12 +136,30 @@ class ImageGenerationRequest extends JsonSerializableType
   }
 
   /**
+   * Create a ImageGenerationRequest instance containing a \ElevenLabs\Types\GptImage26SunburstRequest
+   */
+  public static function gptImage2_6Sunburst(
+    \ElevenLabs\Types\GptImage26SunburstRequest $gptImage2_6Sunburst
+  ): self {
+    return new self($gptImage2_6Sunburst, 5);
+  }
+
+  /**
+   * Create a ImageGenerationRequest instance containing a \ElevenLabs\Types\GptImage26FlareRequest
+   */
+  public static function gptImage2_6Flare(
+    \ElevenLabs\Types\GptImage26FlareRequest $gptImage2_6Flare
+  ): self {
+    return new self($gptImage2_6Flare, 6);
+  }
+
+  /**
    * Create a ImageGenerationRequest instance containing a \ElevenLabs\Types\Gemini25FlashImageRequest
    */
   public static function gemini2_5FlashImage(
     \ElevenLabs\Types\Gemini25FlashImageRequest $gemini2_5FlashImage
   ): self {
-    return new self($gemini2_5FlashImage, 5);
+    return new self($gemini2_5FlashImage, 7);
   }
 
   /**
@@ -148,7 +168,7 @@ class ImageGenerationRequest extends JsonSerializableType
   public static function gemini3ProImage(
     \ElevenLabs\Types\Gemini3ProImageRequest $gemini3ProImage
   ): self {
-    return new self($gemini3ProImage, 6);
+    return new self($gemini3ProImage, 8);
   }
 
   /**
@@ -157,7 +177,7 @@ class ImageGenerationRequest extends JsonSerializableType
   public static function gemini3_1FlashImage(
     \ElevenLabs\Types\Gemini31FlashImageRequest $gemini3_1FlashImage
   ): self {
-    return new self($gemini3_1FlashImage, 7);
+    return new self($gemini3_1FlashImage, 9);
   }
 
   /**
@@ -166,7 +186,7 @@ class ImageGenerationRequest extends JsonSerializableType
   public static function gemini3_1FlashLiteImage(
     \ElevenLabs\Types\Gemini31FlashLiteImageRequest $gemini3_1FlashLiteImage
   ): self {
-    return new self($gemini3_1FlashLiteImage, 8);
+    return new self($gemini3_1FlashLiteImage, 10);
   }
 
   /**
@@ -175,7 +195,7 @@ class ImageGenerationRequest extends JsonSerializableType
   public static function bytedanceSeedream5Lite(
     \ElevenLabs\Types\BytedanceSeedream5LiteRequest $bytedanceSeedream5Lite
   ): self {
-    return new self($bytedanceSeedream5Lite, 9);
+    return new self($bytedanceSeedream5Lite, 11);
   }
 
   /**
@@ -184,7 +204,7 @@ class ImageGenerationRequest extends JsonSerializableType
   public static function bytedanceSeedream5Pro(
     \ElevenLabs\Types\BytedanceSeedream5ProRequest $bytedanceSeedream5Pro
   ): self {
-    return new self($bytedanceSeedream5Pro, 10);
+    return new self($bytedanceSeedream5Pro, 12);
   }
 
   // Type checking methods
@@ -229,11 +249,27 @@ class ImageGenerationRequest extends JsonSerializableType
   }
 
   /**
+   * Check if this ImageGenerationRequest contains a \ElevenLabs\Types\GptImage26SunburstRequest
+   */
+  public function isGptImage2_6Sunburst(): bool
+  {
+    return $this->typeIndex === 5;
+  }
+
+  /**
+   * Check if this ImageGenerationRequest contains a \ElevenLabs\Types\GptImage26FlareRequest
+   */
+  public function isGptImage2_6Flare(): bool
+  {
+    return $this->typeIndex === 6;
+  }
+
+  /**
    * Check if this ImageGenerationRequest contains a \ElevenLabs\Types\Gemini25FlashImageRequest
    */
   public function isGemini2_5FlashImage(): bool
   {
-    return $this->typeIndex === 5;
+    return $this->typeIndex === 7;
   }
 
   /**
@@ -241,7 +277,7 @@ class ImageGenerationRequest extends JsonSerializableType
    */
   public function isGemini3ProImage(): bool
   {
-    return $this->typeIndex === 6;
+    return $this->typeIndex === 8;
   }
 
   /**
@@ -249,7 +285,7 @@ class ImageGenerationRequest extends JsonSerializableType
    */
   public function isGemini3_1FlashImage(): bool
   {
-    return $this->typeIndex === 7;
+    return $this->typeIndex === 9;
   }
 
   /**
@@ -257,7 +293,7 @@ class ImageGenerationRequest extends JsonSerializableType
    */
   public function isGemini3_1FlashLiteImage(): bool
   {
-    return $this->typeIndex === 8;
+    return $this->typeIndex === 10;
   }
 
   /**
@@ -265,7 +301,7 @@ class ImageGenerationRequest extends JsonSerializableType
    */
   public function isBytedanceSeedream5Lite(): bool
   {
-    return $this->typeIndex === 9;
+    return $this->typeIndex === 11;
   }
 
   /**
@@ -273,7 +309,7 @@ class ImageGenerationRequest extends JsonSerializableType
    */
   public function isBytedanceSeedream5Pro(): bool
   {
-    return $this->typeIndex === 10;
+    return $this->typeIndex === 12;
   }
 
   // Throwing getters (fail-fast)
@@ -342,6 +378,34 @@ class ImageGenerationRequest extends JsonSerializableType
     if (!$this->isGptImage2_5Flare()) {
       throw new \RuntimeException(
         'ImageGenerationRequest does not contain \ElevenLabs\Types\GptImage25FlareRequest'
+      );
+    }
+    return $this->value;
+  }
+
+  /**
+   * Get the \ElevenLabs\Types\GptImage26SunburstRequest value
+   * @throws \RuntimeException if this ImageGenerationRequest does not contain a \ElevenLabs\Types\GptImage26SunburstRequest
+   */
+  public function asGptImage2_6Sunburst(): \ElevenLabs\Types\GptImage26SunburstRequest
+  {
+    if (!$this->isGptImage2_6Sunburst()) {
+      throw new \RuntimeException(
+        'ImageGenerationRequest does not contain \ElevenLabs\Types\GptImage26SunburstRequest'
+      );
+    }
+    return $this->value;
+  }
+
+  /**
+   * Get the \ElevenLabs\Types\GptImage26FlareRequest value
+   * @throws \RuntimeException if this ImageGenerationRequest does not contain a \ElevenLabs\Types\GptImage26FlareRequest
+   */
+  public function asGptImage2_6Flare(): \ElevenLabs\Types\GptImage26FlareRequest
+  {
+    if (!$this->isGptImage2_6Flare()) {
+      throw new \RuntimeException(
+        'ImageGenerationRequest does not contain \ElevenLabs\Types\GptImage26FlareRequest'
       );
     }
     return $this->value;
@@ -478,6 +542,24 @@ class ImageGenerationRequest extends JsonSerializableType
   }
 
   /**
+   * Try to get the \ElevenLabs\Types\GptImage26SunburstRequest value
+   * @return \ElevenLabs\Types\GptImage26SunburstRequest|null Returns the value if this ImageGenerationRequest contains a \ElevenLabs\Types\GptImage26SunburstRequest, null otherwise
+   */
+  public function tryAsGptImage2_6Sunburst(): ?\ElevenLabs\Types\GptImage26SunburstRequest
+  {
+    return $this->isGptImage2_6Sunburst() ? $this->value : null;
+  }
+
+  /**
+   * Try to get the \ElevenLabs\Types\GptImage26FlareRequest value
+   * @return \ElevenLabs\Types\GptImage26FlareRequest|null Returns the value if this ImageGenerationRequest contains a \ElevenLabs\Types\GptImage26FlareRequest, null otherwise
+   */
+  public function tryAsGptImage2_6Flare(): ?\ElevenLabs\Types\GptImage26FlareRequest
+  {
+    return $this->isGptImage2_6Flare() ? $this->value : null;
+  }
+
+  /**
    * Try to get the \ElevenLabs\Types\Gemini25FlashImageRequest value
    * @return \ElevenLabs\Types\Gemini25FlashImageRequest|null Returns the value if this ImageGenerationRequest contains a \ElevenLabs\Types\Gemini25FlashImageRequest, null otherwise
    */
@@ -539,6 +621,8 @@ class ImageGenerationRequest extends JsonSerializableType
    * @param callable(\ElevenLabs\Types\GptImage2Request): T $onGptImage2
    * @param callable(\ElevenLabs\Types\GptImage25SunburstRequest): T $onGptImage2_5Sunburst
    * @param callable(\ElevenLabs\Types\GptImage25FlareRequest): T $onGptImage2_5Flare
+   * @param callable(\ElevenLabs\Types\GptImage26SunburstRequest): T $onGptImage2_6Sunburst
+   * @param callable(\ElevenLabs\Types\GptImage26FlareRequest): T $onGptImage2_6Flare
    * @param callable(\ElevenLabs\Types\Gemini25FlashImageRequest): T $onGemini2_5FlashImage
    * @param callable(\ElevenLabs\Types\Gemini3ProImageRequest): T $onGemini3ProImage
    * @param callable(\ElevenLabs\Types\Gemini31FlashImageRequest): T $onGemini3_1FlashImage
@@ -553,6 +637,8 @@ class ImageGenerationRequest extends JsonSerializableType
     callable $onGptImage2,
     callable $onGptImage2_5Sunburst,
     callable $onGptImage2_5Flare,
+    callable $onGptImage2_6Sunburst,
+    callable $onGptImage2_6Flare,
     callable $onGemini2_5FlashImage,
     callable $onGemini3ProImage,
     callable $onGemini3_1FlashImage,
@@ -566,12 +652,14 @@ class ImageGenerationRequest extends JsonSerializableType
       2 => $onGptImage2($this->value),
       3 => $onGptImage2_5Sunburst($this->value),
       4 => $onGptImage2_5Flare($this->value),
-      5 => $onGemini2_5FlashImage($this->value),
-      6 => $onGemini3ProImage($this->value),
-      7 => $onGemini3_1FlashImage($this->value),
-      8 => $onGemini3_1FlashLiteImage($this->value),
-      9 => $onBytedanceSeedream5Lite($this->value),
-      10 => $onBytedanceSeedream5Pro($this->value),
+      5 => $onGptImage2_6Sunburst($this->value),
+      6 => $onGptImage2_6Flare($this->value),
+      7 => $onGemini2_5FlashImage($this->value),
+      8 => $onGemini3ProImage($this->value),
+      9 => $onGemini3_1FlashImage($this->value),
+      10 => $onGemini3_1FlashLiteImage($this->value),
+      11 => $onBytedanceSeedream5Lite($this->value),
+      12 => $onBytedanceSeedream5Pro($this->value),
       default => throw new \UnexpectedValueException("Unknown type index: $this->typeIndex")
     };
   }
@@ -598,17 +686,17 @@ class ImageGenerationRequest extends JsonSerializableType
     if (is_array($data) && isset($data['model_id']) && is_string($data['model_id'])) {
       switch ($data['model_id']) {
         case 'bytedance-seedream-5-lite':
-          return new self(\ElevenLabs\Types\BytedanceSeedream5LiteRequest::fromArray($data), 9);
+          return new self(\ElevenLabs\Types\BytedanceSeedream5LiteRequest::fromArray($data), 11);
         case 'bytedance-seedream-5-pro':
-          return new self(\ElevenLabs\Types\BytedanceSeedream5ProRequest::fromArray($data), 10);
+          return new self(\ElevenLabs\Types\BytedanceSeedream5ProRequest::fromArray($data), 12);
         case 'gemini-2.5-flash-image':
-          return new self(\ElevenLabs\Types\Gemini25FlashImageRequest::fromArray($data), 5);
+          return new self(\ElevenLabs\Types\Gemini25FlashImageRequest::fromArray($data), 7);
         case 'gemini-3-pro-image':
-          return new self(\ElevenLabs\Types\Gemini3ProImageRequest::fromArray($data), 6);
+          return new self(\ElevenLabs\Types\Gemini3ProImageRequest::fromArray($data), 8);
         case 'gemini-3.1-flash-image':
-          return new self(\ElevenLabs\Types\Gemini31FlashImageRequest::fromArray($data), 7);
+          return new self(\ElevenLabs\Types\Gemini31FlashImageRequest::fromArray($data), 9);
         case 'gemini-3.1-flash-lite-image':
-          return new self(\ElevenLabs\Types\Gemini31FlashLiteImageRequest::fromArray($data), 8);
+          return new self(\ElevenLabs\Types\Gemini31FlashLiteImageRequest::fromArray($data), 10);
         case 'gpt-image-1':
           return new self(\ElevenLabs\Types\GptImage1Request::fromArray($data), 0);
         case 'gpt-image-1.5':
@@ -619,6 +707,10 @@ class ImageGenerationRequest extends JsonSerializableType
           return new self(\ElevenLabs\Types\GptImage25FlareRequest::fromArray($data), 4);
         case 'gpt-image-2.5-sunburst':
           return new self(\ElevenLabs\Types\GptImage25SunburstRequest::fromArray($data), 3);
+        case 'gpt-image-2.6-flare':
+          return new self(\ElevenLabs\Types\GptImage26FlareRequest::fromArray($data), 6);
+        case 'gpt-image-2.6-sunburst':
+          return new self(\ElevenLabs\Types\GptImage26SunburstRequest::fromArray($data), 5);
         default:
           // A variant the API added after this SDK was generated: kept, not rejected.
           return new self($data, self::UNKNOWN);
@@ -688,10 +780,34 @@ class ImageGenerationRequest extends JsonSerializableType
     }
 
     try {
-      $candidate = \ElevenLabs\Types\Gemini25FlashImageRequest::fromArray($data);
+      $candidate = \ElevenLabs\Types\GptImage26SunburstRequest::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
       $candidates[] = ['instance' => $candidate, 'idx' => 5, 'score' => $score];
+    } catch (\Throwable $e) {
+      // Throwable, because under fernMode "this variant does not match" arrives as whatever
+      // the shared deserializer raises — a JsonException for a missing required field, not
+      // just a TypeError. Narrowing it turns a non-matching variant into a fatal.
+      // \ElevenLabs\Types\GptImage26SunburstRequest didn't match, continue to next type
+    }
+
+    try {
+      $candidate = \ElevenLabs\Types\GptImage26FlareRequest::fromArray($data);
+      // Keys the variant actually mapped = input keys minus the ones it could not place.
+      $score = count($data) - count($candidate->getAdditionalProperties());
+      $candidates[] = ['instance' => $candidate, 'idx' => 6, 'score' => $score];
+    } catch (\Throwable $e) {
+      // Throwable, because under fernMode "this variant does not match" arrives as whatever
+      // the shared deserializer raises — a JsonException for a missing required field, not
+      // just a TypeError. Narrowing it turns a non-matching variant into a fatal.
+      // \ElevenLabs\Types\GptImage26FlareRequest didn't match, continue to next type
+    }
+
+    try {
+      $candidate = \ElevenLabs\Types\Gemini25FlashImageRequest::fromArray($data);
+      // Keys the variant actually mapped = input keys minus the ones it could not place.
+      $score = count($data) - count($candidate->getAdditionalProperties());
+      $candidates[] = ['instance' => $candidate, 'idx' => 7, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -703,7 +819,7 @@ class ImageGenerationRequest extends JsonSerializableType
       $candidate = \ElevenLabs\Types\Gemini3ProImageRequest::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 6, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 8, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -715,7 +831,7 @@ class ImageGenerationRequest extends JsonSerializableType
       $candidate = \ElevenLabs\Types\Gemini31FlashImageRequest::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 7, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 9, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -727,7 +843,7 @@ class ImageGenerationRequest extends JsonSerializableType
       $candidate = \ElevenLabs\Types\Gemini31FlashLiteImageRequest::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 8, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 10, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -739,7 +855,7 @@ class ImageGenerationRequest extends JsonSerializableType
       $candidate = \ElevenLabs\Types\BytedanceSeedream5LiteRequest::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 9, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 11, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -751,7 +867,7 @@ class ImageGenerationRequest extends JsonSerializableType
       $candidate = \ElevenLabs\Types\BytedanceSeedream5ProRequest::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 10, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 12, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not

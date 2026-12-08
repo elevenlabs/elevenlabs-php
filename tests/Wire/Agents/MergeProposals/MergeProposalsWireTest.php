@@ -110,6 +110,7 @@ class MergeProposalsWireTest extends TestCase
         'title' => 'title',
         'description' => 'description',
         'requestedReviewerUserIds' => [],
+        'issueId' => 'issue_id',
         'triageTicketId' => 'triage_ticket_id'
       ]
     );

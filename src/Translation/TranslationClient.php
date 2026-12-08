@@ -33,6 +33,7 @@ class TranslationClient extends BaseService
     $inputFormat = $request->inputFormat;
     $outputFormat = $request->outputFormat;
     $ttsModelId = $request->ttsModelId;
+    $sttModelId = $request->sttModelId;
     $applyTextNormalization = $request->applyTextNormalization;
     $eagerness = $request->eagerness;
     $clientSessionId = $request->clientSessionId;
@@ -51,6 +52,7 @@ class TranslationClient extends BaseService
               'input_format' => $inputFormat,
               'output_format' => $outputFormat,
               'tts_model_id' => $ttsModelId,
+              'stt_model_id' => $sttModelId,
               'apply_text_normalization' => $applyTextNormalization,
               'eagerness' => $eagerness,
               'client_session_id' => $clientSessionId,

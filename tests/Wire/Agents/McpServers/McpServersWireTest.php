@@ -305,12 +305,12 @@ class McpServersWireTest extends TestCase
       'dynamicVariable' => 'dynamic_variable',
       'valuePath' => 'value_path',
       'sanitize' => true,
-      'preserveNativeType' => true
+      'preserveNativeType' => false
     ]);
 
     $constantSchemaOverrideSource = \ElevenLabs\Types\ConstantSchemaOverrideSource::Constant->value;
 
-    $constantSchemaOverrideConstantValue = 'ea commodo occa';
+    $constantSchemaOverrideConstantValue = 'ut dolor l';
 
     $constantSchemaOverride = new \ElevenLabs\Types\ConstantSchemaOverride([
       'source' => $constantSchemaOverrideSource,
@@ -339,7 +339,7 @@ class McpServersWireTest extends TestCase
     $toolResponseMockConfigInput = new \ElevenLabs\Types\ToolResponseMockConfigInput([
       'parameterConditions' => [],
       'mockResult' => 'mock_result',
-      'isError' => false
+      'isError' => true
     ]);
 
     $mcpToolConfigOverrideInput = new \ElevenLabs\Types\McpToolConfigOverrideInput([
@@ -351,7 +351,7 @@ class McpServersWireTest extends TestCase
       'toolCallSound' => $mcpToolConfigOverrideInputToolCallSound,
       'toolCallSoundBehavior' => $toolCallSoundBehavior,
       'executionMode' => $toolExecutionMode,
-      'responseTimeoutSecs' => 96,
+      'responseTimeoutSecs' => 60,
       'assignments' => [],
       'inputOverrides' => [],
       'responseMocks' => []
@@ -370,7 +370,7 @@ class McpServersWireTest extends TestCase
       'description' => 'description',
       'forcePreToolSpeech' => false,
       'preToolSpeech' => $preToolSpeechMode,
-      'disableInterruptions' => false,
+      'disableInterruptions' => true,
       'interruptionMode' => $toolInterruptionMode,
       'toolCallSound' => $toolCallSoundType,
       'toolCallSoundBehavior' => $toolCallSoundBehavior,
@@ -665,14 +665,14 @@ class McpServersWireTest extends TestCase
 
     $request = new \ElevenLabs\Agents\McpServers\Requests\McpServerConfigUpdateRequestModel([
       'approvalPolicy' => $mcpApprovalPolicy,
-      'forcePreToolSpeech' => false,
+      'forcePreToolSpeech' => true,
       'preToolSpeech' => $preToolSpeechMode,
-      'disableInterruptions' => true,
+      'disableInterruptions' => false,
       'interruptionMode' => $toolInterruptionMode,
       'toolCallSound' => $toolCallSoundType,
       'toolCallSoundBehavior' => $toolCallSoundBehavior,
       'executionMode' => $toolExecutionMode,
-      'responseTimeoutSecs' => 35,
+      'responseTimeoutSecs' => 212,
       'requestHeaders' => [],
       'requestMeta' => [],
       'disableCompression' => false,

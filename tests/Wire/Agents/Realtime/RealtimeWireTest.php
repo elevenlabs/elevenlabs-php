@@ -316,7 +316,8 @@ class RealtimeWireTest extends TestCase
                       "description": "test-value",
                       "parameters": {
                           "key": "test-value"
-                      }
+                      },
+                      "response_timeout_secs": 1
                   }
               ],
               "tool_choice": "test-value",
@@ -353,9 +354,9 @@ class RealtimeWireTest extends TestCase
       'eagerness' => $eagerness,
       'createResponse' => true,
       'interruptResponse' => true,
-      'threshold' => 0.6,
-      'prefixPaddingMs' => 6,
-      'silenceDurationMs' => 4,
+      'threshold' => 3.85,
+      'prefixPaddingMs' => 2,
+      'silenceDurationMs' => 8,
       'turnTimeout' => -1
     ]);
 
@@ -388,7 +389,8 @@ class RealtimeWireTest extends TestCase
       'type' => $openAiFunctionToolType,
       'name' => 'name',
       'description' => 'description',
-      'parameters' => []
+      'parameters' => [],
+      'responseTimeoutSecs' => 7
     ]);
     $openAiSessionConfigInputToolsItem = \ElevenLabs\Types\OpenAiSessionConfigInputToolsItem::function(
       $openAiFunctionTool
@@ -414,16 +416,16 @@ class RealtimeWireTest extends TestCase
       'eagerness' => $eagerness,
       'createResponse' => true,
       'interruptResponse' => true,
-      'threshold' => 0.6,
-      'prefixPaddingMs' => 6,
-      'silenceDurationMs' => 4,
+      'threshold' => 3.85,
+      'prefixPaddingMs' => 2,
+      'silenceDurationMs' => 8,
       'turnTimeout' => -1
     ]);
 
     $openAiSessionConfigInputTracing =
       \ElevenLabs\Types\OpenAiSessionConfigInputTracing1::Auto->value;
 
-    $openAiSessionConfigInputTruncation = 'Duis au';
+    $openAiSessionConfigInputTruncation = 'proident ';
 
     $openAiSessionConfigInput = new \ElevenLabs\Types\OpenAiSessionConfigInput([
       'type' => $openAiSessionConfigInputType,
@@ -449,7 +451,7 @@ class RealtimeWireTest extends TestCase
 
     $expiresAfter = new \ElevenLabs\Types\ExpiresAfter([
       'anchor' => $expiresAfterAnchor,
-      'seconds' => 2
+      'seconds' => 3
     ]);
 
     $request = new \ElevenLabs\Types\CreateClientSecretRequest([

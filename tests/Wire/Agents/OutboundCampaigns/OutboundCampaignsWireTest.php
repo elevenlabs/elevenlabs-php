@@ -344,10 +344,10 @@ class OutboundCampaignsWireTest extends TestCase
       'language' => 'language',
       'modelFamily' => $ttsModelFamily,
       'optimizeStreamingLatency' => $ttsOptimizeStreamingLatency,
-      'stability' => 0.47,
-      'speed' => 0.95,
-      'similarityBoost' => 0.79,
-      'cloneStrength' => 0.58
+      'stability' => 0.96,
+      'speed' => 1.01,
+      'similarityBoost' => 0.66,
+      'cloneStrength' => 0.51
     ]);
 
     $pydanticPronunciationDictionaryVersionLocator = new \ElevenLabs\Types\PydanticPronunciationDictionaryVersionLocator(
@@ -361,16 +361,16 @@ class OutboundCampaignsWireTest extends TestCase
       'modelId' => $ttsConversationalModel,
       'voiceId' => 'voice_id',
       'supportedVoices' => [],
-      'stability' => 6.75,
-      'speed' => 0.68,
-      'similarityBoost' => 4.59,
-      'cloneStrength' => 6.04,
+      'stability' => 5.19,
+      'speed' => 6.34,
+      'similarityBoost' => 0.19,
+      'cloneStrength' => 6.62,
       'pronunciationDictionaryLocators' => []
     ]);
 
     $conversationConfigOverride = new \ElevenLabs\Types\ConversationConfigOverride([
       'textOnly' => false,
-      'maxDurationSeconds' => 2
+      'maxDurationSeconds' => 1
     ]);
 
     $llm = \ElevenLabs\Types\Llm::Gpt4OMini->value;
@@ -456,16 +456,16 @@ class OutboundCampaignsWireTest extends TestCase
       'maxRedirects' => 2,
       'intervalPlacement' => $intervalPlacement,
       'rotateStepSeconds' => 900,
-      'maxConsecutiveFailuresPerNumber' => 10
+      'maxConsecutiveFailuresPerNumber' => 3
     ]);
 
     $callingIntervalPolicy = new \ElevenLabs\Types\CallingIntervalPolicy([
-      'start' => '20:55',
-      'end' => '21:17'
+      'start' => '04:01',
+      'end' => '21:30'
     ]);
 
     $callingPeriod = new \ElevenLabs\Types\CallingPeriod([
-      'weekdays' => [4],
+      'weekdays' => [6],
       'intervals' => [$callingIntervalPolicy]
     ]);
 
@@ -524,7 +524,7 @@ class OutboundCampaignsWireTest extends TestCase
 
     $phoneVoiceConfigInput = new \ElevenLabs\Types\PhoneVoiceConfigInput([
       'ringingTimeoutSecs' => 60,
-      'twilioCallRecordingEnabled' => false,
+      'twilioCallRecordingEnabled' => true,
       'twilioMachineDetection' => $twilioMachineDetectionConfig,
       'mode' => $phoneVoiceConfigInputMode
     ]);
@@ -542,11 +542,11 @@ class OutboundCampaignsWireTest extends TestCase
       'callName' => 'call_name',
       'agentId' => 'agent_id',
       'recipients' => [$submitCampaignRecipient],
-      'scheduledTimeUnix' => 10,
+      'scheduledTimeUnix' => 1,
       'timezone' => 'timezone',
       'branchId' => 'branch_id',
       'environment' => 'environment',
-      'targetConcurrencyLimit' => 6,
+      'targetConcurrencyLimit' => 3,
       'idempotencyKey' => 'idempotency_key',
       'policy' => $policyConfigInput,
       'variant' => $campaignVariant,

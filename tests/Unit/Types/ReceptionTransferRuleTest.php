@@ -17,7 +17,8 @@ class ReceptionTransferRuleTest extends TestCase
         "condition": "test-value",
         "post_dial_digits": "test-value",
         "id": "test-value",
-        "created_at_unix": 1
+        "created_at_unix": 1,
+        "updated_at_unix": 1
     }
     JSON;
 

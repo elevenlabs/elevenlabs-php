@@ -13,6 +13,7 @@ class WorkflowStandaloneAgentNodeModelInputTest extends TestCase
     $json = <<<'JSON'
     {
         "type": "standalone_agent",
+        "label": "test-value",
         "position": {
             "x": 1,
             "y": 1

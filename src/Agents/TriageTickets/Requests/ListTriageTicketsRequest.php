@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace ElevenLabs\Agents\TriageTickets\Requests;
 
 use ElevenLabs\Core\Json\JsonSerializableType;
-use ElevenLabs\Types\AgentConversationTicketSortBy;
-use ElevenLabs\Types\AgentConversationTicketStatus;
+use ElevenLabs\Types\AgentIssueSortBy;
+use ElevenLabs\Types\AgentIssueStatus;
 
 class ListTriageTicketsRequest extends JsonSerializableType
 {
@@ -21,7 +21,7 @@ class ListTriageTicketsRequest extends JsonSerializableType
   public ?string $conversationId;
 
   /**
-   * @var ?value-of<AgentConversationTicketStatus> $status Filter agent issues by status.
+   * @var ?value-of<AgentIssueStatus> $status Filter agent issues by status.
    */
   public ?string $status;
 
@@ -36,7 +36,7 @@ class ListTriageTicketsRequest extends JsonSerializableType
   public ?array $priorities;
 
   /**
-   * @var ?value-of<AgentConversationTicketSortBy> $sortBy Order by most recently created, by priority (most urgent first, then most recently created), by most recently reported (the newest report merged into the agent issue, else its creation), or by report count (most reports merged into the agent issue first, then most recently created).
+   * @var ?value-of<AgentIssueSortBy> $sortBy Order by most recently created, by priority (most urgent first, then most recently created), by most recently reported (the newest report merged into the agent issue, else its creation), or by report count (most reports merged into the agent issue first, then most recently created).
    */
   public ?string $sortBy;
 
@@ -56,7 +56,12 @@ class ListTriageTicketsRequest extends JsonSerializableType
   public ?string $label;
 
   /**
-   * @var ?string $mergedIntoTicketId Filter agent issues merged into this issue.
+   * @var ?string $mergedIntoIssueId Filter agent issues merged into this issue.
+   */
+  public ?string $mergedIntoIssueId;
+
+  /**
+   * @var ?string $mergedIntoTicketId Deprecated: use `merged_into_issue_id`.
    */
   public ?string $mergedIntoTicketId;
 
@@ -74,13 +79,14 @@ class ListTriageTicketsRequest extends JsonSerializableType
    * @param array{
    *   pageSize?: ?int,
    *   conversationId?: ?string,
-   *   status?: ?value-of<AgentConversationTicketStatus>,
+   *   status?: ?value-of<AgentIssueStatus>,
    *   sources?: ?array,
    *   priorities?: ?array,
-   *   sortBy?: ?value-of<AgentConversationTicketSortBy>,
+   *   sortBy?: ?value-of<AgentIssueSortBy>,
    *   ownerUserId?: ?string,
    *   assigneeUserId?: ?string,
    *   label?: ?string,
+   *   mergedIntoIssueId?: ?string,
    *   mergedIntoTicketId?: ?string,
    *   search?: ?string,
    *   cursor?: ?string,
@@ -97,6 +103,7 @@ class ListTriageTicketsRequest extends JsonSerializableType
     $this->ownerUserId = $values['ownerUserId'] ?? null;
     $this->assigneeUserId = $values['assigneeUserId'] ?? null;
     $this->label = $values['label'] ?? null;
+    $this->mergedIntoIssueId = $values['mergedIntoIssueId'] ?? null;
     $this->mergedIntoTicketId = $values['mergedIntoTicketId'] ?? null;
     $this->search = $values['search'] ?? null;
     $this->cursor = $values['cursor'] ?? null;
@@ -118,6 +125,7 @@ class ListTriageTicketsRequest extends JsonSerializableType
       'ownerUserId' => $data['owner_user_id'] ?? null,
       'assigneeUserId' => $data['assignee_user_id'] ?? null,
       'label' => $data['label'] ?? null,
+      'mergedIntoIssueId' => $data['merged_into_issue_id'] ?? null,
       'mergedIntoTicketId' => $data['merged_into_ticket_id'] ?? null,
       'search' => $data['search'] ?? null,
       'cursor' => $data['cursor'] ?? null
@@ -156,6 +164,9 @@ class ListTriageTicketsRequest extends JsonSerializableType
     }
     if ($this->label !== null) {
       $result['label'] = $this->label;
+    }
+    if ($this->mergedIntoIssueId !== null) {
+      $result['merged_into_issue_id'] = $this->mergedIntoIssueId;
     }
     if ($this->mergedIntoTicketId !== null) {
       $result['merged_into_ticket_id'] = $this->mergedIntoTicketId;

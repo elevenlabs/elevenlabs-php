@@ -94,7 +94,7 @@ class CrawlJobsWireTest extends TestCase
         'enableAutoSync' => true,
         'autoRemove' => true,
         'autoDiscover' => false,
-        'minimumFrequencyDays' => 104
+        'minimumFrequencyDays' => 56
       ]
     );
     $sdk->agents->knowledgeBase->crawlJobs->create(request: $request);

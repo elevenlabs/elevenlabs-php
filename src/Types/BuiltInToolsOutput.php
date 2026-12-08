@@ -30,6 +30,12 @@ class BuiltInToolsOutput extends JsonSerializableType
   public ?\ElevenLabs\Types\SystemToolConfigOutput $transferToAgent;
 
   /**
+   * The update state tool
+   */
+  #[JsonProperty('update_state')]
+  public ?\ElevenLabs\Types\SystemToolConfigOutput $updateState;
+
+  /**
    * The end call tool
    */
   #[JsonProperty('end_call')]
@@ -68,6 +74,7 @@ class BuiltInToolsOutput extends JsonSerializableType
   /**
    * @param array{
    *   transferToAgent?: ?\ElevenLabs\Types\SystemToolConfigOutput,
+   *   updateState?: ?\ElevenLabs\Types\SystemToolConfigOutput,
    *   endCall?: ?\ElevenLabs\Types\SystemToolConfigOutput,
    *   languageDetection?: ?\ElevenLabs\Types\SystemToolConfigOutput,
    *   transferToNumber?: ?\ElevenLabs\Types\SystemToolConfigOutput,
@@ -79,6 +86,7 @@ class BuiltInToolsOutput extends JsonSerializableType
   public function __construct(array $values = [])
   {
     $this->transferToAgent = $values['transferToAgent'] ?? null;
+    $this->updateState = $values['updateState'] ?? null;
     $this->endCall = $values['endCall'] ?? null;
     $this->languageDetection = $values['languageDetection'] ?? null;
     $this->transferToNumber = $values['transferToNumber'] ?? null;
@@ -88,6 +96,9 @@ class BuiltInToolsOutput extends JsonSerializableType
 
     if (array_key_exists('transferToAgent', $values)) {
       $this->_dirtyFields['transfer_to_agent'] = true;
+    }
+    if (array_key_exists('updateState', $values)) {
+      $this->_dirtyFields['update_state'] = true;
     }
     if (array_key_exists('endCall', $values)) {
       $this->_dirtyFields['end_call'] = true;
@@ -116,6 +127,14 @@ class BuiltInToolsOutput extends JsonSerializableType
       $parts[] = [
         'name' => 'transfer_to_agent',
         'contents' => json_encode($this->transferToAgent),
+        'headers' => ['Content-Type' => 'application/json']
+      ];
+    }
+
+    if ($this->updateState !== null) {
+      $parts[] = [
+        'name' => 'update_state',
+        'contents' => json_encode($this->updateState),
         'headers' => ['Content-Type' => 'application/json']
       ];
     }
@@ -174,6 +193,7 @@ class BuiltInToolsOutput extends JsonSerializableType
   public function validate(): void
   {
     $this->transferToAgent?->validate();
+    $this->updateState?->validate();
     $this->endCall?->validate();
     $this->languageDetection?->validate();
     $this->transferToNumber?->validate();

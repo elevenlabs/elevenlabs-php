@@ -13,6 +13,7 @@ class WorkflowOverrideAgentNodeModelInputTest extends TestCase
     $json = <<<'JSON'
     {
         "type": "override_agent",
+        "label": "test-value",
         "position": {
             "x": 1,
             "y": 1
@@ -258,6 +259,31 @@ class WorkflowOverrideAgentNodeModelInputTest extends TestCase
                     "tool_ids_strict": true,
                     "built_in_tools": {
                         "transfer_to_agent": {
+                            "type": "system",
+                            "name": "test-value",
+                            "description": "test-value",
+                            "response_timeout_secs": 1,
+                            "disable_interruptions": true,
+                            "interruption_mode": "allow",
+                            "force_pre_tool_speech": true,
+                            "pre_tool_speech": "auto",
+                            "assignments": [
+                                {
+                                    "source": "response",
+                                    "dynamic_variable": "test-value",
+                                    "value_path": "test-value",
+                                    "sanitize": true,
+                                    "preserve_native_type": true
+                                }
+                            ],
+                            "tool_call_sound": "typing",
+                            "tool_call_sound_behavior": "auto",
+                            "tool_error_handling_mode": "auto",
+                            "params": {
+                                "system_tool_type": "end_call"
+                            }
+                        },
+                        "update_state": {
                             "type": "system",
                             "name": "test-value",
                             "description": "test-value",
@@ -717,7 +743,6 @@ class WorkflowOverrideAgentNodeModelInputTest extends TestCase
         "additional_tool_ids": [
             "test-value"
         ],
-        "label": "test-value",
         "entry_behavior": "generate_immediately",
         "allow_interruptions_on_entry": true
     }

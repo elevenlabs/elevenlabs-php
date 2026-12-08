@@ -25,6 +25,12 @@ class WorkflowEndNodeModelOutput extends JsonSerializableType
   #[JsonProperty('type', required: true)]
   public string $type;
 
+  /**
+   * Human-readable label for the node used throughout the UI.
+   */
+  #[JsonProperty('label', required: true)]
+  public ?string $label;
+
   #[JsonProperty('position', required: true)]
   public \ElevenLabs\Types\PositionOutput $position;
 
@@ -45,6 +51,7 @@ class WorkflowEndNodeModelOutput extends JsonSerializableType
   /**
    * @param array{
    *   type: value-of<\ElevenLabs\Types\WorkflowEndNodeModelOutputType>,
+   *   label: ?string,
    *   position: \ElevenLabs\Types\PositionOutput,
    *   edgeOrder: string[],
    *   outcome: value-of<\ElevenLabs\Types\WorkflowEndNodeOutcome>,
@@ -53,12 +60,14 @@ class WorkflowEndNodeModelOutput extends JsonSerializableType
   public function __construct(array $values)
   {
     $this->type = $values['type'];
+    $this->label = $values['label'];
     $this->position = $values['position'];
     $this->edgeOrder = $values['edgeOrder'];
     $this->outcome = $values['outcome'];
 
     $this->_dirtyFields = [
       'type' => true,
+      'label' => true,
       'position' => true,
       'edge_order' => true,
       'outcome' => true
@@ -71,6 +80,11 @@ class WorkflowEndNodeModelOutput extends JsonSerializableType
     $parts[] = [
       'name' => 'type',
       'contents' => $this->type
+    ];
+
+    $parts[] = [
+      'name' => 'label',
+      'contents' => $this->label
     ];
 
     $parts[] = [

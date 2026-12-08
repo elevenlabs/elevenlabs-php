@@ -13,6 +13,7 @@ class SpeakersMergedTest extends TestCase
     $json = <<<'JSON'
     {
         "message_type": "speakers_merged",
+        "channel_index": 1,
         "from_speaker_id": "test-value",
         "to_speaker_id": "test-value"
     }

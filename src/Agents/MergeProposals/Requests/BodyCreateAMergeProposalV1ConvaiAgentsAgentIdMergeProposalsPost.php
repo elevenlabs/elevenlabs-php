@@ -54,6 +54,12 @@ class BodyCreateAMergeProposalV1ConvaiAgentsAgentIdMergeProposalsPost extends Js
   /**
    * Issue of this agent that the merge_proposal resolves. Merging it resolves the issue if still open.
    */
+  #[JsonProperty('issue_id')]
+  public ?string $issueId;
+
+  /**
+   * Deprecated: use `issue_id`.
+   */
   #[JsonProperty('triage_ticket_id')]
   public ?string $triageTicketId;
 
@@ -64,6 +70,7 @@ class BodyCreateAMergeProposalV1ConvaiAgentsAgentIdMergeProposalsPost extends Js
    *   title: string,
    *   description?: ?string,
    *   requestedReviewerUserIds?: string[]|null,
+   *   issueId?: ?string,
    *   triageTicketId?: ?string,
    * } $values
    */
@@ -74,6 +81,7 @@ class BodyCreateAMergeProposalV1ConvaiAgentsAgentIdMergeProposalsPost extends Js
     $this->title = $values['title'];
     $this->description = $values['description'] ?? null;
     $this->requestedReviewerUserIds = $values['requestedReviewerUserIds'] ?? null;
+    $this->issueId = $values['issueId'] ?? null;
     $this->triageTicketId = $values['triageTicketId'] ?? null;
 
     $this->_dirtyFields = [
@@ -86,6 +94,9 @@ class BodyCreateAMergeProposalV1ConvaiAgentsAgentIdMergeProposalsPost extends Js
     }
     if (array_key_exists('requestedReviewerUserIds', $values)) {
       $this->_dirtyFields['requested_reviewer_user_ids'] = true;
+    }
+    if (array_key_exists('issueId', $values)) {
+      $this->_dirtyFields['issue_id'] = true;
     }
     if (array_key_exists('triageTicketId', $values)) {
       $this->_dirtyFields['triage_ticket_id'] = true;
@@ -124,6 +135,13 @@ class BodyCreateAMergeProposalV1ConvaiAgentsAgentIdMergeProposalsPost extends Js
           'contents' => $item
         ];
       }
+    }
+
+    if ($this->issueId !== null) {
+      $parts[] = [
+        'name' => 'issue_id',
+        'contents' => $this->issueId
+      ];
     }
 
     if ($this->triageTicketId !== null) {

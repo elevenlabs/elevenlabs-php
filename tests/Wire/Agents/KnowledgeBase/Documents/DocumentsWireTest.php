@@ -37,7 +37,7 @@ class DocumentsWireTest extends TestCase
         'parentFolderId' => 'parent_folder_id',
         'enableAutoSync' => false,
         'autoRemove' => false,
-        'minimumFrequencyDays' => 126
+        'minimumFrequencyDays' => 102
       ]
     );
     $sdk->agents->knowledgeBase->documents->createFromUrl(request: $request);
@@ -113,9 +113,9 @@ class DocumentsWireTest extends TestCase
       [
         'name' => 'name',
         'parentFolderId' => 'parent_folder_id',
-        'enableAutoSync' => false,
+        'enableAutoSync' => true,
         'autoRemove' => true,
-        'minimumFrequencyDays' => 154
+        'minimumFrequencyDays' => 80
       ]
     );
     $sdk->agents->knowledgeBase->documents->createFolder(request: $request);
@@ -256,10 +256,10 @@ class DocumentsWireTest extends TestCase
       [
         'name' => 'name',
         'content' => 'content',
-        'enableAutoSync' => true,
-        'autoRemove' => true,
-        'minimumFrequencyDays' => 104,
-        'tightenOnly' => false
+        'enableAutoSync' => false,
+        'autoRemove' => false,
+        'minimumFrequencyDays' => 7,
+        'tightenOnly' => true
       ]
     );
     $sdk->agents->knowledgeBase->documents->update(
@@ -369,8 +369,8 @@ class DocumentsWireTest extends TestCase
     $sdk = new ElevenLabs(options: ['client' => $transport]);
 
     $chunkingOverrideRequestModel = new \ElevenLabs\Types\ChunkingOverrideRequestModel([
-      'maxChunkSize' => 1091359932907117,
-      'overlapPercentage' => 14,
+      'maxChunkSize' => 1566011161433519,
+      'overlapPercentage' => 19,
       'customSeparators' => []
     ]);
 

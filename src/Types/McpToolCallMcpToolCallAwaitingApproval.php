@@ -37,7 +37,7 @@ class McpToolCallMcpToolCallAwaitingApproval extends JsonSerializableType
   public ?string $timestamp;
 
   /**
-   * @var value-of<\ElevenLabs\Types\McpToolCallMcpToolCallAwaitingApprovalState>
+   * @var value-of<\ElevenLabs\Types\McpToolCallClientEventAwaitingApprovalDataState>
    */
   #[JsonProperty('state', required: true)]
   public string $state;
@@ -54,7 +54,7 @@ class McpToolCallMcpToolCallAwaitingApproval extends JsonSerializableType
    *   toolCallId: string,
    *   toolName: string,
    *   parameters: array,
-   *   state: value-of<\ElevenLabs\Types\McpToolCallMcpToolCallAwaitingApprovalState>,
+   *   state: value-of<\ElevenLabs\Types\McpToolCallClientEventAwaitingApprovalDataState>,
    *   toolDescription?: ?string,
    *   timestamp?: ?string,
    *   approvalTimeoutSecs?: ?int,

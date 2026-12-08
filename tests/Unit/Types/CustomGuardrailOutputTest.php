@@ -25,6 +25,7 @@ class CustomGuardrailOutputTest extends TestCase
                     "trigger_action": {
                         "type": "end_call"
                     },
+                    "include_rationale": true,
                     "evaluate_full_response_only": true
                 }
             ]

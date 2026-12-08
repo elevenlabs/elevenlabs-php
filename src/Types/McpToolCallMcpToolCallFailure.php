@@ -37,7 +37,7 @@ class McpToolCallMcpToolCallFailure extends JsonSerializableType
   public ?string $timestamp;
 
   /**
-   * @var value-of<\ElevenLabs\Types\McpToolCallMcpToolCallFailureState>
+   * @var value-of<\ElevenLabs\Types\McpToolCallClientEventFailureDataState>
    */
   #[JsonProperty('state', required: true)]
   public string $state;
@@ -51,7 +51,7 @@ class McpToolCallMcpToolCallFailure extends JsonSerializableType
    *   toolCallId: string,
    *   toolName: string,
    *   parameters: array,
-   *   state: value-of<\ElevenLabs\Types\McpToolCallMcpToolCallFailureState>,
+   *   state: value-of<\ElevenLabs\Types\McpToolCallClientEventFailureDataState>,
    *   errorMessage: string,
    *   toolDescription?: ?string,
    *   timestamp?: ?string,

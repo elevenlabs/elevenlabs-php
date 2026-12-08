@@ -249,6 +249,7 @@ class TranscriptClient extends BaseService
    *
    * @param string $projectId Identifier of the dubbing project.
    * @param string $languageId Identifier of the language target.
+   * @param \ElevenLabs\Dubbing\Project\Language\Transcript\Requests\BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost $request Request body
    * @param ?array{
    *   baseUrl?: string,
    *   maxRetries?: int,
@@ -264,8 +265,11 @@ class TranscriptClient extends BaseService
   public function regenerate(
     string $projectId,
     string $languageId,
+    \ElevenLabs\Dubbing\Project\Language\Transcript\Requests\BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost $request = new \ElevenLabs\Dubbing\Project\Language\Transcript\Requests\BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost(),
     ?array $options = null
   ): ?\ElevenLabs\Types\DubbingRegenerateResponse {
+    $request->validate();
+
     $resolvedConfig = $this->getResolvedConfig($this->regenerateConfig, $options);
     $response = $this->sendJsonRequest(
       new JsonApiRequest(
@@ -275,7 +279,8 @@ class TranscriptClient extends BaseService
           '/language/' .
           \ElevenLabs\Core\Client\RawClient::encodePathParam($languageId) .
           '/transcript/regenerate',
-        method: HttpMethod::POST
+        method: HttpMethod::POST,
+        body: $request
       ),
       $resolvedConfig
     );

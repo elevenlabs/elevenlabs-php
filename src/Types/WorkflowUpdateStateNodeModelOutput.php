@@ -26,6 +26,12 @@ class WorkflowUpdateStateNodeModelOutput extends JsonSerializableType
   #[JsonProperty('type', required: true)]
   public string $type;
 
+  /**
+   * Human-readable label for the node used throughout the UI.
+   */
+  #[JsonProperty('label', required: true)]
+  public ?string $label;
+
   #[JsonProperty('position', required: true)]
   public \ElevenLabs\Types\PositionOutput $position;
 
@@ -35,12 +41,6 @@ class WorkflowUpdateStateNodeModelOutput extends JsonSerializableType
    */
   #[JsonProperty('edge_order', required: true), ArrayType(['string'])]
   public array $edgeOrder;
-
-  /**
-   * Human-readable label for the node used throughout the UI.
-   */
-  #[JsonProperty('label', required: true)]
-  public string $label;
 
   /**
    * @var \ElevenLabs\Types\WorkflowStateUpdateOutput[]
@@ -55,25 +55,25 @@ class WorkflowUpdateStateNodeModelOutput extends JsonSerializableType
   /**
    * @param array{
    *   type: value-of<\ElevenLabs\Types\WorkflowUpdateStateNodeModelOutputType>,
+   *   label: ?string,
    *   position: \ElevenLabs\Types\PositionOutput,
    *   edgeOrder: string[],
-   *   label: string,
    *   updates: \ElevenLabs\Types\WorkflowStateUpdateOutput[],
    * } $values
    */
   public function __construct(array $values)
   {
     $this->type = $values['type'];
+    $this->label = $values['label'];
     $this->position = $values['position'];
     $this->edgeOrder = $values['edgeOrder'];
-    $this->label = $values['label'];
     $this->updates = $values['updates'];
 
     $this->_dirtyFields = [
       'type' => true,
+      'label' => true,
       'position' => true,
       'edge_order' => true,
-      'label' => true,
       'updates' => true
     ];
   }
@@ -84,6 +84,11 @@ class WorkflowUpdateStateNodeModelOutput extends JsonSerializableType
     $parts[] = [
       'name' => 'type',
       'contents' => $this->type
+    ];
+
+    $parts[] = [
+      'name' => 'label',
+      'contents' => $this->label
     ];
 
     $parts[] = [
@@ -98,11 +103,6 @@ class WorkflowUpdateStateNodeModelOutput extends JsonSerializableType
         'contents' => $item
       ];
     }
-
-    $parts[] = [
-      'name' => 'label',
-      'contents' => $this->label
-    ];
 
     $parts[] = [
       'name' => 'updates',

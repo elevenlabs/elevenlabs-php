@@ -268,10 +268,13 @@ class RetryDecoratingClient implements ClientInterface
       return false;
     }
 
-    // A custom list replaces 408/429 and, as on the Guzzle path, every 5xx stays retryable.
+    // A custom list replaces the defaults: only statuses in it are retried, so no status
+    // >= 500 is retried unless the list says so. Without one, retry 408, 429 and every
+    // status >= 500.
     $status = $response->getStatusCode();
-    return $status >= 500 ||
-      in_array($status, $policy['retryableStatuses'] ?? self::RETRY_STATUS_CODES, true);
+    return isset($policy['retryableStatuses'])
+      ? in_array($status, $policy['retryableStatuses'], true)
+      : $status >= 500 || in_array($status, self::RETRY_STATUS_CODES, true);
   }
 
   /**

@@ -36,6 +36,12 @@ class ConvAiWebhooks extends JsonSerializableType
   public ?string $transcriptFormat;
 
   /**
+   * When the transcript format is OpenTelemetry, send the webhook envelope around the OTLP export. Set false to POST the export itself. Stored as true for every other transcript format.
+   */
+  #[JsonProperty('include_envelope')]
+  public ?bool $includeEnvelope;
+
+  /**
    * When true, JSON post-call transcription webhooks omit the turn-by-turn transcript. Analysis, metadata, and other conversation fields are still sent. Ignored for OpenTelemetry transcript format.
    */
   #[JsonProperty('exclude_transcript')]
@@ -52,6 +58,7 @@ class ConvAiWebhooks extends JsonSerializableType
    *   postCallWebhookId?: ?string,
    *   events?: array<value-of<\ElevenLabs\Types\WebhookEventType>>|null,
    *   transcriptFormat?: ?value-of<\ElevenLabs\Types\WebhookTranscriptFormat>,
+   *   includeEnvelope?: ?bool,
    *   excludeTranscript?: ?bool,
    *   sendAudio?: ?bool,
    * } $values
@@ -61,6 +68,7 @@ class ConvAiWebhooks extends JsonSerializableType
     $this->postCallWebhookId = $values['postCallWebhookId'] ?? null;
     $this->events = $values['events'] ?? null;
     $this->transcriptFormat = $values['transcriptFormat'] ?? null;
+    $this->includeEnvelope = $values['includeEnvelope'] ?? null;
     $this->excludeTranscript = $values['excludeTranscript'] ?? null;
     $this->sendAudio = $values['sendAudio'] ?? null;
 
@@ -72,6 +80,9 @@ class ConvAiWebhooks extends JsonSerializableType
     }
     if (array_key_exists('transcriptFormat', $values)) {
       $this->_dirtyFields['transcript_format'] = true;
+    }
+    if (array_key_exists('includeEnvelope', $values)) {
+      $this->_dirtyFields['include_envelope'] = true;
     }
     if (array_key_exists('excludeTranscript', $values)) {
       $this->_dirtyFields['exclude_transcript'] = true;
@@ -104,6 +115,13 @@ class ConvAiWebhooks extends JsonSerializableType
       $parts[] = [
         'name' => 'transcript_format',
         'contents' => $this->transcriptFormat
+      ];
+    }
+
+    if ($this->includeEnvelope !== null) {
+      $parts[] = [
+        'name' => 'include_envelope',
+        'contents' => $this->includeEnvelope ? 'true' : 'false'
       ];
     }
 
