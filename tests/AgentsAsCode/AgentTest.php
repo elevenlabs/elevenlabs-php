@@ -353,6 +353,27 @@ class AgentTest extends TestCase
     }
   }
 
+  public function testLetsADuplicateToolNameFoundOnLoadClearOnceTheClashingNodeIsRemoved(): void
+  {
+    $wf = new Workflow();
+    $wf->converse('a', 'A', toolIds: ['tool_a'])->converse('b', 'B', toolIds: ['tool_b']);
+    $loaded = Workflow::fromJson(
+      $wf->toJson(),
+      ['tool_a' => Tool::client('lookup', 'First'), 'tool_b' => Tool::client('lookup', 'Second')],
+    );
+    try {
+      $loaded->toJson(['lookup' => 'tool_9']);
+      $this->fail('expected a WorkflowValidationError');
+    } catch (WorkflowValidationError $e) {
+      $this->assertSame(['duplicate_tool_name'], array_map(static fn($i) => $i->code, $e->issues));
+      $this->assertSame('b', $e->issues[0]->nodeId);
+    }
+
+    $loaded->remove('b');
+    $built = $loaded->toJson(['lookup' => 'tool_9']);
+    $this->assertSame(['tool_9'], $built['nodes']['a']['additional_tool_ids']);
+  }
+
   public function testReportsALoadedAgentsWorkflowToolsThatShareANameOnceTheWorkflowIsRead(): void
   {
     $first = Tool::client('get_order', 'First');
