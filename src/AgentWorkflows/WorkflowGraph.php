@@ -40,9 +40,10 @@ final class WorkflowGraph
 
   /**
    * Tool ids `Workflow::fromJson()` left as they were because a different tool of the same name
-   * already held the placeholder. `build()` reports the ones that still stand.
+   * already held the placeholder, with the tool each id stands for. `build()` reports the ones
+   * that still stand.
    *
-   * @var list<array{nodeId: string, placeholder: string, toolId: string}>
+   * @var list<array{nodeId: string, placeholder: string, toolId: string, tool: Tool}>
    */
   public array $toolClashes = [];
 

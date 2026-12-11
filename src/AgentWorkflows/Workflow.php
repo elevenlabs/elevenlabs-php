@@ -84,7 +84,12 @@ final class Workflow extends WorkflowChain
           // it while both nodes still use their tools, as building with `Tool` objects does.
           $known = $graph->toolRefs[$key] ?? null;
           if ($known !== null && $known !== $tool) {
-            $graph->toolClashes[] = ['nodeId' => (string) $nodeId, 'placeholder' => $key, 'toolId' => $id];
+            $graph->toolClashes[] = [
+              'nodeId' => (string) $nodeId,
+              'placeholder' => $key,
+              'toolId' => $id,
+              'tool' => $tool,
+            ];
             return $id;
           }
           $graph->toolRefs[$key] = $tool;
@@ -384,7 +389,7 @@ final class Workflow extends WorkflowChain
 
   /**
    * The name clashes found on load that still stand: the node still uses its raw tool id, and some
-   * node still uses the placeholder the first tool of that name took.
+   * node still uses the name's placeholder for a different tool.
    *
    * @return list<WorkflowIssue>
    */
@@ -402,6 +407,8 @@ final class Workflow extends WorkflowChain
       if (
         $node !== null
         && isset($used[$clash['placeholder']])
+        // The placeholder may since have been freed and taken by the clashing id's own tool.
+        && ($graph->toolRefs[$clash['placeholder']] ?? null) !== $clash['tool']
         && in_array($clash['toolId'], WorkflowGraph::nodeToolIds($node), true)
       ) {
         $name = WorkflowGraph::displayTool($clash['placeholder']);
