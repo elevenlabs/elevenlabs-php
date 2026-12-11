@@ -365,10 +365,20 @@ final class Workflow extends WorkflowChain
       return $tool === null ? $id : (string) ($toolIds[$tool->name()] ?? $id);
     };
     // A loaded id whose own tool has since taken the name's placeholder resolves like that tool, so
-    // one tool isn't sent under two ids.
+    // one tool isn't sent under two ids. Only while a node uses the placeholder: `toolRefs` keeps
+    // tools that removed or edited nodes left behind.
+    $placeholdersUsed = [];
+    foreach ($graph->nodes as $model) {
+      foreach (WorkflowGraph::nodeToolIds($model) as $id) {
+        $placeholdersUsed[$id] = true;
+      }
+    }
     $sameTool = [];
     foreach ($graph->toolClashes as $clash) {
-      if (($graph->toolRefs[$clash['placeholder']] ?? null) === $clash['tool']) {
+      if (
+        isset($placeholdersUsed[$clash['placeholder']])
+        && ($graph->toolRefs[$clash['placeholder']] ?? null) === $clash['tool']
+      ) {
         $sameTool[$clash['nodeId']][$clash['toolId']] = $clash['tool']->name();
       }
     }

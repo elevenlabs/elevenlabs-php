@@ -388,6 +388,11 @@ class AgentTest extends TestCase
     $this->assertSame(['tool_9'], $built['nodes']['a']['additional_tool_ids']);
     $this->assertSame(['tool_9'], $built['nodes']['b']['additional_tool_ids']);
 
+    // Once no node uses the name, node "b" keeps the id it was loaded with.
+    $loaded->node('a')->update(toolIds: ['tool_raw']);
+    $built = $loaded->toJson(['lookup' => 'tool_9']);
+    $this->assertSame(['tool_b'], $built['nodes']['b']['additional_tool_ids']);
+
     // A different tool taking the name still clashes with node "b".
     $loaded->node('a')->update(toolIds: [Tool::client('lookup', 'Third')]);
     try {
