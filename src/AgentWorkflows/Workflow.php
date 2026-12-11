@@ -163,6 +163,11 @@ final class Workflow extends WorkflowChain
       return $this;
     }
     unset($graph->nodes[$id]);
+    // A new node that reuses the id starts without the removed node's clashes.
+    $graph->toolClashes = array_values(array_filter(
+      $graph->toolClashes,
+      static fn(array $clash): bool => $clash['nodeId'] !== $id
+    ));
     $graph->edges = array_values(array_filter(
       $graph->edges,
       static fn(GraphEdge $edge): bool => $edge->source !== $id && $edge->target !== $id

@@ -372,6 +372,11 @@ class AgentTest extends TestCase
     $loaded->remove('b');
     $built = $loaded->toJson(['lookup' => 'tool_9']);
     $this->assertSame(['tool_9'], $built['nodes']['a']['additional_tool_ids']);
+
+    // Nor does it come back for a new node that reuses the id.
+    $loaded->converse('b', 'B', toolIds: ['tool_b']);
+    $built = $loaded->toJson(['lookup' => 'tool_9']);
+    $this->assertSame(['tool_b'], $built['nodes']['b']['additional_tool_ids']);
   }
 
   public function testLetsAFreedToolNameBeTakenByTheLoadedToolThatClashedWithIt(): void
