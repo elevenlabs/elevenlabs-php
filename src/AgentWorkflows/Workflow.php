@@ -80,14 +80,16 @@ final class Workflow extends WorkflowChain
           }
           $key = WorkflowGraph::toolPlaceholder($tool->name());
           // Two ids whose tools share a name would collapse into one placeholder, so both nodes
-          // would point at the second tool. Report it, as building with `Tool` objects does.
+          // would point at the second tool. Keep the raw id and note the clash; `build()` reports
+          // it while both nodes still use their tools, as building with `Tool` objects does.
           $known = $graph->toolRefs[$key] ?? null;
           if ($known !== null && $known !== $tool) {
-            $graph->issue(
-              'duplicate_tool_name',
-              "Node \"{$nodeId}\" uses a different tool also named \"{$tool->name()}\"",
-              (string) $nodeId
-            );
+            $graph->toolClashes[] = [
+              'nodeId' => (string) $nodeId,
+              'placeholder' => $key,
+              'toolId' => $id,
+              'tool' => $tool,
+            ];
             return $id;
           }
           $graph->toolRefs[$key] = $tool;
@@ -161,6 +163,11 @@ final class Workflow extends WorkflowChain
       return $this;
     }
     unset($graph->nodes[$id]);
+    // A new node that reuses the id starts without the removed node's clashes.
+    $graph->toolClashes = array_values(array_filter(
+      $graph->toolClashes,
+      static fn(array $clash): bool => $clash['nodeId'] !== $id
+    ));
     $graph->edges = array_values(array_filter(
       $graph->edges,
       static fn(GraphEdge $edge): bool => $edge->source !== $id && $edge->target !== $id
@@ -294,7 +301,11 @@ final class Workflow extends WorkflowChain
   private function toWireInternal(?callable $onWarning, array $toolIds): array
   {
     $graph = $this->graph;
-    $issues = array_merge(Validate::validate($graph), self::unresolvedTools($graph, $toolIds));
+    $issues = array_merge(
+      Validate::validate($graph),
+      self::duplicateLoadedTools($graph),
+      self::unresolvedTools($graph, $toolIds)
+    );
     $errors = array_values(array_filter($issues, static fn(WorkflowIssue $i): bool => $i->severity === 'error'));
     if ($errors !== []) {
       throw new WorkflowValidationError($errors);
@@ -358,9 +369,31 @@ final class Workflow extends WorkflowChain
       $tool = $graph->toolRefs[$id] ?? null;
       return $tool === null ? $id : (string) ($toolIds[$tool->name()] ?? $id);
     };
+    // A loaded id whose own tool has since taken the name's placeholder resolves like that tool, so
+    // one tool isn't sent under two ids. Only while a node uses the placeholder: `toolRefs` keeps
+    // tools that removed or edited nodes left behind.
+    $placeholdersUsed = [];
+    foreach ($graph->nodes as $model) {
+      foreach (WorkflowGraph::nodeToolIds($model) as $id) {
+        $placeholdersUsed[$id] = true;
+      }
+    }
+    $sameTool = [];
+    foreach ($graph->toolClashes as $clash) {
+      if (
+        isset($placeholdersUsed[$clash['placeholder']])
+        && ($graph->toolRefs[$clash['placeholder']] ?? null) === $clash['tool']
+      ) {
+        $sameTool[$clash['nodeId']][$clash['toolId']] = $clash['tool']->name();
+      }
+    }
     $nodesWire = [];
     foreach ($graph->nodes as $nodeId => $unresolved) {
-      $model = WorkflowGraph::mapNodeToolIds($unresolved, $resolve);
+      $names = $sameTool[(string) $nodeId] ?? [];
+      $model = WorkflowGraph::mapNodeToolIds(
+        $unresolved,
+        static fn(string $id): string => isset($names[$id]) ? (string) ($toolIds[$names[$id]] ?? $id) : $resolve($id),
+      );
       $edgeOrderEdges = self::edgeOrder($graph->loadedOrder[(string) $nodeId] ?? [], $outgoing[(string) $nodeId] ?? []);
       $orderIds = [];
       foreach ($edgeOrderEdges as $edge) {
@@ -379,6 +412,42 @@ final class Workflow extends WorkflowChain
     /** @var array<string, mixed> $copy */
     $copy = Wire::deepCopy($workflow);
     return $copy;
+  }
+
+  /**
+   * The name clashes found on load that still stand: the node still uses its raw tool id, and some
+   * node still uses the name's placeholder for a different tool.
+   *
+   * @return list<WorkflowIssue>
+   */
+  private static function duplicateLoadedTools(WorkflowGraph $graph): array
+  {
+    $used = [];
+    foreach ($graph->nodes as $model) {
+      foreach (WorkflowGraph::nodeToolIds($model) as $id) {
+        $used[$id] = true;
+      }
+    }
+    $issues = [];
+    foreach ($graph->toolClashes as $clash) {
+      $node = $graph->nodes[$clash['nodeId']] ?? null;
+      if (
+        $node !== null
+        && isset($used[$clash['placeholder']])
+        // The placeholder may since have been freed and taken by the clashing id's own tool.
+        && ($graph->toolRefs[$clash['placeholder']] ?? null) !== $clash['tool']
+        && in_array($clash['toolId'], WorkflowGraph::nodeToolIds($node), true)
+      ) {
+        $name = WorkflowGraph::displayTool($clash['placeholder']);
+        $issues[] = new WorkflowIssue(
+          'duplicate_tool_name',
+          'error',
+          "Node \"{$clash['nodeId']}\" uses a different tool also named \"{$name}\"",
+          $clash['nodeId'],
+        );
+      }
+    }
+    return $issues;
   }
 
   /**
