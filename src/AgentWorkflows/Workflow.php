@@ -364,9 +364,21 @@ final class Workflow extends WorkflowChain
       $tool = $graph->toolRefs[$id] ?? null;
       return $tool === null ? $id : (string) ($toolIds[$tool->name()] ?? $id);
     };
+    // A loaded id whose own tool has since taken the name's placeholder resolves like that tool, so
+    // one tool isn't sent under two ids.
+    $sameTool = [];
+    foreach ($graph->toolClashes as $clash) {
+      if (($graph->toolRefs[$clash['placeholder']] ?? null) === $clash['tool']) {
+        $sameTool[$clash['nodeId']][$clash['toolId']] = $clash['tool']->name();
+      }
+    }
     $nodesWire = [];
     foreach ($graph->nodes as $nodeId => $unresolved) {
-      $model = WorkflowGraph::mapNodeToolIds($unresolved, $resolve);
+      $names = $sameTool[(string) $nodeId] ?? [];
+      $model = WorkflowGraph::mapNodeToolIds(
+        $unresolved,
+        static fn(string $id): string => isset($names[$id]) ? (string) ($toolIds[$names[$id]] ?? $id) : $resolve($id),
+      );
       $edgeOrderEdges = self::edgeOrder($graph->loadedOrder[(string) $nodeId] ?? [], $outgoing[(string) $nodeId] ?? []);
       $orderIds = [];
       foreach ($edgeOrderEdges as $edge) {

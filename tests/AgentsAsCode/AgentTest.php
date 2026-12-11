@@ -383,8 +383,10 @@ class AgentTest extends TestCase
 
     // Node "a" drops the first tool, so the name is free for the tool node "b" was loaded with.
     $loaded->node('a')->update(toolIds: [$second]);
-    $built = $loaded->toJson(['lookup' => 'tool_b']);
-    $this->assertSame(['tool_b'], $built['nodes']['a']['additional_tool_ids']);
+    // Both nodes now use one tool, so both get its id.
+    $built = $loaded->toJson(['lookup' => 'tool_9']);
+    $this->assertSame(['tool_9'], $built['nodes']['a']['additional_tool_ids']);
+    $this->assertSame(['tool_9'], $built['nodes']['b']['additional_tool_ids']);
 
     // A different tool taking the name still clashes with node "b".
     $loaded->node('a')->update(toolIds: [Tool::client('lookup', 'Third')]);
