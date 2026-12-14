@@ -353,6 +353,61 @@ class AgentTest extends TestCase
     }
   }
 
+  public function testLetsADuplicateToolNameFoundOnLoadClearOnceTheClashingNodeIsRemoved(): void
+  {
+    $wf = new Workflow();
+    $wf->converse('a', 'A', toolIds: ['tool_a'])->converse('b', 'B', toolIds: ['tool_b']);
+    $loaded = Workflow::fromJson(
+      $wf->toJson(),
+      ['tool_a' => Tool::client('lookup', 'First'), 'tool_b' => Tool::client('lookup', 'Second')],
+    );
+    try {
+      $loaded->toJson(['lookup' => 'tool_9']);
+      $this->fail('expected a WorkflowValidationError');
+    } catch (WorkflowValidationError $e) {
+      $this->assertSame(['duplicate_tool_name'], array_map(static fn($i) => $i->code, $e->issues));
+      $this->assertSame('b', $e->issues[0]->nodeId);
+    }
+
+    $loaded->remove('b');
+    $built = $loaded->toJson(['lookup' => 'tool_9']);
+    $this->assertSame(['tool_9'], $built['nodes']['a']['additional_tool_ids']);
+
+    // Nor does it come back for a new node that reuses the id.
+    $loaded->converse('b', 'B', toolIds: ['tool_b']);
+    $built = $loaded->toJson(['lookup' => 'tool_9']);
+    $this->assertSame(['tool_b'], $built['nodes']['b']['additional_tool_ids']);
+  }
+
+  public function testLetsAFreedToolNameBeTakenByTheLoadedToolThatClashedWithIt(): void
+  {
+    $wf = new Workflow();
+    $wf->converse('a', 'A', toolIds: ['tool_a'])->converse('b', 'B', toolIds: ['tool_b']);
+    $second = Tool::client('lookup', 'Second');
+    $loaded = Workflow::fromJson($wf->toJson(), ['tool_a' => Tool::client('lookup', 'First'), 'tool_b' => $second]);
+
+    // Node "a" drops the first tool, so the name is free for the tool node "b" was loaded with.
+    $loaded->node('a')->update(toolIds: [$second]);
+    // Both nodes now use one tool, so both get its id.
+    $built = $loaded->toJson(['lookup' => 'tool_9']);
+    $this->assertSame(['tool_9'], $built['nodes']['a']['additional_tool_ids']);
+    $this->assertSame(['tool_9'], $built['nodes']['b']['additional_tool_ids']);
+
+    // Once no node uses the name, node "b" keeps the id it was loaded with.
+    $loaded->node('a')->update(toolIds: ['tool_raw']);
+    $built = $loaded->toJson(['lookup' => 'tool_9']);
+    $this->assertSame(['tool_b'], $built['nodes']['b']['additional_tool_ids']);
+
+    // A different tool taking the name still clashes with node "b".
+    $loaded->node('a')->update(toolIds: [Tool::client('lookup', 'Third')]);
+    try {
+      $loaded->toJson(['lookup' => 'tool_9']);
+      $this->fail('expected a WorkflowValidationError');
+    } catch (WorkflowValidationError $e) {
+      $this->assertSame(['duplicate_tool_name'], array_map(static fn($i) => $i->code, $e->issues));
+    }
+  }
+
   public function testReportsALoadedAgentsWorkflowToolsThatShareANameOnceTheWorkflowIsRead(): void
   {
     $first = Tool::client('get_order', 'First');

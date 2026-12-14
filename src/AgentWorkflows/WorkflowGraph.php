@@ -38,6 +38,15 @@ final class WorkflowGraph
    */
   public array $toolRefs = [];
 
+  /**
+   * Tool ids `Workflow::fromJson()` left as they were because a different tool of the same name
+   * already held the placeholder, with the tool each id stands for. `build()` reports the ones
+   * that still stand.
+   *
+   * @var list<array{nodeId: string, placeholder: string, toolId: string, tool: Tool}>
+   */
+  public array $toolClashes = [];
+
   /** Canonical option name → API field, per node type. */
   private const FIELDS = [
     'start' => ['position' => 'position'],
@@ -338,6 +347,7 @@ final class WorkflowGraph
     $this->issues = [];
     $this->loadedOrder = [];
     $this->toolRefs = [];
+    $this->toolClashes = [];
     $this->preventSubagentLoops = $workflow['prevent_subagent_loops'] ?? null;
 
     // The top-level node/edge maps must be arrays for the loader. Decoding preserves an empty object
