@@ -17,24 +17,20 @@ class TransferToNumberToolConfigInputTest extends TestCase
             {
                 "custom_sip_headers": [
                     {
-                        "type": "static",
                         "key": "test-value",
                         "value": "test-value"
                     }
                 ],
                 "transfer_destination": {
-                    "type": "phone",
                     "phone_number": "test-value"
                 },
                 "transfer_type": "blind",
                 "sip_refer_play_dialtone": true,
                 "uui": {
                     "data": "test-value",
-                    "protocol_discriminator": "test-value",
-                    "protocol_discriminator_mode": "prefix"
+                    "protocol_discriminator": "test-value"
                 },
                 "post_dial_digits": {
-                    "type": "static",
                     "value": "test-value"
                 },
                 "phone_number": "test-value",
@@ -45,17 +41,10 @@ class TransferToNumberToolConfigInputTest extends TestCase
             {
                 "provider_configs": [
                     {
-                        "type": "twilio",
                         "config": {
                             "transfer_destination": {
-                                "destination": "test-value",
-                                "type": "phone"
-                            },
-                            "post_dial_digits": {
-                                "type": "static",
-                                "value": "test-value"
-                            },
-                            "type": "twilio_warm_conference_transfer"
+                                "destination": "test-value"
+                            }
                         }
                     }
                 ],

@@ -15,14 +15,8 @@ class TwilioTransferInputTest extends TestCase
         "type": "twilio",
         "config": {
             "transfer_destination": {
-                "destination": "test-value",
-                "type": "phone"
-            },
-            "post_dial_digits": {
-                "type": "static",
-                "value": "test-value"
-            },
-            "type": "twilio_warm_conference_transfer"
+                "destination": "test-value"
+            }
         }
     }
     JSON;

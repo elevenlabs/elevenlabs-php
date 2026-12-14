@@ -15,6 +15,15 @@ class ResellerTierEconomicsTest extends TestCase
         "monthly_price_usd": 1,
         "annual_price_usd": 1,
         "included_minutes_per_month": 1,
+        "channel_pools": [
+            {
+                "channels": [
+                    "phone"
+                ],
+                "included_units": 0,
+                "overage_price_per_unit_usd": 0
+            }
+        ],
         "overage_price_per_minute_usd": 1,
         "max_phone_numbers": 1,
         "concurrent_calls": 1,

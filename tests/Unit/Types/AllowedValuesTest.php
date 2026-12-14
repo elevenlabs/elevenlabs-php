@@ -12,7 +12,8 @@ class AllowedValuesTest extends TestCase
   {
     $json = <<<'JSON'
     {
-        "dynamic_variable": "test-value"
+        "dynamic_variable": "test-value",
+        "skip_if_missing": true
     }
     JSON;
 

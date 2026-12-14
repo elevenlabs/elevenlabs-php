@@ -8,6 +8,7 @@ use ElevenLabs\Reception\Receptionists\ReceptionistsClient;
 use ElevenLabs\Reception\Team\TeamClient;
 use ElevenLabs\Reception\PhoneNumbers\PhoneNumbersClient;
 use ElevenLabs\Reception\Assets\AssetsClient;
+use ElevenLabs\Reception\Workspaces\WorkspacesClient;
 use ElevenLabs\Reception\Services\ServicesClient;
 use ElevenLabs\Reception\Products\ProductsClient;
 use ElevenLabs\Reception\Staff\StaffClient;
@@ -16,7 +17,6 @@ use ElevenLabs\Reception\Holidays\HolidaysClient;
 use ElevenLabs\Reception\Locations\LocationsClient;
 use ElevenLabs\Reception\BusinessProfile\BusinessProfileClient;
 use ElevenLabs\Reception\KnowledgeSources\KnowledgeSourcesClient;
-use ElevenLabs\Reception\Workspaces\WorkspacesClient;
 use ElevenLabs\Reception\Subscriptions\SubscriptionsClient;
 use ElevenLabs\Reception\Tiers\TiersClient;
 use ElevenLabs\Reception\EmailBranding\EmailBrandingClient;
@@ -36,6 +36,7 @@ class ReceptionClient
   public TeamClient $team;
   public PhoneNumbersClient $phoneNumbers;
   public AssetsClient $assets;
+  public WorkspacesClient $workspaces;
   public ServicesClient $services;
   public ProductsClient $products;
   public StaffClient $staff;
@@ -44,7 +45,6 @@ class ReceptionClient
   public LocationsClient $locations;
   public BusinessProfileClient $businessProfile;
   public KnowledgeSourcesClient $knowledgeSources;
-  public WorkspacesClient $workspaces;
   public SubscriptionsClient $subscriptions;
   public TiersClient $tiers;
   public EmailBrandingClient $emailBranding;
@@ -58,6 +58,7 @@ class ReceptionClient
     $this->team = new TeamClient($client, $options);
     $this->phoneNumbers = new PhoneNumbersClient($client, $options);
     $this->assets = new AssetsClient($client, $options);
+    $this->workspaces = new WorkspacesClient($client, $options);
     $this->services = new ServicesClient($client, $options);
     $this->products = new ProductsClient($client, $options);
     $this->staff = new StaffClient($client, $options);
@@ -66,7 +67,6 @@ class ReceptionClient
     $this->locations = new LocationsClient($client, $options);
     $this->businessProfile = new BusinessProfileClient($client, $options);
     $this->knowledgeSources = new KnowledgeSourcesClient($client, $options);
-    $this->workspaces = new WorkspacesClient($client, $options);
     $this->subscriptions = new SubscriptionsClient($client, $options);
     $this->tiers = new TiersClient($client, $options);
     $this->emailBranding = new EmailBrandingClient($client, $options);

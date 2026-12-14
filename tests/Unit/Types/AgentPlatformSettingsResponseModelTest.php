@@ -17,12 +17,8 @@ class AgentPlatformSettingsResponseModelTest extends TestCase
                 {
                     "id": "test-value",
                     "name": "test-value",
-                    "type": "prompt",
                     "conversation_goal_prompt": "test-value",
                     "use_knowledge_base": true,
-                    "scope": "conversation",
-                    "llm": "gpt-4o-mini",
-                    "scoring_mode": "binary",
                     "max_score": 1,
                     "score_instructions": "test-value"
                 }
@@ -33,7 +29,6 @@ class AgentPlatformSettingsResponseModelTest extends TestCase
             "placement": "top-left",
             "expandable": "never",
             "avatar": {
-                "type": "orb",
                 "color_1": "test-value",
                 "color_2": "test-value"
             },
@@ -200,97 +195,9 @@ class AgentPlatformSettingsResponseModelTest extends TestCase
             "custom_avatar_path": "test-value",
             "language_presets": {
                 "key": {
-                    "text_contents": {
-                        "main_label": "test-value",
-                        "start_call": "test-value",
-                        "start_chat": "test-value",
-                        "new_call": "test-value",
-                        "resume_call": "test-value",
-                        "end_call": "test-value",
-                        "end_chat": "test-value",
-                        "mute_microphone": "test-value",
-                        "change_language": "test-value",
-                        "collapse": "test-value",
-                        "expand": "test-value",
-                        "expand_widget": "test-value",
-                        "collapse_widget": "test-value",
-                        "dismiss": "test-value",
-                        "open_chat": "test-value",
-                        "copied": "test-value",
-                        "accept_terms": "test-value",
-                        "dismiss_terms": "test-value",
-                        "end_chat_confirmation_title": "test-value",
-                        "end_chat_confirmation_description": "test-value",
-                        "end_call_confirmation_title": "test-value",
-                        "end_call_confirmation_description": "test-value",
-                        "end_call_confirm": "test-value",
-                        "cancel_end_confirmation": "test-value",
-                        "listening_status": "test-value",
-                        "speaking_status": "test-value",
-                        "connecting_status": "test-value",
-                        "reconnecting_status": "test-value",
-                        "chatting_status": "test-value",
-                        "queue_waiting_status": "test-value",
-                        "queue_waiting_status_short": "test-value",
-                        "input_label": "test-value",
-                        "input_placeholder": "test-value",
-                        "input_placeholder_text_only": "test-value",
-                        "input_placeholder_new_conversation": "test-value",
-                        "user_ended_conversation": "test-value",
-                        "agent_ended_conversation": "test-value",
-                        "conversation_id": "test-value",
-                        "error_occurred": "test-value",
-                        "queue_timed_out": "test-value",
-                        "copy_id": "test-value",
-                        "initiate_feedback": "test-value",
-                        "request_follow_up_feedback": "test-value",
-                        "thanks_for_feedback": "test-value",
-                        "thanks_for_feedback_details": "test-value",
-                        "follow_up_feedback_placeholder": "test-value",
-                        "submit": "test-value",
-                        "go_back": "test-value",
-                        "send_message": "test-value",
-                        "text_mode": "test-value",
-                        "voice_mode": "test-value",
-                        "voice_mode_label": "test-value",
-                        "text_mode_label": "test-value",
-                        "switched_to_text_mode": "test-value",
-                        "switched_to_voice_mode": "test-value",
-                        "copy": "test-value",
-                        "download": "test-value",
-                        "wrap": "test-value",
-                        "agent_working": "test-value",
-                        "agent_done": "test-value",
-                        "agent_error": "test-value",
-                        "attach_file": "test-value",
-                        "remove_file": "test-value",
-                        "file_upload_error": "test-value",
-                        "file_type_unsupported": "test-value",
-                        "file_too_large": "test-value",
-                        "file_limit_reached": "test-value",
-                        "typing_indicator": "test-value",
-                        "thinking_status": "test-value",
-                        "rich_content_unavailable": "test-value",
-                        "carousel_previous": "test-value",
-                        "carousel_next": "test-value",
-                        "new_message": "test-value",
-                        "new_messages": "test-value"
-                    },
-                    "text_contents_translation": {
-                        "source": {
-                            "key": "test-value"
-                        },
-                        "text": {
-                            "key": "test-value"
-                        }
-                    },
                     "terms_text": "test-value",
                     "terms_html": "test-value",
-                    "terms_key": "test-value",
-                    "terms_translation": {
-                        "source_hash": "test-value",
-                        "text": "test-value"
-                    }
+                    "terms_key": "test-value"
                 }
             }
         },
@@ -304,7 +211,8 @@ class AgentPlatformSettingsResponseModelTest extends TestCase
                 "is_system_provided": true,
                 "dynamic_variable": "test-value",
                 "allowed_values": {
-                    "dynamic_variable": "test-value"
+                    "dynamic_variable": "test-value",
+                    "skip_if_missing": true
                 },
                 "allowed_values_dynamic_variable": "test-value",
                 "constant_value": "test-value",
@@ -325,7 +233,6 @@ class AgentPlatformSettingsResponseModelTest extends TestCase
                     "additional_version_ids": [
                         "test-value"
                     ],
-                    "scope": "conversation",
                     "weight": 1
                 }
             ],
@@ -333,8 +240,7 @@ class AgentPlatformSettingsResponseModelTest extends TestCase
                 {
                     "source": "user",
                     "analysis_item_id": "test-value",
-                    "version_id": "test-value",
-                    "scope": "conversation"
+                    "version_id": "test-value"
                 }
             ]
         },
@@ -342,41 +248,6 @@ class AgentPlatformSettingsResponseModelTest extends TestCase
             "conversation_config_override": {
                 "asr": {
                     "keywords": true
-                },
-                "turn": {
-                    "soft_timeout_config": {
-                        "message": true,
-                        "additional_soft_timeout_messages": true
-                    },
-                    "noisy_environment_message": true
-                },
-                "tts": {
-                    "model_id": true,
-                    "voice_id": true,
-                    "supported_voices": true,
-                    "stability": true,
-                    "speed": true,
-                    "similarity_boost": true,
-                    "clone_strength": true,
-                    "pronunciation_dictionary_locators": true
-                },
-                "conversation": {
-                    "text_only": true,
-                    "max_duration_seconds": true
-                },
-                "agent": {
-                    "first_message": true,
-                    "language": true,
-                    "max_conversation_duration_message": true,
-                    "prompt": {
-                        "prompt": true,
-                        "llm": true,
-                        "reasoning_effort": true,
-                        "tool_ids": true,
-                        "tool_ids_strict": true,
-                        "native_mcp_server_ids": true,
-                        "knowledge_base": true
-                    }
                 }
             },
             "custom_llm_extra_body": true,
@@ -393,12 +264,10 @@ class AgentPlatformSettingsResponseModelTest extends TestCase
             },
             "webhooks": {
                 "post_call_webhook_id": "test-value",
-                "events": [
-                    "transcript"
-                ],
-                "transcript_format": "json",
                 "include_envelope": true,
                 "exclude_transcript": true,
+                "lite_payload": true,
+                "audio_as_url": true,
                 "send_audio": true
             }
         },
@@ -419,41 +288,14 @@ class AgentPlatformSettingsResponseModelTest extends TestCase
             "prompt_injection": {
                 "is_enabled": true
             },
+            "synthetic_voice": {
+                "is_enabled": true
+            },
+            "human_voice": {
+                "is_enabled": true
+            },
             "content": {
-                "execution_mode": "streaming",
-                "config": {
-                    "sexual": {
-                        "is_enabled": true,
-                        "threshold": 1
-                    },
-                    "violence": {
-                        "is_enabled": true,
-                        "threshold": 1
-                    },
-                    "harassment": {
-                        "is_enabled": true,
-                        "threshold": 1
-                    },
-                    "self_harm": {
-                        "is_enabled": true,
-                        "threshold": 1
-                    },
-                    "profanity": {
-                        "is_enabled": true,
-                        "threshold": 1
-                    },
-                    "religion_or_politics": {
-                        "is_enabled": true,
-                        "threshold": 1
-                    },
-                    "medical_and_legal_information": {
-                        "is_enabled": true,
-                        "threshold": 1
-                    }
-                },
-                "trigger_action": {
-                    "type": "end_call"
-                }
+                "execution_mode": "streaming"
             },
             "custom": {
                 "config": {
@@ -462,13 +304,7 @@ class AgentPlatformSettingsResponseModelTest extends TestCase
                             "is_enabled": true,
                             "name": "test-value",
                             "prompt": "test-value",
-                            "execution_mode": "streaming",
-                            "model": "gemini-2.5-flash-lite",
-                            "service_tier": "standard",
                             "history_message_count": 0,
-                            "trigger_action": {
-                                "type": "end_call"
-                            },
                             "include_rationale": true,
                             "evaluate_full_response_only": true
                         }
@@ -513,23 +349,12 @@ class AgentPlatformSettingsResponseModelTest extends TestCase
             "zero_retention_mode": true,
             "conversation_history_redaction": {
                 "enabled": true,
-                "entities": [
-                    "name"
-                ],
                 "excluded_data_collection_ids": [
                     "test-value"
                 ]
             },
             "user_memory": {
-                "enabled": true,
-                "scale": "minimal",
-                "identity_policy": {
-                    "rules": [
-                        {
-                            "verification_method": "unverified"
-                        }
-                    ]
-                }
+                "enabled": true
             }
         },
         "trust_context": "unknown",
@@ -553,7 +378,6 @@ class AgentPlatformSettingsResponseModelTest extends TestCase
             ],
             "notifiers": [
                 {
-                    "type": "webhook",
                     "webhook_id": "test-value"
                 }
             ]

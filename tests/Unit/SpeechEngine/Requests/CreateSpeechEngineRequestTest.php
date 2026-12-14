@@ -36,12 +36,11 @@ class CreateSpeechEngineRequestTest extends TestCase
                     "voice_id": "test-value",
                     "description": "test-value",
                     "language": "test-value",
-                    "model_family": "turbo",
-                    "optimize_streaming_latency": 0,
                     "stability": 0,
                     "speed": 0.7,
                     "similarity_boost": 0,
-                    "clone_strength": 0
+                    "clone_strength": 0,
+                    "gain_db": -12
                 }
             ],
             "expressive_mode": true,
@@ -57,6 +56,7 @@ class CreateSpeechEngineRequestTest extends TestCase
             "speed": 0.7,
             "similarity_boost": 0,
             "clone_strength": 0,
+            "gain_db": -12,
             "text_normalisation_type": "system_prompt",
             "pronunciation_dictionary_locators": [
                 {
@@ -114,8 +114,6 @@ class CreateSpeechEngineRequestTest extends TestCase
                 "redact_input": true
             },
             "background_sound": {
-                "source_type": "preset",
-                "source_id": "office2",
                 "volume": 0.01,
                 "crossfade_loop": true
             },
@@ -130,23 +128,12 @@ class CreateSpeechEngineRequestTest extends TestCase
             "zero_retention_mode": true,
             "conversation_history_redaction": {
                 "enabled": true,
-                "entities": [
-                    "name"
-                ],
                 "excluded_data_collection_ids": [
                     "test-value"
                 ]
             },
             "user_memory": {
-                "enabled": true,
-                "scale": "minimal",
-                "identity_policy": {
-                    "rules": [
-                        {
-                            "verification_method": "unverified"
-                        }
-                    ]
-                }
+                "enabled": true
             }
         },
         "call_limits": {

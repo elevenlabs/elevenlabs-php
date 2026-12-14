@@ -30,8 +30,7 @@ class AgentConfigOverrideOutputTest extends TestCase
                 {
                     "type": "file",
                     "name": "test-value",
-                    "id": "test-value",
-                    "usage_mode": "prompt"
+                    "id": "test-value"
                 }
             ]
         }

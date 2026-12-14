@@ -115,6 +115,18 @@ class ConversationSummaryResponseModel extends JsonSerializableType
   #[JsonProperty('direction')]
   public ?string $direction;
 
+  /**
+   * The user's phone number for a call, SMS, or WhatsApp conversation, when available. For calls, this is the inbound caller or outbound destination.
+   */
+  #[JsonProperty('user_phone_number')]
+  public ?string $userPhoneNumber;
+
+  /**
+   * The agent's phone number for a call, SMS, or WhatsApp conversation, when available.
+   */
+  #[JsonProperty('agent_phone_number')]
+  public ?string $agentPhoneNumber;
+
   #[JsonProperty('rating')]
   public ?float $rating;
 
@@ -167,6 +179,8 @@ class ConversationSummaryResponseModel extends JsonSerializableType
    *   conversationInitiationSource?: ?value-of<\ElevenLabs\Types\ConversationInitiationSource>,
    *   toolNames?: string[]|null,
    *   direction?: ?value-of<\ElevenLabs\Types\TelephonyDirection>,
+   *   userPhoneNumber?: ?string,
+   *   agentPhoneNumber?: ?string,
    *   rating?: ?float,
    *   sentimentAnalysis?: ?\ElevenLabs\Types\ConversationSentimentAnalysis,
    *   dataCollectionResults?: array<string, mixed>|null,
@@ -198,6 +212,8 @@ class ConversationSummaryResponseModel extends JsonSerializableType
     $this->conversationInitiationSource = $values['conversationInitiationSource'] ?? null;
     $this->toolNames = $values['toolNames'] ?? null;
     $this->direction = $values['direction'] ?? null;
+    $this->userPhoneNumber = $values['userPhoneNumber'] ?? null;
+    $this->agentPhoneNumber = $values['agentPhoneNumber'] ?? null;
     $this->rating = $values['rating'] ?? null;
     $this->sentimentAnalysis = $values['sentimentAnalysis'] ?? null;
     $this->dataCollectionResults = $values['dataCollectionResults'] ?? null;
@@ -257,6 +273,12 @@ class ConversationSummaryResponseModel extends JsonSerializableType
     }
     if (array_key_exists('direction', $values)) {
       $this->_dirtyFields['direction'] = true;
+    }
+    if (array_key_exists('userPhoneNumber', $values)) {
+      $this->_dirtyFields['user_phone_number'] = true;
+    }
+    if (array_key_exists('agentPhoneNumber', $values)) {
+      $this->_dirtyFields['agent_phone_number'] = true;
     }
     if (array_key_exists('rating', $values)) {
       $this->_dirtyFields['rating'] = true;
@@ -417,6 +439,20 @@ class ConversationSummaryResponseModel extends JsonSerializableType
       $parts[] = [
         'name' => 'direction',
         'contents' => $this->direction
+      ];
+    }
+
+    if ($this->userPhoneNumber !== null) {
+      $parts[] = [
+        'name' => 'user_phone_number',
+        'contents' => $this->userPhoneNumber
+      ];
+    }
+
+    if ($this->agentPhoneNumber !== null) {
+      $parts[] = [
+        'name' => 'agent_phone_number',
+        'contents' => $this->agentPhoneNumber
       ];
     }
 

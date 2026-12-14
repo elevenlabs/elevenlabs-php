@@ -96,7 +96,7 @@ class LocationsWireTest extends TestCase
 
     $timeRangeModel = new \ElevenLabs\Types\TimeRangeModel([
       'startHour' => 9,
-      'startMinute' => 6,
+      'startMinute' => 0,
       'endHour' => 17,
       'endMinute' => 30
     ]);
@@ -108,11 +108,11 @@ class LocationsWireTest extends TestCase
 
     $request = new \ElevenLabs\Reception\Locations\Requests\ReceptionLocationRequest([
       'xiWorkspaceId' => 'xi-workspace-id',
-      'name' => 'in pari',
-      'address' => 'Duisani',
-      'notes' => 'sunt adipisicin',
+      'name' => 'ullam',
+      'address' => 'anim su',
+      'notes' => 'elit do',
       'operatingHours' => $workingHours,
-      'customerFacingName' => 'nostrud Exc',
+      'customerFacingName' => 'veniam d',
       'maxConcurrentAppointments' => 3,
       'isActive' => true
     ]);
@@ -212,7 +212,7 @@ class LocationsWireTest extends TestCase
 
     $timeRangeModel = new \ElevenLabs\Types\TimeRangeModel([
       'startHour' => 9,
-      'startMinute' => 6,
+      'startMinute' => 0,
       'endHour' => 17,
       'endMinute' => 30
     ]);
@@ -224,13 +224,13 @@ class LocationsWireTest extends TestCase
 
     $request = new \ElevenLabs\Reception\Locations\Requests\ReceptionLocationRequestPatch([
       'xiWorkspaceId' => 'xi-workspace-id',
-      'name' => 'aute anim qu',
-      'address' => 'laboris offic',
-      'notes' => 'aliqua conse',
+      'name' => 'offic',
+      'address' => 'laborum',
+      'notes' => 'nisi irur',
       'operatingHours' => $workingHours,
-      'customerFacingName' => 'dolore ad ul',
+      'customerFacingName' => 'ex consequat ',
       'maxConcurrentAppointments' => 3,
-      'isActive' => false
+      'isActive' => true
     ]);
     $sdk->reception->locations->update(
       request: $request,

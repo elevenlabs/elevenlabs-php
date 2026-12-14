@@ -7,6 +7,7 @@ namespace ElevenLabs\Types;
 use ElevenLabs\Core\Json\JsonSerializableType;
 use ElevenLabs\Core\Json\ReflectiveSerialization;
 use ElevenLabs\Core\Json\JsonProperty;
+use ElevenLabs\Core\Types\ArrayType;
 
 /**
  * A tier's prices and the limits shown on its tier card.
@@ -33,13 +34,20 @@ class ResellerTierEconomics extends JsonSerializableType
   public ?float $annualPriceUsd;
 
   /**
-   * Phone minutes included each month. A web minute draws half a minute, a chat message a tenth.
+   * Phone minutes included each month. A web minute draws half a minute, a chat message a tenth. 0 when channel_pools is set.
    */
   #[JsonProperty('included_minutes_per_month', required: true)]
   public float $includedMinutesPerMonth;
 
   /**
-   * Charged per minute past the included ones. Null for the trial.
+   * @var \ElevenLabs\Types\ChannelPool[]|null
+   * Monthly allowances per channel, in place of the included minutes, counted in minutes or messages, each with its overage price or none for a hard cap. Empty when the tier has included minutes.
+   */
+  #[JsonProperty('channel_pools'), ArrayType([\ElevenLabs\Types\ChannelPool::class])]
+  public ?array $channelPools;
+
+  /**
+   * Charged per minute past the included ones. Null for the trial and when channel_pools is set.
    */
   #[JsonProperty('overage_price_per_minute_usd', required: true)]
   public ?float $overagePricePerMinuteUsd;
@@ -92,6 +100,7 @@ class ResellerTierEconomics extends JsonSerializableType
    *   maxCustomerFacingAgents: int,
    *   maxTeamMembers: int,
    *   assistantDailyMessages: int,
+   *   channelPools?: \ElevenLabs\Types\ChannelPool[]|null,
    * } $values
    */
   public function __construct(array $values)
@@ -99,6 +108,7 @@ class ResellerTierEconomics extends JsonSerializableType
     $this->monthlyPriceUsd = $values['monthlyPriceUsd'];
     $this->annualPriceUsd = $values['annualPriceUsd'];
     $this->includedMinutesPerMonth = $values['includedMinutesPerMonth'];
+    $this->channelPools = $values['channelPools'] ?? null;
     $this->overagePricePerMinuteUsd = $values['overagePricePerMinuteUsd'];
     $this->maxPhoneNumbers = $values['maxPhoneNumbers'];
     $this->concurrentCalls = $values['concurrentCalls'];
@@ -119,6 +129,9 @@ class ResellerTierEconomics extends JsonSerializableType
       'max_team_members' => true,
       'assistant_daily_messages' => true
     ];
+    if (array_key_exists('channelPools', $values)) {
+      $this->_dirtyFields['channel_pools'] = true;
+    }
   }
 
   public function toMultipart(): array
@@ -138,6 +151,14 @@ class ResellerTierEconomics extends JsonSerializableType
       'name' => 'included_minutes_per_month',
       'contents' => (string) $this->includedMinutesPerMonth
     ];
+
+    if ($this->channelPools !== null) {
+      $parts[] = [
+        'name' => 'channel_pools',
+        'contents' => json_encode($this->channelPools),
+        'headers' => ['Content-Type' => 'application/json']
+      ];
+    }
 
     $parts[] = [
       'name' => 'overage_price_per_minute_usd',
@@ -179,5 +200,8 @@ class ResellerTierEconomics extends JsonSerializableType
 
   public function validate(): void
   {
+    foreach ($this->channelPools ?? [] as $item) {
+      $item->validate();
+    }
   }
 }

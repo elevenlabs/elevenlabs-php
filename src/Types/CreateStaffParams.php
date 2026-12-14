@@ -27,7 +27,7 @@ class CreateStaffParams extends JsonSerializableType
   public ?string $smbToolType;
 
   /**
-   * Whether to offer a working_hours timezone, set from the workspace's enable_per_resource_timezones. While that is off every staff member uses the workspace timezone, so the key is not offered.
+   * Whether to offer an operating_hours timezone, set from the workspace's enable_per_resource_timezones. While that is off every staff member uses the workspace timezone, so the key is not offered.
    */
   #[JsonProperty('per_resource_timezones')]
   public ?bool $perResourceTimezones;

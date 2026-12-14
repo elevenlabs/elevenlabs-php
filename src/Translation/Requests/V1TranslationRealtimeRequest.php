@@ -60,6 +60,11 @@ class V1TranslationRealtimeRequest extends JsonSerializableType
   public ?string $applyTextNormalization;
 
   /**
+   * @var ?array $pronunciationDictionaryLocators
+   */
+  public ?array $pronunciationDictionaryLocators;
+
+  /**
    * @var ?value-of<TranslationRealtimeEagerness> $eagerness
    */
   public ?string $eagerness;
@@ -85,6 +90,7 @@ class V1TranslationRealtimeRequest extends JsonSerializableType
    *   ttsModelId?: ?value-of<TranslationRealtimeTtsModelId>,
    *   sttModelId?: ?value-of<TranslationRealtimeSttModelId>,
    *   applyTextNormalization?: ?value-of<TranslationRealtimeApplyTextNormalization>,
+   *   pronunciationDictionaryLocators?: ?array,
    *   eagerness?: ?value-of<TranslationRealtimeEagerness>,
    *   clientSessionId?: ?string,
    *   enableLogging?: ?bool,
@@ -101,6 +107,7 @@ class V1TranslationRealtimeRequest extends JsonSerializableType
     $this->ttsModelId = $values['ttsModelId'] ?? null;
     $this->sttModelId = $values['sttModelId'] ?? null;
     $this->applyTextNormalization = $values['applyTextNormalization'] ?? null;
+    $this->pronunciationDictionaryLocators = $values['pronunciationDictionaryLocators'] ?? null;
     $this->eagerness = $values['eagerness'] ?? null;
     $this->clientSessionId = $values['clientSessionId'] ?? null;
     $this->enableLogging = $values['enableLogging'] ?? null;
@@ -122,6 +129,7 @@ class V1TranslationRealtimeRequest extends JsonSerializableType
       'ttsModelId' => $data['tts_model_id'] ?? null,
       'sttModelId' => $data['stt_model_id'] ?? null,
       'applyTextNormalization' => $data['apply_text_normalization'] ?? null,
+      'pronunciationDictionaryLocators' => $data['pronunciation_dictionary_locators'] ?? null,
       'eagerness' => $data['eagerness'] ?? null,
       'clientSessionId' => $data['client_session_id'] ?? null,
       'enableLogging' => $data['enable_logging'] ?? null
@@ -156,6 +164,9 @@ class V1TranslationRealtimeRequest extends JsonSerializableType
     }
     if ($this->applyTextNormalization !== null) {
       $result['apply_text_normalization'] = $this->applyTextNormalization;
+    }
+    if ($this->pronunciationDictionaryLocators !== null) {
+      $result['pronunciation_dictionary_locators'] = $this->pronunciationDictionaryLocators;
     }
     if ($this->eagerness !== null) {
       $result['eagerness'] = $this->eagerness;

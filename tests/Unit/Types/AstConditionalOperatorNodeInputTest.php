@@ -14,15 +14,12 @@ class AstConditionalOperatorNodeInputTest extends TestCase
     {
         "type": "conditional_operator",
         "condition": {
-            "type": "string_literal",
             "value": "test-value"
         },
         "trueExpression": {
-            "type": "string_literal",
             "value": "test-value"
         },
         "falseExpression": {
-            "type": "string_literal",
             "value": "test-value"
         }
     }

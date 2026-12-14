@@ -16,24 +16,8 @@ class StreamEnvelopeTest extends TestCase
         "turn_id": "test-value",
         "created_at_unix_ms": 1,
         "event": {
-            "type": "stream_ended",
             "stream_ended_event": {
-                "status": "in_progress",
-                "error": {
-                    "type": "test-value",
-                    "code": "test-value",
-                    "message": "test-value"
-                },
-                "required_actions": [
-                    {
-                        "type": "client_tool_call",
-                        "tool_call_id": "test-value",
-                        "tool_name": "test-value",
-                        "parameters": {
-                            "key": "test-value"
-                        }
-                    }
-                ]
+                "status": "in_progress"
             }
         }
     }

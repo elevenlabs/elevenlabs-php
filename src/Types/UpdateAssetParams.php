@@ -25,7 +25,7 @@ class UpdateAssetParams extends JsonSerializableType
   public ?string $smbToolType;
 
   /**
-   * Whether to offer an available_hours timezone, set from the workspace's enable_per_resource_timezones.
+   * Whether to offer an operating_hours timezone, set from the workspace's enable_per_resource_timezones.
    */
   #[JsonProperty('per_resource_timezones')]
   public ?bool $perResourceTimezones;

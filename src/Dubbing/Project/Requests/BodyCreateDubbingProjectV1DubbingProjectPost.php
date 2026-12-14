@@ -9,6 +9,7 @@ use ElevenLabs\Core\Json\ReflectiveSerialization;
 use ElevenLabs\Core\Json\JsonProperty;
 use ElevenLabs\Core\Types\ArrayType;
 use ElevenLabs\Core\Types\Union;
+use ElevenLabs\Utils\Validator;
 
 /**
  * The reflective deserializer reconstructs this model with `new static($values)`, so a subclass has
@@ -72,6 +73,12 @@ class BodyCreateDubbingProjectV1DubbingProjectPost extends JsonSerializableType
   public ?string $targetLanguage;
 
   /**
+   * Queue priority of this project, from 0 (lowest, the default) to 9 (highest). When your workspace has more dubbing work waiting than its concurrency limit allows, waiting work from higher-priority projects on the same model starts first; work of equal priority starts in the order it was submitted. It only reorders your own waiting work (shared by all workspaces under one consolidated billing account), and does not affect work already running, cost, or your place relative to other accounts.
+   */
+  #[JsonProperty('priority')]
+  public ?int $priority;
+
+  /**
    * @var ?\ElevenLabs\Utils\File
    * Enterprise only. Optional JSON transcript to use instead of transcribing the source: a `{"segments": [...]}` document, at most 20,000 segments and 4 MiB. See [Bring your own transcript](https://elevenlabs.io/docs/eleven-api/guides/how-to/dubbing/bring-your-own-transcript) for the segment fields and their constraints. `source_language` is required whenever a transcript is provided. If any segment carries a `translation`, `target_language` is required and every segment must carry one; those translations seed the target created via `target_language`, which then skips machine translation.
    */
@@ -88,6 +95,7 @@ class BodyCreateDubbingProjectV1DubbingProjectPost extends JsonSerializableType
    *   keyterms?: string[]|null,
    *   webhookIds?: string[]|null,
    *   targetLanguage?: ?string,
+   *   priority?: ?int,
    *   transcript?: ?\ElevenLabs\Utils\File,
    * } $values
    */
@@ -101,6 +109,7 @@ class BodyCreateDubbingProjectV1DubbingProjectPost extends JsonSerializableType
     $this->keyterms = $values['keyterms'] ?? null;
     $this->webhookIds = $values['webhookIds'] ?? null;
     $this->targetLanguage = $values['targetLanguage'] ?? null;
+    $this->priority = $values['priority'] ?? null;
     $this->transcript = $values['transcript'] ?? null;
 
     if (array_key_exists('file', $values)) {
@@ -126,6 +135,9 @@ class BodyCreateDubbingProjectV1DubbingProjectPost extends JsonSerializableType
     }
     if (array_key_exists('targetLanguage', $values)) {
       $this->_dirtyFields['target_language'] = true;
+    }
+    if (array_key_exists('priority', $values)) {
+      $this->_dirtyFields['priority'] = true;
     }
     if (array_key_exists('transcript', $values)) {
       $this->_dirtyFields['transcript'] = true;
@@ -193,6 +205,13 @@ class BodyCreateDubbingProjectV1DubbingProjectPost extends JsonSerializableType
       ];
     }
 
+    if ($this->priority !== null) {
+      $parts[] = [
+        'name' => 'priority',
+        'contents' => (string) $this->priority
+      ];
+    }
+
     if ($this->transcript !== null) {
       $parts[] = $this->transcript->toMultipartFormDataPart('transcript')->toGuzzlePart();
     }
@@ -202,5 +221,6 @@ class BodyCreateDubbingProjectV1DubbingProjectPost extends JsonSerializableType
 
   public function validate(): void
   {
+    Validator::validateNumber($this->priority, 'priority', min: 0, max: 9);
   }
 }

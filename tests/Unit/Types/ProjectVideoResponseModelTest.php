@@ -86,15 +86,7 @@ class ProjectVideoResponseModelTest extends TestCase
             "extend_video": {
                 "generation_id": "test-value",
                 "content_asset_id": "test-value",
-                "template_node_id": "test-value",
-                "studio_clip": {
-                    "project_id": "test-value",
-                    "chapter_id": "test-value",
-                    "clip_type": "video",
-                    "clip_id": "test-value",
-                    "block_id": "test-value",
-                    "preview_url": "test-value"
-                }
+                "template_node_id": "test-value"
             }
         },
         "analysis": {
@@ -103,36 +95,7 @@ class ProjectVideoResponseModelTest extends TestCase
                 "title": "test-value",
                 "description": "test-value",
                 "content_type": "test-value",
-                "overall_pacing": "test-value",
-                "subjects": [
-                    {
-                        "name": "test-value",
-                        "description": "test-value"
-                    }
-                ],
-                "segments": [
-                    {
-                        "start_ms": 1,
-                        "end_ms": 1,
-                        "description": "test-value",
-                        "subjects": [
-                            "test-value"
-                        ],
-                        "shot_type": "test-value",
-                        "camera_movement": "test-value",
-                        "transition_in": "test-value",
-                        "has_speech": true,
-                        "has_music": true,
-                        "pacing": "test-value"
-                    }
-                ],
-                "key_moments": [
-                    {
-                        "timestamp_ms": 1,
-                        "type": "test-value",
-                        "description": "test-value"
-                    }
-                ]
+                "overall_pacing": "test-value"
             },
             "updated_at_ms": 1
         },

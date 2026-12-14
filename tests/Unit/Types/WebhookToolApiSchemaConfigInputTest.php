@@ -27,7 +27,8 @@ class WebhookToolApiSchemaConfigInputTest extends TestCase
                 "is_system_provided": true,
                 "dynamic_variable": "test-value",
                 "allowed_values": {
-                    "dynamic_variable": "test-value"
+                    "dynamic_variable": "test-value",
+                    "skip_if_missing": true
                 },
                 "allowed_values_dynamic_variable": "test-value",
                 "constant_value": "test-value",
@@ -44,11 +45,7 @@ class WebhookToolApiSchemaConfigInputTest extends TestCase
                     ],
                     "is_system_provided": true,
                     "dynamic_variable": "test-value",
-                    "allowed_values": {
-                        "dynamic_variable": "test-value"
-                    },
                     "allowed_values_dynamic_variable": "test-value",
-                    "constant_value": "test-value",
                     "is_omitted": true
                 }
             },
@@ -77,23 +74,12 @@ class WebhookToolApiSchemaConfigInputTest extends TestCase
                     ],
                     "is_system_provided": true,
                     "dynamic_variable": "test-value",
-                    "allowed_values": {
-                        "dynamic_variable": "test-value"
-                    },
                     "allowed_values_dynamic_variable": "test-value",
-                    "constant_value": "test-value",
                     "is_omitted": true
                 }
             },
             "required_constraints": {
                 "any_of": [
-                    {
-                        "required": [
-                            "test-value"
-                        ]
-                    }
-                ],
-                "all_of": [
                     {
                         "required": [
                             "test-value"
@@ -109,11 +95,7 @@ class WebhookToolApiSchemaConfigInputTest extends TestCase
                 ],
                 "is_system_provided": true,
                 "dynamic_variable": "test-value",
-                "allowed_values": {
-                    "dynamic_variable": "test-value"
-                },
                 "allowed_values_dynamic_variable": "test-value",
-                "constant_value": "test-value",
                 "is_omitted": true
             }
         },
@@ -138,23 +120,12 @@ class WebhookToolApiSchemaConfigInputTest extends TestCase
                     ],
                     "is_system_provided": true,
                     "dynamic_variable": "test-value",
-                    "allowed_values": {
-                        "dynamic_variable": "test-value"
-                    },
                     "allowed_values_dynamic_variable": "test-value",
-                    "constant_value": "test-value",
                     "is_omitted": true
                 }
             },
             "required_constraints": {
                 "any_of": [
-                    {
-                        "required": [
-                            "test-value"
-                        ]
-                    }
-                ],
-                "all_of": [
                     {
                         "required": [
                             "test-value"
@@ -170,11 +141,7 @@ class WebhookToolApiSchemaConfigInputTest extends TestCase
                 ],
                 "is_system_provided": true,
                 "dynamic_variable": "test-value",
-                "allowed_values": {
-                    "dynamic_variable": "test-value"
-                },
                 "allowed_values_dynamic_variable": "test-value",
-                "constant_value": "test-value",
                 "is_omitted": true
             }
         },

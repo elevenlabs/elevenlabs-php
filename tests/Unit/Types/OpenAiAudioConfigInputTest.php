@@ -14,15 +14,12 @@ class OpenAiAudioConfigInputTest extends TestCase
     {
         "input": {
             "format": {
-                "type": "audio/pcm",
                 "rate": 1
             },
             "transcription": {
                 "language": "test-value"
             },
             "turn_detection": {
-                "type": "semantic_vad",
-                "eagerness": "low",
                 "create_response": true,
                 "interrupt_response": true,
                 "threshold": 1,

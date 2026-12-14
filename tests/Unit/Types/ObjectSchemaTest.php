@@ -19,7 +19,6 @@ class ObjectSchemaTest extends TestCase
             "key": {
                 "title": "test-value",
                 "description": "test-value",
-                "type": "string",
                 "enum": [
                     "test-value"
                 ]

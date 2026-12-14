@@ -61,6 +61,12 @@ class TtsConversationalConfigOverrideConfig extends JsonSerializableType
   public ?bool $cloneStrength;
 
   /**
+   * Whether to allow overriding the gain_db field.
+   */
+  #[JsonProperty('gain_db')]
+  public ?bool $gainDb;
+
+  /**
    * Whether to allow overriding the pronunciation_dictionary_locators field.
    */
   #[JsonProperty('pronunciation_dictionary_locators')]
@@ -75,6 +81,7 @@ class TtsConversationalConfigOverrideConfig extends JsonSerializableType
    *   speed?: ?bool,
    *   similarityBoost?: ?bool,
    *   cloneStrength?: ?bool,
+   *   gainDb?: ?bool,
    *   pronunciationDictionaryLocators?: ?bool,
    * } $values
    */
@@ -87,6 +94,7 @@ class TtsConversationalConfigOverrideConfig extends JsonSerializableType
     $this->speed = $values['speed'] ?? null;
     $this->similarityBoost = $values['similarityBoost'] ?? null;
     $this->cloneStrength = $values['cloneStrength'] ?? null;
+    $this->gainDb = $values['gainDb'] ?? null;
     $this->pronunciationDictionaryLocators = $values['pronunciationDictionaryLocators'] ?? null;
 
     if (array_key_exists('modelId', $values)) {
@@ -109,6 +117,9 @@ class TtsConversationalConfigOverrideConfig extends JsonSerializableType
     }
     if (array_key_exists('cloneStrength', $values)) {
       $this->_dirtyFields['clone_strength'] = true;
+    }
+    if (array_key_exists('gainDb', $values)) {
+      $this->_dirtyFields['gain_db'] = true;
     }
     if (array_key_exists('pronunciationDictionaryLocators', $values)) {
       $this->_dirtyFields['pronunciation_dictionary_locators'] = true;
@@ -164,6 +175,13 @@ class TtsConversationalConfigOverrideConfig extends JsonSerializableType
       $parts[] = [
         'name' => 'clone_strength',
         'contents' => $this->cloneStrength ? 'true' : 'false'
+      ];
+    }
+
+    if ($this->gainDb !== null) {
+      $parts[] = [
+        'name' => 'gain_db',
+        'contents' => $this->gainDb ? 'true' : 'false'
       ];
     }
 

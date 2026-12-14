@@ -17,12 +17,10 @@ class AgentWorkflowRequestModelTest extends TestCase
                 "source": "test-value",
                 "target": "test-value",
                 "forward_condition": {
-                    "label": "test-value",
-                    "type": "unconditional"
+                    "label": "test-value"
                 },
                 "backward_condition": {
-                    "label": "test-value",
-                    "type": "unconditional"
+                    "label": "test-value"
                 },
                 "reroutes": [
                     {
@@ -34,12 +32,7 @@ class AgentWorkflowRequestModelTest extends TestCase
         },
         "nodes": {
             "key": {
-                "type": "start",
                 "label": "test-value",
-                "position": {
-                    "x": 1,
-                    "y": 1
-                },
                 "edge_order": [
                     "test-value"
                 ]

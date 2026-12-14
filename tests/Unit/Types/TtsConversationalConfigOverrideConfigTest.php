@@ -19,6 +19,7 @@ class TtsConversationalConfigOverrideConfigTest extends TestCase
         "speed": true,
         "similarity_boost": true,
         "clone_strength": true,
+        "gain_db": true,
         "pronunciation_dictionary_locators": true
     }
     JSON;

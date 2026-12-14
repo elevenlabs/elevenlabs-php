@@ -25,31 +25,12 @@ class BodyCreateANewBranchV1ConvaiAgentsAgentIdBranchesPostTest extends TestCase
             "edges": {
                 "key": {
                     "source": "test-value",
-                    "target": "test-value",
-                    "forward_condition": {
-                        "label": "test-value",
-                        "type": "unconditional"
-                    },
-                    "backward_condition": {
-                        "label": "test-value",
-                        "type": "unconditional"
-                    },
-                    "reroutes": [
-                        {
-                            "x": 1,
-                            "y": 1
-                        }
-                    ]
+                    "target": "test-value"
                 }
             },
             "nodes": {
                 "key": {
-                    "type": "start",
                     "label": "test-value",
-                    "position": {
-                        "x": 1,
-                        "y": 1
-                    },
                     "edge_order": [
                         "test-value"
                     ]

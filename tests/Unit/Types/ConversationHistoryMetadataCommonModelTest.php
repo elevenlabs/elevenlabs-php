@@ -45,48 +45,6 @@ class ConversationHistoryMetadataCommonModelTest extends TestCase
                             "input": {
                                 "tokens": 1,
                                 "price": 1
-                            },
-                            "input_cache_read": {
-                                "tokens": 1,
-                                "price": 1
-                            },
-                            "input_cache_write": {
-                                "tokens": 1,
-                                "price": 1
-                            },
-                            "output_total": {
-                                "tokens": 1,
-                                "price": 1
-                            },
-                            "output_total_reasoning_portion": {
-                                "tokens": 1,
-                                "price": 1
-                            }
-                        }
-                    }
-                },
-                "initiated_generation": {
-                    "model_usage": {
-                        "key": {
-                            "input": {
-                                "tokens": 1,
-                                "price": 1
-                            },
-                            "input_cache_read": {
-                                "tokens": 1,
-                                "price": 1
-                            },
-                            "input_cache_write": {
-                                "tokens": 1,
-                                "price": 1
-                            },
-                            "output_total": {
-                                "tokens": 1,
-                                "price": 1
-                            },
-                            "output_total_reasoning_portion": {
-                                "tokens": 1,
-                                "price": 1
                             }
                         }
                     }
@@ -111,13 +69,7 @@ class ConversationHistoryMetadataCommonModelTest extends TestCase
             "tts_usage": {
                 "primary_tts_model": "test-value",
                 "total_audio_output_seconds": 1,
-                "total_characters": 1,
-                "per_voice_usage": [
-                    {
-                        "voice_id": "test-value",
-                        "audio_output_seconds": 1
-                    }
-                ]
+                "total_characters": 1
             },
             "asr_usage": {
                 "asr_model": "test-value",
@@ -154,7 +106,6 @@ class ConversationHistoryMetadataCommonModelTest extends TestCase
             "phone_number_id": "test-value",
             "agent_number": "test-value",
             "external_number": "test-value",
-            "call_result": "answered",
             "type": "twilio",
             "stream_sid": "test-value",
             "call_sid": "test-value"
@@ -165,8 +116,7 @@ class ConversationHistoryMetadataCommonModelTest extends TestCase
             "campaign": {
                 "campaign_id": "test-value",
                 "campaign_lead_id": "test-value",
-                "cold_attempt": 1,
-                "conversation_type": "initial"
+                "cold_attempt": 1
             }
         },
         "termination_reason": "test-value",
@@ -224,27 +174,7 @@ class ConversationHistoryMetadataCommonModelTest extends TestCase
                 "used": true
             },
             "workflow": {
-                "enabled": true,
-                "tool_node": {
-                    "enabled": true,
-                    "used": true
-                },
-                "standalone_agent_node": {
-                    "enabled": true,
-                    "used": true
-                },
-                "phone_number_node": {
-                    "enabled": true,
-                    "used": true
-                },
-                "end_node": {
-                    "enabled": true,
-                    "used": true
-                },
-                "override_agent_node": {
-                    "enabled": true,
-                    "used": true
-                }
+                "enabled": true
             },
             "agent_testing": {
                 "enabled": true,
@@ -287,7 +217,6 @@ class ConversationHistoryMetadataCommonModelTest extends TestCase
             "last_processed_external_message_id": "test-value",
             "integration_trigger_id": "test-value",
             "platform_metadata": {
-                "conversation_initiation_source": "plain_integration",
                 "thread_id": "test-value",
                 "workspace_id": "test-value"
             }
@@ -336,6 +265,16 @@ class ConversationHistoryMetadataCommonModelTest extends TestCase
                 "reward_usd_cents": 1
             }
         ],
+        "post_call_webhooks": {
+            "key": {
+                "status": "delivered",
+                "reason": "not_configured",
+                "http_status_code": 1,
+                "webhook_id": "test-value",
+                "attempts": 1,
+                "updated_at_unix_secs": 1
+            }
+        },
         "cost_fiat": 1
     }
     JSON;

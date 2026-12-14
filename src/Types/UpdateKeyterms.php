@@ -19,8 +19,11 @@ class UpdateKeyterms extends JsonSerializableType
 {
   use ReflectiveSerialization;
 
-  #[JsonProperty('message_type')]
-  public ?string $messageType;
+  /**
+   * @var value-of<\ElevenLabs\Types\UpdateKeytermsMessageType>
+   */
+  #[JsonProperty('message_type', required: true)]
+  public string $messageType;
 
   /**
    * @var string[]
@@ -30,32 +33,28 @@ class UpdateKeyterms extends JsonSerializableType
 
   /**
    * @param array{
+   *   messageType: value-of<\ElevenLabs\Types\UpdateKeytermsMessageType>,
    *   keyterms: string[],
-   *   messageType?: ?string,
    * } $values
    */
   public function __construct(array $values)
   {
-    $this->messageType = $values['messageType'] ?? null;
+    $this->messageType = $values['messageType'];
     $this->keyterms = $values['keyterms'];
 
     $this->_dirtyFields = [
+      'message_type' => true,
       'keyterms' => true
     ];
-    if (array_key_exists('messageType', $values)) {
-      $this->_dirtyFields['message_type'] = true;
-    }
   }
 
   public function toMultipart(): array
   {
     $parts = [];
-    if ($this->messageType !== null) {
-      $parts[] = [
-        'name' => 'message_type',
-        'contents' => $this->messageType
-      ];
-    }
+    $parts[] = [
+      'name' => 'message_type',
+      'contents' => $this->messageType
+    ];
 
     foreach ($this->keyterms as $item) {
       $parts[] = [

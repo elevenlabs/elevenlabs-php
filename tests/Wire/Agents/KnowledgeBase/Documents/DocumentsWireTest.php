@@ -37,7 +37,7 @@ class DocumentsWireTest extends TestCase
         'parentFolderId' => 'parent_folder_id',
         'enableAutoSync' => false,
         'autoRemove' => false,
-        'minimumFrequencyDays' => 102
+        'minimumFrequencyDays' => 44
       ]
     );
     $sdk->agents->knowledgeBase->documents->createFromUrl(request: $request);
@@ -113,9 +113,9 @@ class DocumentsWireTest extends TestCase
       [
         'name' => 'name',
         'parentFolderId' => 'parent_folder_id',
-        'enableAutoSync' => true,
-        'autoRemove' => true,
-        'minimumFrequencyDays' => 80
+        'enableAutoSync' => false,
+        'autoRemove' => false,
+        'minimumFrequencyDays' => 7
       ]
     );
     $sdk->agents->knowledgeBase->documents->createFolder(request: $request);
@@ -151,9 +151,7 @@ class DocumentsWireTest extends TestCase
               "is_creator": true,
               "creator_name": "test-value",
               "creator_email": "test-value",
-              "role": "admin",
-              "anonymous_access_level_override": "admin",
-              "access_source": "creator"
+              "role": "admin"
           },
           "folder_parent_id": "test-value",
           "chunking_override": {
@@ -219,9 +217,7 @@ class DocumentsWireTest extends TestCase
               "is_creator": true,
               "creator_name": "test-value",
               "creator_email": "test-value",
-              "role": "admin",
-              "anonymous_access_level_override": "admin",
-              "access_source": "creator"
+              "role": "admin"
           },
           "folder_parent_id": "test-value",
           "chunking_override": {
@@ -256,9 +252,9 @@ class DocumentsWireTest extends TestCase
       [
         'name' => 'name',
         'content' => 'content',
-        'enableAutoSync' => false,
+        'enableAutoSync' => true,
         'autoRemove' => false,
-        'minimumFrequencyDays' => 7,
+        'minimumFrequencyDays' => 132,
         'tightenOnly' => true
       ]
     );
@@ -369,8 +365,8 @@ class DocumentsWireTest extends TestCase
     $sdk = new ElevenLabs(options: ['client' => $transport]);
 
     $chunkingOverrideRequestModel = new \ElevenLabs\Types\ChunkingOverrideRequestModel([
-      'maxChunkSize' => 1566011161433519,
-      'overlapPercentage' => 19,
+      'maxChunkSize' => 5522912155024196,
+      'overlapPercentage' => 3,
       'customSeparators' => []
     ]);
 
@@ -408,7 +404,6 @@ class DocumentsWireTest extends TestCase
                   ],
                   "id": "test-value",
                   "name": "test-value",
-                  "type": "available",
                   "created_at_unix_secs": 1,
                   "access_level": "admin"
               }
@@ -460,7 +455,6 @@ class DocumentsWireTest extends TestCase
                   ],
                   "id": "test-value",
                   "name": "test-value",
-                  "type": "available",
                   "created_at_unix_secs": 1,
                   "access_level": "admin"
               }

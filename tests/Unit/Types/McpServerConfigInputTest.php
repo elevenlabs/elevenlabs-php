@@ -57,7 +57,6 @@ class McpServerConfigInputTest extends TestCase
                 "response_timeout_secs": 5,
                 "assignments": [
                     {
-                        "source": "response",
                         "dynamic_variable": "test-value",
                         "value_path": "test-value",
                         "sanitize": true,
@@ -66,21 +65,11 @@ class McpServerConfigInputTest extends TestCase
                 ],
                 "input_overrides": {
                     "key": {
-                        "source": "constant",
                         "constant_value": "test-value"
                     }
                 },
                 "response_mocks": [
                     {
-                        "parameter_conditions": [
-                            {
-                                "eval": {
-                                    "type": "llm",
-                                    "description": "test-value"
-                                },
-                                "path": "test-value"
-                            }
-                        ],
                         "mock_result": "test-value",
                         "is_error": true
                     }

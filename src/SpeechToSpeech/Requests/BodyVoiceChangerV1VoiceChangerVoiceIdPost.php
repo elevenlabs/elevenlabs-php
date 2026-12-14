@@ -7,6 +7,7 @@ namespace ElevenLabs\SpeechToSpeech\Requests;
 use ElevenLabs\Core\Json\JsonSerializableType;
 use ElevenLabs\Core\Json\ReflectiveSerialization;
 use ElevenLabs\Core\Json\JsonProperty;
+use ElevenLabs\Utils\Validator;
 
 /**
  * The reflective deserializer reconstructs this model with `new static($values)`, so a subclass has
@@ -81,6 +82,44 @@ class BodyVoiceChangerV1VoiceChangerVoiceIdPost extends JsonSerializableType
   public ?string $fileFormat;
 
   /**
+   * @var ?value-of<\ElevenLabs\SpeechToSpeech\Types\SpeechToSpeechRequestVoiceChangerMode>
+   * Only usable with Voice Changer v2 models. "speech" matches the source register to the voice; "singing" keeps the sung key (octave lock) and renders with the singing model.
+   */
+  #[JsonProperty('voice_changer_mode')]
+  public ?string $voiceChangerMode;
+
+  /**
+   * Only usable with Voice Changer v2 models. Transposes the converted performance by this many semitones, on top of voice_changer_mode.
+   */
+  #[JsonProperty('pitch_shift_semitones')]
+  public ?float $pitchShiftSemitones;
+
+  /**
+   * Only usable with Voice Changer v2 models. How far the output takes on an accent, from 0 (the speaker's accent, unchanged) to 1 (full): the target voice's own, or target_accent when set.
+   */
+  #[JsonProperty('accent_strength')]
+  public ?float $accentStrength;
+
+  /**
+   * Only usable with Voice Changer v2 models, in speech. Where the melody comes from, from 0 (the speaker's contour, in the voice's register) to 1 (a melody in the voice's own intonation). Unset uses the model's default, the speaker's contour.
+   */
+  #[JsonProperty('melody_strength')]
+  public ?float $melodyStrength;
+
+  /**
+   * Only usable with Voice Changer v2 models. How far the timing takes on the voice's own, from 0 (the speaker's timing) to 1 (the voice's speaking rate and pause length). Changes the output's duration. Speech only; singing keeps the song's timing.
+   */
+  #[JsonProperty('cadence_strength')]
+  public ?float $cadenceStrength;
+
+  /**
+   * @var ?value-of<\ElevenLabs\SpeechToSpeech\Types\SpeechToSpeechRequestTargetAccent>
+   * Only usable with Voice Changer v2 models. An accent to apply instead of the target voice's own, at accent_strength: one of american, british, australian, canadian, indian, nigerian, scottish, south_african.
+   */
+  #[JsonProperty('target_accent')]
+  public ?string $targetAccent;
+
+  /**
    * @param array{
    *   audio: \ElevenLabs\Utils\File,
    *   enableLogging?: ?bool,
@@ -91,6 +130,12 @@ class BodyVoiceChangerV1VoiceChangerVoiceIdPost extends JsonSerializableType
    *   seed?: ?int,
    *   removeBackgroundNoise?: ?bool,
    *   fileFormat?: ?value-of<\ElevenLabs\SpeechToSpeech\Types\SpeechToSpeechRequestFileFormat>,
+   *   voiceChangerMode?: ?value-of<\ElevenLabs\SpeechToSpeech\Types\SpeechToSpeechRequestVoiceChangerMode>,
+   *   pitchShiftSemitones?: ?float,
+   *   accentStrength?: ?float,
+   *   melodyStrength?: ?float,
+   *   cadenceStrength?: ?float,
+   *   targetAccent?: ?value-of<\ElevenLabs\SpeechToSpeech\Types\SpeechToSpeechRequestTargetAccent>,
    * } $values
    */
   public function __construct(array $values)
@@ -104,6 +149,12 @@ class BodyVoiceChangerV1VoiceChangerVoiceIdPost extends JsonSerializableType
     $this->seed = $values['seed'] ?? null;
     $this->removeBackgroundNoise = $values['removeBackgroundNoise'] ?? null;
     $this->fileFormat = $values['fileFormat'] ?? null;
+    $this->voiceChangerMode = $values['voiceChangerMode'] ?? null;
+    $this->pitchShiftSemitones = $values['pitchShiftSemitones'] ?? null;
+    $this->accentStrength = $values['accentStrength'] ?? null;
+    $this->melodyStrength = $values['melodyStrength'] ?? null;
+    $this->cadenceStrength = $values['cadenceStrength'] ?? null;
+    $this->targetAccent = $values['targetAccent'] ?? null;
 
     $this->_dirtyFields = [
       'audio' => true
@@ -122,6 +173,24 @@ class BodyVoiceChangerV1VoiceChangerVoiceIdPost extends JsonSerializableType
     }
     if (array_key_exists('fileFormat', $values)) {
       $this->_dirtyFields['file_format'] = true;
+    }
+    if (array_key_exists('voiceChangerMode', $values)) {
+      $this->_dirtyFields['voice_changer_mode'] = true;
+    }
+    if (array_key_exists('pitchShiftSemitones', $values)) {
+      $this->_dirtyFields['pitch_shift_semitones'] = true;
+    }
+    if (array_key_exists('accentStrength', $values)) {
+      $this->_dirtyFields['accent_strength'] = true;
+    }
+    if (array_key_exists('melodyStrength', $values)) {
+      $this->_dirtyFields['melody_strength'] = true;
+    }
+    if (array_key_exists('cadenceStrength', $values)) {
+      $this->_dirtyFields['cadence_strength'] = true;
+    }
+    if (array_key_exists('targetAccent', $values)) {
+      $this->_dirtyFields['target_accent'] = true;
     }
   }
 
@@ -165,10 +234,61 @@ class BodyVoiceChangerV1VoiceChangerVoiceIdPost extends JsonSerializableType
       ];
     }
 
+    if ($this->voiceChangerMode !== null) {
+      $parts[] = [
+        'name' => 'voice_changer_mode',
+        'contents' => $this->voiceChangerMode
+      ];
+    }
+
+    if ($this->pitchShiftSemitones !== null) {
+      $parts[] = [
+        'name' => 'pitch_shift_semitones',
+        'contents' => (string) $this->pitchShiftSemitones
+      ];
+    }
+
+    if ($this->accentStrength !== null) {
+      $parts[] = [
+        'name' => 'accent_strength',
+        'contents' => (string) $this->accentStrength
+      ];
+    }
+
+    if ($this->melodyStrength !== null) {
+      $parts[] = [
+        'name' => 'melody_strength',
+        'contents' => (string) $this->melodyStrength
+      ];
+    }
+
+    if ($this->cadenceStrength !== null) {
+      $parts[] = [
+        'name' => 'cadence_strength',
+        'contents' => (string) $this->cadenceStrength
+      ];
+    }
+
+    if ($this->targetAccent !== null) {
+      $parts[] = [
+        'name' => 'target_accent',
+        'contents' => $this->targetAccent
+      ];
+    }
+
     return $parts;
   }
 
   public function validate(): void
   {
+    Validator::validateNumber(
+      $this->pitchShiftSemitones,
+      'pitch_shift_semitones',
+      min: -24,
+      max: 24
+    );
+    Validator::validateNumber($this->accentStrength, 'accent_strength', min: 0, max: 1);
+    Validator::validateNumber($this->melodyStrength, 'melody_strength', min: 0, max: 1);
+    Validator::validateNumber($this->cadenceStrength, 'cadence_strength', min: 0, max: 1);
   }
 }

@@ -9,18 +9,26 @@ use ElevenLabs\Core\Json\JsonSerializableType;
 class SpeechEngineUpstreamRequest extends JsonSerializableType
 {
   /**
-   * @var string $elevenLabsSpeechEngineAuthorization
+   * @var ?string $elevenLabsSpeechEngineSignature
    */
-  public string $elevenLabsSpeechEngineAuthorization;
+  public ?string $elevenLabsSpeechEngineSignature;
+
+  /**
+   * @var ?string $elevenLabsSpeechEngineAuthorization
+   */
+  public ?string $elevenLabsSpeechEngineAuthorization;
 
   /**
    * @param array{
-   *   elevenLabsSpeechEngineAuthorization: string,
+   *   elevenLabsSpeechEngineSignature?: ?string,
+   *   elevenLabsSpeechEngineAuthorization?: ?string,
    * } $values
    */
-  public function __construct(array $values)
+  public function __construct(array $values = [])
   {
-    $this->elevenLabsSpeechEngineAuthorization = $values['elevenLabsSpeechEngineAuthorization'];
+    $this->elevenLabsSpeechEngineSignature = $values['elevenLabsSpeechEngineSignature'] ?? null;
+    $this->elevenLabsSpeechEngineAuthorization =
+      $values['elevenLabsSpeechEngineAuthorization'] ?? null;
   }
 
   /**
@@ -30,7 +38,9 @@ class SpeechEngineUpstreamRequest extends JsonSerializableType
   public static function fromArray(array $data): self
   {
     return new self([
-      'elevenLabsSpeechEngineAuthorization' => $data['X-ElevenLabs-Speech-Engine-Authorization']
+      'elevenLabsSpeechEngineSignature' => $data['X-ElevenLabs-Speech-Engine-Signature'] ?? null,
+      'elevenLabsSpeechEngineAuthorization' =>
+        $data['X-ElevenLabs-Speech-Engine-Authorization'] ?? null
     ]);
   }
 
@@ -40,8 +50,13 @@ class SpeechEngineUpstreamRequest extends JsonSerializableType
   public function jsonSerialize(): array
   {
     $result = [];
-    $result['X-ElevenLabs-Speech-Engine-Authorization'] =
-      $this->elevenLabsSpeechEngineAuthorization;
+    if ($this->elevenLabsSpeechEngineSignature !== null) {
+      $result['X-ElevenLabs-Speech-Engine-Signature'] = $this->elevenLabsSpeechEngineSignature;
+    }
+    if ($this->elevenLabsSpeechEngineAuthorization !== null) {
+      $result['X-ElevenLabs-Speech-Engine-Authorization'] =
+        $this->elevenLabsSpeechEngineAuthorization;
+    }
     return $result;
   }
 }

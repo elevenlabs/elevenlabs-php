@@ -34,8 +34,6 @@ class ConversationHistoryTranscriptSystemToolResultCommonModelInputTest extends 
         ],
         "type": "system",
         "result": {
-            "result_type": "end_call_success",
-            "status": "success",
             "reason": "test-value",
             "message": "test-value"
         }

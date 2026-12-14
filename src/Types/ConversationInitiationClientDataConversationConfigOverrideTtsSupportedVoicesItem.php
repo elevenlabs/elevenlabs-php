@@ -56,6 +56,9 @@ class ConversationInitiationClientDataConversationConfigOverrideTtsSupportedVoic
   #[JsonProperty('clone_strength')]
   public ?float $cloneStrength;
 
+  #[JsonProperty('gain_db')]
+  public ?float $gainDb;
+
   /**
    * @param array{
    *   label: string,
@@ -68,6 +71,7 @@ class ConversationInitiationClientDataConversationConfigOverrideTtsSupportedVoic
    *   speed?: ?float,
    *   similarityBoost?: ?float,
    *   cloneStrength?: ?float,
+   *   gainDb?: ?float,
    * } $values
    */
   public function __construct(array $values)
@@ -82,6 +86,7 @@ class ConversationInitiationClientDataConversationConfigOverrideTtsSupportedVoic
     $this->speed = $values['speed'] ?? null;
     $this->similarityBoost = $values['similarityBoost'] ?? null;
     $this->cloneStrength = $values['cloneStrength'] ?? null;
+    $this->gainDb = $values['gainDb'] ?? null;
 
     $this->_dirtyFields = [
       'label' => true,
@@ -110,6 +115,9 @@ class ConversationInitiationClientDataConversationConfigOverrideTtsSupportedVoic
     }
     if (array_key_exists('cloneStrength', $values)) {
       $this->_dirtyFields['clone_strength'] = true;
+    }
+    if (array_key_exists('gainDb', $values)) {
+      $this->_dirtyFields['gain_db'] = true;
     }
   }
 
@@ -182,6 +190,13 @@ class ConversationInitiationClientDataConversationConfigOverrideTtsSupportedVoic
       ];
     }
 
+    if ($this->gainDb !== null) {
+      $parts[] = [
+        'name' => 'gain_db',
+        'contents' => (string) $this->gainDb
+      ];
+    }
+
     return $parts;
   }
 
@@ -193,5 +208,6 @@ class ConversationInitiationClientDataConversationConfigOverrideTtsSupportedVoic
     Validator::validateNumber($this->speed, 'speed', min: 0.7, max: 1.2);
     Validator::validateNumber($this->similarityBoost, 'similarity_boost', min: 0, max: 1);
     Validator::validateNumber($this->cloneStrength, 'clone_strength', min: 0, max: 1);
+    Validator::validateNumber($this->gainDb, 'gain_db', min: -12, max: 12);
   }
 }

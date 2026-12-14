@@ -15,14 +15,8 @@ class AnalysisItemResponseModelTest extends TestCase
         "id": "test-value",
         "definition": {
             "name": "test-value",
-            "source": "user",
-            "llm": "gpt-4o-mini",
-            "kind": "evaluation",
             "conversation_goal_prompt": "test-value",
-            "use_knowledge_base": true,
-            "scoring": {
-                "mode": "binary"
-            }
+            "use_knowledge_base": true
         },
         "access_info": {
             "is_creator": true,

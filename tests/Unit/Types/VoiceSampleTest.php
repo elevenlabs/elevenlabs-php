@@ -28,13 +28,7 @@ class VoiceSampleTest extends TestCase
             "speakers": {
                 "key": {
                     "speaker_id": "test-value",
-                    "duration_secs": 1,
-                    "utterances": [
-                        {
-                            "start": 1,
-                            "end": 1
-                        }
-                    ]
+                    "duration_secs": 1
                 }
             },
             "selected_speaker_ids": [

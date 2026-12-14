@@ -25,13 +25,15 @@ class TtsConversationalConfigOverrideTest extends TestCase
                 "stability": 0,
                 "speed": 0.7,
                 "similarity_boost": 0,
-                "clone_strength": 0
+                "clone_strength": 0,
+                "gain_db": -12
             }
         ],
         "stability": 1,
         "speed": 1,
         "similarity_boost": 1,
         "clone_strength": 1,
+        "gain_db": 1,
         "pronunciation_dictionary_locators": [
             {
                 "pronunciation_dictionary_id": "test-value",

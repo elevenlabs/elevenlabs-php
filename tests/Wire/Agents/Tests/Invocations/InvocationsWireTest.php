@@ -43,9 +43,7 @@ class InvocationsWireTest extends TestCase
                       "is_creator": true,
                       "creator_name": "test-value",
                       "creator_email": "test-value",
-                      "role": "admin",
-                      "anonymous_access_level_override": "admin",
-                      "access_source": "creator"
+                      "role": "admin"
                   },
                   "repeat_count": 1,
                   "cancelled": true,
@@ -65,8 +63,8 @@ class InvocationsWireTest extends TestCase
         'branchId' => 'branch_id',
         'createdByUserId' => 'created_by_user_id',
         'testId' => 'test_id',
-        'startTime' => 4,
-        'endTime' => 2,
+        'startTime' => 1,
+        'endTime' => 8,
         'versionId' => 'version_id',
         'pageSize' => 30,
         'search' => 'search',
@@ -121,349 +119,11 @@ class InvocationsWireTest extends TestCase
               {
                   "test_run_id": "test-value",
                   "test_info": {
-                      "from_conversation_metadata": {
-                          "conversation_id": "test-value",
-                          "agent_id": "test-value",
-                          "branch_id": "test-value",
-                          "workflow_node_id": "test-value",
-                          "original_agent_reply": [
-                              {
-                                  "role": "user",
-                                  "agent_metadata": {
-                                      "agent_id": "test-value",
-                                      "branch_id": "test-value",
-                                      "workflow_node_id": "test-value",
-                                      "version_id": "test-value"
-                                  },
-                                  "message": "test-value",
-                                  "multivoice_message": {
-                                      "parts": [
-                                          {
-                                              "text": "test-value",
-                                              "voice_label": "test-value",
-                                              "time_in_call_secs": 1
-                                          }
-                                      ]
-                                  },
-                                  "tool_calls": [
-                                      {
-                                          "type": "system",
-                                          "request_id": "test-value",
-                                          "tool_name": "test-value",
-                                          "tool_id": "test-value",
-                                          "params_as_json": "test-value",
-                                          "tool_has_been_called": true,
-                                          "tool_details": {
-                                              "type": "webhook",
-                                              "method": "test-value",
-                                              "url": "test-value",
-                                              "headers": {
-                                                  "key": "test-value"
-                                              },
-                                              "path_params": {
-                                                  "key": "test-value"
-                                              },
-                                              "query_params": {
-                                                  "key": "test-value"
-                                              },
-                                              "body": "test-value"
-                                          }
-                                      }
-                                  ],
-                                  "tool_results": [
-                                      {
-                                          "request_id": "test-value",
-                                          "tool_name": "test-value",
-                                          "tool_id": "test-value",
-                                          "result_value": "test-value",
-                                          "is_error": true,
-                                          "is_blocked": true,
-                                          "tool_has_been_called": true,
-                                          "tool_latency_secs": 1,
-                                          "error_type": "test-value",
-                                          "raw_error_message": "test-value",
-                                          "dynamic_variable_updates": [
-                                              {
-                                                  "variable_name": "test-value",
-                                                  "old_value": "test-value",
-                                                  "new_value": "test-value",
-                                                  "updated_at": 1,
-                                                  "tool_name": "test-value",
-                                                  "tool_request_id": "test-value"
-                                              }
-                                          ],
-                                          "type": "client"
-                                      }
-                                  ],
-                                  "feedback": {
-                                      "score": "like",
-                                      "time_in_call_secs": 1
-                                  },
-                                  "llm_override": "test-value",
-                                  "producing_llm": "test-value",
-                                  "time_in_call_secs": 1,
-                                  "conversation_turn_metrics": {
-                                      "metrics": {
-                                          "key": {
-                                              "elapsed_time": 1
-                                          }
-                                      },
-                                      "convai_asr_provider": "test-value",
-                                      "convai_tts_model": "test-value",
-                                      "convai_tts_cascade": "test-value",
-                                      "voice_id": "test-value"
-                                  },
-                                  "rag_retrieval_info": {
-                                      "chunks": [
-                                          {
-                                              "document_id": "test-value",
-                                              "chunk_id": "test-value",
-                                              "vector_distance": 1
-                                          }
-                                      ],
-                                      "embedding_model": "e5_mistral_7b_instruct",
-                                      "retrieval_query": "test-value",
-                                      "rag_latency_secs": 1,
-                                      "used_chunk_ids": [
-                                          "test-value"
-                                      ]
-                                  },
-                                  "llm_usage": {
-                                      "model_usage": {
-                                          "key": {
-                                              "input": {
-                                                  "tokens": 1,
-                                                  "price": 1
-                                              },
-                                              "input_cache_read": {
-                                                  "tokens": 1,
-                                                  "price": 1
-                                              },
-                                              "input_cache_write": {
-                                                  "tokens": 1,
-                                                  "price": 1
-                                              },
-                                              "output_total": {
-                                                  "tokens": 1,
-                                                  "price": 1
-                                              },
-                                              "output_total_reasoning_portion": {
-                                                  "tokens": 1,
-                                                  "price": 1
-                                              }
-                                          }
-                                      }
-                                  },
-                                  "interrupted": true,
-                                  "ignored_as_backchannel": true,
-                                  "platform_event": "user_turn_timeout",
-                                  "original_message": "test-value",
-                                  "reasoning": [
-                                      {
-                                          "summary": "test-value",
-                                          "provider_redact": true
-                                      }
-                                  ],
-                                  "source_medium": "audio",
-                                  "source_event_id": 1,
-                                  "used_static_kb_document_ids": [
-                                      "test-value"
-                                  ],
-                                  "user_identifier": "test-value",
-                                  "id": "test-value",
-                                  "created_at_unix_ms": 1,
-                                  "triggered_guardrails": [
-                                      {
-                                          "guardrail_type": "custom",
-                                          "guardrail_name": "test-value",
-                                          "execution_mode": "streaming",
-                                          "guardrail_details": {
-                                              "type": "llm",
-                                              "rationale": "test-value"
-                                          }
-                                      }
-                                  ]
-                              }
-                          ]
-                      },
                       "dynamic_variables": {
                           "key": "test-value"
                       },
-                      "chat_history": [
-                          {
-                              "role": "user",
-                              "agent_metadata": {
-                                  "agent_id": "test-value",
-                                  "branch_id": "test-value",
-                                  "workflow_node_id": "test-value",
-                                  "version_id": "test-value"
-                              },
-                              "message": "test-value",
-                              "multivoice_message": {
-                                  "parts": [
-                                      {
-                                          "text": "test-value",
-                                          "voice_label": "test-value",
-                                          "time_in_call_secs": 1
-                                      }
-                                  ]
-                              },
-                              "tool_calls": [
-                                  {
-                                      "type": "system",
-                                      "request_id": "test-value",
-                                      "tool_name": "test-value",
-                                      "tool_id": "test-value",
-                                      "params_as_json": "test-value",
-                                      "tool_has_been_called": true,
-                                      "tool_details": {
-                                          "type": "webhook",
-                                          "method": "test-value",
-                                          "url": "test-value",
-                                          "headers": {
-                                              "key": "test-value"
-                                          },
-                                          "path_params": {
-                                              "key": "test-value"
-                                          },
-                                          "query_params": {
-                                              "key": "test-value"
-                                          },
-                                          "body": "test-value"
-                                      }
-                                  }
-                              ],
-                              "tool_results": [
-                                  {
-                                      "request_id": "test-value",
-                                      "tool_name": "test-value",
-                                      "tool_id": "test-value",
-                                      "result_value": "test-value",
-                                      "is_error": true,
-                                      "is_blocked": true,
-                                      "tool_has_been_called": true,
-                                      "tool_latency_secs": 1,
-                                      "error_type": "test-value",
-                                      "raw_error_message": "test-value",
-                                      "dynamic_variable_updates": [
-                                          {
-                                              "variable_name": "test-value",
-                                              "old_value": "test-value",
-                                              "new_value": "test-value",
-                                              "updated_at": 1,
-                                              "tool_name": "test-value",
-                                              "tool_request_id": "test-value"
-                                          }
-                                      ],
-                                      "type": "client"
-                                  }
-                              ],
-                              "feedback": {
-                                  "score": "like",
-                                  "time_in_call_secs": 1
-                              },
-                              "llm_override": "test-value",
-                              "producing_llm": "test-value",
-                              "time_in_call_secs": 1,
-                              "conversation_turn_metrics": {
-                                  "metrics": {
-                                      "key": {
-                                          "elapsed_time": 1
-                                      }
-                                  },
-                                  "convai_asr_provider": "test-value",
-                                  "convai_tts_model": "test-value",
-                                  "convai_tts_cascade": "test-value",
-                                  "voice_id": "test-value"
-                              },
-                              "rag_retrieval_info": {
-                                  "chunks": [
-                                      {
-                                          "document_id": "test-value",
-                                          "chunk_id": "test-value",
-                                          "vector_distance": 1
-                                      }
-                                  ],
-                                  "embedding_model": "e5_mistral_7b_instruct",
-                                  "retrieval_query": "test-value",
-                                  "rag_latency_secs": 1,
-                                  "used_chunk_ids": [
-                                      "test-value"
-                                  ]
-                              },
-                              "llm_usage": {
-                                  "model_usage": {
-                                      "key": {
-                                          "input": {
-                                              "tokens": 1,
-                                              "price": 1
-                                          },
-                                          "input_cache_read": {
-                                              "tokens": 1,
-                                              "price": 1
-                                          },
-                                          "input_cache_write": {
-                                              "tokens": 1,
-                                              "price": 1
-                                          },
-                                          "output_total": {
-                                              "tokens": 1,
-                                              "price": 1
-                                          },
-                                          "output_total_reasoning_portion": {
-                                              "tokens": 1,
-                                              "price": 1
-                                          }
-                                      }
-                                  }
-                              },
-                              "interrupted": true,
-                              "ignored_as_backchannel": true,
-                              "platform_event": "user_turn_timeout",
-                              "original_message": "test-value",
-                              "reasoning": [
-                                  {
-                                      "summary": "test-value",
-                                      "provider_redact": true
-                                  }
-                              ],
-                              "source_medium": "audio",
-                              "source_event_id": 1,
-                              "used_static_kb_document_ids": [
-                                  "test-value"
-                              ],
-                              "user_identifier": "test-value",
-                              "id": "test-value",
-                              "created_at_unix_ms": 1,
-                              "triggered_guardrails": [
-                                  {
-                                      "guardrail_type": "custom",
-                                      "guardrail_name": "test-value",
-                                      "execution_mode": "streaming",
-                                      "guardrail_details": {
-                                          "type": "llm",
-                                          "rationale": "test-value"
-                                      }
-                                  }
-                              ]
-                          }
-                      ],
-                      "conversation_initiation_source": "unknown",
                       "environment": "test-value",
-                      "type": "llm",
-                      "success_condition": "test-value",
-                      "success_examples": [
-                          {
-                              "response": "test-value",
-                              "type": "success"
-                          }
-                      ],
-                      "failure_examples": [
-                          {
-                              "response": "test-value",
-                              "type": "failure"
-                          }
-                      ]
+                      "success_condition": "test-value"
                   },
                   "test_invocation_id": "test-value",
                   "agent_id": "test-value",
@@ -475,190 +135,38 @@ class InvocationsWireTest extends TestCase
                   "agent_responses": [
                       {
                           "role": "user",
-                          "agent_metadata": {
-                              "agent_id": "test-value",
-                              "branch_id": "test-value",
-                              "workflow_node_id": "test-value",
-                              "version_id": "test-value"
-                          },
                           "message": "test-value",
-                          "multivoice_message": {
-                              "parts": [
-                                  {
-                                      "text": "test-value",
-                                      "voice_label": "test-value",
-                                      "time_in_call_secs": 1
-                                  }
-                              ]
-                          },
-                          "tool_calls": [
-                              {
-                                  "type": "system",
-                                  "request_id": "test-value",
-                                  "tool_name": "test-value",
-                                  "tool_id": "test-value",
-                                  "params_as_json": "test-value",
-                                  "tool_has_been_called": true,
-                                  "tool_details": {
-                                      "type": "webhook",
-                                      "method": "test-value",
-                                      "url": "test-value",
-                                      "headers": {
-                                          "key": "test-value"
-                                      },
-                                      "path_params": {
-                                          "key": "test-value"
-                                      },
-                                      "query_params": {
-                                          "key": "test-value"
-                                      },
-                                      "body": "test-value"
-                                  }
-                              }
-                          ],
-                          "tool_results": [
-                              {
-                                  "request_id": "test-value",
-                                  "tool_name": "test-value",
-                                  "tool_id": "test-value",
-                                  "result_value": "test-value",
-                                  "is_error": true,
-                                  "is_blocked": true,
-                                  "tool_has_been_called": true,
-                                  "tool_latency_secs": 1,
-                                  "error_type": "test-value",
-                                  "raw_error_message": "test-value",
-                                  "dynamic_variable_updates": [
-                                      {
-                                          "variable_name": "test-value",
-                                          "old_value": "test-value",
-                                          "new_value": "test-value",
-                                          "updated_at": 1,
-                                          "tool_name": "test-value",
-                                          "tool_request_id": "test-value"
-                                      }
-                                  ],
-                                  "type": "client"
-                              }
-                          ],
-                          "feedback": {
-                              "score": "like",
-                              "time_in_call_secs": 1
-                          },
                           "llm_override": "test-value",
                           "producing_llm": "test-value",
                           "time_in_call_secs": 1,
-                          "conversation_turn_metrics": {
-                              "metrics": {
-                                  "key": {
-                                      "elapsed_time": 1
-                                  }
-                              },
-                              "convai_asr_provider": "test-value",
-                              "convai_tts_model": "test-value",
-                              "convai_tts_cascade": "test-value",
-                              "voice_id": "test-value"
-                          },
-                          "rag_retrieval_info": {
-                              "chunks": [
-                                  {
-                                      "document_id": "test-value",
-                                      "chunk_id": "test-value",
-                                      "vector_distance": 1
-                                  }
-                              ],
-                              "embedding_model": "e5_mistral_7b_instruct",
-                              "retrieval_query": "test-value",
-                              "rag_latency_secs": 1,
-                              "used_chunk_ids": [
-                                  "test-value"
-                              ]
-                          },
-                          "llm_usage": {
-                              "model_usage": {
-                                  "key": {
-                                      "input": {
-                                          "tokens": 1,
-                                          "price": 1
-                                      },
-                                      "input_cache_read": {
-                                          "tokens": 1,
-                                          "price": 1
-                                      },
-                                      "input_cache_write": {
-                                          "tokens": 1,
-                                          "price": 1
-                                      },
-                                      "output_total": {
-                                          "tokens": 1,
-                                          "price": 1
-                                      },
-                                      "output_total_reasoning_portion": {
-                                          "tokens": 1,
-                                          "price": 1
-                                      }
-                                  }
-                              }
-                          },
                           "interrupted": true,
                           "ignored_as_backchannel": true,
-                          "platform_event": "user_turn_timeout",
                           "original_message": "test-value",
-                          "reasoning": [
-                              {
-                                  "summary": "test-value",
-                                  "provider_redact": true
-                              }
-                          ],
-                          "source_medium": "audio",
                           "source_event_id": 1,
                           "used_static_kb_document_ids": [
                               "test-value"
                           ],
                           "user_identifier": "test-value",
                           "id": "test-value",
-                          "created_at_unix_ms": 1,
-                          "triggered_guardrails": [
-                              {
-                                  "guardrail_type": "custom",
-                                  "guardrail_name": "test-value",
-                                  "execution_mode": "streaming",
-                                  "guardrail_details": {
-                                      "type": "llm",
-                                      "rationale": "test-value"
-                                  }
-                              }
-                          ]
+                          "created_at_unix_ms": 1
                       }
                   ],
                   "triggered_guardrails": [
                       {
                           "guardrail_type": "custom",
-                          "guardrail_name": "test-value",
-                          "execution_mode": "streaming",
-                          "guardrail_details": {
-                              "type": "llm",
-                              "rationale": "test-value"
-                          }
+                          "guardrail_name": "test-value"
                       }
                   ],
                   "test_id": "test-value",
                   "test_name": "test-value",
                   "condition_result": {
-                      "result": "success",
-                      "rationale": {
-                          "messages": [
-                              "test-value"
-                          ],
-                          "summary": "test-value"
-                      }
+                      "result": "success"
                   },
                   "last_updated_at_unix": 1,
                   "metadata": {
                       "workspace_id": "test-value",
                       "test_name": "test-value",
-                      "ran_by_user_email": "test-value",
-                      "test_type": "llm"
+                      "ran_by_user_email": "test-value"
                   },
                   "root_folder_id": "test-value",
                   "root_folder_name": "test-value",
@@ -668,115 +176,13 @@ class InvocationsWireTest extends TestCase
                       "dev_discount": true,
                       "is_burst": true,
                       "tier": "test-value",
-                      "llm_usage": {
-                          "irreversible_generation": {
-                              "model_usage": {
-                                  "key": {
-                                      "input": {
-                                          "tokens": 1,
-                                          "price": 1
-                                      },
-                                      "input_cache_read": {
-                                          "tokens": 1,
-                                          "price": 1
-                                      },
-                                      "input_cache_write": {
-                                          "tokens": 1,
-                                          "price": 1
-                                      },
-                                      "output_total": {
-                                          "tokens": 1,
-                                          "price": 1
-                                      },
-                                      "output_total_reasoning_portion": {
-                                          "tokens": 1,
-                                          "price": 1
-                                      }
-                                  }
-                              }
-                          },
-                          "initiated_generation": {
-                              "model_usage": {
-                                  "key": {
-                                      "input": {
-                                          "tokens": 1,
-                                          "price": 1
-                                      },
-                                      "input_cache_read": {
-                                          "tokens": 1,
-                                          "price": 1
-                                      },
-                                      "input_cache_write": {
-                                          "tokens": 1,
-                                          "price": 1
-                                      },
-                                      "output_total": {
-                                          "tokens": 1,
-                                          "price": 1
-                                      },
-                                      "output_total_reasoning_portion": {
-                                          "tokens": 1,
-                                          "price": 1
-                                      }
-                                  }
-                              }
-                          }
-                      },
                       "llm_price": 1,
                       "llm_charge": 1,
                       "call_charge": 1,
                       "platform_charge": 1,
-                      "platform_usage": {
-                          "category_usage": {
-                              "key": {
-                                  "credits": 1,
-                                  "price": 1,
-                                  "quantity": 1
-                              }
-                          }
-                      },
                       "platform_price": 1,
                       "free_minutes_consumed": 1,
                       "free_llm_dollars_consumed": 1,
-                      "tts_usage": {
-                          "primary_tts_model": "test-value",
-                          "total_audio_output_seconds": 1,
-                          "total_characters": 1,
-                          "per_voice_usage": [
-                              {
-                                  "voice_id": "test-value",
-                                  "audio_output_seconds": 1
-                              }
-                          ]
-                      },
-                      "asr_usage": {
-                          "asr_model": "test-value",
-                          "total_transcription_calls": 1,
-                          "total_audio_input_seconds": 1
-                      },
-                      "analysis": {
-                          "total": {
-                              "price": 1,
-                              "charge": 1,
-                              "runs": 1,
-                              "price_per_feature": {
-                                  "key": 1
-                              },
-                              "charge_per_feature": {
-                                  "key": 1
-                              }
-                          },
-                          "last_run": {
-                              "price": 1,
-                              "charge": 1,
-                              "price_per_feature": {
-                                  "key": 1
-                              },
-                              "charge_per_feature": {
-                                  "key": 1
-                              }
-                          }
-                      },
                       "voice_surcharge_charge": 1
                   }
               }
@@ -834,349 +240,11 @@ class InvocationsWireTest extends TestCase
               {
                   "test_run_id": "test-value",
                   "test_info": {
-                      "from_conversation_metadata": {
-                          "conversation_id": "test-value",
-                          "agent_id": "test-value",
-                          "branch_id": "test-value",
-                          "workflow_node_id": "test-value",
-                          "original_agent_reply": [
-                              {
-                                  "role": "user",
-                                  "agent_metadata": {
-                                      "agent_id": "test-value",
-                                      "branch_id": "test-value",
-                                      "workflow_node_id": "test-value",
-                                      "version_id": "test-value"
-                                  },
-                                  "message": "test-value",
-                                  "multivoice_message": {
-                                      "parts": [
-                                          {
-                                              "text": "test-value",
-                                              "voice_label": "test-value",
-                                              "time_in_call_secs": 1
-                                          }
-                                      ]
-                                  },
-                                  "tool_calls": [
-                                      {
-                                          "type": "system",
-                                          "request_id": "test-value",
-                                          "tool_name": "test-value",
-                                          "tool_id": "test-value",
-                                          "params_as_json": "test-value",
-                                          "tool_has_been_called": true,
-                                          "tool_details": {
-                                              "type": "webhook",
-                                              "method": "test-value",
-                                              "url": "test-value",
-                                              "headers": {
-                                                  "key": "test-value"
-                                              },
-                                              "path_params": {
-                                                  "key": "test-value"
-                                              },
-                                              "query_params": {
-                                                  "key": "test-value"
-                                              },
-                                              "body": "test-value"
-                                          }
-                                      }
-                                  ],
-                                  "tool_results": [
-                                      {
-                                          "request_id": "test-value",
-                                          "tool_name": "test-value",
-                                          "tool_id": "test-value",
-                                          "result_value": "test-value",
-                                          "is_error": true,
-                                          "is_blocked": true,
-                                          "tool_has_been_called": true,
-                                          "tool_latency_secs": 1,
-                                          "error_type": "test-value",
-                                          "raw_error_message": "test-value",
-                                          "dynamic_variable_updates": [
-                                              {
-                                                  "variable_name": "test-value",
-                                                  "old_value": "test-value",
-                                                  "new_value": "test-value",
-                                                  "updated_at": 1,
-                                                  "tool_name": "test-value",
-                                                  "tool_request_id": "test-value"
-                                              }
-                                          ],
-                                          "type": "client"
-                                      }
-                                  ],
-                                  "feedback": {
-                                      "score": "like",
-                                      "time_in_call_secs": 1
-                                  },
-                                  "llm_override": "test-value",
-                                  "producing_llm": "test-value",
-                                  "time_in_call_secs": 1,
-                                  "conversation_turn_metrics": {
-                                      "metrics": {
-                                          "key": {
-                                              "elapsed_time": 1
-                                          }
-                                      },
-                                      "convai_asr_provider": "test-value",
-                                      "convai_tts_model": "test-value",
-                                      "convai_tts_cascade": "test-value",
-                                      "voice_id": "test-value"
-                                  },
-                                  "rag_retrieval_info": {
-                                      "chunks": [
-                                          {
-                                              "document_id": "test-value",
-                                              "chunk_id": "test-value",
-                                              "vector_distance": 1
-                                          }
-                                      ],
-                                      "embedding_model": "e5_mistral_7b_instruct",
-                                      "retrieval_query": "test-value",
-                                      "rag_latency_secs": 1,
-                                      "used_chunk_ids": [
-                                          "test-value"
-                                      ]
-                                  },
-                                  "llm_usage": {
-                                      "model_usage": {
-                                          "key": {
-                                              "input": {
-                                                  "tokens": 1,
-                                                  "price": 1
-                                              },
-                                              "input_cache_read": {
-                                                  "tokens": 1,
-                                                  "price": 1
-                                              },
-                                              "input_cache_write": {
-                                                  "tokens": 1,
-                                                  "price": 1
-                                              },
-                                              "output_total": {
-                                                  "tokens": 1,
-                                                  "price": 1
-                                              },
-                                              "output_total_reasoning_portion": {
-                                                  "tokens": 1,
-                                                  "price": 1
-                                              }
-                                          }
-                                      }
-                                  },
-                                  "interrupted": true,
-                                  "ignored_as_backchannel": true,
-                                  "platform_event": "user_turn_timeout",
-                                  "original_message": "test-value",
-                                  "reasoning": [
-                                      {
-                                          "summary": "test-value",
-                                          "provider_redact": true
-                                      }
-                                  ],
-                                  "source_medium": "audio",
-                                  "source_event_id": 1,
-                                  "used_static_kb_document_ids": [
-                                      "test-value"
-                                  ],
-                                  "user_identifier": "test-value",
-                                  "id": "test-value",
-                                  "created_at_unix_ms": 1,
-                                  "triggered_guardrails": [
-                                      {
-                                          "guardrail_type": "custom",
-                                          "guardrail_name": "test-value",
-                                          "execution_mode": "streaming",
-                                          "guardrail_details": {
-                                              "type": "llm",
-                                              "rationale": "test-value"
-                                          }
-                                      }
-                                  ]
-                              }
-                          ]
-                      },
                       "dynamic_variables": {
                           "key": "test-value"
                       },
-                      "chat_history": [
-                          {
-                              "role": "user",
-                              "agent_metadata": {
-                                  "agent_id": "test-value",
-                                  "branch_id": "test-value",
-                                  "workflow_node_id": "test-value",
-                                  "version_id": "test-value"
-                              },
-                              "message": "test-value",
-                              "multivoice_message": {
-                                  "parts": [
-                                      {
-                                          "text": "test-value",
-                                          "voice_label": "test-value",
-                                          "time_in_call_secs": 1
-                                      }
-                                  ]
-                              },
-                              "tool_calls": [
-                                  {
-                                      "type": "system",
-                                      "request_id": "test-value",
-                                      "tool_name": "test-value",
-                                      "tool_id": "test-value",
-                                      "params_as_json": "test-value",
-                                      "tool_has_been_called": true,
-                                      "tool_details": {
-                                          "type": "webhook",
-                                          "method": "test-value",
-                                          "url": "test-value",
-                                          "headers": {
-                                              "key": "test-value"
-                                          },
-                                          "path_params": {
-                                              "key": "test-value"
-                                          },
-                                          "query_params": {
-                                              "key": "test-value"
-                                          },
-                                          "body": "test-value"
-                                      }
-                                  }
-                              ],
-                              "tool_results": [
-                                  {
-                                      "request_id": "test-value",
-                                      "tool_name": "test-value",
-                                      "tool_id": "test-value",
-                                      "result_value": "test-value",
-                                      "is_error": true,
-                                      "is_blocked": true,
-                                      "tool_has_been_called": true,
-                                      "tool_latency_secs": 1,
-                                      "error_type": "test-value",
-                                      "raw_error_message": "test-value",
-                                      "dynamic_variable_updates": [
-                                          {
-                                              "variable_name": "test-value",
-                                              "old_value": "test-value",
-                                              "new_value": "test-value",
-                                              "updated_at": 1,
-                                              "tool_name": "test-value",
-                                              "tool_request_id": "test-value"
-                                          }
-                                      ],
-                                      "type": "client"
-                                  }
-                              ],
-                              "feedback": {
-                                  "score": "like",
-                                  "time_in_call_secs": 1
-                              },
-                              "llm_override": "test-value",
-                              "producing_llm": "test-value",
-                              "time_in_call_secs": 1,
-                              "conversation_turn_metrics": {
-                                  "metrics": {
-                                      "key": {
-                                          "elapsed_time": 1
-                                      }
-                                  },
-                                  "convai_asr_provider": "test-value",
-                                  "convai_tts_model": "test-value",
-                                  "convai_tts_cascade": "test-value",
-                                  "voice_id": "test-value"
-                              },
-                              "rag_retrieval_info": {
-                                  "chunks": [
-                                      {
-                                          "document_id": "test-value",
-                                          "chunk_id": "test-value",
-                                          "vector_distance": 1
-                                      }
-                                  ],
-                                  "embedding_model": "e5_mistral_7b_instruct",
-                                  "retrieval_query": "test-value",
-                                  "rag_latency_secs": 1,
-                                  "used_chunk_ids": [
-                                      "test-value"
-                                  ]
-                              },
-                              "llm_usage": {
-                                  "model_usage": {
-                                      "key": {
-                                          "input": {
-                                              "tokens": 1,
-                                              "price": 1
-                                          },
-                                          "input_cache_read": {
-                                              "tokens": 1,
-                                              "price": 1
-                                          },
-                                          "input_cache_write": {
-                                              "tokens": 1,
-                                              "price": 1
-                                          },
-                                          "output_total": {
-                                              "tokens": 1,
-                                              "price": 1
-                                          },
-                                          "output_total_reasoning_portion": {
-                                              "tokens": 1,
-                                              "price": 1
-                                          }
-                                      }
-                                  }
-                              },
-                              "interrupted": true,
-                              "ignored_as_backchannel": true,
-                              "platform_event": "user_turn_timeout",
-                              "original_message": "test-value",
-                              "reasoning": [
-                                  {
-                                      "summary": "test-value",
-                                      "provider_redact": true
-                                  }
-                              ],
-                              "source_medium": "audio",
-                              "source_event_id": 1,
-                              "used_static_kb_document_ids": [
-                                  "test-value"
-                              ],
-                              "user_identifier": "test-value",
-                              "id": "test-value",
-                              "created_at_unix_ms": 1,
-                              "triggered_guardrails": [
-                                  {
-                                      "guardrail_type": "custom",
-                                      "guardrail_name": "test-value",
-                                      "execution_mode": "streaming",
-                                      "guardrail_details": {
-                                          "type": "llm",
-                                          "rationale": "test-value"
-                                      }
-                                  }
-                              ]
-                          }
-                      ],
-                      "conversation_initiation_source": "unknown",
                       "environment": "test-value",
-                      "type": "llm",
-                      "success_condition": "test-value",
-                      "success_examples": [
-                          {
-                              "response": "test-value",
-                              "type": "success"
-                          }
-                      ],
-                      "failure_examples": [
-                          {
-                              "response": "test-value",
-                              "type": "failure"
-                          }
-                      ]
+                      "success_condition": "test-value"
                   },
                   "test_invocation_id": "test-value",
                   "agent_id": "test-value",
@@ -1188,190 +256,38 @@ class InvocationsWireTest extends TestCase
                   "agent_responses": [
                       {
                           "role": "user",
-                          "agent_metadata": {
-                              "agent_id": "test-value",
-                              "branch_id": "test-value",
-                              "workflow_node_id": "test-value",
-                              "version_id": "test-value"
-                          },
                           "message": "test-value",
-                          "multivoice_message": {
-                              "parts": [
-                                  {
-                                      "text": "test-value",
-                                      "voice_label": "test-value",
-                                      "time_in_call_secs": 1
-                                  }
-                              ]
-                          },
-                          "tool_calls": [
-                              {
-                                  "type": "system",
-                                  "request_id": "test-value",
-                                  "tool_name": "test-value",
-                                  "tool_id": "test-value",
-                                  "params_as_json": "test-value",
-                                  "tool_has_been_called": true,
-                                  "tool_details": {
-                                      "type": "webhook",
-                                      "method": "test-value",
-                                      "url": "test-value",
-                                      "headers": {
-                                          "key": "test-value"
-                                      },
-                                      "path_params": {
-                                          "key": "test-value"
-                                      },
-                                      "query_params": {
-                                          "key": "test-value"
-                                      },
-                                      "body": "test-value"
-                                  }
-                              }
-                          ],
-                          "tool_results": [
-                              {
-                                  "request_id": "test-value",
-                                  "tool_name": "test-value",
-                                  "tool_id": "test-value",
-                                  "result_value": "test-value",
-                                  "is_error": true,
-                                  "is_blocked": true,
-                                  "tool_has_been_called": true,
-                                  "tool_latency_secs": 1,
-                                  "error_type": "test-value",
-                                  "raw_error_message": "test-value",
-                                  "dynamic_variable_updates": [
-                                      {
-                                          "variable_name": "test-value",
-                                          "old_value": "test-value",
-                                          "new_value": "test-value",
-                                          "updated_at": 1,
-                                          "tool_name": "test-value",
-                                          "tool_request_id": "test-value"
-                                      }
-                                  ],
-                                  "type": "client"
-                              }
-                          ],
-                          "feedback": {
-                              "score": "like",
-                              "time_in_call_secs": 1
-                          },
                           "llm_override": "test-value",
                           "producing_llm": "test-value",
                           "time_in_call_secs": 1,
-                          "conversation_turn_metrics": {
-                              "metrics": {
-                                  "key": {
-                                      "elapsed_time": 1
-                                  }
-                              },
-                              "convai_asr_provider": "test-value",
-                              "convai_tts_model": "test-value",
-                              "convai_tts_cascade": "test-value",
-                              "voice_id": "test-value"
-                          },
-                          "rag_retrieval_info": {
-                              "chunks": [
-                                  {
-                                      "document_id": "test-value",
-                                      "chunk_id": "test-value",
-                                      "vector_distance": 1
-                                  }
-                              ],
-                              "embedding_model": "e5_mistral_7b_instruct",
-                              "retrieval_query": "test-value",
-                              "rag_latency_secs": 1,
-                              "used_chunk_ids": [
-                                  "test-value"
-                              ]
-                          },
-                          "llm_usage": {
-                              "model_usage": {
-                                  "key": {
-                                      "input": {
-                                          "tokens": 1,
-                                          "price": 1
-                                      },
-                                      "input_cache_read": {
-                                          "tokens": 1,
-                                          "price": 1
-                                      },
-                                      "input_cache_write": {
-                                          "tokens": 1,
-                                          "price": 1
-                                      },
-                                      "output_total": {
-                                          "tokens": 1,
-                                          "price": 1
-                                      },
-                                      "output_total_reasoning_portion": {
-                                          "tokens": 1,
-                                          "price": 1
-                                      }
-                                  }
-                              }
-                          },
                           "interrupted": true,
                           "ignored_as_backchannel": true,
-                          "platform_event": "user_turn_timeout",
                           "original_message": "test-value",
-                          "reasoning": [
-                              {
-                                  "summary": "test-value",
-                                  "provider_redact": true
-                              }
-                          ],
-                          "source_medium": "audio",
                           "source_event_id": 1,
                           "used_static_kb_document_ids": [
                               "test-value"
                           ],
                           "user_identifier": "test-value",
                           "id": "test-value",
-                          "created_at_unix_ms": 1,
-                          "triggered_guardrails": [
-                              {
-                                  "guardrail_type": "custom",
-                                  "guardrail_name": "test-value",
-                                  "execution_mode": "streaming",
-                                  "guardrail_details": {
-                                      "type": "llm",
-                                      "rationale": "test-value"
-                                  }
-                              }
-                          ]
+                          "created_at_unix_ms": 1
                       }
                   ],
                   "triggered_guardrails": [
                       {
                           "guardrail_type": "custom",
-                          "guardrail_name": "test-value",
-                          "execution_mode": "streaming",
-                          "guardrail_details": {
-                              "type": "llm",
-                              "rationale": "test-value"
-                          }
+                          "guardrail_name": "test-value"
                       }
                   ],
                   "test_id": "test-value",
                   "test_name": "test-value",
                   "condition_result": {
-                      "result": "success",
-                      "rationale": {
-                          "messages": [
-                              "test-value"
-                          ],
-                          "summary": "test-value"
-                      }
+                      "result": "success"
                   },
                   "last_updated_at_unix": 1,
                   "metadata": {
                       "workspace_id": "test-value",
                       "test_name": "test-value",
-                      "ran_by_user_email": "test-value",
-                      "test_type": "llm"
+                      "ran_by_user_email": "test-value"
                   },
                   "root_folder_id": "test-value",
                   "root_folder_name": "test-value",
@@ -1381,115 +297,13 @@ class InvocationsWireTest extends TestCase
                       "dev_discount": true,
                       "is_burst": true,
                       "tier": "test-value",
-                      "llm_usage": {
-                          "irreversible_generation": {
-                              "model_usage": {
-                                  "key": {
-                                      "input": {
-                                          "tokens": 1,
-                                          "price": 1
-                                      },
-                                      "input_cache_read": {
-                                          "tokens": 1,
-                                          "price": 1
-                                      },
-                                      "input_cache_write": {
-                                          "tokens": 1,
-                                          "price": 1
-                                      },
-                                      "output_total": {
-                                          "tokens": 1,
-                                          "price": 1
-                                      },
-                                      "output_total_reasoning_portion": {
-                                          "tokens": 1,
-                                          "price": 1
-                                      }
-                                  }
-                              }
-                          },
-                          "initiated_generation": {
-                              "model_usage": {
-                                  "key": {
-                                      "input": {
-                                          "tokens": 1,
-                                          "price": 1
-                                      },
-                                      "input_cache_read": {
-                                          "tokens": 1,
-                                          "price": 1
-                                      },
-                                      "input_cache_write": {
-                                          "tokens": 1,
-                                          "price": 1
-                                      },
-                                      "output_total": {
-                                          "tokens": 1,
-                                          "price": 1
-                                      },
-                                      "output_total_reasoning_portion": {
-                                          "tokens": 1,
-                                          "price": 1
-                                      }
-                                  }
-                              }
-                          }
-                      },
                       "llm_price": 1,
                       "llm_charge": 1,
                       "call_charge": 1,
                       "platform_charge": 1,
-                      "platform_usage": {
-                          "category_usage": {
-                              "key": {
-                                  "credits": 1,
-                                  "price": 1,
-                                  "quantity": 1
-                              }
-                          }
-                      },
                       "platform_price": 1,
                       "free_minutes_consumed": 1,
                       "free_llm_dollars_consumed": 1,
-                      "tts_usage": {
-                          "primary_tts_model": "test-value",
-                          "total_audio_output_seconds": 1,
-                          "total_characters": 1,
-                          "per_voice_usage": [
-                              {
-                                  "voice_id": "test-value",
-                                  "audio_output_seconds": 1
-                              }
-                          ]
-                      },
-                      "asr_usage": {
-                          "asr_model": "test-value",
-                          "total_transcription_calls": 1,
-                          "total_audio_input_seconds": 1
-                      },
-                      "analysis": {
-                          "total": {
-                              "price": 1,
-                              "charge": 1,
-                              "runs": 1,
-                              "price_per_feature": {
-                                  "key": 1
-                              },
-                              "charge_per_feature": {
-                                  "key": 1
-                              }
-                          },
-                          "last_run": {
-                              "price": 1,
-                              "charge": 1,
-                              "price_per_feature": {
-                                  "key": 1
-                              },
-                              "charge_per_feature": {
-                                  "key": 1
-                              }
-                          }
-                      },
                       "voice_surcharge_charge": 1
                   }
               }
@@ -1568,16 +382,16 @@ class InvocationsWireTest extends TestCase
       'message' => 'Hhmmmm...yeah.',
       'additionalSoftTimeoutMessages' => [],
       'useLlmGeneratedMessage' => true,
-      'randomizeFillers' => true,
+      'randomizeFillers' => false,
       'maxSoftTimeoutsPerGeneration' => 1,
-      'pauseAfterFiller' => false,
+      'pauseAfterFiller' => true,
       'llmGeneratedMessagePromptOverride' => 'llm_generated_message_prompt_override',
-      'disableUntilFirstUserMessage' => true
+      'disableUntilFirstUserMessage' => false
     ]);
 
     $turnConfig = new \ElevenLabs\Types\TurnConfig([
       'turnTimeout' => 7,
-      'initialWaitTime' => 7.78,
+      'initialWaitTime' => 7.81,
       'silenceEndCallTimeout' => -1,
       'turnEagerness' => $turnEagerness,
       'spellingPatience' => $spellingPatience,
@@ -1586,10 +400,10 @@ class InvocationsWireTest extends TestCase
       'turnModel' => $turnModel,
       'interruptionIgnoreTerms' => [],
       'interruptionIgnoreTermLanguages' => [],
-      'mergeWithDefaultIgnoreTerms' => true,
-      'transcribeOnDisabledInterruptions' => true,
+      'mergeWithDefaultIgnoreTerms' => false,
+      'transcribeOnDisabledInterruptions' => false,
       'softTimeoutConfig' => $softTimeoutConfig,
-      'noisyEnvironmentDetection' => true,
+      'noisyEnvironmentDetection' => false,
       'noisyEnvironmentMessage' =>
         'Sorry, I am hearing other people around you. Could you move to a quiet place?'
     ]);
@@ -1607,10 +421,11 @@ class InvocationsWireTest extends TestCase
       'language' => 'language',
       'modelFamily' => $ttsModelFamily,
       'optimizeStreamingLatency' => $ttsOptimizeStreamingLatency,
-      'stability' => 0.96,
-      'speed' => 1.01,
-      'similarityBoost' => 0.66,
-      'cloneStrength' => 0.51
+      'stability' => 0.37,
+      'speed' => 0.87,
+      'similarityBoost' => 0.54,
+      'cloneStrength' => 0.56,
+      'gainDb' => -1.21
     ]);
 
     $suggestedAudioTag = new \ElevenLabs\Types\SuggestedAudioTag([
@@ -1633,25 +448,26 @@ class InvocationsWireTest extends TestCase
 
     $effectsSpecOutput = new \ElevenLabs\Types\EffectsSpecOutput([
       'filterPresetId' => 'filter_preset_id',
-      'distance' => 0.35,
+      'distance' => 0.73,
       'environmentId' => 'environment_id',
       'backgroundNoiseId' => 'background_noise_id',
       'sendLevel' => 1,
-      'pan' => -0.81
+      'pan' => 0.22
     ]);
 
     $ttsConversationalConfigOutput = new \ElevenLabs\Types\TtsConversationalConfigOutput([
       'modelId' => $ttsConversationalModel,
       'voiceId' => 'cjVigY5qzO86Huf0OWal',
       'supportedVoices' => [],
-      'expressiveMode' => true,
+      'expressiveMode' => false,
       'suggestedAudioTags' => [],
       'agentOutputAudioFormat' => $ttsOutputFormat,
       'optimizeStreamingLatency' => $ttsOptimizeStreamingLatency,
       'stability' => 0.5,
       'speed' => 1,
       'similarityBoost' => 0.8,
-      'cloneStrength' => 0.08,
+      'cloneStrength' => 0.8,
+      'gainDb' => -10.32,
       'textNormalisationType' => $textNormalisationType,
       'pronunciationDictionaryLocators' => [],
       'enablePhonemeTags' => true,
@@ -1669,7 +485,7 @@ class InvocationsWireTest extends TestCase
     $dtmfInputConfig = new \ElevenLabs\Types\DtmfInputConfig([
       'dtmfInputTimeout' => 2,
       'hashTerminator' => true,
-      'redactInput' => true
+      'redactInput' => false
     ]);
 
     $backgroundSoundSourceType = \ElevenLabs\Types\BackgroundSoundSourceType::Preset->value;
@@ -1686,10 +502,10 @@ class InvocationsWireTest extends TestCase
     $conversationConfigOutput = new \ElevenLabs\Types\ConversationConfigOutput([
       'textOnly' => true,
       'maxDurationSeconds' => 600,
-      'maxDurationWarningSeconds' => 1,
+      'maxDurationWarningSeconds' => 9,
       'clientEvents' => [],
       'fileInput' => $fileInputConfig,
-      'monitoringEnabled' => true,
+      'monitoringEnabled' => false,
       'monitoringEvents' => [],
       'dtmfInputSettings' => $dtmfInputConfig,
       'backgroundSound' => $backgroundSoundConfig,
@@ -1714,16 +530,17 @@ class InvocationsWireTest extends TestCase
       'modelId' => $ttsConversationalModel,
       'voiceId' => 'voice_id',
       'supportedVoices' => [],
-      'stability' => 5.19,
-      'speed' => 6.34,
-      'similarityBoost' => 0.19,
-      'cloneStrength' => 6.62,
+      'stability' => 5.13,
+      'speed' => 6.45,
+      'similarityBoost' => 7.91,
+      'cloneStrength' => 4.36,
+      'gainDb' => 7.93,
       'pronunciationDictionaryLocators' => []
     ]);
 
     $conversationConfigOverride = new \ElevenLabs\Types\ConversationConfigOverride([
-      'textOnly' => false,
-      'maxDurationSeconds' => 1
+      'textOnly' => true,
+      'maxDurationSeconds' => 3
     ]);
 
     $llm = \ElevenLabs\Types\Llm::Gpt4OMini->value;
@@ -1746,7 +563,7 @@ class InvocationsWireTest extends TestCase
       'llm' => $llm,
       'reasoningEffort' => $llmReasoningEffort,
       'toolIds' => [],
-      'toolIdsStrict' => false,
+      'toolIdsStrict' => true,
       'nativeMcpServerIds' => [],
       'knowledgeBase' => []
     ]);
@@ -1802,17 +619,18 @@ class InvocationsWireTest extends TestCase
     $literalJsonSchemaPropertyType = \ElevenLabs\Types\Type11::Boolean->value;
 
     $allowedValues = new \ElevenLabs\Types\AllowedValues([
-      'dynamicVariable' => 'dynamic_variable'
+      'dynamicVariable' => 'dynamic_variable',
+      'skipIfMissing' => false
     ]);
 
-    $literalJsonSchemaPropertyConstantValue = 'aliquip do';
+    $literalJsonSchemaPropertyConstantValue = 'suntut incididu';
 
     $objectJsonSchemaPropertyOutputPropertiesValue = new \ElevenLabs\Types\LiteralJsonSchemaProperty(
       [
         'type' => $literalJsonSchemaPropertyType,
         'description' => 'description',
         'enum' => [],
-        'isSystemProvided' => false,
+        'isSystemProvided' => true,
         'dynamicVariable' => 'dynamic_variable',
         'allowedValues' => $allowedValues,
         'allowedValuesDynamicVariable' => 'allowed_values_dynamic_variable',
@@ -1835,7 +653,7 @@ class InvocationsWireTest extends TestCase
         'type' => $literalJsonSchemaPropertyType,
         'description' => 'description',
         'enum' => [],
-        'isSystemProvided' => false,
+        'isSystemProvided' => true,
         'dynamicVariable' => 'dynamic_variable',
         'allowedValues' => $allowedValues,
         'allowedValuesDynamicVariable' => 'allowed_values_dynamic_variable',
@@ -1848,7 +666,7 @@ class InvocationsWireTest extends TestCase
       'description' => 'description',
       'dynamicVariable' => 'dynamic_variable',
       'constantValue' => [],
-      'isOmitted' => true,
+      'isOmitted' => false,
       'type' => $objectJsonSchemaPropertyOutputType,
       'required' => [],
       'properties' => [],
@@ -1873,9 +691,13 @@ class InvocationsWireTest extends TestCase
       'description' => 'description'
     ]);
 
+    $subagentConfigOutputPreToolSpeech =
+      \ElevenLabs\Types\SubagentConfigOutputPreToolSpeech::Force->value;
+
     $subagentConfigOutput = new \ElevenLabs\Types\SubagentConfigOutput([
       'agents' => [],
-      'selfSubagent' => $selfSubagent
+      'selfSubagent' => $selfSubagent,
+      'preToolSpeech' => $subagentConfigOutputPreToolSpeech
     ]);
 
     $llmServiceTier = \ElevenLabs\Types\LlmServiceTier::Standard->value;
@@ -1894,7 +716,7 @@ class InvocationsWireTest extends TestCase
       'dynamicVariable' => 'dynamic_variable',
       'valuePath' => 'value_path',
       'sanitize' => true,
-      'preserveNativeType' => false
+      'preserveNativeType' => true
     ]);
 
     $toolCallSoundType = \ElevenLabs\Types\ToolCallSoundType::Typing->value;
@@ -1920,7 +742,7 @@ class InvocationsWireTest extends TestCase
       'responseTimeoutSecs' => 20,
       'disableInterruptions' => true,
       'interruptionMode' => $toolInterruptionMode,
-      'forcePreToolSpeech' => false,
+      'forcePreToolSpeech' => true,
       'preToolSpeech' => $preToolSpeechMode,
       'assignments' => [],
       'toolCallSound' => $toolCallSoundType,
@@ -1983,9 +805,10 @@ class InvocationsWireTest extends TestCase
       'maxVectorDistance' => 0.5,
       'maxDocumentsLength' => 50000,
       'maxRetrievedRagChunksCount' => 5,
-      'numCandidates' => 5223,
+      'numCandidates' => 635,
       'queryRewritePromptOverride' => 'query_rewrite_prompt_override',
-      'knowledgeBaseToolInfo' => $knowledgeBaseToolInfo
+      'knowledgeBaseToolInfo' => $knowledgeBaseToolInfo,
+      'includeSourceUrls' => true
     ]);
 
     $backupLlmDefaultPreference = \ElevenLabs\Types\BackupLlmDefaultPreference::Default_->value;
@@ -2018,7 +841,7 @@ class InvocationsWireTest extends TestCase
       'type' => $literalJsonSchemaPropertyType,
       'description' => 'description',
       'enum' => [],
-      'isSystemProvided' => false,
+      'isSystemProvided' => true,
       'dynamicVariable' => 'dynamic_variable',
       'allowedValues' => $allowedValues,
       'allowedValuesDynamicVariable' => 'allowed_values_dynamic_variable',
@@ -2030,7 +853,7 @@ class InvocationsWireTest extends TestCase
       'type' => $literalJsonSchemaPropertyType,
       'description' => 'description',
       'enum' => [],
-      'isSystemProvided' => false,
+      'isSystemProvided' => true,
       'dynamicVariable' => 'dynamic_variable',
       'allowedValues' => $allowedValues,
       'allowedValuesDynamicVariable' => 'allowed_values_dynamic_variable',
@@ -2091,7 +914,7 @@ class InvocationsWireTest extends TestCase
       'dynamicVariables' => $dynamicVariablesConfig,
       'executionMode' => $toolExecutionMode,
       'apiSchema' => $webhookToolApiSchemaConfigOutput,
-      'followRedirects' => false,
+      'followRedirects' => true,
       'followRedirectsAllowedDomains' => []
     ]);
     $promptAgentApiModelOutputToolsItem = \ElevenLabs\Types\PromptAgentApiModelOutputToolsItem::webhook(
@@ -2103,9 +926,9 @@ class InvocationsWireTest extends TestCase
       'llm' => $llm,
       'reasoningEffort' => $llmReasoningEffort,
       'serviceTier' => $llmServiceTier,
-      'thinkingBudget' => 0,
+      'thinkingBudget' => 3,
       'enableReasoningSummary' => true,
-      'temperature' => 3.6,
+      'temperature' => 4.97,
       'maxTokens' => -1,
       'toolIds' => [],
       'toolIdsStrict' => true,
@@ -2128,7 +951,7 @@ class InvocationsWireTest extends TestCase
       'language' => 'en',
       'hinglishMode' => false,
       'dynamicVariables' => [],
-      'disableFirstMessageInterruptions' => true,
+      'disableFirstMessageInterruptions' => false,
       'maxConversationDurationMessage' => 'max_conversation_duration_message',
       'textBehaviorOverrides' => [],
       'subagentConfig' => $subagentConfigOutput,
@@ -2156,7 +979,7 @@ class InvocationsWireTest extends TestCase
       'name' => 'name',
       'type' => $promptEvaluationCriteriaType,
       'conversationGoalPrompt' => 'conversation_goal_prompt',
-      'useKnowledgeBase' => false,
+      'useKnowledgeBase' => true,
       'scope' => $analysisScope,
       'llm' => $llm,
       'scoringMode' => $criteriaScoringMode,
@@ -2301,13 +1124,13 @@ class InvocationsWireTest extends TestCase
       'launcherAccentHover' => 'launcher_accent_hover',
       'launcherAccentActive' => 'launcher_accent_active',
       'launcherAccentPrimary' => 'launcher_accent_primary',
-      'overlayPadding' => 4.94,
-      'buttonRadius' => 1.85,
-      'inputRadius' => 9.99,
-      'bubbleRadius' => 3.81,
-      'sheetRadius' => 2.75,
-      'compactSheetRadius' => 6.36,
-      'dropdownSheetRadius' => 0.22
+      'overlayPadding' => 5.88,
+      'buttonRadius' => 4.06,
+      'inputRadius' => 3.56,
+      'bubbleRadius' => 7.68,
+      'sheetRadius' => 4.57,
+      'compactSheetRadius' => 1.62,
+      'dropdownSheetRadius' => 5.22
     ]);
 
     $widgetLayout = \ElevenLabs\Types\WidgetLayout::Default_->value;
@@ -2344,8 +1167,8 @@ class InvocationsWireTest extends TestCase
       'btnTextColor' => '#ffffff',
       'borderColor' => '#e1e1e1',
       'focusColor' => '#000000',
-      'borderRadius' => 7,
-      'btnRadius' => 9,
+      'borderRadius' => 0,
+      'btnRadius' => 2,
       'actionText' => 'action_text',
       'startCallText' => 'start_call_text',
       'endCallText' => 'end_call_text',
@@ -2358,7 +1181,7 @@ class InvocationsWireTest extends TestCase
       'termsHtml' => 'terms_html',
       'termsKey' => 'terms_key',
       'showAvatarWhenCollapsed' => false,
-      'disableBanner' => false,
+      'disableBanner' => true,
       'overrideLink' => 'override_link',
       'markdownLinkAllowedHosts' => [],
       'markdownLinkIncludeWww' => true,
@@ -2366,10 +1189,10 @@ class InvocationsWireTest extends TestCase
       'micMutingEnabled' => true,
       'transcriptEnabled' => true,
       'textInputEnabled' => true,
-      'conversationModeToggleEnabled' => true,
-      'defaultExpanded' => false,
+      'conversationModeToggleEnabled' => false,
+      'defaultExpanded' => true,
       'alwaysExpanded' => false,
-      'dismissible' => true,
+      'dismissible' => false,
       'startCollapsed' => $widgetStartCollapsed,
       'showAgentStatus' => true,
       'showConversationId' => true,
@@ -2382,7 +1205,7 @@ class InvocationsWireTest extends TestCase
       'mobileFullscreen' => true,
       'transcriptSpeechSyncEnabled' => true,
       'layout' => $widgetLayout,
-      'languageSelector' => true,
+      'languageSelector' => false,
       'supportsTextOnly' => true,
       'customAvatarPath' => 'custom_avatar_path',
       'languagePresets' => []
@@ -2390,7 +1213,7 @@ class InvocationsWireTest extends TestCase
 
     $analysisPropertyType = \ElevenLabs\Types\AnalysisPropertyType::Boolean->value;
 
-    $analysisPropertyConstantValue = 'exercitation e';
+    $analysisPropertyConstantValue = 'Lorem';
 
     $analysisProperty = new \ElevenLabs\Types\AnalysisProperty([
       'type' => $analysisPropertyType,
@@ -2417,7 +1240,7 @@ class InvocationsWireTest extends TestCase
       'versionId' => 'latest',
       'additionalVersionIds' => [],
       'scope' => $analysisScope,
-      'weight' => 3.8
+      'weight' => 6.51
     ]);
     $agentAnalysisItemsInputEvaluationCriteriaItem = \ElevenLabs\Types\AgentAnalysisItemsInputEvaluationCriteriaItem::user(
       $attachedUserEvaluationRef
@@ -2448,31 +1271,32 @@ class InvocationsWireTest extends TestCase
     );
 
     $softTimeoutConfigOverrideConfig = new \ElevenLabs\Types\SoftTimeoutConfigOverrideConfig([
-      'message' => false,
+      'message' => true,
       'additionalSoftTimeoutMessages' => false
     ]);
 
     $turnConfigOverrideConfig = new \ElevenLabs\Types\TurnConfigOverrideConfig([
       'softTimeoutConfig' => $softTimeoutConfigOverrideConfig,
-      'noisyEnvironmentMessage' => false
+      'noisyEnvironmentMessage' => true
     ]);
 
     $ttsConversationalConfigOverrideConfig = new \ElevenLabs\Types\TtsConversationalConfigOverrideConfig(
       [
-        'modelId' => true,
+        'modelId' => false,
         'voiceId' => true,
-        'supportedVoices' => false,
+        'supportedVoices' => true,
         'stability' => true,
-        'speed' => true,
-        'similarityBoost' => false,
+        'speed' => false,
+        'similarityBoost' => true,
         'cloneStrength' => false,
-        'pronunciationDictionaryLocators' => true
+        'gainDb' => true,
+        'pronunciationDictionaryLocators' => false
       ]
     );
 
     $conversationConfigOverrideConfig = new \ElevenLabs\Types\ConversationConfigOverrideConfig([
       'textOnly' => true,
-      'maxDurationSeconds' => false
+      'maxDurationSeconds' => true
     ]);
 
     $promptAgentApiModelOverrideConfig = new \ElevenLabs\Types\PromptAgentApiModelOverrideConfig([
@@ -2480,14 +1304,14 @@ class InvocationsWireTest extends TestCase
       'llm' => true,
       'reasoningEffort' => false,
       'toolIds' => true,
-      'toolIdsStrict' => false,
+      'toolIdsStrict' => true,
       'nativeMcpServerIds' => false,
       'knowledgeBase' => true
     ]);
 
     $agentConfigOverrideConfig = new \ElevenLabs\Types\AgentConfigOverrideConfig([
-      'firstMessage' => true,
-      'language' => false,
+      'firstMessage' => false,
+      'language' => true,
       'maxConversationDurationMessage' => true,
       'prompt' => $promptAgentApiModelOverrideConfig
     ]);
@@ -2505,9 +1329,9 @@ class InvocationsWireTest extends TestCase
     $conversationInitiationClientDataConfigInput = new \ElevenLabs\Types\ConversationInitiationClientDataConfigInput(
       [
         'conversationConfigOverride' => $conversationConfigClientOverrideConfigInput,
-        'customLlmExtraBody' => false,
-        'enableConversationInitiationClientDataFromWebhook' => true,
-        'enableStartingWorkflowNodeIdFromClient' => true,
+        'customLlmExtraBody' => true,
+        'enableConversationInitiationClientDataFromWebhook' => false,
+        'enableStartingWorkflowNodeIdFromClient' => false,
         'enableProcedureIdsFromClient' => true
       ]
     );
@@ -2535,6 +1359,8 @@ class InvocationsWireTest extends TestCase
       'transcriptFormat' => $webhookTranscriptFormat,
       'includeEnvelope' => true,
       'excludeTranscript' => true,
+      'litePayload' => false,
+      'audioAsUrl' => false,
       'sendAudio' => true
     ]);
 
@@ -2555,11 +1381,19 @@ class InvocationsWireTest extends TestCase
     $guardrailsV1InputVersion = \ElevenLabs\Types\GuardrailsV1InputVersion::One->value;
 
     $focusGuardrail = new \ElevenLabs\Types\FocusGuardrail([
-      'isEnabled' => true
+      'isEnabled' => false
     ]);
 
     $promptInjectionGuardrail = new \ElevenLabs\Types\PromptInjectionGuardrail([
       'isEnabled' => true
+    ]);
+
+    $syntheticVoiceGuardrail = new \ElevenLabs\Types\SyntheticVoiceGuardrail([
+      'isEnabled' => true
+    ]);
+
+    $humanVoiceGuardrail = new \ElevenLabs\Types\HumanVoiceGuardrail([
+      'isEnabled' => false
     ]);
 
     $guardrailExecutionMode = \ElevenLabs\Types\GuardrailExecutionMode::Streaming->value;
@@ -2604,13 +1438,13 @@ class InvocationsWireTest extends TestCase
     );
 
     $customGuardrailConfig = new \ElevenLabs\Types\CustomGuardrailConfig([
-      'isEnabled' => true,
+      'isEnabled' => false,
       'name' => 'name',
       'prompt' => 'prompt',
       'executionMode' => $guardrailExecutionMode,
       'model' => $customGuardrailConfigModel,
       'serviceTier' => $llmServiceTier,
-      'historyMessageCount' => 41,
+      'historyMessageCount' => 45,
       'triggerAction' => $customGuardrailConfigTriggerAction,
       'includeRationale' => true,
       'evaluateFullResponseOnly' => true
@@ -2628,6 +1462,8 @@ class InvocationsWireTest extends TestCase
       'version' => $guardrailsV1InputVersion,
       'focus' => $focusGuardrail,
       'promptInjection' => $promptInjectionGuardrail,
+      'syntheticVoice' => $syntheticVoiceGuardrail,
+      'humanVoice' => $humanVoiceGuardrail,
       'content' => $contentGuardrailInput,
       'custom' => $customGuardrailInput
     ]);
@@ -2649,8 +1485,8 @@ class InvocationsWireTest extends TestCase
       'audioPath' => 'audio_path',
       'audioUrl' => 'audio_url',
       'originalFilename' => 'original_filename',
-      'durationSecs' => 2.4,
-      'sizeBytes' => 6
+      'durationSecs' => 2.85,
+      'sizeBytes' => 10
     ]);
 
     $agentQueueingConfig = new \ElevenLabs\Types\AgentQueueingConfig([
@@ -2680,7 +1516,7 @@ class InvocationsWireTest extends TestCase
     ]);
 
     $userMemorySettingsInput = new \ElevenLabs\Types\UserMemorySettingsInput([
-      'enabled' => true,
+      'enabled' => false,
       'scale' => $userMemoryScale,
       'identityPolicy' => $identityPolicyInput
     ]);
@@ -2689,9 +1525,9 @@ class InvocationsWireTest extends TestCase
       'recordVoice' => true,
       'retentionDays' => -1,
       'deleteTranscriptAndPii' => false,
-      'deleteAudio' => true,
+      'deleteAudio' => false,
       'applyToExistingConversations' => true,
-      'zeroRetentionMode' => false,
+      'zeroRetentionMode' => true,
       'conversationHistoryRedaction' => $conversationHistoryRedactionConfig,
       'userMemory' => $userMemorySettingsInput
     ]);
@@ -2703,14 +1539,14 @@ class InvocationsWireTest extends TestCase
     $sentimentAnalysisSettings = new \ElevenLabs\Types\SentimentAnalysisSettings();
 
     $alertingMonitorConfig = new \ElevenLabs\Types\AlertingMonitorConfig([
-      'enabled' => false,
-      'threshold' => 0.08,
-      'relativeIncreaseThreshold' => 2.65,
+      'enabled' => true,
+      'threshold' => 0.88,
+      'relativeIncreaseThreshold' => 0.92,
       'minFailureCount' => 7,
-      'minHistoryBucketCount' => 5,
-      'minSampleCount' => 9,
-      'suspectTriggerThreshold' => 5,
-      'autoResolveAfterInactiveMinutes' => 4
+      'minHistoryBucketCount' => 1,
+      'minSampleCount' => 4,
+      'suspectTriggerThreshold' => 7,
+      'autoResolveAfterInactiveMinutes' => 6
     ]);
 
     $alertingWebhookNotifierType = \ElevenLabs\Types\AlertingWebhookNotifierType::Webhook->value;
@@ -2725,7 +1561,7 @@ class InvocationsWireTest extends TestCase
 
     $alertingSettings = new \ElevenLabs\Types\AlertingSettings([
       'monitorConfigs' => [],
-      'autoResolveAfterInactiveMinutes' => 7,
+      'autoResolveAfterInactiveMinutes' => 1,
       'environments' => ['environments'],
       'notifiers' => []
     ]);
@@ -2739,10 +1575,10 @@ class InvocationsWireTest extends TestCase
       'overrides' => $conversationInitiationClientDataConfigInput,
       'workspaceOverrides' => $agentWorkspaceOverridesInput,
       'testing' => $agentTestingSettings,
-      'archived' => true,
+      'archived' => false,
       'guardrails' => $guardrailsV1Input,
       'summaryLanguage' => 'summary_language',
-      'autoTranslateTranscriptToAppLanguage' => true,
+      'autoTranslateTranscriptToAppLanguage' => false,
       'auth' => $authSettings,
       'callLimits' => $agentCallLimits,
       'queueingConfig' => $agentQueueingConfig,
@@ -2770,8 +1606,8 @@ class InvocationsWireTest extends TestCase
     );
 
     $positionInput = new \ElevenLabs\Types\PositionInput([
-      'x' => 4.39,
-      'y' => 3.42
+      'x' => 3.07,
+      'y' => 4.39
     ]);
 
     $workflowEdgeModelInput = new \ElevenLabs\Types\WorkflowEdgeModelInput([

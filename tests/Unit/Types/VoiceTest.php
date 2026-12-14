@@ -29,18 +29,6 @@ class VoiceTest extends TestCase
                     "voice_id": "test-value",
                     "sample_id": "test-value",
                     "status": "not_started",
-                    "speakers": {
-                        "key": {
-                            "speaker_id": "test-value",
-                            "duration_secs": 1,
-                            "utterances": [
-                                {
-                                    "start": 1,
-                                    "end": 1
-                                }
-                            ]
-                        }
-                    },
                     "selected_speaker_ids": [
                         "test-value"
                     ]
@@ -74,14 +62,7 @@ class VoiceTest extends TestCase
                     "date_unix": 1,
                     "accepted": true,
                     "similarity": 1,
-                    "levenshtein_distance": 1,
-                    "recording": {
-                        "recording_id": "test-value",
-                        "mime_type": "test-value",
-                        "size_bytes": 1,
-                        "upload_date_unix": 1,
-                        "transcription": "test-value"
-                    }
+                    "levenshtein_distance": 1
                 }
             ],
             "slice_ids": [
@@ -212,14 +193,7 @@ class VoiceTest extends TestCase
                     "date_unix": 1,
                     "accepted": true,
                     "similarity": 1,
-                    "levenshtein_distance": 1,
-                    "recording": {
-                        "recording_id": "test-value",
-                        "mime_type": "test-value",
-                        "size_bytes": 1,
-                        "upload_date_unix": 1,
-                        "transcription": "test-value"
-                    }
+                    "levenshtein_distance": 1
                 }
             ]
         },

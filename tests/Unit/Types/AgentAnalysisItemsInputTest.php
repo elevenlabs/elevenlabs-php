@@ -20,7 +20,6 @@ class AgentAnalysisItemsInputTest extends TestCase
                 "additional_version_ids": [
                     "test-value"
                 ],
-                "scope": "conversation",
                 "weight": 1
             }
         ],
@@ -28,8 +27,7 @@ class AgentAnalysisItemsInputTest extends TestCase
             {
                 "source": "user",
                 "analysis_item_id": "test-value",
-                "version_id": "test-value",
-                "scope": "conversation"
+                "version_id": "test-value"
             }
         ]
     }

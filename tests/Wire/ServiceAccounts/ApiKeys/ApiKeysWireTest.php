@@ -41,18 +41,6 @@ class ApiKeysWireTest extends TestCase
                       "credits": {
                           "limit": 1,
                           "usage": 1
-                      },
-                      "pvc": {
-                          "limit": 1
-                      },
-                      "concurrency": {
-                          "limit": 1
-                      },
-                      "dubbing_concurrency": {
-                          "limit": 1
-                      },
-                      "music_concurrency": {
-                          "limit": 1
                       }
                   },
                   "expires_at_unix": 1
@@ -92,13 +80,13 @@ class ApiKeysWireTest extends TestCase
       [
         'name' => 'name',
         'permissions' => $bodyCreateServiceAccountApiKeyV1ServiceAccountsServiceAccountUserIdApiKeysPostPermissions,
-        'characterLimit' => 10,
+        'characterLimit' => 8,
         'allowedIps' => ['allowed_ips'],
-        'thirdPartyDisableAllowed' => true,
-        'ttsConcurrencyLimit' => 8,
-        'dubbingConcurrencyLimit' => 3,
+        'thirdPartyDisableAllowed' => false,
+        'ttsConcurrencyLimit' => 6,
+        'dubbingConcurrencyLimit' => 4,
         'musicConcurrencyLimit' => 6,
-        'expiresAtUnix' => 4
+        'expiresAtUnix' => 5
       ]
     );
     $sdk->serviceAccounts->apiKeys->create(

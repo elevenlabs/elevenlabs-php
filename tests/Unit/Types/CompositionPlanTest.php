@@ -21,16 +21,7 @@ class CompositionPlanTest extends TestCase
                 ],
                 "negative_styles": [
                     "test-value"
-                ],
-                "context_adherence": "low",
-                "conditioning_ref": {
-                    "song_id": "test-value",
-                    "range": {
-                        "start_ms": 1,
-                        "end_ms": 1
-                    }
-                },
-                "condition_strength": "low"
+                ]
             }
         ]
     }

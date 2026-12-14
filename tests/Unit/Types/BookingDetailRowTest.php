@@ -14,13 +14,11 @@ class BookingDetailRowTest extends TestCase
     {
         "label": [
             {
-                "type": "text",
                 "value": "test-value"
             }
         ],
         "value": [
             {
-                "type": "text",
                 "value": "test-value"
             }
         ]

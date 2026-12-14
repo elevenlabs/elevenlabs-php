@@ -18,15 +18,7 @@ class PhoneChannelConfigOutputTest extends TestCase
             "ringing_timeout_secs": 1,
             "twilio_call_recording_enabled": true,
             "twilio_machine_detection": {
-                "mode": "enable",
-                "actions": [
-                    {
-                        "action": "hang_up",
-                        "answered_by": [
-                            "human"
-                        ]
-                    }
-                ]
+                "mode": "enable"
             },
             "mode": "voice"
         }

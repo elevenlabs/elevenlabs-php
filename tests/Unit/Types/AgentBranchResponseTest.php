@@ -61,18 +61,14 @@ class AgentBranchResponseTest extends TestCase
                     "is_creator": true,
                     "creator_name": "test-value",
                     "creator_email": "test-value",
-                    "role": "admin",
-                    "anonymous_access_level_override": "admin",
-                    "access_source": "creator"
+                    "role": "admin"
                 },
                 "merged_authors": [
                     {
                         "is_creator": true,
                         "creator_name": "test-value",
                         "creator_email": "test-value",
-                        "role": "admin",
-                        "anonymous_access_level_override": "admin",
-                        "access_source": "creator"
+                        "role": "admin"
                     }
                 ]
             }

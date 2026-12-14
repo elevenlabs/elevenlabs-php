@@ -35,18 +35,6 @@ class WorkspaceApiKeyListResponseModelTest extends TestCase
                     "credits": {
                         "limit": 1,
                         "usage": 1
-                    },
-                    "pvc": {
-                        "limit": 1
-                    },
-                    "concurrency": {
-                        "limit": 1
-                    },
-                    "dubbing_concurrency": {
-                        "limit": 1
-                    },
-                    "music_concurrency": {
-                        "limit": 1
                     }
                 },
                 "expires_at_unix": 1

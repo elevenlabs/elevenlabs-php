@@ -134,13 +134,14 @@ class WorkspacesWireTest extends TestCase
       [
         'businessName' => 'business_name',
         'vertical' => $receptionVertical,
-        'businessCountry' => 'cillu',
-        'language' => 'dolore',
+        'businessCountry' => 'sitreprehend',
+        'language' => 'sed Excepteur',
+        'templateId' => 'template_id',
         'chargeCustomer' => false,
         'subscription' => $provisionResellerWorkspaceSubscription,
         'phoneNumber' => 'phone_number',
         'members' => [],
-        'completeOnboarding' => true,
+        'completeOnboarding' => false,
         'metadata' => [],
         'idempotencyKey' => 'idempotency_key'
       ]
@@ -209,6 +210,29 @@ class WorkspacesWireTest extends TestCase
     );
     $this->assertStringStartsWith('application/json', $sent->getHeaderLine('Content-Type'));
     $this->assertNotNull(json_decode((string) $sent->getBody(), true));
+  }
+
+  public function testDeleteSendsWireRequest(): void
+  {
+    $transport = $this->transport(
+      200,
+      <<<'JSON'
+      {
+          "workspace_id": "test-value",
+          "is_deleted": true
+      }
+      JSON
+    );
+    $sdk = new ElevenLabs(options: ['client' => $transport]);
+    $sdk->reception->workspaces->delete(workspaceId: '3f2c9a7e1b4d4c8e9a6f0b2d5e7c1a93');
+
+    $this->assertCount(1, $transport->requests);
+    $sent = $transport->requests[0];
+    $this->assertSame('DELETE', $sent->getMethod());
+    $this->assertMatchesRegularExpression(
+      '#/v1/reception/reseller/workspaces/[^/]+$#',
+      rawurldecode($sent->getUri()->getPath())
+    );
   }
 
   public function testCompleteOnboardingSendsWireRequest(): void

@@ -22,22 +22,7 @@ class DubbingTranscriptsResponseModelTest extends TestCase
                     "text": "test-value",
                     "speaker_id": "test-value",
                     "start_s": 1,
-                    "end_s": 1,
-                    "words": [
-                        {
-                            "text": "test-value",
-                            "word_type": "test-value",
-                            "start_s": 1,
-                            "end_s": 1,
-                            "characters": [
-                                {
-                                    "text": "test-value",
-                                    "start_s": 1,
-                                    "end_s": 1
-                                }
-                            ]
-                        }
-                    ]
+                    "end_s": 1
                 }
             ]
         }
