@@ -208,16 +208,7 @@ class ProjectExtendedResponseTest extends TestCase
                     "characters_converted": 1,
                     "paragraphs_converted": 1,
                     "paragraphs_unconverted": 1,
-                    "credits_needed_to_convert": 1,
-                    "voice_statistics": [
-                        {
-                            "project_voice_ref_id": "test-value",
-                            "characters_unconverted": 1,
-                            "characters_converted": 1,
-                            "credits_needed_to_convert": 1,
-                            "voice_id": "test-value"
-                        }
-                    ]
+                    "credits_needed_to_convert": 1
                 },
                 "last_conversion_error": "test-value"
             }
@@ -282,138 +273,10 @@ class ProjectExtendedResponseTest extends TestCase
                 "source_video_id": "test-value",
                 "source_asset_id": "test-value",
                 "source_platform_asset_id": "test-value",
-                "pending_blocks_metadata": {
-                    "target_global_offset_ms": 1,
-                    "block_ids": [
-                        "test-value"
-                    ]
-                },
-                "pending_external_audios_metadata": {
-                    "target_global_offset_ms": 1,
-                    "external_audio_ids": [
-                        "test-value"
-                    ]
-                },
                 "speech_imported": true,
-                "pending_task": {
-                    "type": "preprocessing",
-                    "progress": 1,
-                    "started_at_ms": 1,
-                    "updated_at_ms": 1,
-                    "metadata": {
-                        "key": "test-value"
-                    }
-                },
                 "audio_track_ready": true,
                 "export_format_ready": true,
                 "current_snapshot_id": "test-value",
-                "source_context": {
-                    "source_type": "generation",
-                    "generation_id": "test-value",
-                    "prompt": "test-value",
-                    "model_id": "test-value",
-                    "model_provider": "test-value",
-                    "generation_session_id": "test-value",
-                    "session_iteration_id": "test-value",
-                    "model_parameters": {
-                        "key": "test-value"
-                    },
-                    "extend_video": {
-                        "generation_id": "test-value",
-                        "content_asset_id": "test-value",
-                        "template_node_id": "test-value",
-                        "studio_clip": {
-                            "project_id": "test-value",
-                            "chapter_id": "test-value",
-                            "clip_type": "video",
-                            "clip_id": "test-value",
-                            "block_id": "test-value",
-                            "preview_url": "test-value"
-                        }
-                    }
-                },
-                "analysis": {
-                    "status": "processing",
-                    "data": {
-                        "title": "test-value",
-                        "description": "test-value",
-                        "content_type": "test-value",
-                        "overall_pacing": "test-value",
-                        "subjects": [
-                            {
-                                "name": "test-value",
-                                "description": "test-value"
-                            }
-                        ],
-                        "segments": [
-                            {
-                                "start_ms": 1,
-                                "end_ms": 1,
-                                "description": "test-value",
-                                "subjects": [
-                                    "test-value"
-                                ],
-                                "shot_type": "test-value",
-                                "camera_movement": "test-value",
-                                "transition_in": "test-value",
-                                "has_speech": true,
-                                "has_music": true,
-                                "pacing": "test-value"
-                            }
-                        ],
-                        "key_moments": [
-                            {
-                                "timestamp_ms": 1,
-                                "type": "test-value",
-                                "description": "test-value"
-                            }
-                        ]
-                    },
-                    "updated_at_ms": 1
-                },
-                "transcription": {
-                    "status": "processing",
-                    "data": {
-                        "language_code": "test-value",
-                        "text": "test-value",
-                        "words": [
-                            "test-value"
-                        ],
-                        "word_start_times_ms": [
-                            1
-                        ],
-                        "word_end_times_ms": [
-                            1
-                        ],
-                        "word_speaker_ids": [
-                            "test-value"
-                        ]
-                    },
-                    "updated_at_ms": 1
-                },
-                "type": "video",
-                "canvas_placement": {
-                    "x_relative": 1,
-                    "y_relative": 1,
-                    "scale_x": 1,
-                    "scale_y": 1,
-                    "pivot_x": 1,
-                    "pivot_y": 1,
-                    "skew_x": 1,
-                    "skew_y": 1,
-                    "crop_top": 1,
-                    "crop_right": 1,
-                    "crop_bottom": 1,
-                    "crop_left": 1,
-                    "flip_x": true,
-                    "flip_y": true
-                },
-                "animation": {
-                    "enter_effect": "none",
-                    "enter_duration_ms": 1,
-                    "exit_effect": "none",
-                    "exit_duration_ms": 1
-                },
                 "playback_speed": 1,
                 "opacity": 0,
                 "track_id": "test-value",
@@ -450,26 +313,6 @@ class ProjectExtendedResponseTest extends TestCase
                         "remove_background_noise": true,
                         "has_isolated_audio": true,
                         "has_isolated_audio_preview": true,
-                        "speaker_separation": {
-                            "voice_id": "test-value",
-                            "sample_id": "test-value",
-                            "status": "not_started",
-                            "speakers": {
-                                "key": {
-                                    "speaker_id": "test-value",
-                                    "duration_secs": 1,
-                                    "utterances": [
-                                        {
-                                            "start": 1,
-                                            "end": 1
-                                        }
-                                    ]
-                                }
-                            },
-                            "selected_speaker_ids": [
-                                "test-value"
-                            ]
-                        },
                         "trim_start": 1,
                         "trim_end": 1
                     }
@@ -477,9 +320,6 @@ class ProjectExtendedResponseTest extends TestCase
                 "category": "generated",
                 "fine_tuning": {
                     "is_allowed_to_fine_tune": true,
-                    "state": {
-                        "key": "not_started"
-                    },
                     "verification_failures": [
                         "test-value"
                     ],
@@ -493,38 +333,9 @@ class ProjectExtendedResponseTest extends TestCase
                         "key": "test-value"
                     },
                     "dataset_duration_seconds": 1,
-                    "verification_attempts": [
-                        {
-                            "text": "test-value",
-                            "date_unix": 1,
-                            "accepted": true,
-                            "similarity": 1,
-                            "levenshtein_distance": 1,
-                            "recording": {
-                                "recording_id": "test-value",
-                                "mime_type": "test-value",
-                                "size_bytes": 1,
-                                "upload_date_unix": 1,
-                                "transcription": "test-value"
-                            }
-                        }
-                    ],
                     "slice_ids": [
                         "test-value"
                     ],
-                    "manual_verification": {
-                        "extra_text": "test-value",
-                        "request_time_unix": 1,
-                        "files": [
-                            {
-                                "file_id": "test-value",
-                                "file_name": "test-value",
-                                "mime_type": "test-value",
-                                "size_bytes": 1,
-                                "upload_date_unix": 1
-                            }
-                        ]
-                    },
                     "max_verification_attempts": 1,
                     "next_max_verification_attempts_reset_unix_ms": 1,
                     "finetuning_state": "test-value"
@@ -546,7 +357,6 @@ class ProjectExtendedResponseTest extends TestCase
                     "clone_strength": 0
                 },
                 "sharing": {
-                    "status": "enabled",
                     "history_item_sample_id": "test-value",
                     "date_unix": 1,
                     "whitelisted_emails": [
@@ -563,7 +373,6 @@ class ProjectExtendedResponseTest extends TestCase
                     "disable_at_unix": 1,
                     "voice_mixing_allowed": true,
                     "featured": true,
-                    "category": "generated",
                     "reader_app_enabled": true,
                     "image_url": "test-value",
                     "ban_reason": "test-value",
@@ -574,38 +383,12 @@ class ProjectExtendedResponseTest extends TestCase
                     "labels": {
                         "key": "test-value"
                     },
-                    "review_status": "not_requested",
                     "review_message": "test-value",
                     "enabled_in_library": true,
                     "instagram_username": "test-value",
                     "twitter_username": "test-value",
                     "youtube_username": "test-value",
-                    "tiktok_username": "test-value",
-                    "moderation_check": {
-                        "date_checked_unix": 1,
-                        "name_value": "test-value",
-                        "name_check": true,
-                        "description_value": "test-value",
-                        "description_check": true,
-                        "sample_ids": [
-                            "test-value"
-                        ],
-                        "sample_checks": [
-                            1
-                        ],
-                        "captcha_ids": [
-                            "test-value"
-                        ],
-                        "captcha_checks": [
-                            1
-                        ]
-                    },
-                    "reader_restricted_on": [
-                        {
-                            "resource_type": "read",
-                            "resource_id": "test-value"
-                        }
-                    ]
+                    "tiktok_username": "test-value"
                 },
                 "high_quality_base_model_ids": [
                     "test-value"
@@ -630,23 +413,7 @@ class ProjectExtendedResponseTest extends TestCase
                         "test-value"
                     ],
                     "verification_attempts_count": 1,
-                    "language": "test-value",
-                    "verification_attempts": [
-                        {
-                            "text": "test-value",
-                            "date_unix": 1,
-                            "accepted": true,
-                            "similarity": 1,
-                            "levenshtein_distance": 1,
-                            "recording": {
-                                "recording_id": "test-value",
-                                "mime_type": "test-value",
-                                "size_bytes": 1,
-                                "upload_date_unix": 1,
-                                "transcription": "test-value"
-                            }
-                        }
-                    ]
+                    "language": "test-value"
                 },
                 "permission_on_resource": "test-value",
                 "is_owner": true,
@@ -751,7 +518,6 @@ class ProjectExtendedResponseTest extends TestCase
             "sample_config": {
                 "is_sample": true,
                 "parent_id": "test-value",
-                "parent_type": "read",
                 "chapter_ids": [
                     "test-value"
                 ]
@@ -760,9 +526,6 @@ class ProjectExtendedResponseTest extends TestCase
                 "review_status": "approved",
                 "reviewed_at_unix": 1,
                 "reviewed_by": "test-value",
-                "reject_reasons": [
-                    "lacks_structure"
-                ],
                 "scores_breakdown": {
                     "key": 1
                 },

@@ -17,8 +17,7 @@ class McpServerRequestModelTest extends TestCase
             "tool_approval_hashes": [
                 {
                     "tool_name": "test-value",
-                    "tool_hash": "test-value",
-                    "approval_policy": "auto_approved"
+                    "tool_hash": "test-value"
                 }
             ],
             "transport": "SSE",
@@ -49,43 +48,8 @@ class McpServerRequestModelTest extends TestCase
                 {
                     "tool_name": "test-value",
                     "force_pre_tool_speech": true,
-                    "pre_tool_speech": "auto",
                     "disable_interruptions": true,
-                    "interruption_mode": "allow",
-                    "tool_call_sound": "typing",
-                    "tool_call_sound_behavior": "auto",
-                    "execution_mode": "immediate",
-                    "response_timeout_secs": 5,
-                    "assignments": [
-                        {
-                            "source": "response",
-                            "dynamic_variable": "test-value",
-                            "value_path": "test-value",
-                            "sanitize": true,
-                            "preserve_native_type": true
-                        }
-                    ],
-                    "input_overrides": {
-                        "key": {
-                            "source": "constant",
-                            "constant_value": "test-value"
-                        }
-                    },
-                    "response_mocks": [
-                        {
-                            "parameter_conditions": [
-                                {
-                                    "eval": {
-                                        "type": "llm",
-                                        "description": "test-value"
-                                    },
-                                    "path": "test-value"
-                                }
-                            ],
-                            "mock_result": "test-value",
-                            "is_error": true
-                        }
-                    ]
+                    "response_timeout_secs": 5
                 }
             ],
             "disable_compression": true

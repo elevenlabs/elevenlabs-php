@@ -31,20 +31,7 @@ class DetailedMusicResponseTest extends TestCase
                     "duration_ms": 3000,
                     "lines": [
                         "test-value"
-                    ],
-                    "source_from": {
-                        "song_id": "test-value",
-                        "range": {
-                            "start_ms": 1,
-                            "end_ms": 1
-                        },
-                        "negative_ranges": [
-                            {
-                                "start_ms": 1,
-                                "end_ms": 1
-                            }
-                        ]
-                    }
+                    ]
                 }
             ]
         },

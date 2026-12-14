@@ -64,7 +64,7 @@ class ProductsWireTest extends TestCase
     $sdk->reception->products->list(
       request: new \ElevenLabs\Reception\Products\Requests\ListProductsRequest([
         'group' => 'group',
-        'isActive' => true,
+        'isActive' => false,
         'xiWorkspaceId' => 'xi-workspace-id'
       ])
     );
@@ -131,16 +131,16 @@ class ProductsWireTest extends TestCase
 
     $receptionIntakeQuestion = new \ElevenLabs\Types\ReceptionIntakeQuestion([
       'id' => 'intakeq_4801jx8k3m5n7p9q2r4s6t8v0w2y',
-      'label' => 'magna do ut ',
+      'label' => 'eu cillu',
       'kind' => $intakeQuestionKind,
       'options' => [],
-      'required' => true,
+      'required' => false,
       'isActive' => true
     ]);
 
     $receptionGroupMembership = new \ElevenLabs\Types\ReceptionGroupMembership([
-      'label' => 'aliquip ',
-      'rank' => 10
+      'label' => 'voluptate in nu',
+      'rank' => 2
     ]);
 
     $orderFulfillmentType = \ElevenLabs\Types\OrderFulfillmentType::Pickup->value;
@@ -150,10 +150,10 @@ class ProductsWireTest extends TestCase
       'pricingMode' => $pricingMode,
       'intakeQuestions' => [],
       'groups' => [],
-      'ungroupedRank' => 10,
-      'name' => 'nulla Excepteu',
-      'description' => 'proident ',
-      'price' => 7.03,
+      'ungroupedRank' => 6,
+      'name' => 'sunt ex aliq',
+      'description' => 'incidid',
+      'price' => 0.96,
       'isActive' => true,
       'orderable' => true,
       'allowedFulfillmentTypes' => [],
@@ -289,16 +289,16 @@ class ProductsWireTest extends TestCase
 
     $receptionIntakeQuestion = new \ElevenLabs\Types\ReceptionIntakeQuestion([
       'id' => 'intakeq_4801jx8k3m5n7p9q2r4s6t8v0w2y',
-      'label' => 'magna do ut ',
+      'label' => 'eu cillu',
       'kind' => $intakeQuestionKind,
       'options' => [],
-      'required' => true,
+      'required' => false,
       'isActive' => true
     ]);
 
     $receptionGroupMembership = new \ElevenLabs\Types\ReceptionGroupMembership([
-      'label' => 'aliquip ',
-      'rank' => 10
+      'label' => 'voluptate in nu',
+      'rank' => 2
     ]);
 
     $orderFulfillmentType = \ElevenLabs\Types\OrderFulfillmentType::Pickup->value;
@@ -308,12 +308,12 @@ class ProductsWireTest extends TestCase
       'pricingMode' => $pricingMode,
       'intakeQuestions' => [],
       'groups' => [],
-      'ungroupedRank' => 0,
-      'name' => 'in mag',
-      'description' => 'deserunt ame',
-      'price' => 8.61,
-      'isActive' => true,
-      'orderable' => true,
+      'ungroupedRank' => 7,
+      'name' => 'etaliquip temp',
+      'description' => 'sit est',
+      'price' => 2.46,
+      'isActive' => false,
+      'orderable' => false,
       'allowedFulfillmentTypes' => [],
       'locationIds' => [],
       'trackQuantity' => true

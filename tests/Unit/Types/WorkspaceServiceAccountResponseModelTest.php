@@ -38,18 +38,6 @@ class WorkspaceServiceAccountResponseModelTest extends TestCase
                     "credits": {
                         "limit": 1,
                         "usage": 1
-                    },
-                    "pvc": {
-                        "limit": 1
-                    },
-                    "concurrency": {
-                        "limit": 1
-                    },
-                    "dubbing_concurrency": {
-                        "limit": 1
-                    },
-                    "music_concurrency": {
-                        "limit": 1
                     }
                 },
                 "expires_at_unix": 1
@@ -66,20 +54,8 @@ class WorkspaceServiceAccountResponseModelTest extends TestCase
                     "permissions": [
                         "text_to_speech"
                     ],
-                    "group_usage_limit": 1,
-                    "group_pvc_limit": 1,
-                    "group_concurrency_limit": 1,
-                    "group_dubbing_concurrency_limit": 1,
-                    "group_music_concurrency_limit": 1,
                     "character_count": 1,
                     "is_scim_synced": true,
-                    "scim_group": {
-                        "scim_external_id": "test-value",
-                        "display_name": "test-value",
-                        "created_at_unix": 1,
-                        "updated_at_unix": 1,
-                        "seat_type": "workspace_admin"
-                    },
                     "scim_frozen": true
                 },
                 "permission_level": "admin"

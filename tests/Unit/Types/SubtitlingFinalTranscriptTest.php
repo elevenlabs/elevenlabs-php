@@ -13,7 +13,8 @@ class SubtitlingFinalTranscriptTest extends TestCase
     $json = <<<'JSON'
     {
         "message_type": "final_transcript",
-        "text": "test-value"
+        "text": "test-value",
+        "language_code": "test-value"
     }
     JSON;
 

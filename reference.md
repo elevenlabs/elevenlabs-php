@@ -2860,7 +2860,7 @@ $client->voices->pvc->verification->request(
 </details>
 
 ## Captcha
-<details><summary><code>$client-&gt;voices-&gt;pvc-&gt;verification-&gt;captcha-&gt;get($voiceId)</code></summary>
+<details><summary><code>$client-&gt;voices-&gt;pvc-&gt;verification-&gt;captcha-&gt;get($voiceId) -> StreamInterface</code></summary>
 <dl>
 <dd>
 
@@ -2878,6 +2878,20 @@ Get captcha for PVC voice verification.
 </dd>
 </dl>
 
+#### 📤 Returns
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+A `Psr\Http\Message\StreamInterface` over the response body, read as it arrives: call `read()` until `eof()`. `getContents()` or `(string) $stream` returns the whole body in one call. Call `close()` if you stop reading early.
+</dd>
+</dl>
+</dd>
+</dl>
+
 #### 🔌 Usage
 
 <dl>
@@ -2887,9 +2901,13 @@ Get captcha for PVC voice verification.
 <dd>
 
 ```php
-$client->voices->pvc->verification->captcha->get(
+$response = $client->voices->pvc->verification->captcha->get(
     '21m00Tcm4TlvDq8ikWAM',
 );
+while (!$response->eof()) {
+    echo $response->read(8192);
+}
+// $response->getContents() returns the whole body in one call.
 ```
 </dd>
 </dl>
@@ -4607,6 +4625,14 @@ $client->dubbing->project->create(
 <dd>
 
 **$targetLanguage:** `?string` — Optional shortcut: also create a language target in this BCP-47 language, queued to start once the project is ready — equivalent to creating the project and then creating one language target. Must be one of the [languages the dubbing model supports](https://elevenlabs.io/docs/help-center/product/dubbing/which-languages-are-supported-in-dubbing), and a region-qualified tag must be one of the supported dialects. This is the first language target, so it consumes the project's minimum charge rather than adding to it. Its ID is returned in `language_ids`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$priority:** `?int` — Queue priority of this project, from 0 (lowest, the default) to 9 (highest). When your workspace has more dubbing work waiting than its concurrency limit allows, waiting work from higher-priority projects on the same model starts first; work of equal priority starts in the order it was submitted. It only reorders your own waiting work (shared by all workspaces under one consolidated billing account), and does not affect work already running, cost, or your place relative to other accounts.
     
 </dd>
 </dl>
@@ -22847,7 +22873,7 @@ $client->agents->procedures->get(
 <dl>
 <dd>
 
-Remove a procedure from the agent's draft working set. Removing a folder cascades to its entire subtree, rejected if any procedure outside the subtree hands off into it.
+Remove a procedure from the agent's draft working set. Removing a folder cascades to its entire subtree. Rejected if a procedure that stays on the branch still references a removed one.
 </dd>
 </dl>
 </dd>
@@ -24213,7 +24239,7 @@ $client->agents->outboundCampaigns->create(
 <dl>
 <dd>
 
-**$variant:** `?CampaignVariant` — `simple` runs one attempt per recipient with always-on calling windows and nothing collected, and cannot be combined with `policy`. `advanced` uses `policy` or the workspace configuration, and is the default for phone campaigns.
+**$variant:** `?CampaignVariant` — `simple` runs one attempt per recipient with always-on calling windows and nothing collected, and cannot be combined with `policy`. `advanced` uses `policy` or the workspace configuration, and is the default for voice campaigns.
     
 </dd>
 </dl>
@@ -29047,6 +29073,54 @@ Defaults to None.
     
 </dd>
 </dl>
+
+<dl>
+<dd>
+
+**$voiceChangerMode:** `?SpeechToSpeechRequestVoiceChangerMode` — Only usable with Voice Changer v2 models. "speech" matches the source register to the voice; "singing" keeps the sung key (octave lock) and renders with the singing model.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$pitchShiftSemitones:** `?float` — Only usable with Voice Changer v2 models. Transposes the converted performance by this many semitones, on top of voice_changer_mode.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$accentStrength:** `?float` — Only usable with Voice Changer v2 models. How far the output takes on an accent, from 0 (the speaker's accent, unchanged) to 1 (full): the target voice's own, or target_accent when set.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$melodyStrength:** `?float` — Only usable with Voice Changer v2 models, in speech. Where the melody comes from, from 0 (the speaker's contour, in the voice's register) to 1 (a melody in the voice's own intonation). Unset uses the model's default, the speaker's contour.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$cadenceStrength:** `?float` — Only usable with Voice Changer v2 models. How far the timing takes on the voice's own, from 0 (the speaker's timing) to 1 (the voice's speaking rate and pause length). Changes the output's duration. Speech only; singing keeps the song's timing.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$targetAccent:** `?SpeechToSpeechRequestTargetAccent` — Only usable with Voice Changer v2 models. An accent to apply instead of the target voice's own, at accent_strength: one of american, british, australian, canadian, indian, nigerian, scottish, south_african.
+    
+</dd>
+</dl>
 </dd>
 </dl>
 
@@ -29206,6 +29280,54 @@ Defaults to None.
 <dd>
 
 **$fileFormat:** `?SpeechToSpeechStreamRequestFileFormat` — The format of input audio. Options are 'pcm_s16le_16' or 'other' For `pcm_s16le_16`, the input audio must be 16-bit PCM at a 16kHz sample rate, single channel (mono), and little-endian byte order. Latency will be lower than with passing an encoded waveform.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$voiceChangerMode:** `?SpeechToSpeechStreamRequestVoiceChangerMode` — Only usable with Voice Changer v2 models. "speech" matches the source register to the voice; "singing" keeps the sung key (octave lock) and renders with the singing model.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$pitchShiftSemitones:** `?float` — Only usable with Voice Changer v2 models. Transposes the converted performance by this many semitones, on top of voice_changer_mode.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$accentStrength:** `?float` — Only usable with Voice Changer v2 models. How far the output takes on an accent, from 0 (the speaker's accent, unchanged) to 1 (full): the target voice's own, or target_accent when set.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$melodyStrength:** `?float` — Only usable with Voice Changer v2 models, in speech. Where the melody comes from, from 0 (the speaker's contour, in the voice's register) to 1 (a melody in the voice's own intonation). Unset uses the model's default, the speaker's contour.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$cadenceStrength:** `?float` — Only usable with Voice Changer v2 models. How far the timing takes on the voice's own, from 0 (the speaker's timing) to 1 (the voice's speaking rate and pause length). Changes the output's duration. Speech only; singing keeps the song's timing.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$targetAccent:** `?SpeechToSpeechStreamRequestTargetAccent` — Only usable with Voice Changer v2 models. An accent to apply instead of the target voice's own, at accent_strength: one of american, british, australian, canadian, indian, nigerian, scottish, south_african.
     
 </dd>
 </dl>
@@ -35803,6 +35925,1070 @@ $client->reception->assets->delete(
 </dl>
 </details>
 
+## Workspaces
+<details><summary><code>$client-&gt;reception-&gt;workspaces-&gt;list($request) -> ?ResellerWorkspacesResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+List workspaces attributed to the caller's reseller, with cursor-based pagination
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->reception->workspaces->list(
+    new ListWorkspacesRequest([
+        'cursor' => 'cursor',
+        'pageSize' => 1,
+        'search' => 'search',
+        'sort' => ResellerWorkspaceSort::Newest->value,
+    ]),
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$cursor:** `?string` — Pagination cursor from previous response
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$pageSize:** `?int` — Number of workspaces per page
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$search:** `?string` — Case-insensitive substring of the business name
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$sort:** `?ResellerWorkspaceSort` — Order of the workspaces, newest first by default
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;reception-&gt;workspaces-&gt;create($request) -> ?ProvisionResellerWorkspaceResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Create a workspace for one of your customers, optionally with a tier, a phone number and team invites.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->reception->workspaces->create(
+    new ReceptionProvisionResellerWorkspaceRequest([
+        'businessName' => 'business_name',
+    ]),
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$businessName:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$vertical:** `?ReceptionVertical` — The business's vertical, used with `complete_onboarding`. Without it, onboarding picks the vertical as usual.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$businessCountry:** `?string` — The country the business starts in, as a two-letter ISO 3166-1 code (`GB` for the United Kingdom, not `UK`). For a country Reception has a language for, the receptionist starts in its most common one unless `language` is given, and the business's own prices use the country's currency. A `phone_number` has to be from this country. The owner can change it in sign-up.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$language:** `?string` — The language the receptionist starts in, as one of Reception's language codes, such as `fr`, or `pt-br` for Brazilian Portuguese; not a locale like `fr-CA` or a name like `French`. Needs `business_country`. A language set by your default template takes precedence.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$templateId:** `?string` — The template the receptionist starts from, used with `complete_onboarding`. It must be one businesses can choose, for the business's vertical or `other`. Without it, the receptionist starts from your default for the vertical.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$chargeCustomer:** `?bool` — Bill the workspace's own customer instead of the reseller: it checks out and sees its billing itself, and the reseller earns a commission. Only for a reseller on standard billing.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$subscription:** `?ProvisionResellerWorkspaceSubscription` — Paid tier to subscribe to. Omitted leaves the workspace with no subscription.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$phoneNumber:** `?string` — A free number from the reseller's phone pool, reserved for the workspace until onboarding binds it to the receptionist.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$members:** `?array` — People to invite once the workspace exists, capped by the tier's team size. Best-effort: each outcome is in `member_results`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$completeOnboarding:** `?bool` — Finish setup right away, as `POST /v1/reception/reseller/workspaces/{workspace_id}/complete-onboarding` does. Best-effort: `onboarding_completed_at_unix` stays null on failure, and that call can be retried.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$metadata:** `?array` — Your own key-value pairs for the workspace, such as your customer or contract id. Up to 20 keys of up to 40 characters, without `.` or `$`, and values of up to 500 characters. Not shown to the workspace's members.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$idempotencyKey:** `?string` — Client-generated key that makes a retry safe. The same key and body within 24 hours returns the first result without running again. While that first request is still running, a retry gets 409 `idempotency_key_in_progress`; a different body with the same key gets 400 `idempotency_key_reused`. A request that fails is not saved, so it can be retried with the same key.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;reception-&gt;workspaces-&gt;update($workspaceId, $request) -> ?ResellerWorkspaceSummary</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Update a customer workspace. Only the fields sent are changed.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->reception->workspaces->update(
+    '3f2c9a7e1b4d4c8e9a6f0b2d5e7c1a93',
+    new UpdateResellerWorkspaceRequest([]),
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$workspaceId:** `string` — ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$metadata:** `?array` — Replaces the workspace's whole metadata map; send `{}` to clear it. Omitted leaves it unchanged.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;reception-&gt;workspaces-&gt;delete($workspaceId) -> ?ResellerWorkspaceSoftDeleteResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Delete the workspace's Reception data, unassign its phone numbers, remove it from the reseller's workspace list, and block its members from Reception. Keeps its workspace identity records. Standard billing requires the workspace's subscription to end first.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->reception->workspaces->delete(
+    '3f2c9a7e1b4d4c8e9a6f0b2d5e7c1a93',
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$workspaceId:** `string` — ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;reception-&gt;workspaces-&gt;completeOnboarding($workspaceId) -> ?ResellerWorkspaceOnboardingResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Finish setting up the workspace: create its receptionist and assistant from the business profile, reusing a receptionist from a setup already started, and connect your phone number, if you supply one. Safe to retry.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->reception->workspaces->completeOnboarding(
+    '3f2c9a7e1b4d4c8e9a6f0b2d5e7c1a93',
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$workspaceId:** `string` — ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Usage
+<details><summary><code>$client-&gt;reception-&gt;workspaces-&gt;usage-&gt;list($request) -> ?ResellerWorkspacesUsageResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Usage per channel over the window for each workspace attributed to the caller's reseller, with cursor-based pagination; a workspace with no usage has empty totals. On an enterprise contract usage counts by when it was recorded, the same windows ElevenLabs bills from; otherwise by when the conversation started
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->reception->workspaces->usage->list(
+    new ListUsageRequest([
+        'startUnix' => 1,
+        'endUnix' => 1,
+        'cursor' => 'cursor',
+        'pageSize' => 1,
+    ]),
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$startUnix:** `int` — Start of the usage window, inclusive
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$endUnix:** `int` — End of the usage window, exclusive
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$cursor:** `?string` — Pagination cursor from previous response
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$pageSize:** `?int` — Number of workspaces per page
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;reception-&gt;workspaces-&gt;usage-&gt;get($workspaceId, $request) -> ?ResellerWorkspaceUsage</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Usage per channel for one workspace over the window
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->reception->workspaces->usage->get(
+    '3f2c9a7e1b4d4c8e9a6f0b2d5e7c1a93',
+    new GetUsageRequest([
+        'startUnix' => 1,
+        'endUnix' => 1,
+    ]),
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$workspaceId:** `string` — ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$startUnix:** `int` — Start of the usage window, inclusive
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$endUnix:** `int` — End of the usage window, exclusive
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## BillingPeriods
+<details><summary><code>$client-&gt;reception-&gt;workspaces-&gt;billingPeriods-&gt;list($request) -> ?ReceptionResellerWorkspacesBillingPeriodsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Closed billing periods for each workspace attributed to the caller's reseller: the tier's allowance and what was used against it, as of the close. With cursor-based pagination over workspaces
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->reception->workspaces->billingPeriods->list(
+    new ListBillingPeriodsRequest([
+        'periods' => 1,
+        'endedAfterUnix' => 1,
+        'cursor' => 'cursor',
+        'pageSize' => 1,
+    ]),
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$periods:** `?int` — The latest N closed periods per workspace. Give this or `ended_after_unix`
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$endedAfterUnix:** `?int` — Closed periods that ended at or after this time, at most 366 days ago. Give this or `periods`
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$cursor:** `?string` — Pagination cursor from previous response
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$pageSize:** `?int` — Number of workspaces per page
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;reception-&gt;workspaces-&gt;billingPeriods-&gt;get($workspaceId, $request) -> ?ReceptionResellerWorkspaceBillingPeriods</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Closed billing periods for one workspace
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->reception->workspaces->billingPeriods->get(
+    '3f2c9a7e1b4d4c8e9a6f0b2d5e7c1a93',
+    new GetBillingPeriodsRequest([
+        'periods' => 1,
+        'endedAfterUnix' => 1,
+    ]),
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$workspaceId:** `string` — ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$periods:** `?int` — The latest N closed periods per workspace. Give this or `ended_after_unix`
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$endedAfterUnix:** `?int` — Closed periods that ended at or after this time, at most 366 days ago. Give this or `periods`
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Team
+<details><summary><code>$client-&gt;reception-&gt;workspaces-&gt;team-&gt;get($workspaceId) -> ?ReceptionResellerWorkspaceTeamResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+The workspace's members, pending invites and team cap.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->reception->workspaces->team->get(
+    '3f2c9a7e1b4d4c8e9a6f0b2d5e7c1a93',
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$workspaceId:** `string` — ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;reception-&gt;workspaces-&gt;team-&gt;invite($workspaceId, $request) -> ?ReceptionResellerWorkspaceTeamResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Email an invite to join the workspace, within the plan's team limit. Returns the updated team.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->reception->workspaces->team->invite(
+    '3f2c9a7e1b4d4c8e9a6f0b2d5e7c1a93',
+    new CreateTeamInviteRequest([
+        'email' => 'sam@example.com',
+    ]),
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$workspaceId:** `string` — ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$email:** `string` — The email address to invite.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$role:** `?CreateTeamInviteRequestRole` — The role the invitee joins with: 'workspace_admin' or 'workspace_member'.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;reception-&gt;workspaces-&gt;team-&gt;resendInvite($workspaceId, $request) -> ?ReceptionResellerWorkspaceTeamResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Email a pending invite again. Returns the updated team.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->reception->workspaces->team->resendInvite(
+    '3f2c9a7e1b4d4c8e9a6f0b2d5e7c1a93',
+    new BodySmbResellerResendWorkspaceInvite([
+        'email' => 'email',
+    ]),
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$workspaceId:** `string` — ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$email:** `string` — Email address the invite was sent to.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;reception-&gt;workspaces-&gt;team-&gt;revokeInvite($workspaceId, $request) -> ?ReceptionResellerWorkspaceTeamResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Cancel a pending invite, freeing its seat. Returns the updated team.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->reception->workspaces->team->revokeInvite(
+    '3f2c9a7e1b4d4c8e9a6f0b2d5e7c1a93',
+    new BodySmbResellerRevokeWorkspaceInvite([
+        'email' => 'email',
+    ]),
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$workspaceId:** `string` — ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$email:** `string` — Email address the invite was sent to.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;reception-&gt;workspaces-&gt;team-&gt;removeMember($workspaceId, $userId) -> ?ReceptionResellerWorkspaceTeamResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Remove a member from the workspace. Their seat goes to a suspended member, if any. Returns the updated team.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->reception->workspaces->team->removeMember(
+    '3f2c9a7e1b4d4c8e9a6f0b2d5e7c1a93',
+    'user_id',
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$workspaceId:** `string` — ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$userId:** `string` — User ID of the member to remove
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Services
 <details><summary><code>$client-&gt;reception-&gt;services-&gt;list($request) -> ?array</code></summary>
 <dl>
@@ -39709,682 +40895,6 @@ $client->reception->knowledgeSources->addUrl(
 <dd>
 
 **$crawlEntireSite:** `?bool` — Crawl the whole site instead of only the page at url.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-## Workspaces
-<details><summary><code>$client-&gt;reception-&gt;workspaces-&gt;list($request) -> ?ResellerWorkspacesResponse</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-List workspaces attributed to the caller's reseller, with cursor-based pagination
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```php
-$client->reception->workspaces->list(
-    new ListWorkspacesRequest([
-        'cursor' => 'cursor',
-        'pageSize' => 1,
-        'search' => 'search',
-        'sort' => ResellerWorkspaceSort::Newest->value,
-    ]),
-);
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**$cursor:** `?string` — Pagination cursor from previous response
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$pageSize:** `?int` — Number of workspaces per page
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$search:** `?string` — Case-insensitive substring of the business name
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$sort:** `?ResellerWorkspaceSort` — Order of the workspaces, newest first by default
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>$client-&gt;reception-&gt;workspaces-&gt;create($request) -> ?ProvisionResellerWorkspaceResponse</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Create a workspace for one of your customers, optionally with a tier, a phone number and team invites.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```php
-$client->reception->workspaces->create(
-    new ReceptionProvisionResellerWorkspaceRequest([
-        'businessName' => 'business_name',
-    ]),
-);
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**$businessName:** `string` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$vertical:** `?ReceptionVertical` — The business's vertical, used with `complete_onboarding`. Without it, onboarding picks the vertical as usual.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$businessCountry:** `?string` — The country the business starts in, as a two-letter ISO 3166-1 code (`GB` for the United Kingdom, not `UK`). For a country Reception has a language for, the receptionist starts in its most common one unless `language` is given, and the business's own prices use the country's currency. A `phone_number` has to be from this country. The owner can change it in sign-up.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$language:** `?string` — The language the receptionist starts in, as one of Reception's language codes, such as `fr`, or `pt-br` for Brazilian Portuguese; not a locale like `fr-CA` or a name like `French`. Needs `business_country`. A language set by your default template takes precedence.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$chargeCustomer:** `?bool` — Bill the workspace's own customer instead of the reseller: it checks out and sees its billing itself, and the reseller earns a commission. Only for a reseller on standard billing.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$subscription:** `?ProvisionResellerWorkspaceSubscription` — Paid tier to subscribe to. Omitted leaves the workspace with no subscription.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$phoneNumber:** `?string` — A free number from the reseller's phone pool, reserved for the workspace until onboarding binds it to the receptionist.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$members:** `?array` — People to invite once the workspace exists, capped by the tier's team size. Best-effort: each outcome is in `member_results`.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$completeOnboarding:** `?bool` — Finish setup right away, as `POST /v1/reception/reseller/workspaces/{workspace_id}/complete-onboarding` does. Best-effort: `onboarding_completed_at_unix` stays null on failure, and that call can be retried.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$metadata:** `?array` — Your own key-value pairs for the workspace, such as your customer or contract id. Up to 20 keys of up to 40 characters, without `.` or `$`, and values of up to 500 characters. Not shown to the workspace's members.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$idempotencyKey:** `?string` — Client-generated key that makes a retry safe. The same key and body within 24 hours returns the first result without running again. While that first request is still running, a retry gets 409 `idempotency_key_in_progress`; a different body with the same key gets 400 `idempotency_key_reused`. A request that fails is not saved, so it can be retried with the same key.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>$client-&gt;reception-&gt;workspaces-&gt;update($workspaceId, $request) -> ?ResellerWorkspaceSummary</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Update a customer workspace. Only the fields sent are changed.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```php
-$client->reception->workspaces->update(
-    '3f2c9a7e1b4d4c8e9a6f0b2d5e7c1a93',
-    new UpdateResellerWorkspaceRequest([]),
-);
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**$workspaceId:** `string` — ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$metadata:** `?array` — Replaces the workspace's whole metadata map; send `{}` to clear it. Omitted leaves it unchanged.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>$client-&gt;reception-&gt;workspaces-&gt;completeOnboarding($workspaceId) -> ?ResellerWorkspaceOnboardingResponse</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Finish setting up the workspace: create its receptionist and assistant from the business profile, reusing a receptionist from a setup already started, and connect your phone number, if you supply one. Safe to retry.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```php
-$client->reception->workspaces->completeOnboarding(
-    '3f2c9a7e1b4d4c8e9a6f0b2d5e7c1a93',
-);
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**$workspaceId:** `string` — ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-## Team
-<details><summary><code>$client-&gt;reception-&gt;workspaces-&gt;team-&gt;get($workspaceId) -> ?ReceptionResellerWorkspaceTeamResponse</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-The workspace's members, pending invites and team cap.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```php
-$client->reception->workspaces->team->get(
-    '3f2c9a7e1b4d4c8e9a6f0b2d5e7c1a93',
-);
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**$workspaceId:** `string` — ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>$client-&gt;reception-&gt;workspaces-&gt;team-&gt;invite($workspaceId, $request) -> ?ReceptionResellerWorkspaceTeamResponse</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Email an invite to join the workspace, within the plan's team limit. Returns the updated team.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```php
-$client->reception->workspaces->team->invite(
-    '3f2c9a7e1b4d4c8e9a6f0b2d5e7c1a93',
-    new CreateTeamInviteRequest([
-        'email' => 'sam@example.com',
-    ]),
-);
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**$workspaceId:** `string` — ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$email:** `string` — The email address to invite.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$role:** `?CreateTeamInviteRequestRole` — The role the invitee joins with: 'workspace_admin' or 'workspace_member'.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>$client-&gt;reception-&gt;workspaces-&gt;team-&gt;resendInvite($workspaceId, $request) -> ?ReceptionResellerWorkspaceTeamResponse</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Email a pending invite again. Returns the updated team.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```php
-$client->reception->workspaces->team->resendInvite(
-    '3f2c9a7e1b4d4c8e9a6f0b2d5e7c1a93',
-    new BodySmbResellerResendWorkspaceInvite([
-        'email' => 'email',
-    ]),
-);
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**$workspaceId:** `string` — ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$email:** `string` — Email address the invite was sent to.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>$client-&gt;reception-&gt;workspaces-&gt;team-&gt;revokeInvite($workspaceId, $request) -> ?ReceptionResellerWorkspaceTeamResponse</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Cancel a pending invite, freeing its seat. Returns the updated team.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```php
-$client->reception->workspaces->team->revokeInvite(
-    '3f2c9a7e1b4d4c8e9a6f0b2d5e7c1a93',
-    new BodySmbResellerRevokeWorkspaceInvite([
-        'email' => 'email',
-    ]),
-);
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**$workspaceId:** `string` — ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$email:** `string` — Email address the invite was sent to.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>$client-&gt;reception-&gt;workspaces-&gt;team-&gt;removeMember($workspaceId, $userId) -> ?ReceptionResellerWorkspaceTeamResponse</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Remove a member from the workspace. Their seat goes to a suspended member, if any. Returns the updated team.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```php
-$client->reception->workspaces->team->removeMember(
-    '3f2c9a7e1b4d4c8e9a6f0b2d5e7c1a93',
-    'user_id',
-);
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**$workspaceId:** `string` — ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$userId:** `string` — User ID of the member to remove
     
 </dd>
 </dl>
@@ -45572,6 +46082,14 @@ $client->customerSupport->tickets->update(
 <dl>
 <dd>
 
+**$archived:** `?bool` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **$subject:** `?string` 
     
 </dd>
@@ -45629,62 +46147,6 @@ $client->customerSupport->tickets->update(
 <dd>
 
 **$subscribers:** `?array` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>$client-&gt;customerSupport-&gt;tickets-&gt;delete($ticketId)</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Delete ticket
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```php
-$client->customerSupport->tickets->delete(
-    'ticket_id',
-);
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**$ticketId:** `string` 
     
 </dd>
 </dl>
@@ -47085,6 +47547,14 @@ while (!$response->eof()) {
 <dl>
 <dd>
 
+**$finetuneStrength:** `?float` — How strongly the finetune influences the generation. Defaults to 1.0 (full strength). Lower values soften the influence of the finetune, leaving more room for prompt-level steering. Only meaningful when `finetune_id` is also provided.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **$respectSectionsDurations:** `?bool` — Controls how strictly section durations in the `composition_plan` are enforced. Only used with `composition_plan` and only applies to `music_v1`; for `music_v2` and `music_v2_5` section durations are always enforced and this is ignored. When false for `music_v1`, the model may adjust individual section durations for better quality and latency, while preserving the total song duration from the plan.
     
 </dd>
@@ -47245,6 +47715,14 @@ while (!$response->eof()) {
 <dd>
 
 **$finetuneId:** `?string` — The ID of the finetune to use for the generation
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$finetuneStrength:** `?float` — How strongly the finetune influences the generation. Defaults to 1.0 (full strength). Lower values soften the influence of the finetune, leaving more room for prompt-level steering. Only meaningful when `finetune_id` is also provided.
     
 </dd>
 </dl>
@@ -47415,6 +47893,14 @@ $client->music->composeDetailedStream(
 <dl>
 <dd>
 
+**$finetuneStrength:** `?float` — How strongly the finetune influences the generation. Defaults to 1.0 (full strength). Lower values soften the influence of the finetune, leaving more room for prompt-level steering. Only meaningful when `finetune_id` is also provided.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **$storeForInpainting:** `?bool` — Whether to store the generated song for inpainting.
     
 </dd>
@@ -47573,6 +48059,14 @@ while (!$response->eof()) {
 <dd>
 
 **$finetuneId:** `?string` — The ID of the finetune to use for the generation
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$finetuneStrength:** `?float` — How strongly the finetune influences the generation. Defaults to 1.0 (full strength). Lower values soften the influence of the finetune, leaving more room for prompt-level steering. Only meaningful when `finetune_id` is also provided.
     
 </dd>
 </dl>
@@ -49292,6 +49786,49 @@ $client->assets->delete(
 <dd>
 
 **$assetId:** `string` — ID of the asset.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## _FernRoot_
+<details><summary><code>$client-&gt;_fernRoot_-&gt;deleteV1SupportTicketsTicketId($ticketId)</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->_fernRoot_->deleteV1SupportTicketsTicketId(
+    'ticket_id',
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$ticketId:** `string` 
     
 </dd>
 </dl>

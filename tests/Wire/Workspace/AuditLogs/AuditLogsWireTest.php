@@ -36,7 +36,6 @@ class AuditLogsWireTest extends TestCase
                       "user": {
                           "name": "test-value",
                           "uid": "test-value",
-                          "type_id": 0,
                           "type": "test-value",
                           "email_addr": "test-value",
                           "full_name": "test-value",
@@ -90,8 +89,8 @@ class AuditLogsWireTest extends TestCase
       request: new \ElevenLabs\Workspace\AuditLogs\Requests\ListAuditLogsRequest([
         'limit' => 50,
         'cursor' => 'cursor',
-        'timeFromUnixMs' => 9,
-        'timeToUnixMs' => 1,
+        'timeFromUnixMs' => 0,
+        'timeToUnixMs' => 3,
         'actorUid' => 'actor_uid',
         'className' => $className->value,
         'activityName' => $activityName->value

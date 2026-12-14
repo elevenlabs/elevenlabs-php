@@ -25,6 +25,9 @@ class SessionStartedConfig extends JsonSerializableType
   #[JsonProperty('num_channels')]
   public ?int $numChannels;
 
+  #[JsonProperty('use_multi_channel')]
+  public ?bool $useMultiChannel;
+
   /**
    * @var value-of<\ElevenLabs\Types\SessionStartedConfigAudioFormat>
    */
@@ -115,6 +118,7 @@ class SessionStartedConfig extends JsonSerializableType
    *   audioFormat: value-of<\ElevenLabs\Types\SessionStartedConfigAudioFormat>,
    *   languageCode: ?string,
    *   numChannels?: ?int,
+   *   useMultiChannel?: ?bool,
    *   secondaryLanguages?: string[]|null,
    *   timestampsGranularity?: ?value-of<\ElevenLabs\Types\SessionStartedConfigTimestampsGranularity>,
    *   vadCommitStrategy?: ?bool,
@@ -140,6 +144,7 @@ class SessionStartedConfig extends JsonSerializableType
   {
     $this->sampleRate = $values['sampleRate'];
     $this->numChannels = $values['numChannels'] ?? null;
+    $this->useMultiChannel = $values['useMultiChannel'] ?? null;
     $this->audioFormat = $values['audioFormat'];
     $this->languageCode = $values['languageCode'];
     $this->secondaryLanguages = $values['secondaryLanguages'] ?? null;
@@ -169,6 +174,9 @@ class SessionStartedConfig extends JsonSerializableType
     ];
     if (array_key_exists('numChannels', $values)) {
       $this->_dirtyFields['num_channels'] = true;
+    }
+    if (array_key_exists('useMultiChannel', $values)) {
+      $this->_dirtyFields['use_multi_channel'] = true;
     }
     if (array_key_exists('secondaryLanguages', $values)) {
       $this->_dirtyFields['secondary_languages'] = true;
@@ -241,6 +249,13 @@ class SessionStartedConfig extends JsonSerializableType
       $parts[] = [
         'name' => 'num_channels',
         'contents' => (string) $this->numChannels
+      ];
+    }
+
+    if ($this->useMultiChannel !== null) {
+      $parts[] = [
+        'name' => 'use_multi_channel',
+        'contents' => $this->useMultiChannel ? 'true' : 'false'
       ];
     }
 

@@ -388,9 +388,10 @@ class SpeechEngineClient extends BaseService
    * queue job rather than a web request.
    */
   public function upstream(
-    \ElevenLabs\SpeechEngine\Requests\SpeechEngineUpstreamRequest $request,
+    \ElevenLabs\SpeechEngine\Requests\SpeechEngineUpstreamRequest $request = new \ElevenLabs\SpeechEngine\Requests\SpeechEngineUpstreamRequest(),
     ?array $options = null
   ): SpeechEngineUpstreamSocket {
+    $elevenLabsSpeechEngineSignature = $request->elevenLabsSpeechEngineSignature;
     $elevenLabsSpeechEngineAuthorization = $request->elevenLabsSpeechEngineAuthorization;
     $resolvedConfig = $this->getResolvedConfig(null, $options);
     return new SpeechEngineUpstreamSocket(
@@ -399,6 +400,7 @@ class SpeechEngineClient extends BaseService
         $this->withHandshakeHeaders(
           [
             'headers' => [
+              'X-ElevenLabs-Speech-Engine-Signature' => $elevenLabsSpeechEngineSignature,
               'X-ElevenLabs-Speech-Engine-Authorization' => $elevenLabsSpeechEngineAuthorization
             ]
           ],

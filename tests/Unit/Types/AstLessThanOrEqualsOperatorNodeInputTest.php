@@ -14,11 +14,9 @@ class AstLessThanOrEqualsOperatorNodeInputTest extends TestCase
     {
         "type": "lte_operator",
         "left": {
-            "type": "string_literal",
             "value": "test-value"
         },
         "right": {
-            "type": "string_literal",
             "value": "test-value"
         }
     }

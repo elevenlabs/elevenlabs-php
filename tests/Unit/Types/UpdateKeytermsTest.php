@@ -12,7 +12,7 @@ class UpdateKeytermsTest extends TestCase
   {
     $json = <<<'JSON'
     {
-        "message_type": "test-value",
+        "message_type": "update_keyterms",
         "keyterms": [
             "test-value"
         ]

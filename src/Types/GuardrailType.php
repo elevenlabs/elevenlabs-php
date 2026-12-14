@@ -22,5 +22,7 @@ enum GuardrailType: string
   case Profanity = 'profanity';
   case ReligionOrPolitics = 'religion_or_politics';
   case MedicalAndLegal = 'medical_and_legal';
+  case SyntheticVoice = 'synthetic_voice';
+  case HumanVoice = 'human_voice';
   case Guardrail = 'guardrail';
 }

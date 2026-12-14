@@ -91,6 +91,12 @@ class TtsConversationalConfigWorkflowOverrideInput extends JsonSerializableType
   public ?float $cloneStrength;
 
   /**
+   * The gain in dB for generated speech
+   */
+  #[JsonProperty('gain_db')]
+  public ?float $gainDb;
+
+  /**
    * @var ?value-of<\ElevenLabs\Types\TextNormalisationType>
    * Method for converting numbers to words before converting text to speech. If set to SYSTEM_PROMPT, the system prompt will be updated to include normalization instructions. If set to ELEVENLABS, the text will be normalized after generation, incurring slight additional latency.
    */
@@ -132,6 +138,7 @@ class TtsConversationalConfigWorkflowOverrideInput extends JsonSerializableType
    *   speed?: ?float,
    *   similarityBoost?: ?float,
    *   cloneStrength?: ?float,
+   *   gainDb?: ?float,
    *   textNormalisationType?: ?value-of<\ElevenLabs\Types\TextNormalisationType>,
    *   pronunciationDictionaryLocators?: \ElevenLabs\Types\PydanticPronunciationDictionaryVersionLocator[]|null,
    *   enablePhonemeTags?: ?bool,
@@ -151,6 +158,7 @@ class TtsConversationalConfigWorkflowOverrideInput extends JsonSerializableType
     $this->speed = $values['speed'] ?? null;
     $this->similarityBoost = $values['similarityBoost'] ?? null;
     $this->cloneStrength = $values['cloneStrength'] ?? null;
+    $this->gainDb = $values['gainDb'] ?? null;
     $this->textNormalisationType = $values['textNormalisationType'] ?? null;
     $this->pronunciationDictionaryLocators = $values['pronunciationDictionaryLocators'] ?? null;
     $this->enablePhonemeTags = $values['enablePhonemeTags'] ?? null;
@@ -188,6 +196,9 @@ class TtsConversationalConfigWorkflowOverrideInput extends JsonSerializableType
     }
     if (array_key_exists('cloneStrength', $values)) {
       $this->_dirtyFields['clone_strength'] = true;
+    }
+    if (array_key_exists('gainDb', $values)) {
+      $this->_dirtyFields['gain_db'] = true;
     }
     if (array_key_exists('textNormalisationType', $values)) {
       $this->_dirtyFields['text_normalisation_type'] = true;
@@ -282,6 +293,13 @@ class TtsConversationalConfigWorkflowOverrideInput extends JsonSerializableType
       $parts[] = [
         'name' => 'clone_strength',
         'contents' => (string) $this->cloneStrength
+      ];
+    }
+
+    if ($this->gainDb !== null) {
+      $parts[] = [
+        'name' => 'gain_db',
+        'contents' => (string) $this->gainDb
       ];
     }
 

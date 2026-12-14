@@ -13,7 +13,8 @@ class SubtitlingPartialTranscriptTest extends TestCase
     $json = <<<'JSON'
     {
         "message_type": "partial_transcript",
-        "text": "test-value"
+        "text": "test-value",
+        "language_code": "test-value"
     }
     JSON;
 

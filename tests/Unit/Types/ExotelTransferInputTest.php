@@ -15,10 +15,8 @@ class ExotelTransferInputTest extends TestCase
         "type": "exotel",
         "config": {
             "transfer_destination": {
-                "destination": "test-value",
-                "type": "phone"
-            },
-            "type": "exotel_cold_blind_transfer"
+                "destination": "test-value"
+            }
         }
     }
     JSON;

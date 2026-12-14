@@ -26,58 +26,9 @@ class SubagentConfigOutputTest extends TestCase
                         "key": "test-value"
                     },
                     "is_omitted": true,
-                    "type": "object",
                     "required": [
                         "test-value"
-                    ],
-                    "properties": {
-                        "key": {
-                            "type": "boolean",
-                            "description": "test-value",
-                            "enum": [
-                                "test-value"
-                            ],
-                            "is_system_provided": true,
-                            "dynamic_variable": "test-value",
-                            "allowed_values": {
-                                "dynamic_variable": "test-value"
-                            },
-                            "allowed_values_dynamic_variable": "test-value",
-                            "constant_value": "test-value",
-                            "is_omitted": true
-                        }
-                    },
-                    "required_constraints": {
-                        "any_of": [
-                            {
-                                "required": [
-                                    "test-value"
-                                ]
-                            }
-                        ],
-                        "all_of": [
-                            {
-                                "required": [
-                                    "test-value"
-                                ]
-                            }
-                        ]
-                    },
-                    "additional_properties": {
-                        "type": "boolean",
-                        "description": "test-value",
-                        "enum": [
-                            "test-value"
-                        ],
-                        "is_system_provided": true,
-                        "dynamic_variable": "test-value",
-                        "allowed_values": {
-                            "dynamic_variable": "test-value"
-                        },
-                        "allowed_values_dynamic_variable": "test-value",
-                        "constant_value": "test-value",
-                        "is_omitted": true
-                    }
+                    ]
                 }
             }
         ],
@@ -85,7 +36,8 @@ class SubagentConfigOutputTest extends TestCase
             "execution_mode": "immediate",
             "timeout_secs": 10,
             "description": "test-value"
-        }
+        },
+        "pre_tool_speech": "force"
     }
     JSON;
 

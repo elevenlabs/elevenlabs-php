@@ -43,6 +43,12 @@ class ReceptionProvisionResellerWorkspaceRequest extends JsonSerializableType
   public ?string $language;
 
   /**
+   * The template the receptionist starts from, used with `complete_onboarding`. It must be one businesses can choose, for the business's vertical or `other`. Without it, the receptionist starts from your default for the vertical.
+   */
+  #[JsonProperty('template_id')]
+  public ?string $templateId;
+
+  /**
    * Bill the workspace's own customer instead of the reseller: it checks out and sees its billing itself, and the reseller earns a commission. Only for a reseller on standard billing.
    */
   #[JsonProperty('charge_customer')]
@@ -92,6 +98,7 @@ class ReceptionProvisionResellerWorkspaceRequest extends JsonSerializableType
    *   vertical?: ?value-of<\ElevenLabs\Types\ReceptionVertical>,
    *   businessCountry?: ?string,
    *   language?: ?string,
+   *   templateId?: ?string,
    *   chargeCustomer?: ?bool,
    *   subscription?: ?\ElevenLabs\Types\ProvisionResellerWorkspaceSubscription,
    *   phoneNumber?: ?string,
@@ -107,6 +114,7 @@ class ReceptionProvisionResellerWorkspaceRequest extends JsonSerializableType
     $this->vertical = $values['vertical'] ?? null;
     $this->businessCountry = $values['businessCountry'] ?? null;
     $this->language = $values['language'] ?? null;
+    $this->templateId = $values['templateId'] ?? null;
     $this->chargeCustomer = $values['chargeCustomer'] ?? null;
     $this->subscription = $values['subscription'] ?? null;
     $this->phoneNumber = $values['phoneNumber'] ?? null;
@@ -126,6 +134,9 @@ class ReceptionProvisionResellerWorkspaceRequest extends JsonSerializableType
     }
     if (array_key_exists('language', $values)) {
       $this->_dirtyFields['language'] = true;
+    }
+    if (array_key_exists('templateId', $values)) {
+      $this->_dirtyFields['template_id'] = true;
     }
     if (array_key_exists('chargeCustomer', $values)) {
       $this->_dirtyFields['charge_customer'] = true;
@@ -176,6 +187,13 @@ class ReceptionProvisionResellerWorkspaceRequest extends JsonSerializableType
       $parts[] = [
         'name' => 'language',
         'contents' => $this->language
+      ];
+    }
+
+    if ($this->templateId !== null) {
+      $parts[] = [
+        'name' => 'template_id',
+        'contents' => $this->templateId
       ];
     }
 
@@ -237,6 +255,7 @@ class ReceptionProvisionResellerWorkspaceRequest extends JsonSerializableType
   public function validate(): void
   {
     Validator::validateString($this->businessName, 'business_name', minLength: 1, maxLength: 100);
+    Validator::validateString($this->templateId, 'template_id', maxLength: 100);
     $this->subscription?->validate();
     foreach ($this->members ?? [] as $item) {
       $item->validate();

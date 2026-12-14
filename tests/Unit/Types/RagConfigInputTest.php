@@ -23,7 +23,8 @@ class RagConfigInputTest extends TestCase
             "enabled_strategies": [
                 "cat"
             ]
-        }
+        },
+        "include_source_urls": true
     }
     JSON;
 

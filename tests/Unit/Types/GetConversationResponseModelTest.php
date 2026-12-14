@@ -34,8 +34,6 @@ class GetConversationResponseModelTest extends TestCase
                 "delete_audio": true
             },
             "feedback": {
-                "type": "thumbs",
-                "overall_score": "like",
                 "likes": 1,
                 "dislikes": 1,
                 "rating": 1,
@@ -46,115 +44,13 @@ class GetConversationResponseModelTest extends TestCase
                 "dev_discount": true,
                 "is_burst": true,
                 "tier": "test-value",
-                "llm_usage": {
-                    "irreversible_generation": {
-                        "model_usage": {
-                            "key": {
-                                "input": {
-                                    "tokens": 1,
-                                    "price": 1
-                                },
-                                "input_cache_read": {
-                                    "tokens": 1,
-                                    "price": 1
-                                },
-                                "input_cache_write": {
-                                    "tokens": 1,
-                                    "price": 1
-                                },
-                                "output_total": {
-                                    "tokens": 1,
-                                    "price": 1
-                                },
-                                "output_total_reasoning_portion": {
-                                    "tokens": 1,
-                                    "price": 1
-                                }
-                            }
-                        }
-                    },
-                    "initiated_generation": {
-                        "model_usage": {
-                            "key": {
-                                "input": {
-                                    "tokens": 1,
-                                    "price": 1
-                                },
-                                "input_cache_read": {
-                                    "tokens": 1,
-                                    "price": 1
-                                },
-                                "input_cache_write": {
-                                    "tokens": 1,
-                                    "price": 1
-                                },
-                                "output_total": {
-                                    "tokens": 1,
-                                    "price": 1
-                                },
-                                "output_total_reasoning_portion": {
-                                    "tokens": 1,
-                                    "price": 1
-                                }
-                            }
-                        }
-                    }
-                },
                 "llm_price": 1,
                 "llm_charge": 1,
                 "call_charge": 1,
                 "platform_charge": 1,
-                "platform_usage": {
-                    "category_usage": {
-                        "key": {
-                            "credits": 1,
-                            "price": 1,
-                            "quantity": 1
-                        }
-                    }
-                },
                 "platform_price": 1,
                 "free_minutes_consumed": 1,
                 "free_llm_dollars_consumed": 1,
-                "tts_usage": {
-                    "primary_tts_model": "test-value",
-                    "total_audio_output_seconds": 1,
-                    "total_characters": 1,
-                    "per_voice_usage": [
-                        {
-                            "voice_id": "test-value",
-                            "audio_output_seconds": 1
-                        }
-                    ]
-                },
-                "asr_usage": {
-                    "asr_model": "test-value",
-                    "total_transcription_calls": 1,
-                    "total_audio_input_seconds": 1
-                },
-                "analysis": {
-                    "total": {
-                        "price": 1,
-                        "charge": 1,
-                        "runs": 1,
-                        "price_per_feature": {
-                            "key": 1
-                        },
-                        "charge_per_feature": {
-                            "key": 1
-                        }
-                    },
-                    "last_run": {
-                        "price": 1,
-                        "charge": 1,
-                        "price_per_feature": {
-                            "key": 1
-                        },
-                        "charge_per_feature": {
-                            "key": 1
-                        }
-                    }
-                },
                 "voice_surcharge_charge": 1
             },
             "phone_call": {
@@ -162,20 +58,13 @@ class GetConversationResponseModelTest extends TestCase
                 "phone_number_id": "test-value",
                 "agent_number": "test-value",
                 "external_number": "test-value",
-                "call_result": "answered",
                 "type": "twilio",
                 "stream_sid": "test-value",
                 "call_sid": "test-value"
             },
             "batch_call": {
                 "batch_call_id": "test-value",
-                "batch_call_recipient_id": "test-value",
-                "campaign": {
-                    "campaign_id": "test-value",
-                    "campaign_lead_id": "test-value",
-                    "cold_attempt": 1,
-                    "conversation_type": "initial"
-                }
+                "batch_call_recipient_id": "test-value"
             },
             "termination_reason": "test-value",
             "error": {
@@ -192,89 +81,9 @@ class GetConversationResponseModelTest extends TestCase
             },
             "text_only": true,
             "features_usage": {
-                "language_detection": {
-                    "enabled": true,
-                    "used": true
-                },
-                "transfer_to_agent": {
-                    "enabled": true,
-                    "used": true
-                },
-                "transfer_to_number": {
-                    "enabled": true,
-                    "used": true
-                },
-                "multivoice": {
-                    "enabled": true,
-                    "used": true
-                },
-                "dtmf_tones": {
-                    "enabled": true,
-                    "used": true
-                },
-                "external_mcp_servers": {
-                    "enabled": true,
-                    "used": true
-                },
                 "pii_zrm_workspace": true,
                 "pii_zrm_agent": true,
-                "tool_dynamic_variable_updates": {
-                    "enabled": true,
-                    "used": true
-                },
-                "is_livekit": true,
-                "voicemail_detection": {
-                    "enabled": true,
-                    "used": true
-                },
-                "dtmf_input": {
-                    "enabled": true,
-                    "used": true
-                },
-                "workflow": {
-                    "enabled": true,
-                    "tool_node": {
-                        "enabled": true,
-                        "used": true
-                    },
-                    "standalone_agent_node": {
-                        "enabled": true,
-                        "used": true
-                    },
-                    "phone_number_node": {
-                        "enabled": true,
-                        "used": true
-                    },
-                    "end_node": {
-                        "enabled": true,
-                        "used": true
-                    },
-                    "override_agent_node": {
-                        "enabled": true,
-                        "used": true
-                    }
-                },
-                "agent_testing": {
-                    "enabled": true,
-                    "tests_ran_after_last_modification": true,
-                    "tests_ran_in_last_7_days": true
-                },
-                "versioning": {
-                    "enabled": true,
-                    "used": true
-                },
-                "file_input": {
-                    "enabled": true,
-                    "used": true
-                },
-                "freeform_procedure": {
-                    "enabled": true,
-                    "used": true
-                },
-                "structured_procedure": {
-                    "enabled": true,
-                    "used": true
-                }
+                "is_livekit": true
             },
             "eleven_assistant": {
                 "is_eleven_assistant": true
@@ -293,42 +102,12 @@ class GetConversationResponseModelTest extends TestCase
                 "retry_count": 1,
                 "last_retry_timestamp": 1,
                 "last_processed_external_message_id": "test-value",
-                "integration_trigger_id": "test-value",
-                "platform_metadata": {
-                    "conversation_initiation_source": "plain_integration",
-                    "thread_id": "test-value",
-                    "workspace_id": "test-value"
-                }
+                "integration_trigger_id": "test-value"
             },
             "whatsapp": {
-                "direction": "inbound",
                 "whatsapp_phone_number_id": "test-value",
                 "whatsapp_user_id": "test-value",
-                "awaiting_first_user_message": true,
-                "recipient": {
-                    "phone": "test-value",
-                    "bsuid": "test-value"
-                },
-                "call_permission_request": {
-                    "state": "blocked",
-                    "requested_at_unix": 1,
-                    "responded_at_unix": 1,
-                    "permanent": true,
-                    "granted_by_user_call": true
-                },
-                "call_result": "answered",
-                "opening_message": {
-                    "template_name": "test-value",
-                    "wamid": "test-value",
-                    "sent_at_unix": 1,
-                    "delivered_at_unix": 1,
-                    "read_at_unix": 1,
-                    "replied_at_unix": 1,
-                    "failed_at_unix": 1,
-                    "error_code": "test-value",
-                    "pricing_category": "test-value",
-                    "billable": true
-                }
+                "awaiting_first_user_message": true
             },
             "sms": {
                 "direction": "inbound",
@@ -344,6 +123,16 @@ class GetConversationResponseModelTest extends TestCase
                     "reward_usd_cents": 1
                 }
             ],
+            "post_call_webhooks": {
+                "key": {
+                    "status": "delivered",
+                    "reason": "not_configured",
+                    "http_status_code": 1,
+                    "webhook_id": "test-value",
+                    "attempts": 1,
+                    "updated_at_unix_secs": 1
+                }
+            },
             "cost_fiat": 1
         },
         "analysis": {
@@ -352,7 +141,6 @@ class GetConversationResponseModelTest extends TestCase
                     "criteria_id": "test-value",
                     "result": "success",
                     "rationale": "test-value",
-                    "scoring_mode": "binary",
                     "score": 1,
                     "max_score": 1
                 }
@@ -362,21 +150,6 @@ class GetConversationResponseModelTest extends TestCase
                     "data_collection_id": "test-value",
                     "name": "test-value",
                     "value": "test-value",
-                    "json_schema": {
-                        "type": "boolean",
-                        "description": "test-value",
-                        "enum": [
-                            "test-value"
-                        ],
-                        "is_system_provided": true,
-                        "dynamic_variable": "test-value",
-                        "allowed_values": {
-                            "dynamic_variable": "test-value"
-                        },
-                        "allowed_values_dynamic_variable": "test-value",
-                        "constant_value": "test-value",
-                        "is_omitted": true
-                    },
                     "rationale": "test-value"
                 }
             },
@@ -385,7 +158,6 @@ class GetConversationResponseModelTest extends TestCase
                     "criteria_id": "test-value",
                     "result": "success",
                     "rationale": "test-value",
-                    "scoring_mode": "binary",
                     "score": 1,
                     "max_score": 1
                 }
@@ -395,21 +167,6 @@ class GetConversationResponseModelTest extends TestCase
                     "data_collection_id": "test-value",
                     "name": "test-value",
                     "value": "test-value",
-                    "json_schema": {
-                        "type": "boolean",
-                        "description": "test-value",
-                        "enum": [
-                            "test-value"
-                        ],
-                        "is_system_provided": true,
-                        "dynamic_variable": "test-value",
-                        "allowed_values": {
-                            "dynamic_variable": "test-value"
-                        },
-                        "allowed_values_dynamic_variable": "test-value",
-                        "constant_value": "test-value",
-                        "is_omitted": true
-                    },
                     "rationale": "test-value"
                 }
             ],
@@ -422,39 +179,6 @@ class GetConversationResponseModelTest extends TestCase
                     "scope": "conversation",
                     "source_agent_id": "test-value",
                     "source_branch_id": "test-value",
-                    "evaluation_criteria_results": {
-                        "key": {
-                            "criteria_id": "test-value",
-                            "result": "success",
-                            "rationale": "test-value",
-                            "scoring_mode": "binary",
-                            "score": 1,
-                            "max_score": 1
-                        }
-                    },
-                    "data_collection_results": {
-                        "key": {
-                            "data_collection_id": "test-value",
-                            "name": "test-value",
-                            "value": "test-value",
-                            "json_schema": {
-                                "type": "boolean",
-                                "description": "test-value",
-                                "enum": [
-                                    "test-value"
-                                ],
-                                "is_system_provided": true,
-                                "dynamic_variable": "test-value",
-                                "allowed_values": {
-                                    "dynamic_variable": "test-value"
-                                },
-                                "allowed_values_dynamic_variable": "test-value",
-                                "constant_value": "test-value",
-                                "is_omitted": true
-                            },
-                            "rationale": "test-value"
-                        }
-                    },
                     "successful": "success",
                     "success_score": 1
                 }
@@ -474,72 +198,6 @@ class GetConversationResponseModelTest extends TestCase
                     "keywords": [
                         "test-value"
                     ]
-                },
-                "turn": {
-                    "soft_timeout_config": {
-                        "message": "test-value",
-                        "additional_soft_timeout_messages": [
-                            "test-value"
-                        ]
-                    },
-                    "noisy_environment_message": "test-value"
-                },
-                "tts": {
-                    "model_id": "eleven_turbo_v2",
-                    "voice_id": "test-value",
-                    "supported_voices": [
-                        {
-                            "label": "test-value",
-                            "voice_id": "test-value",
-                            "description": "test-value",
-                            "language": "test-value",
-                            "model_family": "turbo",
-                            "optimize_streaming_latency": 0,
-                            "stability": 0,
-                            "speed": 0.7,
-                            "similarity_boost": 0,
-                            "clone_strength": 0
-                        }
-                    ],
-                    "stability": 1,
-                    "speed": 1,
-                    "similarity_boost": 1,
-                    "clone_strength": 1,
-                    "pronunciation_dictionary_locators": [
-                        {
-                            "pronunciation_dictionary_id": "test-value",
-                            "version_id": "test-value"
-                        }
-                    ]
-                },
-                "conversation": {
-                    "text_only": true,
-                    "max_duration_seconds": 1
-                },
-                "agent": {
-                    "first_message": "test-value",
-                    "language": "test-value",
-                    "max_conversation_duration_message": "test-value",
-                    "prompt": {
-                        "prompt": "test-value",
-                        "llm": "gpt-4o-mini",
-                        "reasoning_effort": "none",
-                        "tool_ids": [
-                            "test-value"
-                        ],
-                        "tool_ids_strict": true,
-                        "native_mcp_server_ids": [
-                            "test-value"
-                        ],
-                        "knowledge_base": [
-                            {
-                                "type": "file",
-                                "name": "test-value",
-                                "id": "test-value",
-                                "usage_mode": "prompt"
-                            }
-                        ]
-                    }
                 }
             },
             "custom_llm_extra_body": {
@@ -547,7 +205,6 @@ class GetConversationResponseModelTest extends TestCase
             },
             "user_id": "test-value",
             "source_info": {
-                "source": "unknown",
                 "version": "test-value"
             },
             "branch_id": "test-value",
@@ -590,27 +247,11 @@ class GetConversationResponseModelTest extends TestCase
                 },
                 "tool_calls": [
                     {
-                        "type": "system",
                         "request_id": "test-value",
                         "tool_name": "test-value",
                         "tool_id": "test-value",
                         "params_as_json": "test-value",
-                        "tool_has_been_called": true,
-                        "tool_details": {
-                            "type": "webhook",
-                            "method": "test-value",
-                            "url": "test-value",
-                            "headers": {
-                                "key": "test-value"
-                            },
-                            "path_params": {
-                                "key": "test-value"
-                            },
-                            "query_params": {
-                                "key": "test-value"
-                            },
-                            "body": "test-value"
-                        }
+                        "tool_has_been_called": true
                     }
                 ],
                 "tool_results": [
@@ -624,18 +265,7 @@ class GetConversationResponseModelTest extends TestCase
                         "tool_has_been_called": true,
                         "tool_latency_secs": 1,
                         "error_type": "test-value",
-                        "raw_error_message": "test-value",
-                        "dynamic_variable_updates": [
-                            {
-                                "variable_name": "test-value",
-                                "old_value": "test-value",
-                                "new_value": "test-value",
-                                "updated_at": 1,
-                                "tool_name": "test-value",
-                                "tool_request_id": "test-value"
-                            }
-                        ],
-                        "type": "client"
+                        "raw_error_message": "test-value"
                     }
                 ],
                 "feedback": {
@@ -646,15 +276,11 @@ class GetConversationResponseModelTest extends TestCase
                 "producing_llm": "test-value",
                 "time_in_call_secs": 1,
                 "conversation_turn_metrics": {
-                    "metrics": {
-                        "key": {
-                            "elapsed_time": 1
-                        }
-                    },
                     "convai_asr_provider": "test-value",
                     "convai_tts_model": "test-value",
                     "convai_tts_cascade": "test-value",
-                    "voice_id": "test-value"
+                    "voice_id": "test-value",
+                    "language": "test-value"
                 },
                 "rag_retrieval_info": {
                     "chunks": [
@@ -675,22 +301,6 @@ class GetConversationResponseModelTest extends TestCase
                     "model_usage": {
                         "key": {
                             "input": {
-                                "tokens": 1,
-                                "price": 1
-                            },
-                            "input_cache_read": {
-                                "tokens": 1,
-                                "price": 1
-                            },
-                            "input_cache_write": {
-                                "tokens": 1,
-                                "price": 1
-                            },
-                            "output_total": {
-                                "tokens": 1,
-                                "price": 1
-                            },
-                            "output_total_reasoning_portion": {
                                 "tokens": 1,
                                 "price": 1
                             }
@@ -718,12 +328,7 @@ class GetConversationResponseModelTest extends TestCase
                 "triggered_guardrails": [
                     {
                         "guardrail_type": "custom",
-                        "guardrail_name": "test-value",
-                        "execution_mode": "streaming",
-                        "guardrail_details": {
-                            "type": "llm",
-                            "rationale": "test-value"
-                        }
+                        "guardrail_name": "test-value"
                     }
                 ],
                 "file_input": {

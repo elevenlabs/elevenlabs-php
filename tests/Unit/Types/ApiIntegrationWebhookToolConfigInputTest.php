@@ -44,7 +44,6 @@ class ApiIntegrationWebhookToolConfigInputTest extends TestCase
         "api_schema_overrides": {
             "schema_overrides": {
                 "key": {
-                    "source": "constant",
                     "constant_value": "test-value"
                 }
             },

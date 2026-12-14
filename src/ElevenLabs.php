@@ -42,6 +42,7 @@ use ElevenLabs\TextToDialogueMultiContext\TextToDialogueMultiContextClient;
 use ElevenLabs\TextToSpeechMultiContext\TextToSpeechMultiContextClient;
 use ElevenLabs\Translation\TranslationClient;
 use ElevenLabs\Subtitling\SubtitlingClient;
+use ElevenLabs\_FernRoot_\_FernRoot_Client;
 
 use ElevenLabs\Core\Client\RawClient;
 
@@ -92,6 +93,7 @@ class ElevenLabs
   public TextToSpeechMultiContextClient $textToSpeechMultiContext;
   public TranslationClient $translation;
   public SubtitlingClient $subtitling;
+  public _FernRoot_Client $_fernRoot_;
   private array $options;
   /** @var RawClient $client */
   private RawClient $client;
@@ -102,8 +104,8 @@ class ElevenLabs
     $defaultHeaders = [
       'X-Fern-Language' => 'PHP',
       'X-Fern-SDK-Name' => 'ElevenLabs',
-      'X-Fern-SDK-Version' => '1.2.0',
-      'User-Agent' => 'elevenlabs/elevenlabs-php/1.2.0'
+      'X-Fern-SDK-Version' => '1.3.0',
+      'User-Agent' => 'elevenlabs/elevenlabs-php/1.3.0'
     ];
     if ($apiKey != null) {
       $defaultHeaders['xi-api-key'] = $apiKey;
@@ -162,6 +164,7 @@ class ElevenLabs
     );
     $this->translation = new TranslationClient($this->client, $this->options);
     $this->subtitling = new SubtitlingClient($this->client, $this->options);
+    $this->_fernRoot_ = new _FernRoot_Client($this->client, $this->options);
   }
 
   /**
@@ -301,6 +304,10 @@ class ElevenLabs
     $this->reception->team->invites->setBaseUrl($url);
     $this->reception->phoneNumbers->setBaseUrl($url);
     $this->reception->assets->setBaseUrl($url);
+    $this->reception->workspaces->setBaseUrl($url);
+    $this->reception->workspaces->usage->setBaseUrl($url);
+    $this->reception->workspaces->billingPeriods->setBaseUrl($url);
+    $this->reception->workspaces->team->setBaseUrl($url);
     $this->reception->services->setBaseUrl($url);
     $this->reception->products->setBaseUrl($url);
     $this->reception->products->stock->setBaseUrl($url);
@@ -310,8 +317,6 @@ class ElevenLabs
     $this->reception->locations->setBaseUrl($url);
     $this->reception->businessProfile->setBaseUrl($url);
     $this->reception->knowledgeSources->setBaseUrl($url);
-    $this->reception->workspaces->setBaseUrl($url);
-    $this->reception->workspaces->team->setBaseUrl($url);
     $this->reception->subscriptions->setBaseUrl($url);
     $this->reception->tiers->setBaseUrl($url);
     $this->reception->emailBranding->setBaseUrl($url);
@@ -354,6 +359,7 @@ class ElevenLabs
     $this->textToSpeechMultiContext->setBaseUrl($url);
     $this->translation->setBaseUrl($url);
     $this->subtitling->setBaseUrl($url);
+    $this->_fernRoot_->setBaseUrl($url);
   }
 }
 

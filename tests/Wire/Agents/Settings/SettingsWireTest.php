@@ -32,6 +32,8 @@ class SettingsWireTest extends TestCase
               "transcript_format": "json",
               "include_envelope": true,
               "exclude_transcript": true,
+              "lite_payload": true,
+              "audio_as_url": true,
               "send_audio": true
           },
           "can_use_mcp_servers": true,
@@ -76,6 +78,8 @@ class SettingsWireTest extends TestCase
               "transcript_format": "json",
               "include_envelope": true,
               "exclude_transcript": true,
+              "lite_payload": true,
+              "audio_as_url": true,
               "send_audio": true
           },
           "can_use_mcp_servers": true,
@@ -113,21 +117,23 @@ class SettingsWireTest extends TestCase
       'transcriptFormat' => $webhookTranscriptFormat,
       'includeEnvelope' => true,
       'excludeTranscript' => true,
+      'litePayload' => false,
+      'audioAsUrl' => false,
       'sendAudio' => true
     ]);
 
     $livekitStackType = \ElevenLabs\Types\LivekitStackType::Standard->value;
 
     $workspaceUserMemorySettings = new \ElevenLabs\Types\WorkspaceUserMemorySettings([
-      'retentionDays' => 1221
+      'retentionDays' => 816
     ]);
 
     $request = new \ElevenLabs\Agents\Settings\Requests\PatchConvAiSettingsRequest([
       'conversationInitiationClientDataWebhook' => $conversationInitiationClientDataWebhook,
       'webhooks' => $convAiWebhooks,
-      'canUseMcpServers' => true,
+      'canUseMcpServers' => false,
       'ragRetentionPeriodDays' => 10,
-      'conversationEmbeddingRetentionDays' => 62,
+      'conversationEmbeddingRetentionDays' => 90,
       'defaultLivekitStack' => $livekitStackType,
       'userMemory' => $workspaceUserMemorySettings
     ]);

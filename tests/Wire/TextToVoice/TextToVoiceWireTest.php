@@ -35,18 +35,6 @@ class TextToVoiceWireTest extends TestCase
                       "voice_id": "test-value",
                       "sample_id": "test-value",
                       "status": "not_started",
-                      "speakers": {
-                          "key": {
-                              "speaker_id": "test-value",
-                              "duration_secs": 1,
-                              "utterances": [
-                                  {
-                                      "start": 1,
-                                      "end": 1
-                                  }
-                              ]
-                          }
-                      },
                       "selected_speaker_ids": [
                           "test-value"
                       ]
@@ -80,14 +68,7 @@ class TextToVoiceWireTest extends TestCase
                       "date_unix": 1,
                       "accepted": true,
                       "similarity": 1,
-                      "levenshtein_distance": 1,
-                      "recording": {
-                          "recording_id": "test-value",
-                          "mime_type": "test-value",
-                          "size_bytes": 1,
-                          "upload_date_unix": 1,
-                          "transcription": "test-value"
-                      }
+                      "levenshtein_distance": 1
                   }
               ],
               "slice_ids": [
@@ -218,14 +199,7 @@ class TextToVoiceWireTest extends TestCase
                       "date_unix": 1,
                       "accepted": true,
                       "similarity": 1,
-                      "levenshtein_distance": 1,
-                      "recording": {
-                          "recording_id": "test-value",
-                          "mime_type": "test-value",
-                          "size_bytes": 1,
-                          "upload_date_unix": 1,
-                          "transcription": "test-value"
-                      }
+                      "levenshtein_distance": 1
                   }
               ]
           },
@@ -295,18 +269,18 @@ class TextToVoiceWireTest extends TestCase
       'voiceDescription' => 'A sassy squeaky mouse',
       'modelId' => $voiceDesignRequestModelModelId,
       'text' =>
-        'Lorem consectetur sunt seddolore aliqua minim labore Utut laborum proidentculpa non reprehenderit nostrud',
+        'labore ipsum Lorem culpairure Lorem adipisicingExcepteur dolor culpa inaliquip voluptatequis voluptate deserunt',
       'autoGenerateText' => false,
       'loudness' => 0.5,
-      'seed' => 1286507576,
+      'seed' => 1604443247,
       'guidanceScale' => 5,
       'streamPreviews' => true,
       'shouldEnhance' => true,
       'remixingSessionId' => 'remixing_session_id',
       'remixingSessionIterationId' => 'remixing_session_iteration_id',
-      'quality' => 0.53,
+      'quality' => -0.97,
       'referenceAudioBase64' => 'reference_audio_base64',
-      'promptStrength' => 0.27
+      'promptStrength' => 0.15
     ]);
     $sdk->textToVoice->design(request: $request);
 
@@ -347,15 +321,15 @@ class TextToVoiceWireTest extends TestCase
       'outputFormat' => $outputFormat->value,
       'voiceDescription' => 'Make the voice have a higher pitch.',
       'text' =>
-        'quis voluptate deseruntest nostrudcommodocillumculpa doloredolor ullamco nostrud ipsum iruresintdolor id commodo',
+        'elit dolor minimveniamdolore ex consecteturreprehenderitaute aliquipcupidatat Ut suntlaborum sunt occaecat eu aliquip',
       'autoGenerateText' => false,
       'loudness' => 0.5,
-      'seed' => 196797417,
+      'seed' => 1433030743,
       'guidanceScale' => 5,
       'streamPreviews' => true,
       'remixingSessionId' => 'remixing_session_id',
       'remixingSessionIterationId' => 'remixing_session_iteration_id',
-      'promptStrength' => 0.56
+      'promptStrength' => 0.4
     ]);
     $sdk->textToVoice->remix(request: $request, voiceId: '21m00Tcm4TlvDq8ikWAM');
 

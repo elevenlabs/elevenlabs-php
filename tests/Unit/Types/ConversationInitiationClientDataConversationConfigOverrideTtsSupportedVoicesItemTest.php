@@ -22,7 +22,8 @@ class ConversationInitiationClientDataConversationConfigOverrideTtsSupportedVoic
         "stability": 0,
         "speed": 0.7,
         "similarity_boost": 0,
-        "clone_strength": 0
+        "clone_strength": 0,
+        "gain_db": -12
     }
     JSON;
 

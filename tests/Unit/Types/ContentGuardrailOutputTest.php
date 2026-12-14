@@ -15,32 +15,25 @@ class ContentGuardrailOutputTest extends TestCase
         "execution_mode": "streaming",
         "config": {
             "sexual": {
-                "is_enabled": true,
-                "threshold": 1
+                "is_enabled": true
             },
             "violence": {
-                "is_enabled": true,
-                "threshold": 1
+                "is_enabled": true
             },
             "harassment": {
-                "is_enabled": true,
-                "threshold": 1
+                "is_enabled": true
             },
             "self_harm": {
-                "is_enabled": true,
-                "threshold": 1
+                "is_enabled": true
             },
             "profanity": {
-                "is_enabled": true,
-                "threshold": 1
+                "is_enabled": true
             },
             "religion_or_politics": {
-                "is_enabled": true,
-                "threshold": 1
+                "is_enabled": true
             },
             "medical_and_legal_information": {
-                "is_enabled": true,
-                "threshold": 1
+                "is_enabled": true
             }
         },
         "trigger_action": {

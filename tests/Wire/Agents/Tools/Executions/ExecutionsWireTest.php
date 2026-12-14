@@ -34,7 +34,6 @@ class ExecutionsWireTest extends TestCase
                   "error_type": "test-value",
                   "id": "test-value",
                   "tool_call_details": {
-                      "type": "webhook",
                       "method": "test-value",
                       "url": "test-value",
                       "headers": {
@@ -63,8 +62,8 @@ class ExecutionsWireTest extends TestCase
         'isError' => false,
         'agentId' => 'agent_id',
         'branchId' => 'branch_id',
-        'startTime' => 7.81,
-        'endTime' => 6.96
+        'startTime' => 6.31,
+        'endTime' => 2.78
       ]),
       toolId: 'tool_id'
     );

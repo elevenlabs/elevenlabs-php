@@ -17,7 +17,6 @@ class BodyCreateOrUpdateDeploymentsV1ConvaiAgentsAgentIdDeploymentsPostTest exte
                 {
                     "branch_id": "test-value",
                     "deployment_strategy": {
-                        "type": "percentage",
                         "traffic_percentage": 0
                     }
                 }

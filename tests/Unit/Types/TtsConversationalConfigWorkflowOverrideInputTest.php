@@ -25,7 +25,8 @@ class TtsConversationalConfigWorkflowOverrideInputTest extends TestCase
                 "stability": 0,
                 "speed": 0.7,
                 "similarity_boost": 0,
-                "clone_strength": 0
+                "clone_strength": 0,
+                "gain_db": -12
             }
         ],
         "expressive_mode": true,
@@ -41,6 +42,7 @@ class TtsConversationalConfigWorkflowOverrideInputTest extends TestCase
         "speed": 1,
         "similarity_boost": 1,
         "clone_strength": 1,
+        "gain_db": 1,
         "text_normalisation_type": "system_prompt",
         "pronunciation_dictionary_locators": [
             {

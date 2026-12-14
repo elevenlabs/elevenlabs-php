@@ -59,6 +59,12 @@ class SpeechEngineResponse extends JsonSerializableType
   public \ElevenLabs\Types\SpeechEngineAuthConfig $auth;
 
   /**
+   * Public verification metadata for authenticating inbound Speech Engine connections from ElevenLabs.
+   */
+  #[JsonProperty('upstream_auth')]
+  public ?\ElevenLabs\Types\SpeechEngineUpstreamAuthConfig $upstreamAuth;
+
+  /**
    * ISO language code used by the speech engine (e.g. 'en')
    */
   #[JsonProperty('language', required: true)]
@@ -107,6 +113,7 @@ class SpeechEngineResponse extends JsonSerializableType
    *   tags: string[],
    *   overrides: \ElevenLabs\Types\SpeechEngineConversationInitiationClientDataConfig,
    *   metadata: \ElevenLabs\Types\AgentMetadataDbModel,
+   *   upstreamAuth?: ?\ElevenLabs\Types\SpeechEngineUpstreamAuthConfig,
    *   accessInfo?: ?\ElevenLabs\Types\ResourceAccessInfo,
    * } $values
    */
@@ -123,6 +130,7 @@ class SpeechEngineResponse extends JsonSerializableType
     $this->privacy = $values['privacy'];
     $this->callLimits = $values['callLimits'];
     $this->auth = $values['auth'];
+    $this->upstreamAuth = $values['upstreamAuth'] ?? null;
     $this->language = $values['language'];
     $this->cascadeTimeoutSeconds = $values['cascadeTimeoutSeconds'];
     $this->tags = $values['tags'];
@@ -148,6 +156,9 @@ class SpeechEngineResponse extends JsonSerializableType
       'overrides' => true,
       'metadata' => true
     ];
+    if (array_key_exists('upstreamAuth', $values)) {
+      $this->_dirtyFields['upstream_auth'] = true;
+    }
     if (array_key_exists('accessInfo', $values)) {
       $this->_dirtyFields['access_info'] = true;
     }
@@ -220,6 +231,14 @@ class SpeechEngineResponse extends JsonSerializableType
       'headers' => ['Content-Type' => 'application/json']
     ];
 
+    if ($this->upstreamAuth !== null) {
+      $parts[] = [
+        'name' => 'upstream_auth',
+        'contents' => json_encode($this->upstreamAuth),
+        'headers' => ['Content-Type' => 'application/json']
+      ];
+    }
+
     $parts[] = [
       'name' => 'language',
       'contents' => $this->language
@@ -271,6 +290,7 @@ class SpeechEngineResponse extends JsonSerializableType
     $this->privacy->validate();
     $this->callLimits->validate();
     $this->auth->validate();
+    $this->upstreamAuth?->validate();
     $this->overrides->validate();
     $this->metadata->validate();
     $this->accessInfo?->validate();

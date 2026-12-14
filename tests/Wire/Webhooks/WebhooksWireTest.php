@@ -45,7 +45,7 @@ class WebhooksWireTest extends TestCase
     $sdk = new ElevenLabs(options: ['client' => $transport]);
     $sdk->webhooks->list(
       request: new \ElevenLabs\Webhooks\Requests\ListWebhooksRequest([
-        'includeUsages' => false
+        'includeUsages' => true
       ])
     );
 

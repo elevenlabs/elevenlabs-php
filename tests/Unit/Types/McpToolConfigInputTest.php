@@ -54,23 +54,12 @@ class McpToolConfigInputTest extends TestCase
                     ],
                     "is_system_provided": true,
                     "dynamic_variable": "test-value",
-                    "allowed_values": {
-                        "dynamic_variable": "test-value"
-                    },
                     "allowed_values_dynamic_variable": "test-value",
-                    "constant_value": "test-value",
                     "is_omitted": true
                 }
             },
             "required_constraints": {
                 "any_of": [
-                    {
-                        "required": [
-                            "test-value"
-                        ]
-                    }
-                ],
-                "all_of": [
                     {
                         "required": [
                             "test-value"
@@ -86,11 +75,7 @@ class McpToolConfigInputTest extends TestCase
                 ],
                 "is_system_provided": true,
                 "dynamic_variable": "test-value",
-                "allowed_values": {
-                    "dynamic_variable": "test-value"
-                },
                 "allowed_values_dynamic_variable": "test-value",
-                "constant_value": "test-value",
                 "is_omitted": true
             }
         },
@@ -105,7 +90,6 @@ class McpToolConfigInputTest extends TestCase
         "execution_mode": "immediate",
         "input_overrides": {
             "key": {
-                "source": "constant",
                 "constant_value": "test-value"
             }
         }

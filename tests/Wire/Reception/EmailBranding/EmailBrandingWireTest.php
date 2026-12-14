@@ -53,8 +53,8 @@ class EmailBrandingWireTest extends TestCase
       \ElevenLabs\Reception\EmailBranding\Types\ResellerEmailBrandingUpdateLanguage::En->value;
 
     $request = new \ElevenLabs\Reception\EmailBranding\Requests\ResellerEmailBrandingUpdate([
-      'brandColor' => '#d5C1b6',
-      'buttonTextColor' => '#D4cdBf',
+      'brandColor' => '#E0EDF3',
+      'buttonTextColor' => '#B6eeF5',
       'language' => $resellerEmailBrandingUpdateLanguage
     ]);
     $sdk->reception->emailBranding->update(request: $request);

@@ -16,7 +16,6 @@ class TriggeredGuardrailCommonModelTest extends TestCase
         "guardrail_name": "test-value",
         "execution_mode": "streaming",
         "guardrail_details": {
-            "type": "llm",
             "rationale": "test-value"
         }
     }

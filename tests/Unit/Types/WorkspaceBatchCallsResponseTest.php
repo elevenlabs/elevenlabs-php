@@ -37,18 +37,7 @@ class WorkspaceBatchCallsResponseTest extends TestCase
                 "retry_count": 1,
                 "telephony_call_config": {
                     "ringing_timeout_secs": 1,
-                    "twilio_call_recording_enabled": true,
-                    "twilio_machine_detection": {
-                        "mode": "enable",
-                        "actions": [
-                            {
-                                "action": "hang_up",
-                                "answered_by": [
-                                    "human"
-                                ]
-                            }
-                        ]
-                    }
+                    "twilio_call_recording_enabled": true
                 },
                 "target_concurrency_limit": 1,
                 "agent_name": "test-value",

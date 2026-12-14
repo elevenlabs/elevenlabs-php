@@ -16,7 +16,6 @@ class TemplatePortTest extends TestCase
         "content_schema": {
             "title": "test-value",
             "description": "test-value",
-            "type": "string",
             "enum": [
                 "test-value"
             ]

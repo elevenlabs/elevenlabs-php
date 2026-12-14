@@ -24,24 +24,7 @@ class OutboundCampaignsWireTest extends TestCase
                   "call_name": "test-value",
                   "agent_id": "test-value",
                   "channel_config": {
-                      "channel": "phone",
-                      "agent_phone_number_id": "test-value",
-                      "mode_config": {
-                          "ringing_timeout_secs": 1,
-                          "twilio_call_recording_enabled": true,
-                          "twilio_machine_detection": {
-                              "mode": "enable",
-                              "actions": [
-                                  {
-                                      "action": "hang_up",
-                                      "answered_by": [
-                                          "human"
-                                      ]
-                                  }
-                              ]
-                          },
-                          "mode": "voice"
-                      }
+                      "agent_phone_number_id": "test-value"
                   },
                   "status": "draft",
                   "policy": {
@@ -52,7 +35,6 @@ class OutboundCampaignsWireTest extends TestCase
                           "max_total_calls": 1,
                           "max_callbacks": 0,
                           "max_redirects": 0,
-                          "interval_placement": "start",
                           "rotate_step_seconds": 1,
                           "max_consecutive_failures_per_number": 1
                       },
@@ -67,19 +49,6 @@ class OutboundCampaignsWireTest extends TestCase
                                       "end": "test-value"
                                   }
                               ]
-                          }
-                      ],
-                      "date_overrides": [
-                          {
-                              "start_date": "test-value",
-                              "end_date": "test-value",
-                              "intervals": [
-                                  {
-                                      "start": "test-value",
-                                      "end": "test-value"
-                                  }
-                              ],
-                              "name": "test-value"
                           }
                       ],
                       "data_collection": {
@@ -110,14 +79,7 @@ class OutboundCampaignsWireTest extends TestCase
                   "counts": {
                       "leads": 1,
                       "terminal_leads": 1,
-                      "open_attention": 1,
-                      "delivery": {
-                          "sent": 1,
-                          "delivered": 1,
-                          "read": 1,
-                          "replied": 1,
-                          "failed": 1
-                      }
+                      "open_attention": 1
                   },
                   "agent_name": "test-value"
               }
@@ -213,24 +175,7 @@ class OutboundCampaignsWireTest extends TestCase
               "call_name": "test-value",
               "agent_id": "test-value",
               "channel_config": {
-                  "channel": "phone",
-                  "agent_phone_number_id": "test-value",
-                  "mode_config": {
-                      "ringing_timeout_secs": 1,
-                      "twilio_call_recording_enabled": true,
-                      "twilio_machine_detection": {
-                          "mode": "enable",
-                          "actions": [
-                              {
-                                  "action": "hang_up",
-                                  "answered_by": [
-                                      "human"
-                                  ]
-                              }
-                          ]
-                      },
-                      "mode": "voice"
-                  }
+                  "agent_phone_number_id": "test-value"
               },
               "status": "draft",
               "policy": {
@@ -241,7 +186,6 @@ class OutboundCampaignsWireTest extends TestCase
                       "max_total_calls": 1,
                       "max_callbacks": 0,
                       "max_redirects": 0,
-                      "interval_placement": "start",
                       "rotate_step_seconds": 1,
                       "max_consecutive_failures_per_number": 1
                   },
@@ -256,19 +200,6 @@ class OutboundCampaignsWireTest extends TestCase
                                   "end": "test-value"
                               }
                           ]
-                      }
-                  ],
-                  "date_overrides": [
-                      {
-                          "start_date": "test-value",
-                          "end_date": "test-value",
-                          "intervals": [
-                              {
-                                  "start": "test-value",
-                                  "end": "test-value"
-                              }
-                          ],
-                          "name": "test-value"
                       }
                   ],
                   "data_collection": {
@@ -299,14 +230,7 @@ class OutboundCampaignsWireTest extends TestCase
               "counts": {
                   "leads": 1,
                   "terminal_leads": 1,
-                  "open_attention": 1,
-                  "delivery": {
-                      "sent": 1,
-                      "delivered": 1,
-                      "read": 1,
-                      "replied": 1,
-                      "failed": 1
-                  }
+                  "open_attention": 1
               },
               "agent_name": "test-value"
           },
@@ -344,10 +268,11 @@ class OutboundCampaignsWireTest extends TestCase
       'language' => 'language',
       'modelFamily' => $ttsModelFamily,
       'optimizeStreamingLatency' => $ttsOptimizeStreamingLatency,
-      'stability' => 0.96,
-      'speed' => 1.01,
-      'similarityBoost' => 0.66,
-      'cloneStrength' => 0.51
+      'stability' => 0.37,
+      'speed' => 0.87,
+      'similarityBoost' => 0.54,
+      'cloneStrength' => 0.56,
+      'gainDb' => -1.21
     ]);
 
     $pydanticPronunciationDictionaryVersionLocator = new \ElevenLabs\Types\PydanticPronunciationDictionaryVersionLocator(
@@ -361,16 +286,17 @@ class OutboundCampaignsWireTest extends TestCase
       'modelId' => $ttsConversationalModel,
       'voiceId' => 'voice_id',
       'supportedVoices' => [],
-      'stability' => 5.19,
-      'speed' => 6.34,
-      'similarityBoost' => 0.19,
-      'cloneStrength' => 6.62,
+      'stability' => 5.13,
+      'speed' => 6.45,
+      'similarityBoost' => 7.91,
+      'cloneStrength' => 4.36,
+      'gainDb' => 7.93,
       'pronunciationDictionaryLocators' => []
     ]);
 
     $conversationConfigOverride = new \ElevenLabs\Types\ConversationConfigOverride([
-      'textOnly' => false,
-      'maxDurationSeconds' => 1
+      'textOnly' => true,
+      'maxDurationSeconds' => 3
     ]);
 
     $llm = \ElevenLabs\Types\Llm::Gpt4OMini->value;
@@ -393,7 +319,7 @@ class OutboundCampaignsWireTest extends TestCase
       'llm' => $llm,
       'reasoningEffort' => $llmReasoningEffort,
       'toolIds' => [],
-      'toolIdsStrict' => false,
+      'toolIdsStrict' => true,
       'nativeMcpServerIds' => [],
       'knowledgeBase' => []
     ]);
@@ -456,16 +382,16 @@ class OutboundCampaignsWireTest extends TestCase
       'maxRedirects' => 2,
       'intervalPlacement' => $intervalPlacement,
       'rotateStepSeconds' => 900,
-      'maxConsecutiveFailuresPerNumber' => 3
+      'maxConsecutiveFailuresPerNumber' => 22
     ]);
 
     $callingIntervalPolicy = new \ElevenLabs\Types\CallingIntervalPolicy([
-      'start' => '04:01',
-      'end' => '21:30'
+      'start' => '20:20',
+      'end' => '24:00'
     ]);
 
     $callingPeriod = new \ElevenLabs\Types\CallingPeriod([
-      'weekdays' => [6],
+      'weekdays' => [0],
       'intervals' => [$callingIntervalPolicy]
     ]);
 
@@ -524,7 +450,7 @@ class OutboundCampaignsWireTest extends TestCase
 
     $phoneVoiceConfigInput = new \ElevenLabs\Types\PhoneVoiceConfigInput([
       'ringingTimeoutSecs' => 60,
-      'twilioCallRecordingEnabled' => true,
+      'twilioCallRecordingEnabled' => false,
       'twilioMachineDetection' => $twilioMachineDetectionConfig,
       'mode' => $phoneVoiceConfigInputMode
     ]);
@@ -542,11 +468,11 @@ class OutboundCampaignsWireTest extends TestCase
       'callName' => 'call_name',
       'agentId' => 'agent_id',
       'recipients' => [$submitCampaignRecipient],
-      'scheduledTimeUnix' => 1,
+      'scheduledTimeUnix' => 10,
       'timezone' => 'timezone',
       'branchId' => 'branch_id',
       'environment' => 'environment',
-      'targetConcurrencyLimit' => 3,
+      'targetConcurrencyLimit' => 7,
       'idempotencyKey' => 'idempotency_key',
       'policy' => $policyConfigInput,
       'variant' => $campaignVariant,
@@ -575,24 +501,7 @@ class OutboundCampaignsWireTest extends TestCase
           "call_name": "test-value",
           "agent_id": "test-value",
           "channel_config": {
-              "channel": "phone",
-              "agent_phone_number_id": "test-value",
-              "mode_config": {
-                  "ringing_timeout_secs": 1,
-                  "twilio_call_recording_enabled": true,
-                  "twilio_machine_detection": {
-                      "mode": "enable",
-                      "actions": [
-                          {
-                              "action": "hang_up",
-                              "answered_by": [
-                                  "human"
-                              ]
-                          }
-                      ]
-                  },
-                  "mode": "voice"
-              }
+              "agent_phone_number_id": "test-value"
           },
           "status": "draft",
           "policy": {
@@ -603,7 +512,6 @@ class OutboundCampaignsWireTest extends TestCase
                   "max_total_calls": 1,
                   "max_callbacks": 0,
                   "max_redirects": 0,
-                  "interval_placement": "start",
                   "rotate_step_seconds": 1,
                   "max_consecutive_failures_per_number": 1
               },
@@ -624,12 +532,6 @@ class OutboundCampaignsWireTest extends TestCase
                   {
                       "start_date": "test-value",
                       "end_date": "test-value",
-                      "intervals": [
-                          {
-                              "start": "test-value",
-                              "end": "test-value"
-                          }
-                      ],
                       "name": "test-value"
                   }
               ],
@@ -772,24 +674,7 @@ class OutboundCampaignsWireTest extends TestCase
           "call_name": "test-value",
           "agent_id": "test-value",
           "channel_config": {
-              "channel": "phone",
-              "agent_phone_number_id": "test-value",
-              "mode_config": {
-                  "ringing_timeout_secs": 1,
-                  "twilio_call_recording_enabled": true,
-                  "twilio_machine_detection": {
-                      "mode": "enable",
-                      "actions": [
-                          {
-                              "action": "hang_up",
-                              "answered_by": [
-                                  "human"
-                              ]
-                          }
-                      ]
-                  },
-                  "mode": "voice"
-              }
+              "agent_phone_number_id": "test-value"
           },
           "status": "draft",
           "policy": {
@@ -800,7 +685,6 @@ class OutboundCampaignsWireTest extends TestCase
                   "max_total_calls": 1,
                   "max_callbacks": 0,
                   "max_redirects": 0,
-                  "interval_placement": "start",
                   "rotate_step_seconds": 1,
                   "max_consecutive_failures_per_number": 1
               },
@@ -821,12 +705,6 @@ class OutboundCampaignsWireTest extends TestCase
                   {
                       "start_date": "test-value",
                       "end_date": "test-value",
-                      "intervals": [
-                          {
-                              "start": "test-value",
-                              "end": "test-value"
-                          }
-                      ],
                       "name": "test-value"
                   }
               ],
@@ -893,24 +771,7 @@ class OutboundCampaignsWireTest extends TestCase
           "call_name": "test-value",
           "agent_id": "test-value",
           "channel_config": {
-              "channel": "phone",
-              "agent_phone_number_id": "test-value",
-              "mode_config": {
-                  "ringing_timeout_secs": 1,
-                  "twilio_call_recording_enabled": true,
-                  "twilio_machine_detection": {
-                      "mode": "enable",
-                      "actions": [
-                          {
-                              "action": "hang_up",
-                              "answered_by": [
-                                  "human"
-                              ]
-                          }
-                      ]
-                  },
-                  "mode": "voice"
-              }
+              "agent_phone_number_id": "test-value"
           },
           "status": "draft",
           "policy": {
@@ -921,7 +782,6 @@ class OutboundCampaignsWireTest extends TestCase
                   "max_total_calls": 1,
                   "max_callbacks": 0,
                   "max_redirects": 0,
-                  "interval_placement": "start",
                   "rotate_step_seconds": 1,
                   "max_consecutive_failures_per_number": 1
               },
@@ -942,12 +802,6 @@ class OutboundCampaignsWireTest extends TestCase
                   {
                       "start_date": "test-value",
                       "end_date": "test-value",
-                      "intervals": [
-                          {
-                              "start": "test-value",
-                              "end": "test-value"
-                          }
-                      ],
                       "name": "test-value"
                   }
               ],
@@ -1014,24 +868,7 @@ class OutboundCampaignsWireTest extends TestCase
           "call_name": "test-value",
           "agent_id": "test-value",
           "channel_config": {
-              "channel": "phone",
-              "agent_phone_number_id": "test-value",
-              "mode_config": {
-                  "ringing_timeout_secs": 1,
-                  "twilio_call_recording_enabled": true,
-                  "twilio_machine_detection": {
-                      "mode": "enable",
-                      "actions": [
-                          {
-                              "action": "hang_up",
-                              "answered_by": [
-                                  "human"
-                              ]
-                          }
-                      ]
-                  },
-                  "mode": "voice"
-              }
+              "agent_phone_number_id": "test-value"
           },
           "status": "draft",
           "policy": {
@@ -1042,7 +879,6 @@ class OutboundCampaignsWireTest extends TestCase
                   "max_total_calls": 1,
                   "max_callbacks": 0,
                   "max_redirects": 0,
-                  "interval_placement": "start",
                   "rotate_step_seconds": 1,
                   "max_consecutive_failures_per_number": 1
               },
@@ -1063,12 +899,6 @@ class OutboundCampaignsWireTest extends TestCase
                   {
                       "start_date": "test-value",
                       "end_date": "test-value",
-                      "intervals": [
-                          {
-                              "start": "test-value",
-                              "end": "test-value"
-                          }
-                      ],
                       "name": "test-value"
                   }
               ],

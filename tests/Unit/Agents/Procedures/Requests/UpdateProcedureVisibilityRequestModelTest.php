@@ -14,7 +14,6 @@ class UpdateProcedureVisibilityRequestModelTest extends TestCase
     {
         "visibility": {
             "expression": {
-                "type": "string_literal",
                 "value": "test-value"
             }
         }

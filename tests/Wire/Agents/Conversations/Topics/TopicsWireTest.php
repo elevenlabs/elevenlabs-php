@@ -28,32 +28,7 @@ class TopicsWireTest extends TestCase
                   "x_2d": 1,
                   "y_2d": 1,
                   "metrics": {
-                      "conversation_count": 1,
-                      "sentiment": {
-                          "sentiment": {
-                              "count": 1,
-                              "sum": 1,
-                              "min": 1,
-                              "max": 1
-                          },
-                          "frustration": {
-                              "count": 1,
-                              "sum": 1,
-                              "min": 1,
-                              "max": 1
-                          },
-                          "positive_count": 1,
-                          "neutral_count": 1,
-                          "negative_count": 1
-                      },
-                      "evaluation_criteria": [
-                          {
-                              "criteria_id": "test-value",
-                              "success_count": 1,
-                              "failure_count": 1,
-                              "unknown_count": 1
-                          }
-                      ]
+                      "conversation_count": 1
                   },
                   "success_rate": 1
               }
@@ -71,11 +46,11 @@ class TopicsWireTest extends TestCase
     $sortDirection = \ElevenLabs\Types\SortDirection::Asc;
     $sdk->agents->conversations->topics->get(
       request: new \ElevenLabs\Agents\Conversations\Topics\Requests\GetTopicsRequest([
-        'pageSize' => 13,
+        'pageSize' => 10,
         'sortBy' => $sortBy->value,
         'sortDirection' => $sortDirection->value,
-        'fromUnixSecs' => 9,
-        'toUnixSecs' => 9,
+        'fromUnixSecs' => 2,
+        'toUnixSecs' => 2,
         'includeEvaluationCriteria' => true,
         'cursor' => 'cursor'
       ]),

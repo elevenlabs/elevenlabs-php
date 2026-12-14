@@ -21,34 +21,15 @@ class OpenAiSessionConfigInputTest extends TestCase
         "audio": {
             "input": {
                 "format": {
-                    "type": "audio/pcm",
                     "rate": 1
-                },
-                "transcription": {
-                    "language": "test-value"
-                },
-                "turn_detection": {
-                    "type": "semantic_vad",
-                    "eagerness": "low",
-                    "create_response": true,
-                    "interrupt_response": true,
-                    "threshold": 1,
-                    "prefix_padding_ms": 1,
-                    "silence_duration_ms": 1,
-                    "turn_timeout": 1
-                },
-                "pacing": "realtime"
+                }
             },
             "output": {
-                "format": {
-                    "type": "audio/pcm"
-                },
                 "voice": "test-value"
             }
         },
         "tools": [
             {
-                "type": "function",
                 "name": "test-value",
                 "description": "test-value",
                 "parameters": {
@@ -62,8 +43,6 @@ class OpenAiSessionConfigInputTest extends TestCase
         "max_response_output_tokens": 1,
         "max_duration_seconds": 60,
         "turn_detection": {
-            "type": "semantic_vad",
-            "eagerness": "low",
             "create_response": true,
             "interrupt_response": true,
             "threshold": 1,

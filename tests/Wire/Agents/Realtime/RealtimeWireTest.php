@@ -27,14 +27,11 @@ class RealtimeWireTest extends TestCase
                       "is_creator": true,
                       "creator_name": "test-value",
                       "creator_email": "test-value",
-                      "role": "admin",
-                      "anonymous_access_level_override": "admin",
-                      "access_source": "creator"
+                      "role": "admin"
                   },
                   "sharing": {
                       "people_count": 1,
-                      "shared_with_everyone": true,
-                      "everyone_role": "admin"
+                      "shared_with_everyone": true
                   },
                   "created_at_unix_secs": 1
               }
@@ -284,34 +281,12 @@ class RealtimeWireTest extends TestCase
               "audio": {
                   "input": {
                       "format": {
-                          "type": "audio/pcm",
                           "rate": 1
-                      },
-                      "transcription": {
-                          "language": "test-value"
-                      },
-                      "turn_detection": {
-                          "type": "semantic_vad",
-                          "eagerness": "low",
-                          "create_response": true,
-                          "interrupt_response": true,
-                          "threshold": 1,
-                          "prefix_padding_ms": 1,
-                          "silence_duration_ms": 1,
-                          "turn_timeout": 1
-                      },
-                      "pacing": "realtime"
-                  },
-                  "output": {
-                      "format": {
-                          "type": "audio/pcm"
-                      },
-                      "voice": "test-value"
+                      }
                   }
               },
               "tools": [
                   {
-                      "type": "function",
                       "name": "test-value",
                       "description": "test-value",
                       "parameters": {
@@ -354,9 +329,9 @@ class RealtimeWireTest extends TestCase
       'eagerness' => $eagerness,
       'createResponse' => true,
       'interruptResponse' => true,
-      'threshold' => 3.85,
-      'prefixPaddingMs' => 2,
-      'silenceDurationMs' => 8,
+      'threshold' => 4.44,
+      'prefixPaddingMs' => 8,
+      'silenceDurationMs' => 6,
       'turnTimeout' => -1
     ]);
 
@@ -390,7 +365,7 @@ class RealtimeWireTest extends TestCase
       'name' => 'name',
       'description' => 'description',
       'parameters' => [],
-      'responseTimeoutSecs' => 7
+      'responseTimeoutSecs' => 4
     ]);
     $openAiSessionConfigInputToolsItem = \ElevenLabs\Types\OpenAiSessionConfigInputToolsItem::function(
       $openAiFunctionTool
@@ -416,16 +391,16 @@ class RealtimeWireTest extends TestCase
       'eagerness' => $eagerness,
       'createResponse' => true,
       'interruptResponse' => true,
-      'threshold' => 3.85,
-      'prefixPaddingMs' => 2,
-      'silenceDurationMs' => 8,
+      'threshold' => 4.44,
+      'prefixPaddingMs' => 8,
+      'silenceDurationMs' => 6,
       'turnTimeout' => -1
     ]);
 
     $openAiSessionConfigInputTracing =
       \ElevenLabs\Types\OpenAiSessionConfigInputTracing1::Auto->value;
 
-    $openAiSessionConfigInputTruncation = 'proident ';
+    $openAiSessionConfigInputTruncation = 'deserunt';
 
     $openAiSessionConfigInput = new \ElevenLabs\Types\OpenAiSessionConfigInput([
       'type' => $openAiSessionConfigInputType,
@@ -441,7 +416,7 @@ class RealtimeWireTest extends TestCase
       'turnDetection' => $openAiSessionConfigInputTurnDetection,
       'tracing' => $openAiSessionConfigInputTracing,
       'include' => [],
-      'parallelToolCalls' => true,
+      'parallelToolCalls' => false,
       'reasoning' => [],
       'truncation' => $openAiSessionConfigInputTruncation,
       'prompt' => []
@@ -451,7 +426,7 @@ class RealtimeWireTest extends TestCase
 
     $expiresAfter = new \ElevenLabs\Types\ExpiresAfter([
       'anchor' => $expiresAfterAnchor,
-      'seconds' => 3
+      'seconds' => 6
     ]);
 
     $request = new \ElevenLabs\Types\CreateClientSecretRequest([

@@ -43,6 +43,12 @@ enum AuditActivityName: string
   case DomainVerificationManagement = 'Domain Verification Management';
   case DomainVerificationRemoval = 'Domain Verification Removal';
   case DomainVerificationStatusUpdate = 'Domain Verification Status Update';
+  case ElevenAiAccountCreated = 'ElevenAI Account Created';
+  case ElevenAiMeetingAccessUpdated = 'ElevenAI Meeting Access Updated';
+  case ElevenAiMeetingAutoShared = 'ElevenAI Meeting Auto Shared';
+  case ElevenAiMeetingPublished = 'ElevenAI Meeting Published';
+  case ElevenAiMeetingShareLinkRotated = 'ElevenAI Meeting Share Link Rotated';
+  case ElevenAiMeetingUnpublished = 'ElevenAI Meeting Unpublished';
   case EncryptionKeyDeleted = 'Encryption Key Deleted';
   case EncryptionKeyPaused = 'Encryption Key Paused';
   case EncryptionKeyRegistered = 'Encryption Key Registered';

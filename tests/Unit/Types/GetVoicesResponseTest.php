@@ -27,26 +27,6 @@ class GetVoicesResponseTest extends TestCase
                         "remove_background_noise": true,
                         "has_isolated_audio": true,
                         "has_isolated_audio_preview": true,
-                        "speaker_separation": {
-                            "voice_id": "test-value",
-                            "sample_id": "test-value",
-                            "status": "not_started",
-                            "speakers": {
-                                "key": {
-                                    "speaker_id": "test-value",
-                                    "duration_secs": 1,
-                                    "utterances": [
-                                        {
-                                            "start": 1,
-                                            "end": 1
-                                        }
-                                    ]
-                                }
-                            },
-                            "selected_speaker_ids": [
-                                "test-value"
-                            ]
-                        },
                         "trim_start": 1,
                         "trim_end": 1
                     }
@@ -54,9 +34,6 @@ class GetVoicesResponseTest extends TestCase
                 "category": "generated",
                 "fine_tuning": {
                     "is_allowed_to_fine_tune": true,
-                    "state": {
-                        "key": "not_started"
-                    },
                     "verification_failures": [
                         "test-value"
                     ],
@@ -70,38 +47,9 @@ class GetVoicesResponseTest extends TestCase
                         "key": "test-value"
                     },
                     "dataset_duration_seconds": 1,
-                    "verification_attempts": [
-                        {
-                            "text": "test-value",
-                            "date_unix": 1,
-                            "accepted": true,
-                            "similarity": 1,
-                            "levenshtein_distance": 1,
-                            "recording": {
-                                "recording_id": "test-value",
-                                "mime_type": "test-value",
-                                "size_bytes": 1,
-                                "upload_date_unix": 1,
-                                "transcription": "test-value"
-                            }
-                        }
-                    ],
                     "slice_ids": [
                         "test-value"
                     ],
-                    "manual_verification": {
-                        "extra_text": "test-value",
-                        "request_time_unix": 1,
-                        "files": [
-                            {
-                                "file_id": "test-value",
-                                "file_name": "test-value",
-                                "mime_type": "test-value",
-                                "size_bytes": 1,
-                                "upload_date_unix": 1
-                            }
-                        ]
-                    },
                     "max_verification_attempts": 1,
                     "next_max_verification_attempts_reset_unix_ms": 1,
                     "finetuning_state": "test-value"
@@ -123,7 +71,6 @@ class GetVoicesResponseTest extends TestCase
                     "clone_strength": 0
                 },
                 "sharing": {
-                    "status": "enabled",
                     "history_item_sample_id": "test-value",
                     "date_unix": 1,
                     "whitelisted_emails": [
@@ -140,7 +87,6 @@ class GetVoicesResponseTest extends TestCase
                     "disable_at_unix": 1,
                     "voice_mixing_allowed": true,
                     "featured": true,
-                    "category": "generated",
                     "reader_app_enabled": true,
                     "image_url": "test-value",
                     "ban_reason": "test-value",
@@ -151,38 +97,12 @@ class GetVoicesResponseTest extends TestCase
                     "labels": {
                         "key": "test-value"
                     },
-                    "review_status": "not_requested",
                     "review_message": "test-value",
                     "enabled_in_library": true,
                     "instagram_username": "test-value",
                     "twitter_username": "test-value",
                     "youtube_username": "test-value",
-                    "tiktok_username": "test-value",
-                    "moderation_check": {
-                        "date_checked_unix": 1,
-                        "name_value": "test-value",
-                        "name_check": true,
-                        "description_value": "test-value",
-                        "description_check": true,
-                        "sample_ids": [
-                            "test-value"
-                        ],
-                        "sample_checks": [
-                            1
-                        ],
-                        "captcha_ids": [
-                            "test-value"
-                        ],
-                        "captcha_checks": [
-                            1
-                        ]
-                    },
-                    "reader_restricted_on": [
-                        {
-                            "resource_type": "read",
-                            "resource_id": "test-value"
-                        }
-                    ]
+                    "tiktok_username": "test-value"
                 },
                 "high_quality_base_model_ids": [
                     "test-value"
@@ -207,23 +127,7 @@ class GetVoicesResponseTest extends TestCase
                         "test-value"
                     ],
                     "verification_attempts_count": 1,
-                    "language": "test-value",
-                    "verification_attempts": [
-                        {
-                            "text": "test-value",
-                            "date_unix": 1,
-                            "accepted": true,
-                            "similarity": 1,
-                            "levenshtein_distance": 1,
-                            "recording": {
-                                "recording_id": "test-value",
-                                "mime_type": "test-value",
-                                "size_bytes": 1,
-                                "upload_date_unix": 1,
-                                "transcription": "test-value"
-                            }
-                        }
-                    ]
+                    "language": "test-value"
                 },
                 "permission_on_resource": "test-value",
                 "is_owner": true,

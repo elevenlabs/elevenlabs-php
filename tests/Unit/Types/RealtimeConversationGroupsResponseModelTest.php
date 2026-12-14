@@ -21,14 +21,11 @@ class RealtimeConversationGroupsResponseModelTest extends TestCase
                     "is_creator": true,
                     "creator_name": "test-value",
                     "creator_email": "test-value",
-                    "role": "admin",
-                    "anonymous_access_level_override": "admin",
-                    "access_source": "creator"
+                    "role": "admin"
                 },
                 "sharing": {
                     "people_count": 1,
-                    "shared_with_everyone": true,
-                    "everyone_role": "admin"
+                    "shared_with_everyone": true
                 },
                 "created_at_unix_secs": 1
             }

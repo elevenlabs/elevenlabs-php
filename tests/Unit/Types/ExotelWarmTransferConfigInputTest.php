@@ -13,8 +13,7 @@ class ExotelWarmTransferConfigInputTest extends TestCase
     $json = <<<'JSON'
     {
         "transfer_destination": {
-            "destination": "test-value",
-            "type": "phone"
+            "destination": "test-value"
         },
         "type": "exotel_warm_transfer"
     }

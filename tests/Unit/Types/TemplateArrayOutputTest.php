@@ -21,7 +21,6 @@ class TemplateArrayOutputTest extends TestCase
             {
                 "id": "test-value",
                 "status": "pending",
-                "failure_reason": "timeout",
                 "error_message": "test-value",
                 "content_url": "test-value",
                 "content_mime_type": "test-value",

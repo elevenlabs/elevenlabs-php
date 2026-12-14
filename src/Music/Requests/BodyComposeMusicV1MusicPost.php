@@ -77,6 +77,12 @@ class BodyComposeMusicV1MusicPost extends JsonSerializableType
   public ?string $finetuneId;
 
   /**
+   * How strongly the finetune influences the generation. Defaults to 1.0 (full strength). Lower values soften the influence of the finetune, leaving more room for prompt-level steering. Only meaningful when `finetune_id` is also provided.
+   */
+  #[JsonProperty('finetune_strength')]
+  public ?float $finetuneStrength;
+
+  /**
    * Controls how strictly section durations in the `composition_plan` are enforced. Only used with `composition_plan` and only applies to `music_v1`; for `music_v2` and `music_v2_5` section durations are always enforced and this is ignored. When false for `music_v1`, the model may adjust individual section durations for better quality and latency, while preserving the total song duration from the plan.
    */
   #[JsonProperty('respect_sections_durations')]
@@ -105,6 +111,7 @@ class BodyComposeMusicV1MusicPost extends JsonSerializableType
    *   seed?: ?int,
    *   forceInstrumental?: ?bool,
    *   finetuneId?: ?string,
+   *   finetuneStrength?: ?float,
    *   respectSectionsDurations?: ?bool,
    *   storeForInpainting?: ?bool,
    *   signWithC2Pa?: ?bool,
@@ -121,6 +128,7 @@ class BodyComposeMusicV1MusicPost extends JsonSerializableType
     $this->seed = $values['seed'] ?? null;
     $this->forceInstrumental = $values['forceInstrumental'] ?? null;
     $this->finetuneId = $values['finetuneId'] ?? null;
+    $this->finetuneStrength = $values['finetuneStrength'] ?? null;
     $this->respectSectionsDurations = $values['respectSectionsDurations'] ?? null;
     $this->storeForInpainting = $values['storeForInpainting'] ?? null;
     $this->signWithC2Pa = $values['signWithC2Pa'] ?? null;
@@ -145,6 +153,9 @@ class BodyComposeMusicV1MusicPost extends JsonSerializableType
     }
     if (array_key_exists('finetuneId', $values)) {
       $this->_dirtyFields['finetune_id'] = true;
+    }
+    if (array_key_exists('finetuneStrength', $values)) {
+      $this->_dirtyFields['finetune_strength'] = true;
     }
     if (array_key_exists('respectSectionsDurations', $values)) {
       $this->_dirtyFields['respect_sections_durations'] = true;
@@ -210,6 +221,13 @@ class BodyComposeMusicV1MusicPost extends JsonSerializableType
       ];
     }
 
+    if ($this->finetuneStrength !== null) {
+      $parts[] = [
+        'name' => 'finetune_strength',
+        'contents' => (string) $this->finetuneStrength
+      ];
+    }
+
     if ($this->respectSectionsDurations !== null) {
       $parts[] = [
         'name' => 'respect_sections_durations',
@@ -240,5 +258,6 @@ class BodyComposeMusicV1MusicPost extends JsonSerializableType
     Validator::validateNumber($this->musicLengthMs, 'music_length_ms', min: 3000, max: 600000);
     Validator::validateNumber($this->seed, 'seed', min: 0, max: 2147483647);
     Validator::validateString($this->finetuneId, 'finetune_id', maxLength: 100);
+    Validator::validateNumber($this->finetuneStrength, 'finetune_strength', max: 1);
   }
 }

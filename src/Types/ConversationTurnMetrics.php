@@ -38,12 +38,19 @@ class ConversationTurnMetrics extends JsonSerializableType
   public ?string $voiceId;
 
   /**
+   * Language of the message in this turn. Set on agent turns with generated speech, to the language the agent was speaking in.
+   */
+  #[JsonProperty('language')]
+  public ?string $language;
+
+  /**
    * @param array{
    *   metrics?: array<string, \ElevenLabs\Types\MetricRecord>|null,
    *   convaiAsrProvider?: ?string,
    *   convaiTtsModel?: ?string,
    *   convaiTtsCascade?: ?string,
    *   voiceId?: ?string,
+   *   language?: ?string,
    * } $values
    */
   public function __construct(array $values = [])
@@ -53,6 +60,7 @@ class ConversationTurnMetrics extends JsonSerializableType
     $this->convaiTtsModel = $values['convaiTtsModel'] ?? null;
     $this->convaiTtsCascade = $values['convaiTtsCascade'] ?? null;
     $this->voiceId = $values['voiceId'] ?? null;
+    $this->language = $values['language'] ?? null;
 
     if (array_key_exists('metrics', $values)) {
       $this->_dirtyFields['metrics'] = true;
@@ -68,6 +76,9 @@ class ConversationTurnMetrics extends JsonSerializableType
     }
     if (array_key_exists('voiceId', $values)) {
       $this->_dirtyFields['voice_id'] = true;
+    }
+    if (array_key_exists('language', $values)) {
+      $this->_dirtyFields['language'] = true;
     }
   }
 
@@ -107,6 +118,13 @@ class ConversationTurnMetrics extends JsonSerializableType
       $parts[] = [
         'name' => 'voice_id',
         'contents' => $this->voiceId
+      ];
+    }
+
+    if ($this->language !== null) {
+      $parts[] = [
+        'name' => 'language',
+        'contents' => $this->language
       ];
     }
 

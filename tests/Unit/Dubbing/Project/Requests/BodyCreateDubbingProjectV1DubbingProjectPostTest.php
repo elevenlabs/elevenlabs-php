@@ -22,7 +22,8 @@ class BodyCreateDubbingProjectV1DubbingProjectPostTest extends TestCase
         "webhook_ids": [
             "test-value"
         ],
-        "target_language": "test-value"
+        "target_language": "test-value",
+        "priority": 0
     }
     JSON;
 

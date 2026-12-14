@@ -113,6 +113,7 @@ class SpeechToTextClient extends BaseService
     $token = $request->token;
     $audioFormat = $request->audioFormat;
     $numChannels = $request->numChannels;
+    $useMultiChannel = $request->useMultiChannel;
     $languageCode = $request->languageCode;
     $secondaryLanguages = $request->secondaryLanguages;
     $commitStrategy = $request->commitStrategy;
@@ -145,6 +146,7 @@ class SpeechToTextClient extends BaseService
               'token' => $token,
               'audio_format' => $audioFormat,
               'num_channels' => $numChannels,
+              'use_multi_channel' => $useMultiChannel,
               'language_code' => $languageCode,
               'secondary_languages' => $secondaryLanguages,
               'commit_strategy' => $commitStrategy,

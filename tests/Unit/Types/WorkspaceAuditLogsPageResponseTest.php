@@ -30,7 +30,6 @@ class WorkspaceAuditLogsPageResponseTest extends TestCase
                     "user": {
                         "name": "test-value",
                         "uid": "test-value",
-                        "type_id": 0,
                         "type": "test-value",
                         "email_addr": "test-value",
                         "full_name": "test-value",

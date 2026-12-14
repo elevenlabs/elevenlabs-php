@@ -7,6 +7,7 @@ namespace ElevenLabs\Types;
 use ElevenLabs\Core\Json\JsonSerializableType;
 use ElevenLabs\Core\Json\ReflectiveSerialization;
 use ElevenLabs\Core\Json\JsonProperty;
+use ElevenLabs\Core\Types\ArrayType;
 
 /**
  * The reflective deserializer reconstructs this model with `new static($values)`, so a subclass has
@@ -37,11 +38,22 @@ class KnowledgeBaseToolResultModel extends JsonSerializableType
   public ?string $message;
 
   /**
+   * @var \ElevenLabs\Types\KnowledgeBaseToolResultModelEntriesItem[]|null
+   * Document content returned by the cat and keyword strategies.
+   */
+  #[
+    JsonProperty('entries'),
+    ArrayType([\ElevenLabs\Types\KnowledgeBaseToolResultModelEntriesItem::class])
+  ]
+  public ?array $entries;
+
+  /**
    * @param array{
    *   resultType?: ?value-of<\ElevenLabs\Types\KnowledgeBaseToolResultModelResultType>,
    *   status?: ?value-of<\ElevenLabs\Types\KnowledgeBaseToolStatus>,
    *   chunkCount?: ?int,
    *   message?: ?string,
+   *   entries?: \ElevenLabs\Types\KnowledgeBaseToolResultModelEntriesItem[]|null,
    * } $values
    */
   public function __construct(array $values = [])
@@ -50,6 +62,7 @@ class KnowledgeBaseToolResultModel extends JsonSerializableType
     $this->status = $values['status'] ?? null;
     $this->chunkCount = $values['chunkCount'] ?? null;
     $this->message = $values['message'] ?? null;
+    $this->entries = $values['entries'] ?? null;
 
     if (array_key_exists('resultType', $values)) {
       $this->_dirtyFields['result_type'] = true;
@@ -62,6 +75,9 @@ class KnowledgeBaseToolResultModel extends JsonSerializableType
     }
     if (array_key_exists('message', $values)) {
       $this->_dirtyFields['message'] = true;
+    }
+    if (array_key_exists('entries', $values)) {
+      $this->_dirtyFields['entries'] = true;
     }
   }
 
@@ -93,6 +109,14 @@ class KnowledgeBaseToolResultModel extends JsonSerializableType
       $parts[] = [
         'name' => 'message',
         'contents' => $this->message
+      ];
+    }
+
+    if ($this->entries !== null) {
+      $parts[] = [
+        'name' => 'entries',
+        'contents' => json_encode($this->entries),
+        'headers' => ['Content-Type' => 'application/json']
       ];
     }
 

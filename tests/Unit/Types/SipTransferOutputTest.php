@@ -16,7 +16,6 @@ class SipTransferOutputTest extends TestCase
         "config": {
             "custom_sip_headers": [
                 {
-                    "type": "static",
                     "key": "test-value",
                     "value": "test-value"
                 }

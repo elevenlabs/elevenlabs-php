@@ -54,10 +54,11 @@ class ExotelWireTest extends TestCase
       'language' => 'language',
       'modelFamily' => $ttsModelFamily,
       'optimizeStreamingLatency' => $ttsOptimizeStreamingLatency,
-      'stability' => 0.96,
-      'speed' => 1.01,
-      'similarityBoost' => 0.66,
-      'cloneStrength' => 0.51
+      'stability' => 0.37,
+      'speed' => 0.87,
+      'similarityBoost' => 0.54,
+      'cloneStrength' => 0.56,
+      'gainDb' => -1.21
     ]);
 
     $pydanticPronunciationDictionaryVersionLocator = new \ElevenLabs\Types\PydanticPronunciationDictionaryVersionLocator(
@@ -71,16 +72,17 @@ class ExotelWireTest extends TestCase
       'modelId' => $ttsConversationalModel,
       'voiceId' => 'voice_id',
       'supportedVoices' => [],
-      'stability' => 5.19,
-      'speed' => 6.34,
-      'similarityBoost' => 0.19,
-      'cloneStrength' => 6.62,
+      'stability' => 5.13,
+      'speed' => 6.45,
+      'similarityBoost' => 7.91,
+      'cloneStrength' => 4.36,
+      'gainDb' => 7.93,
       'pronunciationDictionaryLocators' => []
     ]);
 
     $conversationConfigOverride = new \ElevenLabs\Types\ConversationConfigOverride([
-      'textOnly' => false,
-      'maxDurationSeconds' => 1
+      'textOnly' => true,
+      'maxDurationSeconds' => 3
     ]);
 
     $llm = \ElevenLabs\Types\Llm::Gpt4OMini->value;
@@ -103,7 +105,7 @@ class ExotelWireTest extends TestCase
       'llm' => $llm,
       'reasoningEffort' => $llmReasoningEffort,
       'toolIds' => [],
-      'toolIdsStrict' => false,
+      'toolIdsStrict' => true,
       'nativeMcpServerIds' => [],
       'knowledgeBase' => []
     ]);
@@ -165,7 +167,7 @@ class ExotelWireTest extends TestCase
 
     $telephonyCallConfigInput = new \ElevenLabs\Types\TelephonyCallConfigInput([
       'ringingTimeoutSecs' => 60,
-      'twilioCallRecordingEnabled' => false,
+      'twilioCallRecordingEnabled' => true,
       'twilioMachineDetection' => $twilioMachineDetectionConfig
     ]);
 

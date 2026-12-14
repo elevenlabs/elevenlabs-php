@@ -28,20 +28,31 @@ class SubtitlingFinalTranscript extends JsonSerializableType
   public string $text;
 
   /**
+   * The detected language of the segment's speech, as an ISO 639 code (for example `en`, `zh` or `yue`), detected the same way as the realtime speech-to-text `language_code`. Null when the language could not be determined.
+   */
+  #[JsonProperty('language_code')]
+  public ?string $languageCode;
+
+  /**
    * @param array{
    *   messageType: value-of<\ElevenLabs\Types\SubtitlingFinalTranscriptMessageType>,
    *   text: string,
+   *   languageCode?: ?string,
    * } $values
    */
   public function __construct(array $values)
   {
     $this->messageType = $values['messageType'];
     $this->text = $values['text'];
+    $this->languageCode = $values['languageCode'] ?? null;
 
     $this->_dirtyFields = [
       'message_type' => true,
       'text' => true
     ];
+    if (array_key_exists('languageCode', $values)) {
+      $this->_dirtyFields['language_code'] = true;
+    }
   }
 
   public function toMultipart(): array
@@ -56,6 +67,13 @@ class SubtitlingFinalTranscript extends JsonSerializableType
       'name' => 'text',
       'contents' => $this->text
     ];
+
+    if ($this->languageCode !== null) {
+      $parts[] = [
+        'name' => 'language_code',
+        'contents' => $this->languageCode
+      ];
+    }
 
     return $parts;
   }

@@ -35,11 +35,7 @@ class ConversationHistoryAnalysisCommonModelTest extends TestCase
                     ],
                     "is_system_provided": true,
                     "dynamic_variable": "test-value",
-                    "allowed_values": {
-                        "dynamic_variable": "test-value"
-                    },
                     "allowed_values_dynamic_variable": "test-value",
-                    "constant_value": "test-value",
                     "is_omitted": true
                 },
                 "rationale": "test-value"
@@ -68,11 +64,7 @@ class ConversationHistoryAnalysisCommonModelTest extends TestCase
                     ],
                     "is_system_provided": true,
                     "dynamic_variable": "test-value",
-                    "allowed_values": {
-                        "dynamic_variable": "test-value"
-                    },
                     "allowed_values_dynamic_variable": "test-value",
-                    "constant_value": "test-value",
                     "is_omitted": true
                 },
                 "rationale": "test-value"
@@ -92,7 +84,6 @@ class ConversationHistoryAnalysisCommonModelTest extends TestCase
                         "criteria_id": "test-value",
                         "result": "success",
                         "rationale": "test-value",
-                        "scoring_mode": "binary",
                         "score": 1,
                         "max_score": 1
                     }
@@ -102,21 +93,6 @@ class ConversationHistoryAnalysisCommonModelTest extends TestCase
                         "data_collection_id": "test-value",
                         "name": "test-value",
                         "value": "test-value",
-                        "json_schema": {
-                            "type": "boolean",
-                            "description": "test-value",
-                            "enum": [
-                                "test-value"
-                            ],
-                            "is_system_provided": true,
-                            "dynamic_variable": "test-value",
-                            "allowed_values": {
-                                "dynamic_variable": "test-value"
-                            },
-                            "allowed_values_dynamic_variable": "test-value",
-                            "constant_value": "test-value",
-                            "is_omitted": true
-                        },
                         "rationale": "test-value"
                     }
                 },

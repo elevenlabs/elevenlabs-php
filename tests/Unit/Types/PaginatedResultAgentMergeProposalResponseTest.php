@@ -29,8 +29,7 @@ class PaginatedResultAgentMergeProposalResponseTest extends TestCase
                         "user_id": "test-value",
                         "state": "approved",
                         "submitted_at": 1,
-                        "comment": "test-value",
-                        "reviewer_role": "admin"
+                        "comment": "test-value"
                     }
                 ],
                 "comments": [
@@ -51,9 +50,7 @@ class PaginatedResultAgentMergeProposalResponseTest extends TestCase
                     "is_creator": true,
                     "creator_name": "test-value",
                     "creator_email": "test-value",
-                    "role": "admin",
-                    "anonymous_access_level_override": "admin",
-                    "access_source": "creator"
+                    "role": "admin"
                 }
             }
         ],

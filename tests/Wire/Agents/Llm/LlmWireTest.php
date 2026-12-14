@@ -39,15 +39,7 @@ class LlmWireTest extends TestCase
                       "is_in_warning_period": true,
                       "is_in_fallback_period": true,
                       "fallback_percentage": 1,
-                      "provider_deprecation_date": "2023-01-01T12:34:56Z",
-                      "replacement_model": "gpt-4o-mini",
-                      "deprecation_config": {
-                          "warning_start_days": 1,
-                          "fallback_start_days": 1,
-                          "fallback_complete_days": 1,
-                          "fallback_start_percentage": 1,
-                          "fallback_complete_percentage": 1
-                      }
+                      "provider_deprecation_date": "2023-01-01T12:34:56Z"
                   },
                   "regional_processing_surcharge": {
                       "multiplier": 1

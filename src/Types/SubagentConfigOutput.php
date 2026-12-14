@@ -34,21 +34,33 @@ class SubagentConfigOutput extends JsonSerializableType
   public ?\ElevenLabs\Types\SelfSubagent $selfSubagent;
 
   /**
+   * @var ?value-of<\ElevenLabs\Types\SubagentConfigOutputPreToolSpeech>
+   * Whether the agent says a short line before it runs a sub-agent. 'force' always asks it to, 'off' never does.
+   */
+  #[JsonProperty('pre_tool_speech')]
+  public ?string $preToolSpeech;
+
+  /**
    * @param array{
    *   agents?: \ElevenLabs\Types\SubAgentOutput[]|null,
    *   selfSubagent?: ?\ElevenLabs\Types\SelfSubagent,
+   *   preToolSpeech?: ?value-of<\ElevenLabs\Types\SubagentConfigOutputPreToolSpeech>,
    * } $values
    */
   public function __construct(array $values = [])
   {
     $this->agents = $values['agents'] ?? null;
     $this->selfSubagent = $values['selfSubagent'] ?? null;
+    $this->preToolSpeech = $values['preToolSpeech'] ?? null;
 
     if (array_key_exists('agents', $values)) {
       $this->_dirtyFields['agents'] = true;
     }
     if (array_key_exists('selfSubagent', $values)) {
       $this->_dirtyFields['self_subagent'] = true;
+    }
+    if (array_key_exists('preToolSpeech', $values)) {
+      $this->_dirtyFields['pre_tool_speech'] = true;
     }
   }
 
@@ -68,6 +80,13 @@ class SubagentConfigOutput extends JsonSerializableType
         'name' => 'self_subagent',
         'contents' => json_encode($this->selfSubagent),
         'headers' => ['Content-Type' => 'application/json']
+      ];
+    }
+
+    if ($this->preToolSpeech !== null) {
+      $parts[] = [
+        'name' => 'pre_tool_speech',
+        'contents' => $this->preToolSpeech
       ];
     }
 

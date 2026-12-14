@@ -17,10 +17,6 @@ class ConversationInitiationClientDataConfigInputTest extends TestCase
                 "keywords": true
             },
             "turn": {
-                "soft_timeout_config": {
-                    "message": true,
-                    "additional_soft_timeout_messages": true
-                },
                 "noisy_environment_message": true
             },
             "tts": {
@@ -31,6 +27,7 @@ class ConversationInitiationClientDataConfigInputTest extends TestCase
                 "speed": true,
                 "similarity_boost": true,
                 "clone_strength": true,
+                "gain_db": true,
                 "pronunciation_dictionary_locators": true
             },
             "conversation": {
@@ -40,16 +37,7 @@ class ConversationInitiationClientDataConfigInputTest extends TestCase
             "agent": {
                 "first_message": true,
                 "language": true,
-                "max_conversation_duration_message": true,
-                "prompt": {
-                    "prompt": true,
-                    "llm": true,
-                    "reasoning_effort": true,
-                    "tool_ids": true,
-                    "tool_ids_strict": true,
-                    "native_mcp_server_ids": true,
-                    "knowledge_base": true
-                }
+                "max_conversation_duration_message": true
             }
         },
         "custom_llm_extra_body": true,

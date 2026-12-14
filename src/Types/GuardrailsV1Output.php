@@ -30,6 +30,18 @@ class GuardrailsV1Output extends JsonSerializableType
   #[JsonProperty('prompt_injection')]
   public ?\ElevenLabs\Types\PromptInjectionGuardrail $promptInjection;
 
+  /**
+   * Flags caller audio as synthetic. There is no configurable trigger action.
+   */
+  #[JsonProperty('synthetic_voice')]
+  public ?\ElevenLabs\Types\SyntheticVoiceGuardrail $syntheticVoice;
+
+  /**
+   * Flags caller audio as human. There is no configurable trigger action.
+   */
+  #[JsonProperty('human_voice')]
+  public ?\ElevenLabs\Types\HumanVoiceGuardrail $humanVoice;
+
   #[JsonProperty('content')]
   public ?\ElevenLabs\Types\ContentGuardrailOutput $content;
 
@@ -44,6 +56,8 @@ class GuardrailsV1Output extends JsonSerializableType
    *   version?: ?value-of<\ElevenLabs\Types\GuardrailsV1OutputVersion>,
    *   focus?: ?\ElevenLabs\Types\FocusGuardrail,
    *   promptInjection?: ?\ElevenLabs\Types\PromptInjectionGuardrail,
+   *   syntheticVoice?: ?\ElevenLabs\Types\SyntheticVoiceGuardrail,
+   *   humanVoice?: ?\ElevenLabs\Types\HumanVoiceGuardrail,
    *   content?: ?\ElevenLabs\Types\ContentGuardrailOutput,
    *   custom?: ?\ElevenLabs\Types\CustomGuardrailOutput,
    * } $values
@@ -53,6 +67,8 @@ class GuardrailsV1Output extends JsonSerializableType
     $this->version = $values['version'] ?? '1';
     $this->focus = $values['focus'] ?? null;
     $this->promptInjection = $values['promptInjection'] ?? null;
+    $this->syntheticVoice = $values['syntheticVoice'] ?? null;
+    $this->humanVoice = $values['humanVoice'] ?? null;
     $this->content = $values['content'] ?? null;
     $this->custom = $values['custom'] ?? null;
 
@@ -64,6 +80,12 @@ class GuardrailsV1Output extends JsonSerializableType
     }
     if (array_key_exists('promptInjection', $values)) {
       $this->_dirtyFields['prompt_injection'] = true;
+    }
+    if (array_key_exists('syntheticVoice', $values)) {
+      $this->_dirtyFields['synthetic_voice'] = true;
+    }
+    if (array_key_exists('humanVoice', $values)) {
+      $this->_dirtyFields['human_voice'] = true;
     }
     if (array_key_exists('content', $values)) {
       $this->_dirtyFields['content'] = true;
@@ -99,6 +121,22 @@ class GuardrailsV1Output extends JsonSerializableType
       ];
     }
 
+    if ($this->syntheticVoice !== null) {
+      $parts[] = [
+        'name' => 'synthetic_voice',
+        'contents' => json_encode($this->syntheticVoice),
+        'headers' => ['Content-Type' => 'application/json']
+      ];
+    }
+
+    if ($this->humanVoice !== null) {
+      $parts[] = [
+        'name' => 'human_voice',
+        'contents' => json_encode($this->humanVoice),
+        'headers' => ['Content-Type' => 'application/json']
+      ];
+    }
+
     if ($this->content !== null) {
       $parts[] = [
         'name' => 'content',
@@ -122,6 +160,8 @@ class GuardrailsV1Output extends JsonSerializableType
   {
     $this->focus?->validate();
     $this->promptInjection?->validate();
+    $this->syntheticVoice?->validate();
+    $this->humanVoice?->validate();
     $this->content?->validate();
     $this->custom?->validate();
   }

@@ -34,7 +34,7 @@ class PronunciationDictionariesWireTest extends TestCase
     $request = new \ElevenLabs\Studio\Projects\PronunciationDictionaries\Requests\BodyCreatePronunciationDictionariesV1StudioProjectsProjectIdPronunciationDictionariesPost(
       [
         'pronunciationDictionaryLocators' => [],
-        'invalidateAffectedText' => false
+        'invalidateAffectedText' => true
       ]
     );
     $sdk->studio->projects->pronunciationDictionaries->create(
