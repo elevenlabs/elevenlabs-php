@@ -15,11 +15,9 @@ class AstAndOperatorNodeInputTest extends TestCase
         "type": "and_operator",
         "children": [
             {
-                "type": "string_literal",
                 "value": "test-value"
             },
             {
-                "type": "string_literal",
                 "value": "test-value"
             }
         ]

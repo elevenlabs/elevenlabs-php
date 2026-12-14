@@ -20,7 +20,8 @@ class LiteralJsonSchemaPropertyTest extends TestCase
         "is_system_provided": true,
         "dynamic_variable": "test-value",
         "allowed_values": {
-            "dynamic_variable": "test-value"
+            "dynamic_variable": "test-value",
+            "skip_if_missing": true
         },
         "allowed_values_dynamic_variable": "test-value",
         "constant_value": "test-value",

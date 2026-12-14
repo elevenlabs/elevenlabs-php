@@ -68,8 +68,8 @@ class TranscriptWireTest extends TestCase
     $request = new \ElevenLabs\Types\DubbingSegmentUpdateRequest([
       'text' => 'text',
       'speakerId' => 'speaker_id',
-      'startS' => 9.82,
-      'endS' => 9.28
+      'startS' => 6.43,
+      'endS' => 5.99
     ]);
     $sdk->dubbing->project->transcript->updateSegment(
       request: $request,
@@ -138,8 +138,8 @@ class TranscriptWireTest extends TestCase
     $dubbingSegmentUpdateRequest = new \ElevenLabs\Types\DubbingSegmentUpdateRequest([
       'text' => 'text',
       'speakerId' => 'speaker_id',
-      'startS' => 9.82,
-      'endS' => 9.28
+      'startS' => 6.43,
+      'endS' => 5.99
     ]);
 
     $request = new \ElevenLabs\Dubbing\Project\Transcript\Requests\DubbingBulkSegmentUpdateRequest([
@@ -181,8 +181,8 @@ class TranscriptWireTest extends TestCase
     $request = new \ElevenLabs\Dubbing\Project\Transcript\Requests\DubbingSegmentCreateRequest([
       'text' => 'text',
       'speakerId' => 'speaker_id',
-      'startS' => 3.17,
-      'endS' => 8.6
+      'startS' => 7.6,
+      'endS' => 3.86
     ]);
     $sdk->dubbing->project->transcript->createSegment(request: $request, projectId: 'project_id');
 

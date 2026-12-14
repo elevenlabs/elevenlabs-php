@@ -65,6 +65,12 @@ class RagConfigOutput extends JsonSerializableType
   public ?\ElevenLabs\Types\KnowledgeBaseToolInfo $knowledgeBaseToolInfo;
 
   /**
+   * When true, knowledge base content keeps its markdown links, and retrieved chunks from URL-sourced documents are annotated with the canonical page URL so the agent can cite it. When false, markdown links are replaced by their text.
+   */
+  #[JsonProperty('include_source_urls')]
+  public ?bool $includeSourceUrls;
+
+  /**
    * @param array{
    *   enabled?: ?bool,
    *   embeddingModel?: ?value-of<\ElevenLabs\Types\EmbeddingModelEnum>,
@@ -74,6 +80,7 @@ class RagConfigOutput extends JsonSerializableType
    *   numCandidates?: ?int,
    *   queryRewritePromptOverride?: ?string,
    *   knowledgeBaseToolInfo?: ?\ElevenLabs\Types\KnowledgeBaseToolInfo,
+   *   includeSourceUrls?: ?bool,
    * } $values
    */
   public function __construct(array $values = [])
@@ -86,6 +93,7 @@ class RagConfigOutput extends JsonSerializableType
     $this->numCandidates = $values['numCandidates'] ?? null;
     $this->queryRewritePromptOverride = $values['queryRewritePromptOverride'] ?? null;
     $this->knowledgeBaseToolInfo = $values['knowledgeBaseToolInfo'] ?? null;
+    $this->includeSourceUrls = $values['includeSourceUrls'] ?? null;
 
     if (array_key_exists('enabled', $values)) {
       $this->_dirtyFields['enabled'] = true;
@@ -110,6 +118,9 @@ class RagConfigOutput extends JsonSerializableType
     }
     if (array_key_exists('knowledgeBaseToolInfo', $values)) {
       $this->_dirtyFields['knowledge_base_tool_info'] = true;
+    }
+    if (array_key_exists('includeSourceUrls', $values)) {
+      $this->_dirtyFields['include_source_urls'] = true;
     }
   }
 
@@ -170,6 +181,13 @@ class RagConfigOutput extends JsonSerializableType
         'name' => 'knowledge_base_tool_info',
         'contents' => json_encode($this->knowledgeBaseToolInfo),
         'headers' => ['Content-Type' => 'application/json']
+      ];
+    }
+
+    if ($this->includeSourceUrls !== null) {
+      $parts[] = [
+        'name' => 'include_source_urls',
+        'contents' => $this->includeSourceUrls ? 'true' : 'false'
       ];
     }
 

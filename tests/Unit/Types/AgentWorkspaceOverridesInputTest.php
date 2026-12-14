@@ -26,6 +26,8 @@ class AgentWorkspaceOverridesInputTest extends TestCase
             "transcript_format": "json",
             "include_envelope": true,
             "exclude_transcript": true,
+            "lite_payload": true,
+            "audio_as_url": true,
             "send_audio": true
         }
     }

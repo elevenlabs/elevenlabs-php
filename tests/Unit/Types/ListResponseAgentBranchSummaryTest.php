@@ -29,19 +29,13 @@ class ListResponseAgentBranchSummaryTest extends TestCase
                 "protection_status": "writer_perms_required",
                 "auto_rebase": true,
                 "sync_status": {
-                    "branch_id": "test-value",
-                    "last_attempt": {
-                        "outcome": "succeeded",
-                        "attempted_at": 1
-                    }
+                    "branch_id": "test-value"
                 },
                 "access_info": {
                     "is_creator": true,
                     "creator_name": "test-value",
                     "creator_email": "test-value",
-                    "role": "admin",
-                    "anonymous_access_level_override": "admin",
-                    "access_source": "creator"
+                    "role": "admin"
                 },
                 "current_live_percentage": 1,
                 "parent_branch_id": "test-value",

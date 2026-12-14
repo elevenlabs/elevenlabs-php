@@ -16,24 +16,7 @@ class CampaignResponseTest extends TestCase
         "call_name": "test-value",
         "agent_id": "test-value",
         "channel_config": {
-            "channel": "phone",
-            "agent_phone_number_id": "test-value",
-            "mode_config": {
-                "ringing_timeout_secs": 1,
-                "twilio_call_recording_enabled": true,
-                "twilio_machine_detection": {
-                    "mode": "enable",
-                    "actions": [
-                        {
-                            "action": "hang_up",
-                            "answered_by": [
-                                "human"
-                            ]
-                        }
-                    ]
-                },
-                "mode": "voice"
-            }
+            "agent_phone_number_id": "test-value"
         },
         "status": "draft",
         "policy": {
@@ -44,7 +27,6 @@ class CampaignResponseTest extends TestCase
                 "max_total_calls": 1,
                 "max_callbacks": 0,
                 "max_redirects": 0,
-                "interval_placement": "start",
                 "rotate_step_seconds": 1,
                 "max_consecutive_failures_per_number": 1
             },
@@ -65,12 +47,6 @@ class CampaignResponseTest extends TestCase
                 {
                     "start_date": "test-value",
                     "end_date": "test-value",
-                    "intervals": [
-                        {
-                            "start": "test-value",
-                            "end": "test-value"
-                        }
-                    ],
                     "name": "test-value"
                 }
             ],

@@ -36,6 +36,8 @@ class ConversationSummaryResponseModelTest extends TestCase
             "test-value"
         ],
         "direction": "inbound",
+        "user_phone_number": "test-value",
+        "agent_phone_number": "test-value",
         "rating": 1,
         "sentiment_analysis": {
             "overall_label": "positive",

@@ -13,7 +13,6 @@ class CreateTicketRequestTest extends TestCase
     $json = <<<'JSON'
     {
         "requester": {
-            "type": "user_id",
             "value": "test-value"
         },
         "author": {
@@ -27,11 +26,9 @@ class CreateTicketRequestTest extends TestCase
             "test-value"
         ],
         "assignee": {
-            "type": "ai_agent",
             "id": "test-value"
         },
         "secondary_assignee": {
-            "type": "ai_agent",
             "id": "test-value"
         },
         "subscribers": [

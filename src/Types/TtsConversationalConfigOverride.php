@@ -64,6 +64,12 @@ class TtsConversationalConfigOverride extends JsonSerializableType
   public ?float $cloneStrength;
 
   /**
+   * The gain in dB for generated speech
+   */
+  #[JsonProperty('gain_db')]
+  public ?float $gainDb;
+
+  /**
    * @var \ElevenLabs\Types\PydanticPronunciationDictionaryVersionLocator[]|null
    * The pronunciation dictionary locators
    */
@@ -82,6 +88,7 @@ class TtsConversationalConfigOverride extends JsonSerializableType
    *   speed?: ?float,
    *   similarityBoost?: ?float,
    *   cloneStrength?: ?float,
+   *   gainDb?: ?float,
    *   pronunciationDictionaryLocators?: \ElevenLabs\Types\PydanticPronunciationDictionaryVersionLocator[]|null,
    * } $values
    */
@@ -94,6 +101,7 @@ class TtsConversationalConfigOverride extends JsonSerializableType
     $this->speed = $values['speed'] ?? null;
     $this->similarityBoost = $values['similarityBoost'] ?? null;
     $this->cloneStrength = $values['cloneStrength'] ?? null;
+    $this->gainDb = $values['gainDb'] ?? null;
     $this->pronunciationDictionaryLocators = $values['pronunciationDictionaryLocators'] ?? null;
 
     if (array_key_exists('modelId', $values)) {
@@ -116,6 +124,9 @@ class TtsConversationalConfigOverride extends JsonSerializableType
     }
     if (array_key_exists('cloneStrength', $values)) {
       $this->_dirtyFields['clone_strength'] = true;
+    }
+    if (array_key_exists('gainDb', $values)) {
+      $this->_dirtyFields['gain_db'] = true;
     }
     if (array_key_exists('pronunciationDictionaryLocators', $values)) {
       $this->_dirtyFields['pronunciation_dictionary_locators'] = true;
@@ -172,6 +183,13 @@ class TtsConversationalConfigOverride extends JsonSerializableType
       $parts[] = [
         'name' => 'clone_strength',
         'contents' => (string) $this->cloneStrength
+      ];
+    }
+
+    if ($this->gainDb !== null) {
+      $parts[] = [
+        'name' => 'gain_db',
+        'contents' => (string) $this->gainDb
       ];
     }
 

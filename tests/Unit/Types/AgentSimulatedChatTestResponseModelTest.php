@@ -33,27 +33,11 @@ class AgentSimulatedChatTestResponseModelTest extends TestCase
                 },
                 "tool_calls": [
                     {
-                        "type": "system",
                         "request_id": "test-value",
                         "tool_name": "test-value",
                         "tool_id": "test-value",
                         "params_as_json": "test-value",
-                        "tool_has_been_called": true,
-                        "tool_details": {
-                            "type": "webhook",
-                            "method": "test-value",
-                            "url": "test-value",
-                            "headers": {
-                                "key": "test-value"
-                            },
-                            "path_params": {
-                                "key": "test-value"
-                            },
-                            "query_params": {
-                                "key": "test-value"
-                            },
-                            "body": "test-value"
-                        }
+                        "tool_has_been_called": true
                     }
                 ],
                 "tool_results": [
@@ -67,18 +51,7 @@ class AgentSimulatedChatTestResponseModelTest extends TestCase
                         "tool_has_been_called": true,
                         "tool_latency_secs": 1,
                         "error_type": "test-value",
-                        "raw_error_message": "test-value",
-                        "dynamic_variable_updates": [
-                            {
-                                "variable_name": "test-value",
-                                "old_value": "test-value",
-                                "new_value": "test-value",
-                                "updated_at": 1,
-                                "tool_name": "test-value",
-                                "tool_request_id": "test-value"
-                            }
-                        ],
-                        "type": "client"
+                        "raw_error_message": "test-value"
                     }
                 ],
                 "feedback": {
@@ -89,15 +62,11 @@ class AgentSimulatedChatTestResponseModelTest extends TestCase
                 "producing_llm": "test-value",
                 "time_in_call_secs": 1,
                 "conversation_turn_metrics": {
-                    "metrics": {
-                        "key": {
-                            "elapsed_time": 1
-                        }
-                    },
                     "convai_asr_provider": "test-value",
                     "convai_tts_model": "test-value",
                     "convai_tts_cascade": "test-value",
-                    "voice_id": "test-value"
+                    "voice_id": "test-value",
+                    "language": "test-value"
                 },
                 "rag_retrieval_info": {
                     "chunks": [
@@ -118,22 +87,6 @@ class AgentSimulatedChatTestResponseModelTest extends TestCase
                     "model_usage": {
                         "key": {
                             "input": {
-                                "tokens": 1,
-                                "price": 1
-                            },
-                            "input_cache_read": {
-                                "tokens": 1,
-                                "price": 1
-                            },
-                            "input_cache_write": {
-                                "tokens": 1,
-                                "price": 1
-                            },
-                            "output_total": {
-                                "tokens": 1,
-                                "price": 1
-                            },
-                            "output_total_reasoning_portion": {
                                 "tokens": 1,
                                 "price": 1
                             }
@@ -161,12 +114,7 @@ class AgentSimulatedChatTestResponseModelTest extends TestCase
                 "triggered_guardrails": [
                     {
                         "guardrail_type": "custom",
-                        "guardrail_name": "test-value",
-                        "execution_mode": "streaming",
-                        "guardrail_details": {
-                            "type": "llm",
-                            "rationale": "test-value"
-                        }
+                        "guardrail_name": "test-value"
                     }
                 ],
                 "file_input": {
@@ -196,7 +144,6 @@ class AgentSimulatedChatTestResponseModelTest extends TestCase
                     "criteria_id": "test-value",
                     "result": "success",
                     "rationale": "test-value",
-                    "scoring_mode": "binary",
                     "score": 1,
                     "max_score": 1
                 }
@@ -206,21 +153,6 @@ class AgentSimulatedChatTestResponseModelTest extends TestCase
                     "data_collection_id": "test-value",
                     "name": "test-value",
                     "value": "test-value",
-                    "json_schema": {
-                        "type": "boolean",
-                        "description": "test-value",
-                        "enum": [
-                            "test-value"
-                        ],
-                        "is_system_provided": true,
-                        "dynamic_variable": "test-value",
-                        "allowed_values": {
-                            "dynamic_variable": "test-value"
-                        },
-                        "allowed_values_dynamic_variable": "test-value",
-                        "constant_value": "test-value",
-                        "is_omitted": true
-                    },
                     "rationale": "test-value"
                 }
             },
@@ -229,7 +161,6 @@ class AgentSimulatedChatTestResponseModelTest extends TestCase
                     "criteria_id": "test-value",
                     "result": "success",
                     "rationale": "test-value",
-                    "scoring_mode": "binary",
                     "score": 1,
                     "max_score": 1
                 }
@@ -239,21 +170,6 @@ class AgentSimulatedChatTestResponseModelTest extends TestCase
                     "data_collection_id": "test-value",
                     "name": "test-value",
                     "value": "test-value",
-                    "json_schema": {
-                        "type": "boolean",
-                        "description": "test-value",
-                        "enum": [
-                            "test-value"
-                        ],
-                        "is_system_provided": true,
-                        "dynamic_variable": "test-value",
-                        "allowed_values": {
-                            "dynamic_variable": "test-value"
-                        },
-                        "allowed_values_dynamic_variable": "test-value",
-                        "constant_value": "test-value",
-                        "is_omitted": true
-                    },
                     "rationale": "test-value"
                 }
             ],
@@ -266,39 +182,6 @@ class AgentSimulatedChatTestResponseModelTest extends TestCase
                     "scope": "conversation",
                     "source_agent_id": "test-value",
                     "source_branch_id": "test-value",
-                    "evaluation_criteria_results": {
-                        "key": {
-                            "criteria_id": "test-value",
-                            "result": "success",
-                            "rationale": "test-value",
-                            "scoring_mode": "binary",
-                            "score": 1,
-                            "max_score": 1
-                        }
-                    },
-                    "data_collection_results": {
-                        "key": {
-                            "data_collection_id": "test-value",
-                            "name": "test-value",
-                            "value": "test-value",
-                            "json_schema": {
-                                "type": "boolean",
-                                "description": "test-value",
-                                "enum": [
-                                    "test-value"
-                                ],
-                                "is_system_provided": true,
-                                "dynamic_variable": "test-value",
-                                "allowed_values": {
-                                    "dynamic_variable": "test-value"
-                                },
-                                "allowed_values_dynamic_variable": "test-value",
-                                "constant_value": "test-value",
-                                "is_omitted": true
-                            },
-                            "rationale": "test-value"
-                        }
-                    },
                     "successful": "success",
                     "success_score": 1
                 }

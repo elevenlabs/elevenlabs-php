@@ -18,7 +18,6 @@ class ReceptionServiceUpdateResponseTest extends TestCase
                 {
                     "id": "test-value",
                     "label": "test-value",
-                    "kind": "text",
                     "options": [
                         "test-value"
                     ],
@@ -77,7 +76,6 @@ class ReceptionServiceUpdateResponseTest extends TestCase
                 {
                     "id": "test-value",
                     "name": "test-value",
-                    "target": "service",
                     "variant_id": "test-value",
                     "add_on_id": "test-value",
                     "promotional_price": 0,

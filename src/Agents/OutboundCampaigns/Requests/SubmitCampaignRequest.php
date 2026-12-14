@@ -86,7 +86,7 @@ class SubmitCampaignRequest extends JsonSerializableType
 
   /**
    * @var ?value-of<\ElevenLabs\Types\CampaignVariant>
-   * `simple` runs one attempt per recipient with always-on calling windows and nothing collected, and cannot be combined with `policy`. `advanced` uses `policy` or the workspace configuration, and is the default for phone campaigns.
+   * `simple` runs one attempt per recipient with always-on calling windows and nothing collected, and cannot be combined with `policy`. `advanced` uses `policy` or the workspace configuration, and is the default for voice campaigns.
    */
   #[JsonProperty('variant')]
   public ?string $variant;

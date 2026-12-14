@@ -55,6 +55,9 @@ class SupportedVoice extends JsonSerializableType
   #[JsonProperty('clone_strength')]
   public ?float $cloneStrength;
 
+  #[JsonProperty('gain_db')]
+  public ?float $gainDb;
+
   /**
    * @param array{
    *   label: string,
@@ -67,6 +70,7 @@ class SupportedVoice extends JsonSerializableType
    *   speed?: ?float,
    *   similarityBoost?: ?float,
    *   cloneStrength?: ?float,
+   *   gainDb?: ?float,
    * } $values
    */
   public function __construct(array $values)
@@ -81,6 +85,7 @@ class SupportedVoice extends JsonSerializableType
     $this->speed = $values['speed'] ?? null;
     $this->similarityBoost = $values['similarityBoost'] ?? null;
     $this->cloneStrength = $values['cloneStrength'] ?? null;
+    $this->gainDb = $values['gainDb'] ?? null;
 
     $this->_dirtyFields = [
       'label' => true,
@@ -109,6 +114,9 @@ class SupportedVoice extends JsonSerializableType
     }
     if (array_key_exists('cloneStrength', $values)) {
       $this->_dirtyFields['clone_strength'] = true;
+    }
+    if (array_key_exists('gainDb', $values)) {
+      $this->_dirtyFields['gain_db'] = true;
     }
   }
 
@@ -181,6 +189,13 @@ class SupportedVoice extends JsonSerializableType
       ];
     }
 
+    if ($this->gainDb !== null) {
+      $parts[] = [
+        'name' => 'gain_db',
+        'contents' => (string) $this->gainDb
+      ];
+    }
+
     return $parts;
   }
 
@@ -192,5 +207,6 @@ class SupportedVoice extends JsonSerializableType
     Validator::validateNumber($this->speed, 'speed', min: 0.7, max: 1.2);
     Validator::validateNumber($this->similarityBoost, 'similarity_boost', min: 0, max: 1);
     Validator::validateNumber($this->cloneStrength, 'clone_strength', min: 0, max: 1);
+    Validator::validateNumber($this->gainDb, 'gain_db', min: -12, max: 12);
   }
 }

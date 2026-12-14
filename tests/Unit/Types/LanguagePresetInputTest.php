@@ -19,41 +19,15 @@ class LanguagePresetInputTest extends TestCase
                 ]
             },
             "turn": {
-                "soft_timeout_config": {
-                    "message": "test-value",
-                    "additional_soft_timeout_messages": [
-                        "test-value"
-                    ]
-                },
                 "noisy_environment_message": "test-value"
             },
             "tts": {
-                "model_id": "eleven_turbo_v2",
                 "voice_id": "test-value",
-                "supported_voices": [
-                    {
-                        "label": "test-value",
-                        "voice_id": "test-value",
-                        "description": "test-value",
-                        "language": "test-value",
-                        "model_family": "turbo",
-                        "optimize_streaming_latency": 0,
-                        "stability": 0,
-                        "speed": 0.7,
-                        "similarity_boost": 0,
-                        "clone_strength": 0
-                    }
-                ],
                 "stability": 1,
                 "speed": 1,
                 "similarity_boost": 1,
                 "clone_strength": 1,
-                "pronunciation_dictionary_locators": [
-                    {
-                        "pronunciation_dictionary_id": "test-value",
-                        "version_id": "test-value"
-                    }
-                ]
+                "gain_db": 1
             },
             "conversation": {
                 "text_only": true,
@@ -62,27 +36,7 @@ class LanguagePresetInputTest extends TestCase
             "agent": {
                 "first_message": "test-value",
                 "language": "test-value",
-                "max_conversation_duration_message": "test-value",
-                "prompt": {
-                    "prompt": "test-value",
-                    "llm": "gpt-4o-mini",
-                    "reasoning_effort": "none",
-                    "tool_ids": [
-                        "test-value"
-                    ],
-                    "tool_ids_strict": true,
-                    "native_mcp_server_ids": [
-                        "test-value"
-                    ],
-                    "knowledge_base": [
-                        {
-                            "type": "file",
-                            "name": "test-value",
-                            "id": "test-value",
-                            "usage_mode": "prompt"
-                        }
-                    ]
-                }
+                "max_conversation_duration_message": "test-value"
             }
         },
         "first_message_translation": {

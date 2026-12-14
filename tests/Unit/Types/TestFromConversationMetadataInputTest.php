@@ -37,27 +37,11 @@ class TestFromConversationMetadataInputTest extends TestCase
                 },
                 "tool_calls": [
                     {
-                        "type": "system",
                         "request_id": "test-value",
                         "tool_name": "test-value",
                         "tool_id": "test-value",
                         "params_as_json": "test-value",
-                        "tool_has_been_called": true,
-                        "tool_details": {
-                            "type": "webhook",
-                            "method": "test-value",
-                            "url": "test-value",
-                            "headers": {
-                                "key": "test-value"
-                            },
-                            "path_params": {
-                                "key": "test-value"
-                            },
-                            "query_params": {
-                                "key": "test-value"
-                            },
-                            "body": "test-value"
-                        }
+                        "tool_has_been_called": true
                     }
                 ],
                 "tool_results": [
@@ -71,18 +55,7 @@ class TestFromConversationMetadataInputTest extends TestCase
                         "tool_has_been_called": true,
                         "tool_latency_secs": 1,
                         "error_type": "test-value",
-                        "raw_error_message": "test-value",
-                        "dynamic_variable_updates": [
-                            {
-                                "variable_name": "test-value",
-                                "old_value": "test-value",
-                                "new_value": "test-value",
-                                "updated_at": 1,
-                                "tool_name": "test-value",
-                                "tool_request_id": "test-value"
-                            }
-                        ],
-                        "type": "client"
+                        "raw_error_message": "test-value"
                     }
                 ],
                 "feedback": {
@@ -93,15 +66,11 @@ class TestFromConversationMetadataInputTest extends TestCase
                 "producing_llm": "test-value",
                 "time_in_call_secs": 1,
                 "conversation_turn_metrics": {
-                    "metrics": {
-                        "key": {
-                            "elapsed_time": 1
-                        }
-                    },
                     "convai_asr_provider": "test-value",
                     "convai_tts_model": "test-value",
                     "convai_tts_cascade": "test-value",
-                    "voice_id": "test-value"
+                    "voice_id": "test-value",
+                    "language": "test-value"
                 },
                 "rag_retrieval_info": {
                     "chunks": [
@@ -122,22 +91,6 @@ class TestFromConversationMetadataInputTest extends TestCase
                     "model_usage": {
                         "key": {
                             "input": {
-                                "tokens": 1,
-                                "price": 1
-                            },
-                            "input_cache_read": {
-                                "tokens": 1,
-                                "price": 1
-                            },
-                            "input_cache_write": {
-                                "tokens": 1,
-                                "price": 1
-                            },
-                            "output_total": {
-                                "tokens": 1,
-                                "price": 1
-                            },
-                            "output_total_reasoning_portion": {
                                 "tokens": 1,
                                 "price": 1
                             }
@@ -165,12 +118,7 @@ class TestFromConversationMetadataInputTest extends TestCase
                 "triggered_guardrails": [
                     {
                         "guardrail_type": "custom",
-                        "guardrail_name": "test-value",
-                        "execution_mode": "streaming",
-                        "guardrail_details": {
-                            "type": "llm",
-                            "rationale": "test-value"
-                        }
+                        "guardrail_name": "test-value"
                     }
                 ]
             }

@@ -35,18 +35,18 @@ class ConversationConfigClientOverrideOutputTest extends TestCase
                     "voice_id": "test-value",
                     "description": "test-value",
                     "language": "test-value",
-                    "model_family": "turbo",
-                    "optimize_streaming_latency": 0,
                     "stability": 0,
                     "speed": 0.7,
                     "similarity_boost": 0,
-                    "clone_strength": 0
+                    "clone_strength": 0,
+                    "gain_db": -12
                 }
             ],
             "stability": 1,
             "speed": 1,
             "similarity_boost": 1,
             "clone_strength": 1,
+            "gain_db": 1,
             "pronunciation_dictionary_locators": [
                 {
                     "pronunciation_dictionary_id": "test-value",
@@ -64,22 +64,12 @@ class ConversationConfigClientOverrideOutputTest extends TestCase
             "max_conversation_duration_message": "test-value",
             "prompt": {
                 "prompt": "test-value",
-                "llm": "gpt-4o-mini",
-                "reasoning_effort": "none",
                 "tool_ids": [
                     "test-value"
                 ],
                 "tool_ids_strict": true,
                 "native_mcp_server_ids": [
                     "test-value"
-                ],
-                "knowledge_base": [
-                    {
-                        "type": "file",
-                        "name": "test-value",
-                        "id": "test-value",
-                        "usage_mode": "prompt"
-                    }
                 ]
             }
         }

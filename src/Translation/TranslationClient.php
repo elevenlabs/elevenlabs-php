@@ -35,6 +35,7 @@ class TranslationClient extends BaseService
     $ttsModelId = $request->ttsModelId;
     $sttModelId = $request->sttModelId;
     $applyTextNormalization = $request->applyTextNormalization;
+    $pronunciationDictionaryLocators = $request->pronunciationDictionaryLocators;
     $eagerness = $request->eagerness;
     $clientSessionId = $request->clientSessionId;
     $enableLogging = $request->enableLogging;
@@ -54,6 +55,7 @@ class TranslationClient extends BaseService
               'tts_model_id' => $ttsModelId,
               'stt_model_id' => $sttModelId,
               'apply_text_normalization' => $applyTextNormalization,
+              'pronunciation_dictionary_locators' => $pronunciationDictionaryLocators,
               'eagerness' => $eagerness,
               'client_session_id' => $clientSessionId,
               'enable_logging' => $enableLogging

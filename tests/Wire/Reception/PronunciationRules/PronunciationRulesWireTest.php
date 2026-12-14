@@ -61,8 +61,8 @@ class PronunciationRulesWireTest extends TestCase
     $sdk = new ElevenLabs(options: ['client' => $transport]);
 
     $receptionPronunciationRule = new \ElevenLabs\Types\ReceptionPronunciationRule([
-      'word' => 'et commodo oc',
-      'pronunciation' => 'elit '
+      'word' => 'commodo cupid',
+      'pronunciation' => 'labori'
     ]);
 
     $request = new \ElevenLabs\Reception\PronunciationRules\Requests\ReceptionSetPronunciationRulesRequest(

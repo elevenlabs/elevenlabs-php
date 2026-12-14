@@ -47,7 +47,6 @@ class ReceptionistsWireTest extends TestCase
                       {
                           "title": "test-value",
                           "description": "test-value",
-                          "priority": "strict",
                           "id": "test-value",
                           "created_at_unix": 1,
                           "updated_at_unix": 1
@@ -149,7 +148,6 @@ class ReceptionistsWireTest extends TestCase
                   {
                       "title": "test-value",
                       "description": "test-value",
-                      "priority": "strict",
                       "id": "test-value",
                       "created_at_unix": 1,
                       "updated_at_unix": 1
@@ -210,26 +208,26 @@ class ReceptionistsWireTest extends TestCase
     $firstMessageMode = \ElevenLabs\Types\FirstMessageMode::Interruptible->value;
 
     $receptionCustomerFacingConfigPatch = new \ElevenLabs\Types\ReceptionCustomerFacingConfigPatch([
-      'additionalInstructions' => 'et velit ',
+      'additionalInstructions' => 'veniam dolor',
       'toneTraits' => [],
       'detailsToCollect' => [],
       'llm' => $llm,
       'reasoningEffort' => $llmReasoningEffort,
-      'disableRag' => true,
+      'disableRag' => false,
       'backgroundVoiceDetection' => false,
       'turnEagerness' => $receptionTurnEagerness,
       'voiceId' => '21m00Tcm4TlvDq8ikWAM',
-      'language' => 'ad esse Lo',
+      'language' => 'eiusmod ea ani',
       'additionalLanguages' => [],
       'firstMessage' => 'Hi, thanks for calling Bloom Salon! How can I help you today?',
       'firstMessageMode' => $firstMessageMode,
-      'enableEndCallTool' => false,
+      'enableEndCallTool' => true,
       'enableSkipTurnTool' => true,
-      'enablePlayKeypadTouchToneTool' => true,
+      'enablePlayKeypadTouchToneTool' => false,
       'hideCallerNumberOnTransfers' => true,
-      'recordAfterTransfers' => true,
+      'recordAfterTransfers' => false,
       'enableSecureMode' => false,
-      'enableSpamProtection' => false
+      'enableSpamProtection' => true
     ]);
 
     $receptionWidgetAppearanceVariant =
@@ -243,7 +241,7 @@ class ReceptionistsWireTest extends TestCase
       'orbColor2' => '#9ce6e6',
       'variant' => $receptionWidgetAppearanceVariant,
       'placement' => $receptionWidgetAppearancePlacement,
-      'dismissible' => true,
+      'dismissible' => false,
       'mainLabel' => 'main_label',
       'startCall' => 'start_call'
     ]);
@@ -306,7 +304,6 @@ class ReceptionistsWireTest extends TestCase
                   {
                       "title": "test-value",
                       "description": "test-value",
-                      "priority": "strict",
                       "id": "test-value",
                       "created_at_unix": 1,
                       "updated_at_unix": 1

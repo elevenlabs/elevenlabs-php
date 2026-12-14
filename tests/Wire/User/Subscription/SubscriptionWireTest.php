@@ -85,7 +85,6 @@ class SubscriptionWireTest extends TestCase
           "has_open_invoices": true,
           "cancels_immediately": true,
           "pending_change": {
-              "kind": "change",
               "next_tier": "free",
               "next_billing_period": "monthly_period",
               "timestamp_seconds": 1

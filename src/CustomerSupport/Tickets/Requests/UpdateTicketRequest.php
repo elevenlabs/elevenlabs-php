@@ -19,6 +19,9 @@ class UpdateTicketRequest extends JsonSerializableType
 {
   use ReflectiveSerialization;
 
+  #[JsonProperty('archived')]
+  public ?bool $archived;
+
   #[JsonProperty('subject')]
   public ?string $subject;
 
@@ -57,6 +60,7 @@ class UpdateTicketRequest extends JsonSerializableType
 
   /**
    * @param array{
+   *   archived?: ?bool,
    *   subject?: ?string,
    *   status?: ?value-of<\ElevenLabs\Types\TicketStatus>,
    *   priority?: ?value-of<\ElevenLabs\Types\TicketPriority>,
@@ -69,6 +73,7 @@ class UpdateTicketRequest extends JsonSerializableType
    */
   public function __construct(array $values = [])
   {
+    $this->archived = $values['archived'] ?? null;
     $this->subject = $values['subject'] ?? null;
     $this->status = $values['status'] ?? null;
     $this->priority = $values['priority'] ?? null;
@@ -78,6 +83,9 @@ class UpdateTicketRequest extends JsonSerializableType
     $this->secondaryAssignee = $values['secondaryAssignee'] ?? null;
     $this->subscribers = $values['subscribers'] ?? null;
 
+    if (array_key_exists('archived', $values)) {
+      $this->_dirtyFields['archived'] = true;
+    }
     if (array_key_exists('subject', $values)) {
       $this->_dirtyFields['subject'] = true;
     }
@@ -107,6 +115,13 @@ class UpdateTicketRequest extends JsonSerializableType
   public function toMultipart(): array
   {
     $parts = [];
+    if ($this->archived !== null) {
+      $parts[] = [
+        'name' => 'archived',
+        'contents' => $this->archived ? 'true' : 'false'
+      ];
+    }
+
     if ($this->subject !== null) {
       $parts[] = [
         'name' => 'subject',

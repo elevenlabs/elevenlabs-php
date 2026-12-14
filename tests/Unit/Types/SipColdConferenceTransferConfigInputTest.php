@@ -14,14 +14,12 @@ class SipColdConferenceTransferConfigInputTest extends TestCase
     {
         "custom_sip_headers": [
             {
-                "type": "static",
                 "key": "test-value",
                 "value": "test-value"
             }
         ],
         "transfer_destination": {
-            "destination": "test-value",
-            "type": "phone"
+            "destination": "test-value"
         },
         "type": "sip_cold_conference_transfer"
     }

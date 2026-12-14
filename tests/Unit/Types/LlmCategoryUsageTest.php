@@ -18,22 +18,6 @@ class LlmCategoryUsageTest extends TestCase
                     "input": {
                         "tokens": 1,
                         "price": 1
-                    },
-                    "input_cache_read": {
-                        "tokens": 1,
-                        "price": 1
-                    },
-                    "input_cache_write": {
-                        "tokens": 1,
-                        "price": 1
-                    },
-                    "output_total": {
-                        "tokens": 1,
-                        "price": 1
-                    },
-                    "output_total_reasoning_portion": {
-                        "tokens": 1,
-                        "price": 1
                     }
                 }
             }
@@ -42,22 +26,6 @@ class LlmCategoryUsageTest extends TestCase
             "model_usage": {
                 "key": {
                     "input": {
-                        "tokens": 1,
-                        "price": 1
-                    },
-                    "input_cache_read": {
-                        "tokens": 1,
-                        "price": 1
-                    },
-                    "input_cache_write": {
-                        "tokens": 1,
-                        "price": 1
-                    },
-                    "output_total": {
-                        "tokens": 1,
-                        "price": 1
-                    },
-                    "output_total_reasoning_portion": {
                         "tokens": 1,
                         "price": 1
                     }

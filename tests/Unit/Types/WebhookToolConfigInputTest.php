@@ -53,11 +53,7 @@ class WebhookToolConfigInputTest extends TestCase
                     ],
                     "is_system_provided": true,
                     "dynamic_variable": "test-value",
-                    "allowed_values": {
-                        "dynamic_variable": "test-value"
-                    },
                     "allowed_values_dynamic_variable": "test-value",
-                    "constant_value": "test-value",
                     "is_omitted": true
                 }
             },
@@ -71,11 +67,7 @@ class WebhookToolConfigInputTest extends TestCase
                         ],
                         "is_system_provided": true,
                         "dynamic_variable": "test-value",
-                        "allowed_values": {
-                            "dynamic_variable": "test-value"
-                        },
                         "allowed_values_dynamic_variable": "test-value",
-                        "constant_value": "test-value",
                         "is_omitted": true
                     }
                 },
@@ -84,133 +76,31 @@ class WebhookToolConfigInputTest extends TestCase
                 ]
             },
             "request_body_schema": {
-                "property_kind": "array",
                 "description": "test-value",
                 "dynamic_variable": "test-value",
                 "constant_value": {
                     "key": "test-value"
                 },
                 "is_omitted": true,
-                "type": "object",
                 "required": [
                     "test-value"
-                ],
-                "properties": {
-                    "key": {
-                        "type": "boolean",
-                        "description": "test-value",
-                        "enum": [
-                            "test-value"
-                        ],
-                        "is_system_provided": true,
-                        "dynamic_variable": "test-value",
-                        "allowed_values": {
-                            "dynamic_variable": "test-value"
-                        },
-                        "allowed_values_dynamic_variable": "test-value",
-                        "constant_value": "test-value",
-                        "is_omitted": true
-                    }
-                },
-                "required_constraints": {
-                    "any_of": [
-                        {
-                            "required": [
-                                "test-value"
-                            ]
-                        }
-                    ],
-                    "all_of": [
-                        {
-                            "required": [
-                                "test-value"
-                            ]
-                        }
-                    ]
-                },
-                "additional_properties": {
-                    "type": "boolean",
-                    "description": "test-value",
-                    "enum": [
-                        "test-value"
-                    ],
-                    "is_system_provided": true,
-                    "dynamic_variable": "test-value",
-                    "allowed_values": {
-                        "dynamic_variable": "test-value"
-                    },
-                    "allowed_values_dynamic_variable": "test-value",
-                    "constant_value": "test-value",
-                    "is_omitted": true
-                }
+                ]
             },
             "response_body_schema": {
-                "property_kind": "array",
                 "description": "test-value",
                 "dynamic_variable": "test-value",
                 "constant_value": {
                     "key": "test-value"
                 },
                 "is_omitted": true,
-                "type": "object",
                 "required": [
                     "test-value"
-                ],
-                "properties": {
-                    "key": {
-                        "type": "boolean",
-                        "description": "test-value",
-                        "enum": [
-                            "test-value"
-                        ],
-                        "is_system_provided": true,
-                        "dynamic_variable": "test-value",
-                        "allowed_values": {
-                            "dynamic_variable": "test-value"
-                        },
-                        "allowed_values_dynamic_variable": "test-value",
-                        "constant_value": "test-value",
-                        "is_omitted": true
-                    }
-                },
-                "required_constraints": {
-                    "any_of": [
-                        {
-                            "required": [
-                                "test-value"
-                            ]
-                        }
-                    ],
-                    "all_of": [
-                        {
-                            "required": [
-                                "test-value"
-                            ]
-                        }
-                    ]
-                },
-                "additional_properties": {
-                    "type": "boolean",
-                    "description": "test-value",
-                    "enum": [
-                        "test-value"
-                    ],
-                    "is_system_provided": true,
-                    "dynamic_variable": "test-value",
-                    "allowed_values": {
-                        "dynamic_variable": "test-value"
-                    },
-                    "allowed_values_dynamic_variable": "test-value",
-                    "constant_value": "test-value",
-                    "is_omitted": true
-                }
+                ]
             },
             "response_filter": {
-                "mode": "all",
                 "filters": [
                     "test-value"
-                ],
-                "content_type": "application/json"
+                ]
             },
             "content_type": "application/json",
             "auth_resolved_params": [

@@ -77,6 +77,12 @@ class BodyStreamComposedMusicV1MusicStreamPost extends JsonSerializableType
   public ?string $finetuneId;
 
   /**
+   * How strongly the finetune influences the generation. Defaults to 1.0 (full strength). Lower values soften the influence of the finetune, leaving more room for prompt-level steering. Only meaningful when `finetune_id` is also provided.
+   */
+  #[JsonProperty('finetune_strength')]
+  public ?float $finetuneStrength;
+
+  /**
    * Whether to store the generated song for inpainting.
    */
   #[JsonProperty('store_for_inpainting')]
@@ -93,6 +99,7 @@ class BodyStreamComposedMusicV1MusicStreamPost extends JsonSerializableType
    *   seed?: ?int,
    *   forceInstrumental?: ?bool,
    *   finetuneId?: ?string,
+   *   finetuneStrength?: ?float,
    *   storeForInpainting?: ?bool,
    * } $values
    */
@@ -107,6 +114,7 @@ class BodyStreamComposedMusicV1MusicStreamPost extends JsonSerializableType
     $this->seed = $values['seed'] ?? null;
     $this->forceInstrumental = $values['forceInstrumental'] ?? null;
     $this->finetuneId = $values['finetuneId'] ?? null;
+    $this->finetuneStrength = $values['finetuneStrength'] ?? null;
     $this->storeForInpainting = $values['storeForInpainting'] ?? null;
 
     if (array_key_exists('prompt', $values)) {
@@ -129,6 +137,9 @@ class BodyStreamComposedMusicV1MusicStreamPost extends JsonSerializableType
     }
     if (array_key_exists('finetuneId', $values)) {
       $this->_dirtyFields['finetune_id'] = true;
+    }
+    if (array_key_exists('finetuneStrength', $values)) {
+      $this->_dirtyFields['finetune_strength'] = true;
     }
     if (array_key_exists('storeForInpainting', $values)) {
       $this->_dirtyFields['store_for_inpainting'] = true;
@@ -188,6 +199,13 @@ class BodyStreamComposedMusicV1MusicStreamPost extends JsonSerializableType
       ];
     }
 
+    if ($this->finetuneStrength !== null) {
+      $parts[] = [
+        'name' => 'finetune_strength',
+        'contents' => (string) $this->finetuneStrength
+      ];
+    }
+
     if ($this->storeForInpainting !== null) {
       $parts[] = [
         'name' => 'store_for_inpainting',
@@ -204,5 +222,6 @@ class BodyStreamComposedMusicV1MusicStreamPost extends JsonSerializableType
     Validator::validateNumber($this->musicLengthMs, 'music_length_ms', min: 3000, max: 600000);
     Validator::validateNumber($this->seed, 'seed', min: 0, max: 2147483647);
     Validator::validateString($this->finetuneId, 'finetune_id', maxLength: 100);
+    Validator::validateNumber($this->finetuneStrength, 'finetune_strength', max: 1);
   }
 }

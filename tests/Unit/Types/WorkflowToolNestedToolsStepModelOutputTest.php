@@ -24,7 +24,6 @@ class WorkflowToolNestedToolsStepModelOutputTest extends TestCase
                 "params_as_json": "test-value",
                 "tool_has_been_called": true,
                 "tool_details": {
-                    "type": "webhook",
                     "method": "test-value",
                     "url": "test-value",
                     "headers": {
@@ -51,18 +50,7 @@ class WorkflowToolNestedToolsStepModelOutputTest extends TestCase
                 "tool_has_been_called": true,
                 "tool_latency_secs": 1,
                 "error_type": "test-value",
-                "raw_error_message": "test-value",
-                "dynamic_variable_updates": [
-                    {
-                        "variable_name": "test-value",
-                        "old_value": "test-value",
-                        "new_value": "test-value",
-                        "updated_at": 1,
-                        "tool_name": "test-value",
-                        "tool_request_id": "test-value"
-                    }
-                ],
-                "type": "client"
+                "raw_error_message": "test-value"
             }
         ],
         "is_successful": true

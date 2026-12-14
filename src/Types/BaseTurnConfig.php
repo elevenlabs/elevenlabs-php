@@ -72,7 +72,7 @@ class BaseTurnConfig extends JsonSerializableType
 
   /**
    * @var string[]|null
-   * List of terms that should not trigger an interruption when spoken by the user (e.g. 'gotcha', 'understood'). Uses case-insensitive exact matching.
+   * Words or phrases a listener can say while the agent keeps speaking. A short utterance matches when it consists entirely of listed terms, including repetitions or combinations. Matching is case-insensitive. For example, listing "okay" and "got it" matches "Okay, got it."
    */
   #[JsonProperty('interruption_ignore_terms'), ArrayType(['string'])]
   public ?array $interruptionIgnoreTerms;

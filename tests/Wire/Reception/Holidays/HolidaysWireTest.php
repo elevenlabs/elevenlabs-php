@@ -120,7 +120,7 @@ class HolidaysWireTest extends TestCase
 
     $timeRangeModel = new \ElevenLabs\Types\TimeRangeModel([
       'startHour' => 9,
-      'startMinute' => 6,
+      'startMinute' => 0,
       'endHour' => 17,
       'endMinute' => 30
     ]);
@@ -253,7 +253,7 @@ class HolidaysWireTest extends TestCase
 
     $timeRangeModel = new \ElevenLabs\Types\TimeRangeModel([
       'startHour' => 9,
-      'startMinute' => 6,
+      'startMinute' => 0,
       'endHour' => 17,
       'endMinute' => 30
     ]);

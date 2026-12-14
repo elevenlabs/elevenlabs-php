@@ -34,9 +34,6 @@ class TicketsClient extends BaseService
   /** @var array|null Method-level configuration for update */
   protected ?array $updateConfig = null;
 
-  /** @var array|null Method-level configuration for delete */
-  protected ?array $deleteConfig = null;
-
   /**
    * Set method-level configuration for list.
    *
@@ -94,18 +91,6 @@ class TicketsClient extends BaseService
   public function setUpdateConfig(array $config): static
   {
     $this->updateConfig = $config;
-    return $this;
-  }
-
-  /**
-   * Set method-level configuration for delete.
-   *
-   * @param array $config Configuration overrides for this method
-   * @return $this
-   */
-  public function setDeleteConfig(array $config): static
-  {
-    $this->deleteConfig = $config;
     return $this;
   }
 
@@ -372,35 +357,5 @@ class TicketsClient extends BaseService
       );
     }
     return $result;
-  }
-
-  /**
-   * Delete ticket
-   *
-   * @param string $ticketId
-   * @param ?array{
-   *   baseUrl?: string,
-   *   maxRetries?: int,
-   *   timeout?: float,
-   *   headers?: array<string, string>,
-   *   queryParameters?: array<string, mixed>,
-   *   bodyProperties?: array<string, mixed>,
-   * } $options
-   * @return void
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
-   */
-  public function delete(string $ticketId, ?array $options = null): void
-  {
-    $resolvedConfig = $this->getResolvedConfig($this->deleteConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/support/tickets/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($ticketId),
-        method: HttpMethod::DELETE
-      ),
-      $resolvedConfig
-    );
   }
 }

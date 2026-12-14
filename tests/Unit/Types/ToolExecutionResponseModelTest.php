@@ -26,7 +26,6 @@ class ToolExecutionResponseModelTest extends TestCase
         "error_type": "test-value",
         "id": "test-value",
         "tool_call_details": {
-            "type": "webhook",
             "method": "test-value",
             "url": "test-value",
             "headers": {

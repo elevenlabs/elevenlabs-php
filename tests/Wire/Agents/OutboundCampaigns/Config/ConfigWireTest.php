@@ -21,165 +21,15 @@ class ConfigWireTest extends TestCase
           "version": 1,
           "config": {
               "policy": {
-                  "timezone": "test-value",
-                  "retry": {
-                      "retry_delay_seconds": 1,
-                      "max_short_retries": 0,
-                      "max_total_calls": 1,
-                      "max_callbacks": 0,
-                      "max_redirects": 0,
-                      "interval_placement": "start",
-                      "rotate_step_seconds": 1,
-                      "max_consecutive_failures_per_number": 1
-                  },
-                  "calling_periods": [
-                      {
-                          "weekdays": [
-                              0
-                          ],
-                          "intervals": [
-                              {
-                                  "start": "test-value",
-                                  "end": "test-value"
-                              }
-                          ]
-                      }
-                  ],
-                  "date_overrides": [
-                      {
-                          "start_date": "test-value",
-                          "end_date": "test-value",
-                          "intervals": [
-                              {
-                                  "start": "test-value",
-                                  "end": "test-value"
-                              }
-                          ],
-                          "name": "test-value"
-                      }
-                  ],
-                  "data_collection": {
-                      "callback_time": "test-value",
-                      "redirect_phone_number": "test-value",
-                      "stop": "test-value",
-                      "mappings": {
-                          "key": "test-value"
-                      }
-                  },
-                  "followup_context": {
-                      "call_type": true,
-                      "previous_conversation_id": true,
-                      "previous_summary": true,
-                      "previous_transcript": true
-                  }
+                  "timezone": "test-value"
               },
               "agent_policies": {
                   "key": {
-                      "timezone": "test-value",
-                      "retry": {
-                          "retry_delay_seconds": 1,
-                          "max_short_retries": 0,
-                          "max_total_calls": 1,
-                          "max_callbacks": 0,
-                          "max_redirects": 0,
-                          "interval_placement": "start",
-                          "rotate_step_seconds": 1,
-                          "max_consecutive_failures_per_number": 1
-                      },
-                      "calling_periods": [
-                          {
-                              "weekdays": [
-                                  0
-                              ],
-                              "intervals": [
-                                  {
-                                      "start": "test-value",
-                                      "end": "test-value"
-                                  }
-                              ]
-                          }
-                      ],
-                      "date_overrides": [
-                          {
-                              "start_date": "test-value",
-                              "end_date": "test-value",
-                              "intervals": [
-                                  {
-                                      "start": "test-value",
-                                      "end": "test-value"
-                                  }
-                              ],
-                              "name": "test-value"
-                          }
-                      ],
-                      "data_collection": {
-                          "callback_time": "test-value",
-                          "redirect_phone_number": "test-value",
-                          "stop": "test-value",
-                          "mappings": {
-                              "key": "test-value"
-                          }
-                      },
-                      "followup_context": {
-                          "call_type": true,
-                          "previous_conversation_id": true,
-                          "previous_summary": true,
-                          "previous_transcript": true
-                      }
+                      "timezone": "test-value"
                   }
               },
               "whatsapp_voice_policy": {
-                  "timezone": "test-value",
-                  "retry": {
-                      "retry_delay_seconds": 1,
-                      "max_short_retries": 0,
-                      "max_total_calls": 1,
-                      "max_callbacks": 0,
-                      "max_redirects": 0,
-                      "interval_placement": "start",
-                      "rotate_step_seconds": 1,
-                      "max_consecutive_failures_per_number": 1
-                  },
-                  "calling_periods": [
-                      {
-                          "weekdays": [
-                              0
-                          ],
-                          "intervals": [
-                              {
-                                  "start": "test-value",
-                                  "end": "test-value"
-                              }
-                          ]
-                      }
-                  ],
-                  "date_overrides": [
-                      {
-                          "start_date": "test-value",
-                          "end_date": "test-value",
-                          "intervals": [
-                              {
-                                  "start": "test-value",
-                                  "end": "test-value"
-                              }
-                          ],
-                          "name": "test-value"
-                      }
-                  ],
-                  "data_collection": {
-                      "callback_time": "test-value",
-                      "redirect_phone_number": "test-value",
-                      "stop": "test-value",
-                      "mappings": {
-                          "key": "test-value"
-                      }
-                  },
-                  "followup_context": {
-                      "call_type": true,
-                      "previous_conversation_id": true,
-                      "previous_summary": true,
-                      "previous_transcript": true
-                  }
+                  "timezone": "test-value"
               }
           }
       }
@@ -206,165 +56,15 @@ class ConfigWireTest extends TestCase
           "version": 1,
           "config": {
               "policy": {
-                  "timezone": "test-value",
-                  "retry": {
-                      "retry_delay_seconds": 1,
-                      "max_short_retries": 0,
-                      "max_total_calls": 1,
-                      "max_callbacks": 0,
-                      "max_redirects": 0,
-                      "interval_placement": "start",
-                      "rotate_step_seconds": 1,
-                      "max_consecutive_failures_per_number": 1
-                  },
-                  "calling_periods": [
-                      {
-                          "weekdays": [
-                              0
-                          ],
-                          "intervals": [
-                              {
-                                  "start": "test-value",
-                                  "end": "test-value"
-                              }
-                          ]
-                      }
-                  ],
-                  "date_overrides": [
-                      {
-                          "start_date": "test-value",
-                          "end_date": "test-value",
-                          "intervals": [
-                              {
-                                  "start": "test-value",
-                                  "end": "test-value"
-                              }
-                          ],
-                          "name": "test-value"
-                      }
-                  ],
-                  "data_collection": {
-                      "callback_time": "test-value",
-                      "redirect_phone_number": "test-value",
-                      "stop": "test-value",
-                      "mappings": {
-                          "key": "test-value"
-                      }
-                  },
-                  "followup_context": {
-                      "call_type": true,
-                      "previous_conversation_id": true,
-                      "previous_summary": true,
-                      "previous_transcript": true
-                  }
+                  "timezone": "test-value"
               },
               "agent_policies": {
                   "key": {
-                      "timezone": "test-value",
-                      "retry": {
-                          "retry_delay_seconds": 1,
-                          "max_short_retries": 0,
-                          "max_total_calls": 1,
-                          "max_callbacks": 0,
-                          "max_redirects": 0,
-                          "interval_placement": "start",
-                          "rotate_step_seconds": 1,
-                          "max_consecutive_failures_per_number": 1
-                      },
-                      "calling_periods": [
-                          {
-                              "weekdays": [
-                                  0
-                              ],
-                              "intervals": [
-                                  {
-                                      "start": "test-value",
-                                      "end": "test-value"
-                                  }
-                              ]
-                          }
-                      ],
-                      "date_overrides": [
-                          {
-                              "start_date": "test-value",
-                              "end_date": "test-value",
-                              "intervals": [
-                                  {
-                                      "start": "test-value",
-                                      "end": "test-value"
-                                  }
-                              ],
-                              "name": "test-value"
-                          }
-                      ],
-                      "data_collection": {
-                          "callback_time": "test-value",
-                          "redirect_phone_number": "test-value",
-                          "stop": "test-value",
-                          "mappings": {
-                              "key": "test-value"
-                          }
-                      },
-                      "followup_context": {
-                          "call_type": true,
-                          "previous_conversation_id": true,
-                          "previous_summary": true,
-                          "previous_transcript": true
-                      }
+                      "timezone": "test-value"
                   }
               },
               "whatsapp_voice_policy": {
-                  "timezone": "test-value",
-                  "retry": {
-                      "retry_delay_seconds": 1,
-                      "max_short_retries": 0,
-                      "max_total_calls": 1,
-                      "max_callbacks": 0,
-                      "max_redirects": 0,
-                      "interval_placement": "start",
-                      "rotate_step_seconds": 1,
-                      "max_consecutive_failures_per_number": 1
-                  },
-                  "calling_periods": [
-                      {
-                          "weekdays": [
-                              0
-                          ],
-                          "intervals": [
-                              {
-                                  "start": "test-value",
-                                  "end": "test-value"
-                              }
-                          ]
-                      }
-                  ],
-                  "date_overrides": [
-                      {
-                          "start_date": "test-value",
-                          "end_date": "test-value",
-                          "intervals": [
-                              {
-                                  "start": "test-value",
-                                  "end": "test-value"
-                              }
-                          ],
-                          "name": "test-value"
-                      }
-                  ],
-                  "data_collection": {
-                      "callback_time": "test-value",
-                      "redirect_phone_number": "test-value",
-                      "stop": "test-value",
-                      "mappings": {
-                          "key": "test-value"
-                      }
-                  },
-                  "followup_context": {
-                      "call_type": true,
-                      "previous_conversation_id": true,
-                      "previous_summary": true,
-                      "previous_transcript": true
-                  }
+                  "timezone": "test-value"
               }
           }
       }
@@ -381,16 +81,16 @@ class ConfigWireTest extends TestCase
       'maxRedirects' => 2,
       'intervalPlacement' => $intervalPlacement,
       'rotateStepSeconds' => 900,
-      'maxConsecutiveFailuresPerNumber' => 3
+      'maxConsecutiveFailuresPerNumber' => 22
     ]);
 
     $callingIntervalPolicy = new \ElevenLabs\Types\CallingIntervalPolicy([
-      'start' => '04:01',
-      'end' => '21:30'
+      'start' => '20:20',
+      'end' => '24:00'
     ]);
 
     $callingPeriod = new \ElevenLabs\Types\CallingPeriod([
-      'weekdays' => [6],
+      'weekdays' => [0],
       'intervals' => [$callingIntervalPolicy]
     ]);
 
@@ -441,7 +141,7 @@ class ConfigWireTest extends TestCase
 
     $request = new \ElevenLabs\Agents\OutboundCampaigns\Config\Requests\ReplaceWorkspaceConfigRequest(
       [
-        'expectedVersion' => 5,
+        'expectedVersion' => 9,
         'config' => $campaignConfigInput
       ]
     );

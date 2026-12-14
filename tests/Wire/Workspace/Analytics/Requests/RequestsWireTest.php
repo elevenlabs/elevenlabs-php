@@ -42,7 +42,7 @@ class RequestsWireTest extends TestCase
 
     $columnFilterOperation = \ElevenLabs\Types\ColumnFilterOperation::In->value;
 
-    $columnFilterValuesItem = 'velit in ';
+    $columnFilterValuesItem = 'occaeca';
 
     $columnFilter = new \ElevenLabs\Types\ColumnFilter([
       'column' => 'column',
@@ -52,8 +52,8 @@ class RequestsWireTest extends TestCase
 
     $request = new \ElevenLabs\Workspace\Analytics\Requests\Requests\BodyListApiRequestsV1WorkspaceAnalyticsRequestsPost(
       [
-        'startTime' => 3268305148428405,
-        'endTime' => 3357664382045133,
+        'startTime' => 3693015004099438,
+        'endTime' => 6993551871787146,
         'limit' => 100,
         'sort' => $bodyListApiRequestsV1WorkspaceAnalyticsRequestsPostSort,
         'filters' => [],

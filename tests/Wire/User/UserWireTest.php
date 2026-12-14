@@ -68,7 +68,7 @@ class UserWireTest extends TestCase
     $sdk = new ElevenLabs(options: ['client' => $transport]);
     $sdk->user->get(
       request: new \ElevenLabs\User\Requests\GetUserRequest([
-        'includePicture' => false
+        'includePicture' => true
       ])
     );
 

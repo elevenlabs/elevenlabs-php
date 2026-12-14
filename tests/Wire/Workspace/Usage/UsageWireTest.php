@@ -42,7 +42,7 @@ class UsageWireTest extends TestCase
 
     $columnFilterOperation = \ElevenLabs\Types\ColumnFilterOperation::In->value;
 
-    $columnFilterValuesItem = 'velit in ';
+    $columnFilterValuesItem = 'occaeca';
 
     $columnFilter = new \ElevenLabs\Types\ColumnFilter([
       'column' => 'column',
@@ -52,8 +52,8 @@ class UsageWireTest extends TestCase
 
     $request = new \ElevenLabs\Workspace\Usage\Requests\BodyGetWorkspaceUsageV1WorkspaceAnalyticsQueryUsageByProductOverTimePost(
       [
-        'startTime' => 2985799469017191,
-        'endTime' => 928545196443374,
+        'startTime' => 7683065781100266,
+        'endTime' => 3286006813830438,
         'intervalSeconds' => 60,
         'groupBy' => [],
         'filters' => [],
@@ -107,7 +107,7 @@ class UsageWireTest extends TestCase
     $metronomeUsageColumnFilterOperation =
       \ElevenLabs\Types\MetronomeUsageColumnFilterOperation::Eq->value;
 
-    $metronomeUsageColumnFilterValuesItem = 'dolor';
+    $metronomeUsageColumnFilterValuesItem = 'enimea a';
 
     $metronomeUsageColumnFilter = new \ElevenLabs\Types\MetronomeUsageColumnFilter([
       'column' => $metronomeUsageColumnFilterColumn,
@@ -117,9 +117,9 @@ class UsageWireTest extends TestCase
 
     $request = new \ElevenLabs\Workspace\Usage\Requests\BodyGetWorkspaceCostUsageV1WorkspaceAnalyticsUsagePost(
       [
-        'startTime' => 1373488796548184,
-        'endTime' => 4701540071374133,
-        'intervalSeconds' => 8798547408998400,
+        'startTime' => 4272775105039172,
+        'endTime' => 3921555795288787,
+        'intervalSeconds' => 1135732607884800,
         'groupBy' => [],
         'filters' => []
       ]

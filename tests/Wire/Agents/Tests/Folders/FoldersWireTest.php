@@ -121,7 +121,7 @@ class FoldersWireTest extends TestCase
     $sdk = new ElevenLabs(options: ['client' => $transport]);
     $sdk->agents->tests->folders->delete(
       request: new \ElevenLabs\Agents\Tests\Folders\Requests\DeleteFoldersRequest([
-        'force' => false
+        'force' => true
       ]),
       folderId: 'tfld_7301khxdkycse5f88fzjdtrterzm'
     );

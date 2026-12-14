@@ -29,13 +29,6 @@ class TranscriptsWireTest extends TestCase
                   "type": "word",
                   "speaker_id": "test-value",
                   "logprob": 1,
-                  "characters": [
-                      {
-                          "text": "test-value",
-                          "start": 1,
-                          "end": 1
-                      }
-                  ],
                   "channel_index": 1
               }
           ],

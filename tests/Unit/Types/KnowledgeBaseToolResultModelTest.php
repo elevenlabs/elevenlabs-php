@@ -15,7 +15,15 @@ class KnowledgeBaseToolResultModelTest extends TestCase
         "result_type": "knowledge_base_success",
         "status": "success",
         "chunk_count": 1,
-        "message": "test-value"
+        "message": "test-value",
+        "entries": [
+            {
+                "type": "document",
+                "document_id": "test-value",
+                "content": "test-value",
+                "truncated": true
+            }
+        ]
     }
     JSON;
 

@@ -71,13 +71,7 @@ class ProjectImageResponseModelTest extends TestCase
                 "content_type": "test-value",
                 "mood_and_style": "test-value",
                 "composition_notes": "test-value",
-                "visible_text": "test-value",
-                "subjects": [
-                    {
-                        "name": "test-value",
-                        "description": "test-value"
-                    }
-                ]
+                "visible_text": "test-value"
             },
             "updated_at_ms": 1
         }

@@ -48,6 +48,23 @@ class ConvAiWebhooks extends JsonSerializableType
   public ?bool $excludeTranscript;
 
   /**
+   * When true, JSON post-call transcription and analysis webhooks send a smaller payload with the same structure. It leaves out:
+   * - null, `{}` and `[]` fields, and `false` booleans in transcript turns (a missing boolean means `false`);
+   * - fields that repeat another one, such as the `analysis` `*_list` copies (the keyed results and `scoped` stay), `detailed_model_usage`, `system__conversation_history`, the `system__time` variables, and a tool result's parsed `result`;
+   * - `metadata.features_usage` and each data collection item's `json_schema.description`.
+   *
+   * Combines with `exclude_transcript`. Ignored for the OpenTelemetry format.
+   */
+  #[JsonProperty('lite_payload')]
+  public ?bool $litePayload;
+
+  /**
+   * When true, post-call audio webhooks carry a download link to the stored recording (`audio_url`, valid for 24 hours) instead of the base64 MP3 (`full_audio`). Cannot be enabled in zero retention mode or with conversation encryption. The MP3 is still sent when the recording is not stored, and for unredacted audio.
+   */
+  #[JsonProperty('audio_as_url')]
+  public ?bool $audioAsUrl;
+
+  /**
    * DEPRECATED: Use 'events' field instead. Whether to send audio data with post-call webhooks for ConvAI conversations
    */
   #[JsonProperty('send_audio')]
@@ -60,6 +77,8 @@ class ConvAiWebhooks extends JsonSerializableType
    *   transcriptFormat?: ?value-of<\ElevenLabs\Types\WebhookTranscriptFormat>,
    *   includeEnvelope?: ?bool,
    *   excludeTranscript?: ?bool,
+   *   litePayload?: ?bool,
+   *   audioAsUrl?: ?bool,
    *   sendAudio?: ?bool,
    * } $values
    */
@@ -70,6 +89,8 @@ class ConvAiWebhooks extends JsonSerializableType
     $this->transcriptFormat = $values['transcriptFormat'] ?? null;
     $this->includeEnvelope = $values['includeEnvelope'] ?? null;
     $this->excludeTranscript = $values['excludeTranscript'] ?? null;
+    $this->litePayload = $values['litePayload'] ?? null;
+    $this->audioAsUrl = $values['audioAsUrl'] ?? null;
     $this->sendAudio = $values['sendAudio'] ?? null;
 
     if (array_key_exists('postCallWebhookId', $values)) {
@@ -86,6 +107,12 @@ class ConvAiWebhooks extends JsonSerializableType
     }
     if (array_key_exists('excludeTranscript', $values)) {
       $this->_dirtyFields['exclude_transcript'] = true;
+    }
+    if (array_key_exists('litePayload', $values)) {
+      $this->_dirtyFields['lite_payload'] = true;
+    }
+    if (array_key_exists('audioAsUrl', $values)) {
+      $this->_dirtyFields['audio_as_url'] = true;
     }
     if (array_key_exists('sendAudio', $values)) {
       $this->_dirtyFields['send_audio'] = true;
@@ -129,6 +156,20 @@ class ConvAiWebhooks extends JsonSerializableType
       $parts[] = [
         'name' => 'exclude_transcript',
         'contents' => $this->excludeTranscript ? 'true' : 'false'
+      ];
+    }
+
+    if ($this->litePayload !== null) {
+      $parts[] = [
+        'name' => 'lite_payload',
+        'contents' => $this->litePayload ? 'true' : 'false'
+      ];
+    }
+
+    if ($this->audioAsUrl !== null) {
+      $parts[] = [
+        'name' => 'audio_as_url',
+        'contents' => $this->audioAsUrl ? 'true' : 'false'
       ];
     }
 

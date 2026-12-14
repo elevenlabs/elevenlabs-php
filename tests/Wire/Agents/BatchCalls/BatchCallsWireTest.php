@@ -43,15 +43,7 @@ class BatchCallsWireTest extends TestCase
               "ringing_timeout_secs": 1,
               "twilio_call_recording_enabled": true,
               "twilio_machine_detection": {
-                  "mode": "enable",
-                  "actions": [
-                      {
-                          "action": "hang_up",
-                          "answered_by": [
-                              "human"
-                          ]
-                      }
-                  ]
+                  "mode": "enable"
               }
           },
           "target_concurrency_limit": 1,
@@ -89,10 +81,11 @@ class BatchCallsWireTest extends TestCase
       'language' => 'language',
       'modelFamily' => $ttsModelFamily,
       'optimizeStreamingLatency' => $ttsOptimizeStreamingLatency,
-      'stability' => 0.96,
-      'speed' => 1.01,
-      'similarityBoost' => 0.66,
-      'cloneStrength' => 0.51
+      'stability' => 0.37,
+      'speed' => 0.87,
+      'similarityBoost' => 0.54,
+      'cloneStrength' => 0.56,
+      'gainDb' => -1.21
     ]);
 
     $pydanticPronunciationDictionaryVersionLocator = new \ElevenLabs\Types\PydanticPronunciationDictionaryVersionLocator(
@@ -106,16 +99,17 @@ class BatchCallsWireTest extends TestCase
       'modelId' => $ttsConversationalModel,
       'voiceId' => 'voice_id',
       'supportedVoices' => [],
-      'stability' => 5.19,
-      'speed' => 6.34,
-      'similarityBoost' => 0.19,
-      'cloneStrength' => 6.62,
+      'stability' => 5.13,
+      'speed' => 6.45,
+      'similarityBoost' => 7.91,
+      'cloneStrength' => 4.36,
+      'gainDb' => 7.93,
       'pronunciationDictionaryLocators' => []
     ]);
 
     $conversationConfigOverride = new \ElevenLabs\Types\ConversationConfigOverride([
-      'textOnly' => false,
-      'maxDurationSeconds' => 1
+      'textOnly' => true,
+      'maxDurationSeconds' => 3
     ]);
 
     $llm = \ElevenLabs\Types\Llm::Gpt4OMini->value;
@@ -138,7 +132,7 @@ class BatchCallsWireTest extends TestCase
       'llm' => $llm,
       'reasoningEffort' => $llmReasoningEffort,
       'toolIds' => [],
-      'toolIdsStrict' => false,
+      'toolIdsStrict' => true,
       'nativeMcpServerIds' => [],
       'knowledgeBase' => []
     ]);
@@ -215,7 +209,7 @@ class BatchCallsWireTest extends TestCase
 
     $telephonyCallConfigInput = new \ElevenLabs\Types\TelephonyCallConfigInput([
       'ringingTimeoutSecs' => 60,
-      'twilioCallRecordingEnabled' => false,
+      'twilioCallRecordingEnabled' => true,
       'twilioMachineDetection' => $twilioMachineDetectionConfig
     ]);
 
@@ -224,14 +218,14 @@ class BatchCallsWireTest extends TestCase
         'callName' => 'call_name',
         'agentId' => 'agent_id',
         'recipients' => [],
-        'scheduledTimeUnix' => 8,
+        'scheduledTimeUnix' => 7,
         'agentPhoneNumberId' => 'agent_phone_number_id',
         'whatsappParams' => $batchCallWhatsAppParams,
         'timezone' => 'timezone',
         'branchId' => 'branch_id',
         'environment' => 'environment',
         'telephonyCallConfig' => $telephonyCallConfigInput,
-        'targetConcurrencyLimit' => 1
+        'targetConcurrencyLimit' => 5
       ]
     );
     $sdk->agents->batchCalls->create(request: $request);
@@ -278,18 +272,7 @@ class BatchCallsWireTest extends TestCase
                   "retry_count": 1,
                   "telephony_call_config": {
                       "ringing_timeout_secs": 1,
-                      "twilio_call_recording_enabled": true,
-                      "twilio_machine_detection": {
-                          "mode": "enable",
-                          "actions": [
-                              {
-                                  "action": "hang_up",
-                                  "answered_by": [
-                                      "human"
-                                  ]
-                              }
-                          ]
-                      }
+                      "twilio_call_recording_enabled": true
                   },
                   "target_concurrency_limit": 1,
                   "agent_name": "test-value",
@@ -350,15 +333,7 @@ class BatchCallsWireTest extends TestCase
               "ringing_timeout_secs": 1,
               "twilio_call_recording_enabled": true,
               "twilio_machine_detection": {
-                  "mode": "enable",
-                  "actions": [
-                      {
-                          "action": "hang_up",
-                          "answered_by": [
-                              "human"
-                          ]
-                      }
-                  ]
+                  "mode": "enable"
               }
           },
           "target_concurrency_limit": 1,
@@ -374,87 +349,10 @@ class BatchCallsWireTest extends TestCase
                   "updated_at_unix": 1,
                   "conversation_id": "test-value",
                   "conversation_initiation_client_data": {
-                      "conversation_config_override": {
-                          "asr": {
-                              "keywords": [
-                                  "test-value"
-                              ]
-                          },
-                          "turn": {
-                              "soft_timeout_config": {
-                                  "message": "test-value",
-                                  "additional_soft_timeout_messages": [
-                                      "test-value"
-                                  ]
-                              },
-                              "noisy_environment_message": "test-value"
-                          },
-                          "tts": {
-                              "model_id": "eleven_turbo_v2",
-                              "voice_id": "test-value",
-                              "supported_voices": [
-                                  {
-                                      "label": "test-value",
-                                      "voice_id": "test-value",
-                                      "description": "test-value",
-                                      "language": "test-value",
-                                      "model_family": "turbo",
-                                      "optimize_streaming_latency": 0,
-                                      "stability": 0,
-                                      "speed": 0.7,
-                                      "similarity_boost": 0,
-                                      "clone_strength": 0
-                                  }
-                              ],
-                              "stability": 1,
-                              "speed": 1,
-                              "similarity_boost": 1,
-                              "clone_strength": 1,
-                              "pronunciation_dictionary_locators": [
-                                  {
-                                      "pronunciation_dictionary_id": "test-value",
-                                      "version_id": "test-value"
-                                  }
-                              ]
-                          },
-                          "conversation": {
-                              "text_only": true,
-                              "max_duration_seconds": 1
-                          },
-                          "agent": {
-                              "first_message": "test-value",
-                              "language": "test-value",
-                              "max_conversation_duration_message": "test-value",
-                              "prompt": {
-                                  "prompt": "test-value",
-                                  "llm": "gpt-4o-mini",
-                                  "reasoning_effort": "none",
-                                  "tool_ids": [
-                                      "test-value"
-                                  ],
-                                  "tool_ids_strict": true,
-                                  "native_mcp_server_ids": [
-                                      "test-value"
-                                  ],
-                                  "knowledge_base": [
-                                      {
-                                          "type": "file",
-                                          "name": "test-value",
-                                          "id": "test-value",
-                                          "usage_mode": "prompt"
-                                      }
-                                  ]
-                              }
-                          }
-                      },
                       "custom_llm_extra_body": {
                           "key": "test-value"
                       },
                       "user_id": "test-value",
-                      "source_info": {
-                          "source": "unknown",
-                          "version": "test-value"
-                      },
                       "branch_id": "test-value",
                       "environment": "test-value",
                       "starting_workflow_node_id": "test-value",
@@ -466,30 +364,6 @@ class BatchCallsWireTest extends TestCase
                       ],
                       "dynamic_variables": {
                           "key": "test-value"
-                      },
-                      "tool_mock_config": {
-                          "mocking_strategy": "all",
-                          "fallback_strategy": "call_real_tool",
-                          "mocked_tool_names": [
-                              "test-value"
-                          ]
-                      },
-                      "tool_mock_overrides": {
-                          "key": [
-                              {
-                                  "parameter_conditions": [
-                                      {
-                                          "eval": {
-                                              "type": "llm",
-                                              "description": "test-value"
-                                          },
-                                          "path": "test-value"
-                                      }
-                                  ],
-                                  "mock_result": "test-value",
-                                  "is_error": true
-                              }
-                          ]
                       }
                   }
               }
@@ -555,15 +429,7 @@ class BatchCallsWireTest extends TestCase
               "ringing_timeout_secs": 1,
               "twilio_call_recording_enabled": true,
               "twilio_machine_detection": {
-                  "mode": "enable",
-                  "actions": [
-                      {
-                          "action": "hang_up",
-                          "answered_by": [
-                              "human"
-                          ]
-                      }
-                  ]
+                  "mode": "enable"
               }
           },
           "target_concurrency_limit": 1,
@@ -615,15 +481,7 @@ class BatchCallsWireTest extends TestCase
               "ringing_timeout_secs": 1,
               "twilio_call_recording_enabled": true,
               "twilio_machine_detection": {
-                  "mode": "enable",
-                  "actions": [
-                      {
-                          "action": "hang_up",
-                          "answered_by": [
-                              "human"
-                          ]
-                      }
-                  ]
+                  "mode": "enable"
               }
           },
           "target_concurrency_limit": 1,

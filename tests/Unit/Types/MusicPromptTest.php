@@ -36,13 +36,7 @@ class MusicPromptTest extends TestCase
                     "range": {
                         "start_ms": 1,
                         "end_ms": 1
-                    },
-                    "negative_ranges": [
-                        {
-                            "start_ms": 1,
-                            "end_ms": 1
-                        }
-                    ]
+                    }
                 }
             }
         ]

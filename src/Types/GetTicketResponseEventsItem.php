@@ -24,7 +24,7 @@ class GetTicketResponseEventsItem extends JsonSerializableType
   public readonly string $type;
 
   /**
-   * @var \ElevenLabs\Types\TicketMessageEventResponse|\ElevenLabs\Types\TicketCreatedEventResponse|\ElevenLabs\Types\TicketDeletedEventResponse|\ElevenLabs\Types\TicketAssigneeChangedEventResponse|\ElevenLabs\Types\TicketSecondaryAssigneeChangedEventResponse|\ElevenLabs\Types\TicketSubscribersChangedEventResponse|\ElevenLabs\Types\TicketSubjectChangedEventResponse|\ElevenLabs\Types\TicketPriorityChangedEventResponse|\ElevenLabs\Types\TicketStatusChangedEventResponse|\ElevenLabs\Types\TicketDeadlineChangedEventResponse|\ElevenLabs\Types\TicketTagIdsChangedEventResponse|array<string, mixed> The value, exactly one of the variant types
+   * @var \ElevenLabs\Types\TicketMessageEventResponse|\ElevenLabs\Types\TicketCreatedEventResponse|\ElevenLabs\Types\TicketDeletedEventResponse|\ElevenLabs\Types\TicketArchivedEventResponse|\ElevenLabs\Types\TicketAssigneeChangedEventResponse|\ElevenLabs\Types\TicketSecondaryAssigneeChangedEventResponse|\ElevenLabs\Types\TicketSubscribersChangedEventResponse|\ElevenLabs\Types\TicketSubjectChangedEventResponse|\ElevenLabs\Types\TicketPriorityChangedEventResponse|\ElevenLabs\Types\TicketStatusChangedEventResponse|\ElevenLabs\Types\TicketDeadlineChangedEventResponse|\ElevenLabs\Types\TicketTagIdsChangedEventResponse|array<string, mixed> The value, exactly one of the variant types
    */
   public readonly mixed $value;
 
@@ -69,7 +69,7 @@ class GetTicketResponseEventsItem extends JsonSerializableType
 
   /**
    * Private constructor - use factory methods to create instances
-   * @param \ElevenLabs\Types\TicketMessageEventResponse|\ElevenLabs\Types\TicketCreatedEventResponse|\ElevenLabs\Types\TicketDeletedEventResponse|\ElevenLabs\Types\TicketAssigneeChangedEventResponse|\ElevenLabs\Types\TicketSecondaryAssigneeChangedEventResponse|\ElevenLabs\Types\TicketSubscribersChangedEventResponse|\ElevenLabs\Types\TicketSubjectChangedEventResponse|\ElevenLabs\Types\TicketPriorityChangedEventResponse|\ElevenLabs\Types\TicketStatusChangedEventResponse|\ElevenLabs\Types\TicketDeadlineChangedEventResponse|\ElevenLabs\Types\TicketTagIdsChangedEventResponse|array<string, mixed> $value
+   * @param \ElevenLabs\Types\TicketMessageEventResponse|\ElevenLabs\Types\TicketCreatedEventResponse|\ElevenLabs\Types\TicketDeletedEventResponse|\ElevenLabs\Types\TicketArchivedEventResponse|\ElevenLabs\Types\TicketAssigneeChangedEventResponse|\ElevenLabs\Types\TicketSecondaryAssigneeChangedEventResponse|\ElevenLabs\Types\TicketSubscribersChangedEventResponse|\ElevenLabs\Types\TicketSubjectChangedEventResponse|\ElevenLabs\Types\TicketPriorityChangedEventResponse|\ElevenLabs\Types\TicketStatusChangedEventResponse|\ElevenLabs\Types\TicketDeadlineChangedEventResponse|\ElevenLabs\Types\TicketTagIdsChangedEventResponse|array<string, mixed> $value
    */
   private function __construct($value, int $typeIndex)
   {
@@ -79,14 +79,15 @@ class GetTicketResponseEventsItem extends JsonSerializableType
       0 => 'message',
       1 => 'ticket_created',
       2 => 'ticket_deleted',
-      3 => 'assignee_changed',
-      4 => 'secondary_assignee_changed',
-      5 => 'subscribers_changed',
-      6 => 'subject_changed',
-      7 => 'priority_changed',
-      8 => 'status_changed',
-      9 => 'deadline_changed',
-      10 => 'tag_ids_changed',
+      3 => 'ticket_archived',
+      4 => 'assignee_changed',
+      5 => 'secondary_assignee_changed',
+      6 => 'subscribers_changed',
+      7 => 'subject_changed',
+      8 => 'priority_changed',
+      9 => 'status_changed',
+      10 => 'deadline_changed',
+      11 => 'tag_ids_changed',
       self::UNKNOWN => '_unknown',
       default => throw new \UnexpectedValueException("Unknown type index: $typeIndex")
     };
@@ -120,12 +121,21 @@ class GetTicketResponseEventsItem extends JsonSerializableType
   }
 
   /**
+   * Create a GetTicketResponseEventsItem instance containing a \ElevenLabs\Types\TicketArchivedEventResponse
+   */
+  public static function ticketArchived(
+    \ElevenLabs\Types\TicketArchivedEventResponse $ticketArchived
+  ): self {
+    return new self($ticketArchived, 3);
+  }
+
+  /**
    * Create a GetTicketResponseEventsItem instance containing a \ElevenLabs\Types\TicketAssigneeChangedEventResponse
    */
   public static function assigneeChanged(
     \ElevenLabs\Types\TicketAssigneeChangedEventResponse $assigneeChanged
   ): self {
-    return new self($assigneeChanged, 3);
+    return new self($assigneeChanged, 4);
   }
 
   /**
@@ -134,7 +144,7 @@ class GetTicketResponseEventsItem extends JsonSerializableType
   public static function secondaryAssigneeChanged(
     \ElevenLabs\Types\TicketSecondaryAssigneeChangedEventResponse $secondaryAssigneeChanged
   ): self {
-    return new self($secondaryAssigneeChanged, 4);
+    return new self($secondaryAssigneeChanged, 5);
   }
 
   /**
@@ -143,7 +153,7 @@ class GetTicketResponseEventsItem extends JsonSerializableType
   public static function subscribersChanged(
     \ElevenLabs\Types\TicketSubscribersChangedEventResponse $subscribersChanged
   ): self {
-    return new self($subscribersChanged, 5);
+    return new self($subscribersChanged, 6);
   }
 
   /**
@@ -152,7 +162,7 @@ class GetTicketResponseEventsItem extends JsonSerializableType
   public static function subjectChanged(
     \ElevenLabs\Types\TicketSubjectChangedEventResponse $subjectChanged
   ): self {
-    return new self($subjectChanged, 6);
+    return new self($subjectChanged, 7);
   }
 
   /**
@@ -161,7 +171,7 @@ class GetTicketResponseEventsItem extends JsonSerializableType
   public static function priorityChanged(
     \ElevenLabs\Types\TicketPriorityChangedEventResponse $priorityChanged
   ): self {
-    return new self($priorityChanged, 7);
+    return new self($priorityChanged, 8);
   }
 
   /**
@@ -170,7 +180,7 @@ class GetTicketResponseEventsItem extends JsonSerializableType
   public static function statusChanged(
     \ElevenLabs\Types\TicketStatusChangedEventResponse $statusChanged
   ): self {
-    return new self($statusChanged, 8);
+    return new self($statusChanged, 9);
   }
 
   /**
@@ -179,7 +189,7 @@ class GetTicketResponseEventsItem extends JsonSerializableType
   public static function deadlineChanged(
     \ElevenLabs\Types\TicketDeadlineChangedEventResponse $deadlineChanged
   ): self {
-    return new self($deadlineChanged, 9);
+    return new self($deadlineChanged, 10);
   }
 
   /**
@@ -188,7 +198,7 @@ class GetTicketResponseEventsItem extends JsonSerializableType
   public static function tagIdsChanged(
     \ElevenLabs\Types\TicketTagIdsChangedEventResponse $tagIdsChanged
   ): self {
-    return new self($tagIdsChanged, 10);
+    return new self($tagIdsChanged, 11);
   }
 
   // Type checking methods
@@ -217,11 +227,19 @@ class GetTicketResponseEventsItem extends JsonSerializableType
   }
 
   /**
+   * Check if this GetTicketResponseEventsItem contains a \ElevenLabs\Types\TicketArchivedEventResponse
+   */
+  public function isTicketArchived(): bool
+  {
+    return $this->typeIndex === 3;
+  }
+
+  /**
    * Check if this GetTicketResponseEventsItem contains a \ElevenLabs\Types\TicketAssigneeChangedEventResponse
    */
   public function isAssigneeChanged(): bool
   {
-    return $this->typeIndex === 3;
+    return $this->typeIndex === 4;
   }
 
   /**
@@ -229,7 +247,7 @@ class GetTicketResponseEventsItem extends JsonSerializableType
    */
   public function isSecondaryAssigneeChanged(): bool
   {
-    return $this->typeIndex === 4;
+    return $this->typeIndex === 5;
   }
 
   /**
@@ -237,7 +255,7 @@ class GetTicketResponseEventsItem extends JsonSerializableType
    */
   public function isSubscribersChanged(): bool
   {
-    return $this->typeIndex === 5;
+    return $this->typeIndex === 6;
   }
 
   /**
@@ -245,7 +263,7 @@ class GetTicketResponseEventsItem extends JsonSerializableType
    */
   public function isSubjectChanged(): bool
   {
-    return $this->typeIndex === 6;
+    return $this->typeIndex === 7;
   }
 
   /**
@@ -253,7 +271,7 @@ class GetTicketResponseEventsItem extends JsonSerializableType
    */
   public function isPriorityChanged(): bool
   {
-    return $this->typeIndex === 7;
+    return $this->typeIndex === 8;
   }
 
   /**
@@ -261,7 +279,7 @@ class GetTicketResponseEventsItem extends JsonSerializableType
    */
   public function isStatusChanged(): bool
   {
-    return $this->typeIndex === 8;
+    return $this->typeIndex === 9;
   }
 
   /**
@@ -269,7 +287,7 @@ class GetTicketResponseEventsItem extends JsonSerializableType
    */
   public function isDeadlineChanged(): bool
   {
-    return $this->typeIndex === 9;
+    return $this->typeIndex === 10;
   }
 
   /**
@@ -277,7 +295,7 @@ class GetTicketResponseEventsItem extends JsonSerializableType
    */
   public function isTagIdsChanged(): bool
   {
-    return $this->typeIndex === 10;
+    return $this->typeIndex === 11;
   }
 
   // Throwing getters (fail-fast)
@@ -318,6 +336,20 @@ class GetTicketResponseEventsItem extends JsonSerializableType
     if (!$this->isTicketDeleted()) {
       throw new \RuntimeException(
         'GetTicketResponseEventsItem does not contain \ElevenLabs\Types\TicketDeletedEventResponse'
+      );
+    }
+    return $this->value;
+  }
+
+  /**
+   * Get the \ElevenLabs\Types\TicketArchivedEventResponse value
+   * @throws \RuntimeException if this GetTicketResponseEventsItem does not contain a \ElevenLabs\Types\TicketArchivedEventResponse
+   */
+  public function asTicketArchived(): \ElevenLabs\Types\TicketArchivedEventResponse
+  {
+    if (!$this->isTicketArchived()) {
+      throw new \RuntimeException(
+        'GetTicketResponseEventsItem does not contain \ElevenLabs\Types\TicketArchivedEventResponse'
       );
     }
     return $this->value;
@@ -464,6 +496,15 @@ class GetTicketResponseEventsItem extends JsonSerializableType
   }
 
   /**
+   * Try to get the \ElevenLabs\Types\TicketArchivedEventResponse value
+   * @return \ElevenLabs\Types\TicketArchivedEventResponse|null Returns the value if this GetTicketResponseEventsItem contains a \ElevenLabs\Types\TicketArchivedEventResponse, null otherwise
+   */
+  public function tryAsTicketArchived(): ?\ElevenLabs\Types\TicketArchivedEventResponse
+  {
+    return $this->isTicketArchived() ? $this->value : null;
+  }
+
+  /**
    * Try to get the \ElevenLabs\Types\TicketAssigneeChangedEventResponse value
    * @return \ElevenLabs\Types\TicketAssigneeChangedEventResponse|null Returns the value if this GetTicketResponseEventsItem contains a \ElevenLabs\Types\TicketAssigneeChangedEventResponse, null otherwise
    */
@@ -541,6 +582,7 @@ class GetTicketResponseEventsItem extends JsonSerializableType
    * @param callable(\ElevenLabs\Types\TicketMessageEventResponse): T $onMessage
    * @param callable(\ElevenLabs\Types\TicketCreatedEventResponse): T $onTicketCreated
    * @param callable(\ElevenLabs\Types\TicketDeletedEventResponse): T $onTicketDeleted
+   * @param callable(\ElevenLabs\Types\TicketArchivedEventResponse): T $onTicketArchived
    * @param callable(\ElevenLabs\Types\TicketAssigneeChangedEventResponse): T $onAssigneeChanged
    * @param callable(\ElevenLabs\Types\TicketSecondaryAssigneeChangedEventResponse): T $onSecondaryAssigneeChanged
    * @param callable(\ElevenLabs\Types\TicketSubscribersChangedEventResponse): T $onSubscribersChanged
@@ -555,6 +597,7 @@ class GetTicketResponseEventsItem extends JsonSerializableType
     callable $onMessage,
     callable $onTicketCreated,
     callable $onTicketDeleted,
+    callable $onTicketArchived,
     callable $onAssigneeChanged,
     callable $onSecondaryAssigneeChanged,
     callable $onSubscribersChanged,
@@ -568,14 +611,15 @@ class GetTicketResponseEventsItem extends JsonSerializableType
       0 => $onMessage($this->value),
       1 => $onTicketCreated($this->value),
       2 => $onTicketDeleted($this->value),
-      3 => $onAssigneeChanged($this->value),
-      4 => $onSecondaryAssigneeChanged($this->value),
-      5 => $onSubscribersChanged($this->value),
-      6 => $onSubjectChanged($this->value),
-      7 => $onPriorityChanged($this->value),
-      8 => $onStatusChanged($this->value),
-      9 => $onDeadlineChanged($this->value),
-      10 => $onTagIdsChanged($this->value),
+      3 => $onTicketArchived($this->value),
+      4 => $onAssigneeChanged($this->value),
+      5 => $onSecondaryAssigneeChanged($this->value),
+      6 => $onSubscribersChanged($this->value),
+      7 => $onSubjectChanged($this->value),
+      8 => $onPriorityChanged($this->value),
+      9 => $onStatusChanged($this->value),
+      10 => $onDeadlineChanged($this->value),
+      11 => $onTagIdsChanged($this->value),
       default => throw new \UnexpectedValueException("Unknown type index: $this->typeIndex")
     };
   }
@@ -604,36 +648,38 @@ class GetTicketResponseEventsItem extends JsonSerializableType
         case 'assignee_changed':
           return new self(
             \ElevenLabs\Types\TicketAssigneeChangedEventResponse::fromArray($data),
-            3
+            4
           );
         case 'deadline_changed':
           return new self(
             \ElevenLabs\Types\TicketDeadlineChangedEventResponse::fromArray($data),
-            9
+            10
           );
         case 'message':
           return new self(\ElevenLabs\Types\TicketMessageEventResponse::fromArray($data), 0);
         case 'priority_changed':
           return new self(
             \ElevenLabs\Types\TicketPriorityChangedEventResponse::fromArray($data),
-            7
+            8
           );
         case 'secondary_assignee_changed':
           return new self(
             \ElevenLabs\Types\TicketSecondaryAssigneeChangedEventResponse::fromArray($data),
-            4
+            5
           );
         case 'status_changed':
-          return new self(\ElevenLabs\Types\TicketStatusChangedEventResponse::fromArray($data), 8);
+          return new self(\ElevenLabs\Types\TicketStatusChangedEventResponse::fromArray($data), 9);
         case 'subject_changed':
-          return new self(\ElevenLabs\Types\TicketSubjectChangedEventResponse::fromArray($data), 6);
+          return new self(\ElevenLabs\Types\TicketSubjectChangedEventResponse::fromArray($data), 7);
         case 'subscribers_changed':
           return new self(
             \ElevenLabs\Types\TicketSubscribersChangedEventResponse::fromArray($data),
-            5
+            6
           );
         case 'tag_ids_changed':
-          return new self(\ElevenLabs\Types\TicketTagIdsChangedEventResponse::fromArray($data), 10);
+          return new self(\ElevenLabs\Types\TicketTagIdsChangedEventResponse::fromArray($data), 11);
+        case 'ticket_archived':
+          return new self(\ElevenLabs\Types\TicketArchivedEventResponse::fromArray($data), 3);
         case 'ticket_created':
           return new self(\ElevenLabs\Types\TicketCreatedEventResponse::fromArray($data), 1);
         case 'ticket_deleted':
@@ -683,10 +729,22 @@ class GetTicketResponseEventsItem extends JsonSerializableType
     }
 
     try {
-      $candidate = \ElevenLabs\Types\TicketAssigneeChangedEventResponse::fromArray($data);
+      $candidate = \ElevenLabs\Types\TicketArchivedEventResponse::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
       $candidates[] = ['instance' => $candidate, 'idx' => 3, 'score' => $score];
+    } catch (\Throwable $e) {
+      // Throwable, because under fernMode "this variant does not match" arrives as whatever
+      // the shared deserializer raises — a JsonException for a missing required field, not
+      // just a TypeError. Narrowing it turns a non-matching variant into a fatal.
+      // \ElevenLabs\Types\TicketArchivedEventResponse didn't match, continue to next type
+    }
+
+    try {
+      $candidate = \ElevenLabs\Types\TicketAssigneeChangedEventResponse::fromArray($data);
+      // Keys the variant actually mapped = input keys minus the ones it could not place.
+      $score = count($data) - count($candidate->getAdditionalProperties());
+      $candidates[] = ['instance' => $candidate, 'idx' => 4, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -698,7 +756,7 @@ class GetTicketResponseEventsItem extends JsonSerializableType
       $candidate = \ElevenLabs\Types\TicketSecondaryAssigneeChangedEventResponse::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 4, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 5, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -710,7 +768,7 @@ class GetTicketResponseEventsItem extends JsonSerializableType
       $candidate = \ElevenLabs\Types\TicketSubscribersChangedEventResponse::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 5, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 6, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -722,7 +780,7 @@ class GetTicketResponseEventsItem extends JsonSerializableType
       $candidate = \ElevenLabs\Types\TicketSubjectChangedEventResponse::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 6, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 7, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -734,7 +792,7 @@ class GetTicketResponseEventsItem extends JsonSerializableType
       $candidate = \ElevenLabs\Types\TicketPriorityChangedEventResponse::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 7, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 8, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -746,7 +804,7 @@ class GetTicketResponseEventsItem extends JsonSerializableType
       $candidate = \ElevenLabs\Types\TicketStatusChangedEventResponse::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 8, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 9, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -758,7 +816,7 @@ class GetTicketResponseEventsItem extends JsonSerializableType
       $candidate = \ElevenLabs\Types\TicketDeadlineChangedEventResponse::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 9, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 10, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -770,7 +828,7 @@ class GetTicketResponseEventsItem extends JsonSerializableType
       $candidate = \ElevenLabs\Types\TicketTagIdsChangedEventResponse::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 10, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 11, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not

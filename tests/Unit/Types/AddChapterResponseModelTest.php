@@ -29,16 +29,7 @@ class AddChapterResponseModelTest extends TestCase
                 "characters_converted": 1,
                 "paragraphs_converted": 1,
                 "paragraphs_unconverted": 1,
-                "credits_needed_to_convert": 1,
-                "voice_statistics": [
-                    {
-                        "project_voice_ref_id": "test-value",
-                        "characters_unconverted": 1,
-                        "characters_converted": 1,
-                        "credits_needed_to_convert": 1,
-                        "voice_id": "test-value"
-                    }
-                ]
+                "credits_needed_to_convert": 1
             },
             "last_conversion_error": "test-value",
             "content": {

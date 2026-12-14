@@ -21,14 +21,7 @@ class WhatsAppMessageConfigTest extends TestCase
                 {
                     "type": "test-value",
                     "format": "test-value",
-                    "text": "test-value",
-                    "buttons": [
-                        {
-                            "type": "test-value",
-                            "text": "test-value",
-                            "url": "test-value"
-                        }
-                    ]
+                    "text": "test-value"
                 }
             ],
             "category": "test-value"

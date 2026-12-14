@@ -32,6 +32,11 @@ class V1SpeechToTextRealtimeRequest extends JsonSerializableType
   public ?int $numChannels;
 
   /**
+   * @var ?bool $useMultiChannel
+   */
+  public ?bool $useMultiChannel;
+
+  /**
    * @var ?string $languageCode
    */
   public ?string $languageCode;
@@ -142,6 +147,7 @@ class V1SpeechToTextRealtimeRequest extends JsonSerializableType
    *   token?: ?string,
    *   audioFormat?: ?string,
    *   numChannels?: ?int,
+   *   useMultiChannel?: ?bool,
    *   languageCode?: ?string,
    *   secondaryLanguages?: ?array,
    *   commitStrategy?: ?value-of<SpeechToTextRealtimeCommitStrategy>,
@@ -171,6 +177,7 @@ class V1SpeechToTextRealtimeRequest extends JsonSerializableType
     $this->token = $values['token'] ?? null;
     $this->audioFormat = $values['audioFormat'] ?? null;
     $this->numChannels = $values['numChannels'] ?? null;
+    $this->useMultiChannel = $values['useMultiChannel'] ?? null;
     $this->languageCode = $values['languageCode'] ?? null;
     $this->secondaryLanguages = $values['secondaryLanguages'] ?? null;
     $this->commitStrategy = $values['commitStrategy'] ?? null;
@@ -205,6 +212,7 @@ class V1SpeechToTextRealtimeRequest extends JsonSerializableType
       'token' => $data['token'] ?? null,
       'audioFormat' => $data['audio_format'] ?? null,
       'numChannels' => $data['num_channels'] ?? null,
+      'useMultiChannel' => $data['use_multi_channel'] ?? null,
       'languageCode' => $data['language_code'] ?? null,
       'secondaryLanguages' => $data['secondary_languages'] ?? null,
       'commitStrategy' => $data['commit_strategy'] ?? null,
@@ -244,6 +252,9 @@ class V1SpeechToTextRealtimeRequest extends JsonSerializableType
     }
     if ($this->numChannels !== null) {
       $result['num_channels'] = $this->numChannels;
+    }
+    if ($this->useMultiChannel !== null) {
+      $result['use_multi_channel'] = $this->useMultiChannel;
     }
     if ($this->languageCode !== null) {
       $result['language_code'] = $this->languageCode;

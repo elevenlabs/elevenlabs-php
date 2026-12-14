@@ -55,7 +55,6 @@ class ProjectExternalAudioResponseModelTest extends TestCase
         "error": "test-value",
         "current_snapshot_id": "test-value",
         "source_context": {
-            "source_type": "song",
             "song_id": "test-value",
             "chat_id": "test-value",
             "title": "test-value",
@@ -78,25 +77,7 @@ class ProjectExternalAudioResponseModelTest extends TestCase
                 "title": "test-value",
                 "description": "test-value",
                 "content_type": "test-value",
-                "overall_pacing": "test-value",
-                "segments": [
-                    {
-                        "start_ms": 1,
-                        "end_ms": 1,
-                        "description": "test-value",
-                        "segment_type": "test-value",
-                        "has_speech": true,
-                        "has_music": true,
-                        "pacing": "test-value"
-                    }
-                ],
-                "key_moments": [
-                    {
-                        "timestamp_ms": 1,
-                        "type": "test-value",
-                        "description": "test-value"
-                    }
-                ]
+                "overall_pacing": "test-value"
             },
             "updated_at_ms": 1
         },

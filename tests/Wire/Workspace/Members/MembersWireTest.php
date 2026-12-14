@@ -56,10 +56,10 @@ class MembersWireTest extends TestCase
 
     $request = new \ElevenLabs\Workspace\Members\Requests\UpdateMemberRequest([
       'email' => 'email',
-      'isLocked' => false,
+      'isLocked' => true,
       'workspaceRole' => $seatType,
       'workspaceSeatType' => $seatType,
-      'allowDowngradeToBasicSeat' => true
+      'allowDowngradeToBasicSeat' => false
     ]);
     $sdk->workspace->members->update(request: $request);
 
@@ -109,7 +109,7 @@ class MembersWireTest extends TestCase
     $sdk = new ElevenLabs(options: ['client' => $transport]);
 
     $request = new \ElevenLabs\Workspace\Members\Requests\UpdateMemberUsageLimitRequestModel([
-      'usageLimit' => 0
+      'usageLimit' => 1
     ]);
     $sdk->workspace->members->updateUsageLimit(request: $request, userId: 'user_id');
 

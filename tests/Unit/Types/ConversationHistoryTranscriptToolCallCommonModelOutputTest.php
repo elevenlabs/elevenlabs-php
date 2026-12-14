@@ -19,7 +19,6 @@ class ConversationHistoryTranscriptToolCallCommonModelOutputTest extends TestCas
         "params_as_json": "test-value",
         "tool_has_been_called": true,
         "tool_details": {
-            "type": "webhook",
             "method": "test-value",
             "url": "test-value",
             "headers": {

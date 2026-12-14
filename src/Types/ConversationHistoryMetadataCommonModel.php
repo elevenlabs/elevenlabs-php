@@ -133,6 +133,16 @@ class ConversationHistoryMetadataCommonModel extends JsonSerializableType
   public ?array $voiceRewards;
 
   /**
+   * @var array<string, \ElevenLabs\Types\PostCallWebhookDelivery>|null
+   * Delivery status of each post-call webhook event the conversation's webhook settings send. Unset until the conversation's post-call webhooks run, and for conversations from before this field was added.
+   */
+  #[
+    JsonProperty('post_call_webhooks'),
+    ArrayType(['string' => \ElevenLabs\Types\PostCallWebhookDelivery::class])
+  ]
+  public ?array $postCallWebhooks;
+
+  /**
    * Total fiat cost of the conversation in USD, i.e. the sum of the LLM price and the non-LLM platform price (the fiat analogue of ``cost``). ``None`` when neither is set (e.g. conversations that predate fiat cost tracking).
    */
   #[JsonProperty('cost_fiat')]
@@ -169,6 +179,7 @@ class ConversationHistoryMetadataCommonModel extends JsonSerializableType
    *   agentCreatedFrom?: ?value-of<\ElevenLabs\Types\AgentDefinitionSource>,
    *   agentLastUpdatedFrom?: ?value-of<\ElevenLabs\Types\AgentDefinitionSource>,
    *   voiceRewards?: \ElevenLabs\Types\ConversationVoiceRewardModel[]|null,
+   *   postCallWebhooks?: array<string, \ElevenLabs\Types\PostCallWebhookDelivery>|null,
    *   costFiat?: ?float,
    * } $values
    */
@@ -204,6 +215,7 @@ class ConversationHistoryMetadataCommonModel extends JsonSerializableType
     $this->agentCreatedFrom = $values['agentCreatedFrom'] ?? null;
     $this->agentLastUpdatedFrom = $values['agentLastUpdatedFrom'] ?? null;
     $this->voiceRewards = $values['voiceRewards'] ?? null;
+    $this->postCallWebhooks = $values['postCallWebhooks'] ?? null;
     $this->costFiat = $values['costFiat'] ?? null;
 
     $this->_dirtyFields = [
@@ -290,6 +302,9 @@ class ConversationHistoryMetadataCommonModel extends JsonSerializableType
     }
     if (array_key_exists('voiceRewards', $values)) {
       $this->_dirtyFields['voice_rewards'] = true;
+    }
+    if (array_key_exists('postCallWebhooks', $values)) {
+      $this->_dirtyFields['post_call_webhooks'] = true;
     }
     if (array_key_exists('costFiat', $values)) {
       $this->_dirtyFields['cost_fiat'] = true;
@@ -509,6 +524,14 @@ class ConversationHistoryMetadataCommonModel extends JsonSerializableType
       $parts[] = [
         'name' => 'voice_rewards',
         'contents' => json_encode($this->voiceRewards),
+        'headers' => ['Content-Type' => 'application/json']
+      ];
+    }
+
+    if ($this->postCallWebhooks !== null) {
+      $parts[] = [
+        'name' => 'post_call_webhooks',
+        'contents' => json_encode($this->postCallWebhooks),
         'headers' => ['Content-Type' => 'application/json']
       ];
     }

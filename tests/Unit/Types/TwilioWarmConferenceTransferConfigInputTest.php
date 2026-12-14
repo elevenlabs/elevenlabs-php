@@ -13,11 +13,9 @@ class TwilioWarmConferenceTransferConfigInputTest extends TestCase
     $json = <<<'JSON'
     {
         "transfer_destination": {
-            "destination": "test-value",
-            "type": "phone"
+            "destination": "test-value"
         },
         "post_dial_digits": {
-            "type": "static",
             "value": "test-value"
         },
         "type": "twilio_warm_conference_transfer"

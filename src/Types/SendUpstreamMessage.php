@@ -24,7 +24,7 @@ class SendUpstreamMessage extends JsonSerializableType
   public readonly string $type;
 
   /**
-   * @var \ElevenLabs\Types\AgentResponse|\ElevenLabs\Types\Pong|array<string, mixed> The value, exactly one of the variant types
+   * @var \ElevenLabs\Types\InitAck|\ElevenLabs\Types\AgentResponse|\ElevenLabs\Types\Pong|array<string, mixed> The value, exactly one of the variant types
    */
   public readonly mixed $value;
 
@@ -67,15 +67,16 @@ class SendUpstreamMessage extends JsonSerializableType
 
   /**
    * Private constructor - use factory methods to create instances
-   * @param \ElevenLabs\Types\AgentResponse|\ElevenLabs\Types\Pong|array<string, mixed> $value
+   * @param \ElevenLabs\Types\InitAck|\ElevenLabs\Types\AgentResponse|\ElevenLabs\Types\Pong|array<string, mixed> $value
    */
   private function __construct($value, int $typeIndex)
   {
     $this->value = $value;
     $this->typeIndex = $typeIndex;
     $this->type = match ($typeIndex) {
-      0 => 'agent_response',
-      1 => 'pong',
+      0 => 'init_ack',
+      1 => 'agent_response',
+      2 => 'pong',
       self::UNKNOWN => '_unknown',
       default => throw new \UnexpectedValueException("Unknown type index: $typeIndex")
     };
@@ -83,11 +84,19 @@ class SendUpstreamMessage extends JsonSerializableType
 
   // Factory methods
   /**
+   * Create a SendUpstreamMessage instance containing a \ElevenLabs\Types\InitAck
+   */
+  public static function initAck(\ElevenLabs\Types\InitAck $initAck): self
+  {
+    return new self($initAck, 0);
+  }
+
+  /**
    * Create a SendUpstreamMessage instance containing a \ElevenLabs\Types\AgentResponse
    */
   public static function agentResponse(\ElevenLabs\Types\AgentResponse $agentResponse): self
   {
-    return new self($agentResponse, 0);
+    return new self($agentResponse, 1);
   }
 
   /**
@@ -95,16 +104,24 @@ class SendUpstreamMessage extends JsonSerializableType
    */
   public static function pong(\ElevenLabs\Types\Pong $pong): self
   {
-    return new self($pong, 1);
+    return new self($pong, 2);
   }
 
   // Type checking methods
+  /**
+   * Check if this SendUpstreamMessage contains a \ElevenLabs\Types\InitAck
+   */
+  public function isInitAck(): bool
+  {
+    return $this->typeIndex === 0;
+  }
+
   /**
    * Check if this SendUpstreamMessage contains a \ElevenLabs\Types\AgentResponse
    */
   public function isAgentResponse(): bool
   {
-    return $this->typeIndex === 0;
+    return $this->typeIndex === 1;
   }
 
   /**
@@ -112,10 +129,22 @@ class SendUpstreamMessage extends JsonSerializableType
    */
   public function isPong(): bool
   {
-    return $this->typeIndex === 1;
+    return $this->typeIndex === 2;
   }
 
   // Throwing getters (fail-fast)
+  /**
+   * Get the \ElevenLabs\Types\InitAck value
+   * @throws \RuntimeException if this SendUpstreamMessage does not contain a \ElevenLabs\Types\InitAck
+   */
+  public function asInitAck(): \ElevenLabs\Types\InitAck
+  {
+    if (!$this->isInitAck()) {
+      throw new \RuntimeException('SendUpstreamMessage does not contain \ElevenLabs\Types\InitAck');
+    }
+    return $this->value;
+  }
+
   /**
    * Get the \ElevenLabs\Types\AgentResponse value
    * @throws \RuntimeException if this SendUpstreamMessage does not contain a \ElevenLabs\Types\AgentResponse
@@ -144,6 +173,15 @@ class SendUpstreamMessage extends JsonSerializableType
 
   // Safe getters (return null)
   /**
+   * Try to get the \ElevenLabs\Types\InitAck value
+   * @return \ElevenLabs\Types\InitAck|null Returns the value if this SendUpstreamMessage contains a \ElevenLabs\Types\InitAck, null otherwise
+   */
+  public function tryAsInitAck(): ?\ElevenLabs\Types\InitAck
+  {
+    return $this->isInitAck() ? $this->value : null;
+  }
+
+  /**
    * Try to get the \ElevenLabs\Types\AgentResponse value
    * @return \ElevenLabs\Types\AgentResponse|null Returns the value if this SendUpstreamMessage contains a \ElevenLabs\Types\AgentResponse, null otherwise
    */
@@ -164,15 +202,17 @@ class SendUpstreamMessage extends JsonSerializableType
   /**
    * Pattern matching for exhaustive type handling
    * @template T
+   * @param callable(\ElevenLabs\Types\InitAck): T $onInitAck
    * @param callable(\ElevenLabs\Types\AgentResponse): T $onAgentResponse
    * @param callable(\ElevenLabs\Types\Pong): T $onPong
    * @return T
    */
-  public function match(callable $onAgentResponse, callable $onPong): mixed
+  public function match(callable $onInitAck, callable $onAgentResponse, callable $onPong): mixed
   {
     return match ($this->typeIndex) {
-      0 => $onAgentResponse($this->value),
-      1 => $onPong($this->value),
+      0 => $onInitAck($this->value),
+      1 => $onAgentResponse($this->value),
+      2 => $onPong($this->value),
       default => throw new \UnexpectedValueException("Unknown type index: $this->typeIndex")
     };
   }
@@ -198,10 +238,12 @@ class SendUpstreamMessage extends JsonSerializableType
     // members have the same shape and differ only in that constant, and the first would win.
     if (is_array($data) && isset($data['type']) && is_string($data['type'])) {
       switch ($data['type']) {
+        case 'init_ack':
+          return new self(\ElevenLabs\Types\InitAck::fromArray($data), 0);
         case 'agent_response':
-          return new self(\ElevenLabs\Types\AgentResponse::fromArray($data), 0);
+          return new self(\ElevenLabs\Types\AgentResponse::fromArray($data), 1);
         case 'pong':
-          return new self(\ElevenLabs\Types\Pong::fromArray($data), 1);
+          return new self(\ElevenLabs\Types\Pong::fromArray($data), 2);
         default:
           // A variant the API added after this SDK was generated: kept, not rejected.
           return new self($data, self::UNKNOWN);
@@ -211,10 +253,22 @@ class SendUpstreamMessage extends JsonSerializableType
     /** @var list<array{instance: mixed, idx: int, score: int}> */
     $candidates = [];
     try {
-      $candidate = \ElevenLabs\Types\AgentResponse::fromArray($data);
+      $candidate = \ElevenLabs\Types\InitAck::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
       $candidates[] = ['instance' => $candidate, 'idx' => 0, 'score' => $score];
+    } catch (\Throwable $e) {
+      // Throwable, because under fernMode "this variant does not match" arrives as whatever
+      // the shared deserializer raises — a JsonException for a missing required field, not
+      // just a TypeError. Narrowing it turns a non-matching variant into a fatal.
+      // \ElevenLabs\Types\InitAck didn't match, continue to next type
+    }
+
+    try {
+      $candidate = \ElevenLabs\Types\AgentResponse::fromArray($data);
+      // Keys the variant actually mapped = input keys minus the ones it could not place.
+      $score = count($data) - count($candidate->getAdditionalProperties());
+      $candidates[] = ['instance' => $candidate, 'idx' => 1, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -226,7 +280,7 @@ class SendUpstreamMessage extends JsonSerializableType
       $candidate = \ElevenLabs\Types\Pong::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 1, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 2, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not

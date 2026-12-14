@@ -28,23 +28,9 @@ class KnowledgeBaseSummaryBatchSuccessfulResponseModelTest extends TestCase
                 "is_creator": true,
                 "creator_name": "test-value",
                 "creator_email": "test-value",
-                "role": "admin",
-                "anonymous_access_level_override": "admin",
-                "access_source": "creator"
+                "role": "admin"
             },
             "folder_parent_id": "test-value",
-            "chunking_override": {
-                "max_chunk_size": 1,
-                "overlap_percentage": 1,
-                "custom_separators": [
-                    "test-value"
-                ]
-            },
-            "folder_path": [
-                {
-                    "id": "test-value"
-                }
-            ],
             "dependent_agents": [
                 {
                     "referenced_resource_ids": [
@@ -52,19 +38,12 @@ class KnowledgeBaseSummaryBatchSuccessfulResponseModelTest extends TestCase
                     ],
                     "id": "test-value",
                     "name": "test-value",
-                    "type": "available",
                     "created_at_unix_secs": 1,
                     "access_level": "admin"
                 }
             ],
             "type": "url",
-            "url": "test-value",
-            "auto_sync_info": {
-                "minimum_frequency_days": 1,
-                "auto_remove": true,
-                "consec_failures": 0,
-                "next_refresh_by": 1
-            }
+            "url": "test-value"
         }
     }
     JSON;

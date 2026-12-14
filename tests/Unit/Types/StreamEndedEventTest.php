@@ -22,7 +22,6 @@ class StreamEndedEventTest extends TestCase
             },
             "required_actions": [
                 {
-                    "type": "client_tool_call",
                     "tool_call_id": "test-value",
                     "tool_name": "test-value",
                     "parameters": {

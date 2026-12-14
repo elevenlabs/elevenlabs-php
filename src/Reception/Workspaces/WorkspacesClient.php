@@ -10,6 +10,8 @@ use ElevenLabs\Core\Client\HttpMethod;
 use ElevenLabs\Utils\Serializer;
 use ElevenLabs\Utils\Validator;
 
+use ElevenLabs\Reception\Workspaces\Usage\UsageClient;
+use ElevenLabs\Reception\Workspaces\BillingPeriods\BillingPeriodsClient;
 use ElevenLabs\Reception\Workspaces\Team\TeamClient;
 
 /**
@@ -21,11 +23,15 @@ use ElevenLabs\Reception\Workspaces\Team\TeamClient;
  */
 class WorkspacesClient extends BaseService
 {
+  public UsageClient $usage;
+  public BillingPeriodsClient $billingPeriods;
   public TeamClient $team;
 
   public function __construct(\ElevenLabs\Core\Client\RawClient $client, ?array $options = null)
   {
     parent::__construct($client, $options);
+    $this->usage = new UsageClient($client, $options);
+    $this->billingPeriods = new BillingPeriodsClient($client, $options);
     $this->team = new TeamClient($client, $options);
   }
 
@@ -37,6 +43,9 @@ class WorkspacesClient extends BaseService
 
   /** @var array|null Method-level configuration for update */
   protected ?array $updateConfig = null;
+
+  /** @var array|null Method-level configuration for delete */
+  protected ?array $deleteConfig = null;
 
   /** @var array|null Method-level configuration for completeOnboarding */
   protected ?array $completeOnboardingConfig = null;
@@ -74,6 +83,18 @@ class WorkspacesClient extends BaseService
   public function setUpdateConfig(array $config): static
   {
     $this->updateConfig = $config;
+    return $this;
+  }
+
+  /**
+   * Set method-level configuration for delete.
+   *
+   * @param array $config Configuration overrides for this method
+   * @return $this
+   */
+  public function setDeleteConfig(array $config): static
+  {
+    $this->deleteConfig = $config;
     return $this;
   }
 
@@ -232,6 +253,52 @@ class WorkspacesClient extends BaseService
 
     try {
       $result = Serializer::deserialize($data, \ElevenLabs\Types\ResellerWorkspaceSummary::class);
+    } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
+      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+        message: "Failed to deserialize the response: {$e->getMessage()}",
+        previous: $e
+      );
+    }
+    return $result;
+  }
+
+  /**
+   * Delete the workspace's Reception data, unassign its phone numbers, remove it from the reseller's workspace list, and block its members from Reception. Keeps its workspace identity records. Standard billing requires the workspace's subscription to end first.
+   *
+   * @param string $workspaceId ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.
+   * @param ?array{
+   *   baseUrl?: string,
+   *   maxRetries?: int,
+   *   timeout?: float,
+   *   headers?: array<string, string>,
+   *   queryParameters?: array<string, mixed>,
+   *   bodyProperties?: array<string, mixed>,
+   * } $options
+   * @return ?\ElevenLabs\Types\ResellerWorkspaceSoftDeleteResponse
+   * @throws \ElevenLabs\Exceptions\ElevenlabsException
+   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   */
+  public function delete(
+    string $workspaceId,
+    ?array $options = null
+  ): ?\ElevenLabs\Types\ResellerWorkspaceSoftDeleteResponse {
+    $resolvedConfig = $this->getResolvedConfig($this->deleteConfig, $options);
+    $response = $this->sendJsonRequest(
+      new JsonApiRequest(
+        baseUrl: $this->getBaseUrl($resolvedConfig),
+        path: '/v1/reception/reseller/workspaces/' .
+          \ElevenLabs\Core\Client\RawClient::encodePathParam($workspaceId),
+        method: HttpMethod::DELETE
+      ),
+      $resolvedConfig
+    );
+    $data = $response->getBody()->getContents();
+
+    try {
+      $result = Serializer::deserialize(
+        $data,
+        \ElevenLabs\Types\ResellerWorkspaceSoftDeleteResponse::class
+      );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",

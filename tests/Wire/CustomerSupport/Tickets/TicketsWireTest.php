@@ -83,7 +83,7 @@ class TicketsWireTest extends TestCase
         'requesterUserId' => [],
         'assigneeId' => [],
         'tagIds' => [],
-        'unassigned' => true,
+        'unassigned' => false,
         'sortBy' => $sortBy->value,
         'sortDirection' => $sortDirection->value
       ])
@@ -218,7 +218,7 @@ class TicketsWireTest extends TestCase
       'subject' => 'subject',
       'description' => 'description',
       'priority' => $ticketPriority,
-      'deadlineAtUnixSecs' => 6,
+      'deadlineAtUnixSecs' => 2,
       'tagIds' => [],
       'assignee' => $createTicketRequestAssignee,
       'secondaryAssignee' => $createTicketRequestSecondaryAssignee,
@@ -445,6 +445,8 @@ class TicketsWireTest extends TestCase
       JSON
     );
     $sdk = new ElevenLabs(options: ['client' => $transport]);
+    $updateTicketRequestArchived = true;
+
     $ticketStatus = \ElevenLabs\Types\TicketStatus::Open->value;
 
     $ticketPriority = \ElevenLabs\Types\TicketPriority::Low->value;
@@ -472,10 +474,11 @@ class TicketsWireTest extends TestCase
     ]);
 
     $request = new \ElevenLabs\CustomerSupport\Tickets\Requests\UpdateTicketRequest([
+      'archived' => $updateTicketRequestArchived,
       'subject' => 'subject',
       'status' => $ticketStatus,
       'priority' => $ticketPriority,
-      'deadlineAtUnixSecs' => 1,
+      'deadlineAtUnixSecs' => 9,
       'tagIds' => [],
       'assignee' => $updateTicketRequestAssignee,
       'secondaryAssignee' => $updateTicketRequestSecondaryAssignee,
@@ -492,21 +495,6 @@ class TicketsWireTest extends TestCase
     );
     $this->assertStringStartsWith('application/json', $sent->getHeaderLine('Content-Type'));
     $this->assertNotNull(json_decode((string) $sent->getBody(), true));
-  }
-
-  public function testDeleteSendsWireRequest(): void
-  {
-    $transport = $this->transport(204, '');
-    $sdk = new ElevenLabs(options: ['client' => $transport]);
-    $sdk->customerSupport->tickets->delete(ticketId: 'ticket_id');
-
-    $this->assertCount(1, $transport->requests);
-    $sent = $transport->requests[0];
-    $this->assertSame('DELETE', $sent->getMethod());
-    $this->assertMatchesRegularExpression(
-      '#/v1/support/tickets/[^/]+$#',
-      rawurldecode($sent->getUri()->getPath())
-    );
   }
 
   /**

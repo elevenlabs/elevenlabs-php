@@ -26,7 +26,6 @@ class WorkflowToolNodeModelOutputTest extends TestCase
                 "tool_id": "test-value",
                 "schema_overrides": {
                     "key": {
-                        "source": "constant",
                         "constant_value": "test-value"
                     }
                 }

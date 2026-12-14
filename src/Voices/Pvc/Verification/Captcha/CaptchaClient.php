@@ -60,14 +60,14 @@ class CaptchaClient extends BaseService
    *   queryParameters?: array<string, mixed>,
    *   bodyProperties?: array<string, mixed>,
    * } $options
-   * @return void
+   * @return \Psr\Http\Message\StreamInterface The response body, read as it arrives. getContents() or (string) returns the whole body. Call close() if you stop reading early.
    * @throws \ElevenLabs\Exceptions\ElevenlabsException
    * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
    */
-  public function get(string $voiceId, ?array $options = null): void
+  public function get(string $voiceId, ?array $options = null): \Psr\Http\Message\StreamInterface
   {
     $resolvedConfig = $this->getResolvedConfig($this->getConfig, $options);
-    $response = $this->sendJsonRequest(
+    $response = $this->sendBinaryStreamJsonRequest(
       new JsonApiRequest(
         baseUrl: $this->getBaseUrl($resolvedConfig),
         path: '/v1/voices/pvc/' .
@@ -77,6 +77,9 @@ class CaptchaClient extends BaseService
       ),
       $resolvedConfig
     );
+    $data = $response->getBody();
+
+    return $data;
   }
 
   /**

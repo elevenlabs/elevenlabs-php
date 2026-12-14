@@ -20,7 +20,8 @@ class ConversationTurnMetricsTest extends TestCase
         "convai_asr_provider": "test-value",
         "convai_tts_model": "test-value",
         "convai_tts_cascade": "test-value",
-        "voice_id": "test-value"
+        "voice_id": "test-value",
+        "language": "test-value"
     }
     JSON;
 
