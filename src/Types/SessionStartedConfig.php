@@ -55,6 +55,12 @@ class SessionStartedConfig extends JsonSerializableType
   #[JsonProperty('vad_silence_threshold_secs')]
   public ?float $vadSilenceThresholdSecs;
 
+  #[JsonProperty('end_of_turn_threshold')]
+  public ?float $endOfTurnThreshold;
+
+  #[JsonProperty('eager_end_of_turn_threshold')]
+  public ?float $eagerEndOfTurnThreshold;
+
   #[JsonProperty('vad_threshold')]
   public ?float $vadThreshold;
 
@@ -123,6 +129,8 @@ class SessionStartedConfig extends JsonSerializableType
    *   timestampsGranularity?: ?value-of<\ElevenLabs\Types\SessionStartedConfigTimestampsGranularity>,
    *   vadCommitStrategy?: ?bool,
    *   vadSilenceThresholdSecs?: ?float,
+   *   endOfTurnThreshold?: ?float,
+   *   eagerEndOfTurnThreshold?: ?float,
    *   vadThreshold?: ?float,
    *   minSpeechDurationMs?: ?int,
    *   minSilenceDurationMs?: ?int,
@@ -151,6 +159,8 @@ class SessionStartedConfig extends JsonSerializableType
     $this->timestampsGranularity = $values['timestampsGranularity'] ?? null;
     $this->vadCommitStrategy = $values['vadCommitStrategy'] ?? null;
     $this->vadSilenceThresholdSecs = $values['vadSilenceThresholdSecs'] ?? null;
+    $this->endOfTurnThreshold = $values['endOfTurnThreshold'] ?? null;
+    $this->eagerEndOfTurnThreshold = $values['eagerEndOfTurnThreshold'] ?? null;
     $this->vadThreshold = $values['vadThreshold'] ?? null;
     $this->minSpeechDurationMs = $values['minSpeechDurationMs'] ?? null;
     $this->minSilenceDurationMs = $values['minSilenceDurationMs'] ?? null;
@@ -189,6 +199,12 @@ class SessionStartedConfig extends JsonSerializableType
     }
     if (array_key_exists('vadSilenceThresholdSecs', $values)) {
       $this->_dirtyFields['vad_silence_threshold_secs'] = true;
+    }
+    if (array_key_exists('endOfTurnThreshold', $values)) {
+      $this->_dirtyFields['end_of_turn_threshold'] = true;
+    }
+    if (array_key_exists('eagerEndOfTurnThreshold', $values)) {
+      $this->_dirtyFields['eager_end_of_turn_threshold'] = true;
     }
     if (array_key_exists('vadThreshold', $values)) {
       $this->_dirtyFields['vad_threshold'] = true;
@@ -296,6 +312,20 @@ class SessionStartedConfig extends JsonSerializableType
       $parts[] = [
         'name' => 'vad_silence_threshold_secs',
         'contents' => (string) $this->vadSilenceThresholdSecs
+      ];
+    }
+
+    if ($this->endOfTurnThreshold !== null) {
+      $parts[] = [
+        'name' => 'end_of_turn_threshold',
+        'contents' => (string) $this->endOfTurnThreshold
+      ];
+    }
+
+    if ($this->eagerEndOfTurnThreshold !== null) {
+      $parts[] = [
+        'name' => 'eager_end_of_turn_threshold',
+        'contents' => (string) $this->eagerEndOfTurnThreshold
       ];
     }
 

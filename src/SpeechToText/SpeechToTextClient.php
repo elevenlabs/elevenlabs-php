@@ -117,6 +117,8 @@ class SpeechToTextClient extends BaseService
     $languageCode = $request->languageCode;
     $secondaryLanguages = $request->secondaryLanguages;
     $commitStrategy = $request->commitStrategy;
+    $endOfTurnThreshold = $request->endOfTurnThreshold;
+    $eagerEndOfTurnThreshold = $request->eagerEndOfTurnThreshold;
     $vadThreshold = $request->vadThreshold;
     $vadSilenceThresholdSecs = $request->vadSilenceThresholdSecs;
     $minSpeechDurationMs = $request->minSpeechDurationMs;
@@ -150,6 +152,8 @@ class SpeechToTextClient extends BaseService
               'language_code' => $languageCode,
               'secondary_languages' => $secondaryLanguages,
               'commit_strategy' => $commitStrategy,
+              'end_of_turn_threshold' => $endOfTurnThreshold,
+              'eager_end_of_turn_threshold' => $eagerEndOfTurnThreshold,
               'vad_threshold' => $vadThreshold,
               'vad_silence_threshold_secs' => $vadSilenceThresholdSecs,
               'min_speech_duration_ms' => $minSpeechDurationMs,

@@ -59,6 +59,9 @@ class ConversationHistoryMetadataCommonModel extends JsonSerializableType
   #[JsonProperty('batch_call')]
   public ?\ElevenLabs\Types\ConversationHistoryBatchCallModel $batchCall;
 
+  #[JsonProperty('campaign')]
+  public ?\ElevenLabs\Types\BatchCallingCampaignInformation $campaign;
+
   #[JsonProperty('termination_reason')]
   public ?string $terminationReason;
 
@@ -161,6 +164,7 @@ class ConversationHistoryMetadataCommonModel extends JsonSerializableType
    *   charging?: ?\ElevenLabs\Types\ConversationChargingCommonModel,
    *   phoneCall?: ?\ElevenLabs\Types\ConversationHistoryMetadataCommonModelPhoneCall,
    *   batchCall?: ?\ElevenLabs\Types\ConversationHistoryBatchCallModel,
+   *   campaign?: ?\ElevenLabs\Types\BatchCallingCampaignInformation,
    *   terminationReason?: ?string,
    *   error?: ?\ElevenLabs\Types\ConversationHistoryErrorCommonModel,
    *   warnings?: string[]|null,
@@ -196,6 +200,7 @@ class ConversationHistoryMetadataCommonModel extends JsonSerializableType
     $this->charging = $values['charging'] ?? null;
     $this->phoneCall = $values['phoneCall'] ?? null;
     $this->batchCall = $values['batchCall'] ?? null;
+    $this->campaign = $values['campaign'] ?? null;
     $this->terminationReason = $values['terminationReason'] ?? null;
     $this->error = $values['error'] ?? null;
     $this->warnings = $values['warnings'] ?? null;
@@ -248,6 +253,9 @@ class ConversationHistoryMetadataCommonModel extends JsonSerializableType
     }
     if (array_key_exists('batchCall', $values)) {
       $this->_dirtyFields['batch_call'] = true;
+    }
+    if (array_key_exists('campaign', $values)) {
+      $this->_dirtyFields['campaign'] = true;
     }
     if (array_key_exists('terminationReason', $values)) {
       $this->_dirtyFields['termination_reason'] = true;
@@ -388,6 +396,14 @@ class ConversationHistoryMetadataCommonModel extends JsonSerializableType
       $parts[] = [
         'name' => 'batch_call',
         'contents' => json_encode($this->batchCall),
+        'headers' => ['Content-Type' => 'application/json']
+      ];
+    }
+
+    if ($this->campaign !== null) {
+      $parts[] = [
+        'name' => 'campaign',
+        'contents' => json_encode($this->campaign),
         'headers' => ['Content-Type' => 'application/json']
       ];
     }
@@ -552,6 +568,7 @@ class ConversationHistoryMetadataCommonModel extends JsonSerializableType
     $this->feedback?->validate();
     $this->charging?->validate();
     $this->batchCall?->validate();
+    $this->campaign?->validate();
     $this->error?->validate();
     $this->ragUsage?->validate();
     $this->featuresUsage?->validate();

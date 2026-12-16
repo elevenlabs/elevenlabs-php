@@ -24,7 +24,7 @@ class TicketAssigneeChangedEventResponseAuthor extends JsonSerializableType
   public readonly string $type;
 
   /**
-   * @var \ElevenLabs\Types\TicketEventRequesterAuthorResponse|\ElevenLabs\Types\TicketEventAiAgentAuthorResponse|\ElevenLabs\Types\TicketEventHumanAgentAuthorResponse|array<string, mixed> The value, exactly one of the variant types
+   * @var \ElevenLabs\Types\TicketEventRequesterAuthorResponse|\ElevenLabs\Types\TicketEventThirdPartyAuthorResponse|\ElevenLabs\Types\TicketEventAiAgentAuthorResponse|\ElevenLabs\Types\TicketEventHumanAgentAuthorResponse|array<string, mixed> The value, exactly one of the variant types
    */
   public readonly mixed $value;
 
@@ -69,7 +69,7 @@ class TicketAssigneeChangedEventResponseAuthor extends JsonSerializableType
 
   /**
    * Private constructor - use factory methods to create instances
-   * @param \ElevenLabs\Types\TicketEventRequesterAuthorResponse|\ElevenLabs\Types\TicketEventAiAgentAuthorResponse|\ElevenLabs\Types\TicketEventHumanAgentAuthorResponse|array<string, mixed> $value
+   * @param \ElevenLabs\Types\TicketEventRequesterAuthorResponse|\ElevenLabs\Types\TicketEventThirdPartyAuthorResponse|\ElevenLabs\Types\TicketEventAiAgentAuthorResponse|\ElevenLabs\Types\TicketEventHumanAgentAuthorResponse|array<string, mixed> $value
    */
   private function __construct($value, int $typeIndex)
   {
@@ -77,8 +77,9 @@ class TicketAssigneeChangedEventResponseAuthor extends JsonSerializableType
     $this->typeIndex = $typeIndex;
     $this->type = match ($typeIndex) {
       0 => 'requester',
-      1 => 'ai_agent',
-      2 => 'human_agent',
+      1 => 'third_party',
+      2 => 'ai_agent',
+      3 => 'human_agent',
       self::UNKNOWN => '_unknown',
       default => throw new \UnexpectedValueException("Unknown type index: $typeIndex")
     };
@@ -95,11 +96,20 @@ class TicketAssigneeChangedEventResponseAuthor extends JsonSerializableType
   }
 
   /**
+   * Create a TicketAssigneeChangedEventResponseAuthor instance containing a \ElevenLabs\Types\TicketEventThirdPartyAuthorResponse
+   */
+  public static function thirdParty(
+    \ElevenLabs\Types\TicketEventThirdPartyAuthorResponse $thirdParty
+  ): self {
+    return new self($thirdParty, 1);
+  }
+
+  /**
    * Create a TicketAssigneeChangedEventResponseAuthor instance containing a \ElevenLabs\Types\TicketEventAiAgentAuthorResponse
    */
   public static function aiAgent(\ElevenLabs\Types\TicketEventAiAgentAuthorResponse $aiAgent): self
   {
-    return new self($aiAgent, 1);
+    return new self($aiAgent, 2);
   }
 
   /**
@@ -108,7 +118,7 @@ class TicketAssigneeChangedEventResponseAuthor extends JsonSerializableType
   public static function humanAgent(
     \ElevenLabs\Types\TicketEventHumanAgentAuthorResponse $humanAgent
   ): self {
-    return new self($humanAgent, 2);
+    return new self($humanAgent, 3);
   }
 
   // Type checking methods
@@ -121,11 +131,19 @@ class TicketAssigneeChangedEventResponseAuthor extends JsonSerializableType
   }
 
   /**
+   * Check if this TicketAssigneeChangedEventResponseAuthor contains a \ElevenLabs\Types\TicketEventThirdPartyAuthorResponse
+   */
+  public function isThirdParty(): bool
+  {
+    return $this->typeIndex === 1;
+  }
+
+  /**
    * Check if this TicketAssigneeChangedEventResponseAuthor contains a \ElevenLabs\Types\TicketEventAiAgentAuthorResponse
    */
   public function isAiAgent(): bool
   {
-    return $this->typeIndex === 1;
+    return $this->typeIndex === 2;
   }
 
   /**
@@ -133,7 +151,7 @@ class TicketAssigneeChangedEventResponseAuthor extends JsonSerializableType
    */
   public function isHumanAgent(): bool
   {
-    return $this->typeIndex === 2;
+    return $this->typeIndex === 3;
   }
 
   // Throwing getters (fail-fast)
@@ -146,6 +164,20 @@ class TicketAssigneeChangedEventResponseAuthor extends JsonSerializableType
     if (!$this->isRequester()) {
       throw new \RuntimeException(
         'TicketAssigneeChangedEventResponseAuthor does not contain \ElevenLabs\Types\TicketEventRequesterAuthorResponse'
+      );
+    }
+    return $this->value;
+  }
+
+  /**
+   * Get the \ElevenLabs\Types\TicketEventThirdPartyAuthorResponse value
+   * @throws \RuntimeException if this TicketAssigneeChangedEventResponseAuthor does not contain a \ElevenLabs\Types\TicketEventThirdPartyAuthorResponse
+   */
+  public function asThirdParty(): \ElevenLabs\Types\TicketEventThirdPartyAuthorResponse
+  {
+    if (!$this->isThirdParty()) {
+      throw new \RuntimeException(
+        'TicketAssigneeChangedEventResponseAuthor does not contain \ElevenLabs\Types\TicketEventThirdPartyAuthorResponse'
       );
     }
     return $this->value;
@@ -190,6 +222,15 @@ class TicketAssigneeChangedEventResponseAuthor extends JsonSerializableType
   }
 
   /**
+   * Try to get the \ElevenLabs\Types\TicketEventThirdPartyAuthorResponse value
+   * @return \ElevenLabs\Types\TicketEventThirdPartyAuthorResponse|null Returns the value if this TicketAssigneeChangedEventResponseAuthor contains a \ElevenLabs\Types\TicketEventThirdPartyAuthorResponse, null otherwise
+   */
+  public function tryAsThirdParty(): ?\ElevenLabs\Types\TicketEventThirdPartyAuthorResponse
+  {
+    return $this->isThirdParty() ? $this->value : null;
+  }
+
+  /**
    * Try to get the \ElevenLabs\Types\TicketEventAiAgentAuthorResponse value
    * @return \ElevenLabs\Types\TicketEventAiAgentAuthorResponse|null Returns the value if this TicketAssigneeChangedEventResponseAuthor contains a \ElevenLabs\Types\TicketEventAiAgentAuthorResponse, null otherwise
    */
@@ -211,16 +252,22 @@ class TicketAssigneeChangedEventResponseAuthor extends JsonSerializableType
    * Pattern matching for exhaustive type handling
    * @template T
    * @param callable(\ElevenLabs\Types\TicketEventRequesterAuthorResponse): T $onRequester
+   * @param callable(\ElevenLabs\Types\TicketEventThirdPartyAuthorResponse): T $onThirdParty
    * @param callable(\ElevenLabs\Types\TicketEventAiAgentAuthorResponse): T $onAiAgent
    * @param callable(\ElevenLabs\Types\TicketEventHumanAgentAuthorResponse): T $onHumanAgent
    * @return T
    */
-  public function match(callable $onRequester, callable $onAiAgent, callable $onHumanAgent): mixed
-  {
+  public function match(
+    callable $onRequester,
+    callable $onThirdParty,
+    callable $onAiAgent,
+    callable $onHumanAgent
+  ): mixed {
     return match ($this->typeIndex) {
       0 => $onRequester($this->value),
-      1 => $onAiAgent($this->value),
-      2 => $onHumanAgent($this->value),
+      1 => $onThirdParty($this->value),
+      2 => $onAiAgent($this->value),
+      3 => $onHumanAgent($this->value),
       default => throw new \UnexpectedValueException("Unknown type index: $this->typeIndex")
     };
   }
@@ -247,16 +294,21 @@ class TicketAssigneeChangedEventResponseAuthor extends JsonSerializableType
     if (is_array($data) && isset($data['type']) && is_string($data['type'])) {
       switch ($data['type']) {
         case 'ai_agent':
-          return new self(\ElevenLabs\Types\TicketEventAiAgentAuthorResponse::fromArray($data), 1);
+          return new self(\ElevenLabs\Types\TicketEventAiAgentAuthorResponse::fromArray($data), 2);
         case 'human_agent':
           return new self(
             \ElevenLabs\Types\TicketEventHumanAgentAuthorResponse::fromArray($data),
-            2
+            3
           );
         case 'requester':
           return new self(
             \ElevenLabs\Types\TicketEventRequesterAuthorResponse::fromArray($data),
             0
+          );
+        case 'third_party':
+          return new self(
+            \ElevenLabs\Types\TicketEventThirdPartyAuthorResponse::fromArray($data),
+            1
           );
         default:
           // A variant the API added after this SDK was generated: kept, not rejected.
@@ -279,10 +331,22 @@ class TicketAssigneeChangedEventResponseAuthor extends JsonSerializableType
     }
 
     try {
-      $candidate = \ElevenLabs\Types\TicketEventAiAgentAuthorResponse::fromArray($data);
+      $candidate = \ElevenLabs\Types\TicketEventThirdPartyAuthorResponse::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
       $candidates[] = ['instance' => $candidate, 'idx' => 1, 'score' => $score];
+    } catch (\Throwable $e) {
+      // Throwable, because under fernMode "this variant does not match" arrives as whatever
+      // the shared deserializer raises — a JsonException for a missing required field, not
+      // just a TypeError. Narrowing it turns a non-matching variant into a fatal.
+      // \ElevenLabs\Types\TicketEventThirdPartyAuthorResponse didn't match, continue to next type
+    }
+
+    try {
+      $candidate = \ElevenLabs\Types\TicketEventAiAgentAuthorResponse::fromArray($data);
+      // Keys the variant actually mapped = input keys minus the ones it could not place.
+      $score = count($data) - count($candidate->getAdditionalProperties());
+      $candidates[] = ['instance' => $candidate, 'idx' => 2, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -294,7 +358,7 @@ class TicketAssigneeChangedEventResponseAuthor extends JsonSerializableType
       $candidate = \ElevenLabs\Types\TicketEventHumanAgentAuthorResponse::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 2, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 3, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not

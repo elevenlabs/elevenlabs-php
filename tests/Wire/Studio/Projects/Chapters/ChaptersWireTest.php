@@ -12,6 +12,31 @@ use ElevenLabs\ElevenLabs;
 
 class ChaptersWireTest extends TestCase
 {
+  public function testConvertSendsWireRequest(): void
+  {
+    $transport = $this->transport(
+      200,
+      <<<'JSON'
+      {
+          "status": "test-value"
+      }
+      JSON
+    );
+    $sdk = new ElevenLabs(options: ['client' => $transport]);
+    $sdk->studio->projects->chapters->convert(
+      projectId: '21m00Tcm4TlvDq8ikWAM',
+      chapterId: '21m00Tcm4TlvDq8ikWAM'
+    );
+
+    $this->assertCount(1, $transport->requests);
+    $sent = $transport->requests[0];
+    $this->assertSame('POST', $sent->getMethod());
+    $this->assertMatchesRegularExpression(
+      '#/v1/studio/projects/[^/]+/chapters/[^/]+/convert$#',
+      rawurldecode($sent->getUri()->getPath())
+    );
+  }
+
   public function testListSendsWireRequest(): void
   {
     $transport = $this->transport(
@@ -303,31 +328,6 @@ class ChaptersWireTest extends TestCase
     $this->assertSame('DELETE', $sent->getMethod());
     $this->assertMatchesRegularExpression(
       '#/v1/studio/projects/[^/]+/chapters/[^/]+$#',
-      rawurldecode($sent->getUri()->getPath())
-    );
-  }
-
-  public function testConvertSendsWireRequest(): void
-  {
-    $transport = $this->transport(
-      200,
-      <<<'JSON'
-      {
-          "status": "test-value"
-      }
-      JSON
-    );
-    $sdk = new ElevenLabs(options: ['client' => $transport]);
-    $sdk->studio->projects->chapters->convert(
-      projectId: '21m00Tcm4TlvDq8ikWAM',
-      chapterId: '21m00Tcm4TlvDq8ikWAM'
-    );
-
-    $this->assertCount(1, $transport->requests);
-    $sent = $transport->requests[0];
-    $this->assertSame('POST', $sent->getMethod());
-    $this->assertMatchesRegularExpression(
-      '#/v1/studio/projects/[^/]+/chapters/[^/]+/convert$#',
       rawurldecode($sent->getUri()->getPath())
     );
   }

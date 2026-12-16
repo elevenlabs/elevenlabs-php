@@ -52,6 +52,16 @@ class V1SpeechToTextRealtimeRequest extends JsonSerializableType
   public ?string $commitStrategy;
 
   /**
+   * @var ?float $endOfTurnThreshold
+   */
+  public ?float $endOfTurnThreshold;
+
+  /**
+   * @var ?float $eagerEndOfTurnThreshold
+   */
+  public ?float $eagerEndOfTurnThreshold;
+
+  /**
    * @var ?float $vadThreshold
    */
   public ?float $vadThreshold;
@@ -151,6 +161,8 @@ class V1SpeechToTextRealtimeRequest extends JsonSerializableType
    *   languageCode?: ?string,
    *   secondaryLanguages?: ?array,
    *   commitStrategy?: ?value-of<SpeechToTextRealtimeCommitStrategy>,
+   *   endOfTurnThreshold?: ?float,
+   *   eagerEndOfTurnThreshold?: ?float,
    *   vadThreshold?: ?float,
    *   vadSilenceThresholdSecs?: ?float,
    *   minSpeechDurationMs?: ?int,
@@ -181,6 +193,8 @@ class V1SpeechToTextRealtimeRequest extends JsonSerializableType
     $this->languageCode = $values['languageCode'] ?? null;
     $this->secondaryLanguages = $values['secondaryLanguages'] ?? null;
     $this->commitStrategy = $values['commitStrategy'] ?? null;
+    $this->endOfTurnThreshold = $values['endOfTurnThreshold'] ?? null;
+    $this->eagerEndOfTurnThreshold = $values['eagerEndOfTurnThreshold'] ?? null;
     $this->vadThreshold = $values['vadThreshold'] ?? null;
     $this->vadSilenceThresholdSecs = $values['vadSilenceThresholdSecs'] ?? null;
     $this->minSpeechDurationMs = $values['minSpeechDurationMs'] ?? null;
@@ -216,6 +230,8 @@ class V1SpeechToTextRealtimeRequest extends JsonSerializableType
       'languageCode' => $data['language_code'] ?? null,
       'secondaryLanguages' => $data['secondary_languages'] ?? null,
       'commitStrategy' => $data['commit_strategy'] ?? null,
+      'endOfTurnThreshold' => $data['end_of_turn_threshold'] ?? null,
+      'eagerEndOfTurnThreshold' => $data['eager_end_of_turn_threshold'] ?? null,
       'vadThreshold' => $data['vad_threshold'] ?? null,
       'vadSilenceThresholdSecs' => $data['vad_silence_threshold_secs'] ?? null,
       'minSpeechDurationMs' => $data['min_speech_duration_ms'] ?? null,
@@ -264,6 +280,12 @@ class V1SpeechToTextRealtimeRequest extends JsonSerializableType
     }
     if ($this->commitStrategy !== null) {
       $result['commit_strategy'] = $this->commitStrategy;
+    }
+    if ($this->endOfTurnThreshold !== null) {
+      $result['end_of_turn_threshold'] = $this->endOfTurnThreshold;
+    }
+    if ($this->eagerEndOfTurnThreshold !== null) {
+      $result['eager_end_of_turn_threshold'] = $this->eagerEndOfTurnThreshold;
     }
     if ($this->vadThreshold !== null) {
       $result['vad_threshold'] = $this->vadThreshold;

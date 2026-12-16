@@ -780,7 +780,8 @@ class ToolsWireTest extends TestCase
     $sdk->agents->tools->getDependentAgents(
       request: new \ElevenLabs\Agents\Tools\Requests\GetDependentAgentsToolsRequest([
         'cursor' => 'cursor',
-        'pageSize' => 30
+        'pageSize' => 30,
+        'includeBranches' => true
       ]),
       toolId: 'tool_id'
     );

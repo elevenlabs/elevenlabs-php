@@ -21,6 +21,7 @@ class ResellerReceptionistUsageTest extends TestCase
         "llm_tokens": [
             {
                 "charge_type": "llm_input_tokens",
+                "model": "gpt-4o-mini",
                 "quantity": 1
             }
         ],

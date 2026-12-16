@@ -13,6 +13,7 @@ class ResellerLlmTokenUsageTest extends TestCase
     $json = <<<'JSON'
     {
         "charge_type": "llm_input_tokens",
+        "model": "gpt-4o-mini",
         "quantity": 1
     }
     JSON;

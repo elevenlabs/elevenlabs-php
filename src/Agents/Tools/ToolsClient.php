@@ -398,6 +398,7 @@ class ToolsClient extends BaseService
   ): ?\ElevenLabs\Types\GetToolDependentAgentsResponseModel {
     $cursor = $request->cursor;
     $pageSize = $request->pageSize;
+    $includeBranches = $request->includeBranches;
 
     Validator::validateNumber($pageSize, 'page_size', min: 1, max: 100);
 
@@ -411,7 +412,8 @@ class ToolsClient extends BaseService
         method: HttpMethod::GET,
         query: [
           'cursor' => $cursor,
-          'page_size' => $pageSize
+          'page_size' => $pageSize,
+          'include_branches' => $includeBranches
         ]
       ),
       $resolvedConfig

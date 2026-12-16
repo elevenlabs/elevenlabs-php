@@ -13,7 +13,8 @@ class VoicemailDetectionToolConfigTest extends TestCase
     $json = <<<'JSON'
     {
         "system_tool_type": "voicemail_detection",
-        "voicemail_message": "test-value"
+        "voicemail_message": "test-value",
+        "follow_up_tool_id": "test-value"
     }
     JSON;
 

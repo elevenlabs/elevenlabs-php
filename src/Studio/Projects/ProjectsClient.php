@@ -11,8 +11,8 @@ use ElevenLabs\Utils\Serializer;
 
 use ElevenLabs\Studio\Projects\PronunciationDictionaries\PronunciationDictionariesClient;
 use ElevenLabs\Studio\Projects\Content\ContentClient;
-use ElevenLabs\Studio\Projects\Snapshots\SnapshotsClient;
 use ElevenLabs\Studio\Projects\Chapters\ChaptersClient;
+use ElevenLabs\Studio\Projects\Snapshots\SnapshotsClient;
 
 /**
  * Service class containing API endpoint methods.
@@ -25,16 +25,16 @@ class ProjectsClient extends BaseService
 {
   public PronunciationDictionariesClient $pronunciationDictionaries;
   public ContentClient $content;
-  public SnapshotsClient $snapshots;
   public ChaptersClient $chapters;
+  public SnapshotsClient $snapshots;
 
   public function __construct(\ElevenLabs\Core\Client\RawClient $client, ?array $options = null)
   {
     parent::__construct($client, $options);
     $this->pronunciationDictionaries = new PronunciationDictionariesClient($client, $options);
     $this->content = new ContentClient($client, $options);
-    $this->snapshots = new SnapshotsClient($client, $options);
     $this->chapters = new ChaptersClient($client, $options);
+    $this->snapshots = new SnapshotsClient($client, $options);
   }
 
   /** @var array|null Method-level configuration for list */

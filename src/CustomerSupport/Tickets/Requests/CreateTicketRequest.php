@@ -20,7 +20,7 @@ class CreateTicketRequest extends JsonSerializableType
   use ReflectiveSerialization;
 
   #[JsonProperty('requester', required: true)]
-  public \ElevenLabs\CustomerSupport\Tickets\Types\CreateTicketRequestRequester $requester;
+  public ?\ElevenLabs\CustomerSupport\Tickets\Types\CreateTicketRequestRequester $requester;
 
   #[JsonProperty('author', required: true)]
   public \ElevenLabs\CustomerSupport\Tickets\Types\CreateTicketRequestAuthor $author;
@@ -60,7 +60,7 @@ class CreateTicketRequest extends JsonSerializableType
 
   /**
    * @param array{
-   *   requester: \ElevenLabs\CustomerSupport\Tickets\Types\CreateTicketRequestRequester,
+   *   requester: ?\ElevenLabs\CustomerSupport\Tickets\Types\CreateTicketRequestRequester,
    *   author: \ElevenLabs\CustomerSupport\Tickets\Types\CreateTicketRequestAuthor,
    *   subject: string,
    *   description?: ?string,

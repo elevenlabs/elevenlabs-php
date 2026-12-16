@@ -16,6 +16,9 @@ class ReceptionResellerWorkspacesBillingPeriodsResponseTest extends TestCase
             {
                 "workspace_id": "test-value",
                 "business_name": "test-value",
+                "metadata": {
+                    "key": "test-value"
+                },
                 "periods": [
                     {
                         "billing_cycle_id": "test-value",
