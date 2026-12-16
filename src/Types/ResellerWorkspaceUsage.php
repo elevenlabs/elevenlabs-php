@@ -44,6 +44,13 @@ class ResellerWorkspaceUsage extends JsonSerializableType
   public string $businessName;
 
   /**
+   * @var array<string, string>|null
+   * Your own key-value pairs for the workspace.
+   */
+  #[JsonProperty('metadata'), ArrayType(['string' => 'string'])]
+  public ?array $metadata;
+
+  /**
    * @var string[]
    * Numbers assigned to the business's receptionists now.
    */
@@ -68,6 +75,7 @@ class ResellerWorkspaceUsage extends JsonSerializableType
    *   businessName: string,
    *   phoneNumbers: string[],
    *   receptionists: \ElevenLabs\Types\ResellerReceptionistUsage[],
+   *   metadata?: array<string, string>|null,
    * } $values
    */
   public function __construct(array $values)
@@ -76,6 +84,7 @@ class ResellerWorkspaceUsage extends JsonSerializableType
     $this->llmTokens = $values['llmTokens'];
     $this->workspaceId = $values['workspaceId'];
     $this->businessName = $values['businessName'];
+    $this->metadata = $values['metadata'] ?? null;
     $this->phoneNumbers = $values['phoneNumbers'];
     $this->receptionists = $values['receptionists'];
 
@@ -87,6 +96,9 @@ class ResellerWorkspaceUsage extends JsonSerializableType
       'phone_numbers' => true,
       'receptionists' => true
     ];
+    if (array_key_exists('metadata', $values)) {
+      $this->_dirtyFields['metadata'] = true;
+    }
   }
 
   public function toMultipart(): array
@@ -113,6 +125,14 @@ class ResellerWorkspaceUsage extends JsonSerializableType
       'name' => 'business_name',
       'contents' => $this->businessName
     ];
+
+    if ($this->metadata !== null) {
+      $parts[] = [
+        'name' => 'metadata',
+        'contents' => json_encode($this->metadata),
+        'headers' => ['Content-Type' => 'application/json']
+      ];
+    }
 
     foreach ($this->phoneNumbers as $item) {
       $parts[] = [

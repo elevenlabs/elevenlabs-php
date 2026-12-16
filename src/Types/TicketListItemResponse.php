@@ -38,7 +38,7 @@ class TicketListItemResponse extends JsonSerializableType
   public ?string $priority;
 
   #[JsonProperty('requester', required: true)]
-  public \ElevenLabs\Types\TicketRequesterResponse $requester;
+  public ?\ElevenLabs\Types\TicketRequesterResponse $requester;
 
   #[JsonProperty('assignee', required: true)]
   public ?\ElevenLabs\Types\TicketListItemResponseAssignee $assignee;
@@ -79,7 +79,7 @@ class TicketListItemResponse extends JsonSerializableType
    *   subject: string,
    *   status: value-of<\ElevenLabs\Types\TicketStatus>,
    *   priority: ?value-of<\ElevenLabs\Types\TicketPriority>,
-   *   requester: \ElevenLabs\Types\TicketRequesterResponse,
+   *   requester: ?\ElevenLabs\Types\TicketRequesterResponse,
    *   assignee: ?\ElevenLabs\Types\TicketListItemResponseAssignee,
    *   secondaryAssignee: ?\ElevenLabs\Types\TicketListItemResponseSecondaryAssignee,
    *   subscribers: \ElevenLabs\Types\TicketSubscriberResponse[],
@@ -203,7 +203,7 @@ class TicketListItemResponse extends JsonSerializableType
 
   public function validate(): void
   {
-    $this->requester->validate();
+    $this->requester?->validate();
     foreach ($this->subscribers as $item) {
       $item->validate();
     }

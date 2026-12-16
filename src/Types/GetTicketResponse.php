@@ -41,7 +41,7 @@ class GetTicketResponse extends JsonSerializableType
   public ?string $priority;
 
   #[JsonProperty('requester', required: true)]
-  public \ElevenLabs\Types\TicketRequesterResponse $requester;
+  public ?\ElevenLabs\Types\TicketRequesterResponse $requester;
 
   /**
    * @var string[]
@@ -92,7 +92,7 @@ class GetTicketResponse extends JsonSerializableType
    *   description: ?string,
    *   status: value-of<\ElevenLabs\Types\TicketStatus>,
    *   priority: ?value-of<\ElevenLabs\Types\TicketPriority>,
-   *   requester: \ElevenLabs\Types\TicketRequesterResponse,
+   *   requester: ?\ElevenLabs\Types\TicketRequesterResponse,
    *   tagIds: string[],
    *   assignee: ?\ElevenLabs\Types\GetTicketResponseAssignee,
    *   secondaryAssignee: ?\ElevenLabs\Types\GetTicketResponseSecondaryAssignee,
@@ -232,7 +232,7 @@ class GetTicketResponse extends JsonSerializableType
 
   public function validate(): void
   {
-    $this->requester->validate();
+    $this->requester?->validate();
     foreach ($this->subscribers as $item) {
       $item->validate();
     }

@@ -25,7 +25,14 @@ class ResellerLlmTokenUsage extends JsonSerializableType
   public string $chargeType;
 
   /**
-   * Tokens, summed across models.
+   * @var ?value-of<\ElevenLabs\Types\Llm>
+   * The LLM, as on your usage invoice; null for resellers not billed per model.
+   */
+  #[JsonProperty('model', required: true)]
+  public ?string $model;
+
+  /**
+   * Tokens.
    */
   #[JsonProperty('quantity', required: true)]
   public float $quantity;
@@ -33,16 +40,19 @@ class ResellerLlmTokenUsage extends JsonSerializableType
   /**
    * @param array{
    *   chargeType: value-of<\ElevenLabs\Types\LlmChargeType>,
+   *   model: ?value-of<\ElevenLabs\Types\Llm>,
    *   quantity: float,
    * } $values
    */
   public function __construct(array $values)
   {
     $this->chargeType = $values['chargeType'];
+    $this->model = $values['model'];
     $this->quantity = $values['quantity'];
 
     $this->_dirtyFields = [
       'charge_type' => true,
+      'model' => true,
       'quantity' => true
     ];
   }
@@ -53,6 +63,11 @@ class ResellerLlmTokenUsage extends JsonSerializableType
     $parts[] = [
       'name' => 'charge_type',
       'contents' => $this->chargeType
+    ];
+
+    $parts[] = [
+      'name' => 'model',
+      'contents' => $this->model
     ];
 
     $parts[] = [

@@ -19,7 +19,7 @@ class TicketEventRequesterAuthorResponse extends JsonSerializableType
   use ReflectiveSerialization;
 
   #[JsonProperty('id', required: true)]
-  public string $id;
+  public ?string $id;
 
   #[JsonProperty('first_name', required: true)]
   public ?string $firstName;
@@ -41,7 +41,7 @@ class TicketEventRequesterAuthorResponse extends JsonSerializableType
 
   /**
    * @param array{
-   *   id: string,
+   *   id: ?string,
    *   firstName: ?string,
    *   lastName: ?string,
    *   fullName: ?string,

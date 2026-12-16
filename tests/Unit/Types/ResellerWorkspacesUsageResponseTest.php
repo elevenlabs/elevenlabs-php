@@ -25,11 +25,15 @@ class ResellerWorkspacesUsageResponseTest extends TestCase
                 "llm_tokens": [
                     {
                         "charge_type": "llm_input_tokens",
+                        "model": "gpt-4o-mini",
                         "quantity": 1
                     }
                 ],
                 "workspace_id": "test-value",
                 "business_name": "test-value",
+                "metadata": {
+                    "key": "test-value"
+                },
                 "phone_numbers": [
                     "test-value"
                 ],
@@ -44,6 +48,7 @@ class ResellerWorkspacesUsageResponseTest extends TestCase
                         "llm_tokens": [
                             {
                                 "charge_type": "llm_input_tokens",
+                                "model": "gpt-4o-mini",
                                 "quantity": 1
                             }
                         ],

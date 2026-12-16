@@ -324,6 +324,11 @@ class ConversationsWireTest extends TestCase
                   "batch_call_id": "test-value",
                   "batch_call_recipient_id": "test-value"
               },
+              "campaign": {
+                  "campaign_id": "test-value",
+                  "campaign_lead_id": "test-value",
+                  "cold_attempt": 1
+              },
               "termination_reason": "test-value",
               "error": {
                   "code": 1,
@@ -698,6 +703,11 @@ class ConversationsWireTest extends TestCase
               "batch_call": {
                   "batch_call_id": "test-value",
                   "batch_call_recipient_id": "test-value"
+              },
+              "campaign": {
+                  "campaign_id": "test-value",
+                  "campaign_lead_id": "test-value",
+                  "cold_attempt": 1
               },
               "termination_reason": "test-value",
               "error": {

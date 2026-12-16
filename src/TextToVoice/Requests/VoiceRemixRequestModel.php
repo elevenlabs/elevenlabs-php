@@ -86,6 +86,13 @@ class VoiceRemixRequestModel extends JsonSerializableType
   public ?float $promptStrength;
 
   /**
+   * @var ?value-of<\ElevenLabs\TextToVoice\Types\VoiceRemixRequestModelModelId>
+   * Model to use for the remix. Possible values: eleven_ttv_v3, eleven_ttv_v4.
+   */
+  #[JsonProperty('model_id')]
+  public ?string $modelId;
+
+  /**
    * @param array{
    *   voiceDescription: string,
    *   outputFormat?: ?value-of<\ElevenLabs\Types\AllowedOutputFormats>,
@@ -98,6 +105,7 @@ class VoiceRemixRequestModel extends JsonSerializableType
    *   remixingSessionId?: ?string,
    *   remixingSessionIterationId?: ?string,
    *   promptStrength?: ?float,
+   *   modelId?: ?value-of<\ElevenLabs\TextToVoice\Types\VoiceRemixRequestModelModelId>,
    * } $values
    */
   public function __construct(array $values)
@@ -113,6 +121,7 @@ class VoiceRemixRequestModel extends JsonSerializableType
     $this->remixingSessionId = $values['remixingSessionId'] ?? null;
     $this->remixingSessionIterationId = $values['remixingSessionIterationId'] ?? null;
     $this->promptStrength = $values['promptStrength'] ?? null;
+    $this->modelId = $values['modelId'] ?? null;
 
     $this->_dirtyFields = [
       'voice_description' => true
@@ -143,6 +152,9 @@ class VoiceRemixRequestModel extends JsonSerializableType
     }
     if (array_key_exists('promptStrength', $values)) {
       $this->_dirtyFields['prompt_strength'] = true;
+    }
+    if (array_key_exists('modelId', $values)) {
+      $this->_dirtyFields['model_id'] = true;
     }
   }
 
@@ -214,6 +226,13 @@ class VoiceRemixRequestModel extends JsonSerializableType
       $parts[] = [
         'name' => 'prompt_strength',
         'contents' => (string) $this->promptStrength
+      ];
+    }
+
+    if ($this->modelId !== null) {
+      $parts[] = [
+        'name' => 'model_id',
+        'contents' => $this->modelId
       ];
     }
 

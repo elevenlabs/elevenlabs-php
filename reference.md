@@ -4600,7 +4600,7 @@ $client->dubbing->project->create(
 <dl>
 <dd>
 
-**$modelId:** `?CreateProjectRequestModelId` — Dubbing model (`dubbing_v1` or `dubbing_v2`) every language target of this project is dubbed with. Defaults to `dubbing_v2`. Fixed at create time — the source is prepared for this model, so neither the project nor an individual target can change it later.
+**$modelId:** `?CreateProjectRequestModelId` — Dubbing model (`dubbing_v1`, `dubbing_v2` or `dubbing_v2.5`) every language target of this project is dubbed with. Defaults to `dubbing_v2.5`. Fixed at create time — the source is prepared for this model, so neither the project nor an individual target can change it later.
     
 </dd>
 </dl>
@@ -18018,6 +18018,7 @@ $client->agents->tools->getDependentAgents(
     new GetDependentAgentsToolsRequest([
         'cursor' => 'cursor',
         'pageSize' => 1,
+        'includeBranches' => true,
     ]),
 );
 ```
@@ -18051,6 +18052,14 @@ $client->agents->tools->getDependentAgents(
 <dd>
 
 **$pageSize:** `?int` — How many documents to return at maximum. Can not exceed 100, defaults to 30.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$includeBranches:** `?bool` — Whether to also return the branches that reference this tool. Set this to false for a faster response if you only need the agents.
     
 </dd>
 </dl>
@@ -29495,7 +29504,7 @@ $client->textToVoice->design(
 <dl>
 <dd>
 
-**$modelId:** `?VoiceDesignRequestModelModelId` — Model to use for the voice generation. Possible values: eleven_multilingual_ttv_v2, eleven_ttv_v3.
+**$modelId:** `?VoiceDesignRequestModelModelId` — Model to use for the voice generation. Possible values: eleven_multilingual_ttv_v2, eleven_ttv_v3, eleven_ttv_v4.
     
 </dd>
 </dl>
@@ -29740,6 +29749,14 @@ $client->textToVoice->remix(
 <dd>
 
 **$promptStrength:** `?float` — Controls the balance of prompt versus reference audio when generating voice samples. 0 means almost no prompt influence, 1 means almost no reference audio influence. Only supported when using the eleven_ttv_v3 model.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$modelId:** `?VoiceRemixRequestModelModelId` — Model to use for the remix. Possible values: eleven_ttv_v3, eleven_ttv_v4.
     
 </dd>
 </dl>
@@ -31087,304 +31104,72 @@ An optional content to initialize the Studio project with. If this is set, 'from
 </dl>
 </details>
 
-## Snapshots
-<details><summary><code>$client-&gt;studio-&gt;projects-&gt;snapshots-&gt;list($projectId) -> ?ProjectSnapshotsResponse</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Retrieves a list of snapshots for a Studio project.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```php
-$client->studio->projects->snapshots->list(
-    '21m00Tcm4TlvDq8ikWAM',
-);
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**$projectId:** `string` — The ID of the Studio project.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>$client-&gt;studio-&gt;projects-&gt;snapshots-&gt;get($projectId, $projectSnapshotId) -> ?ProjectSnapshotExtendedResponseModel</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Returns the project snapshot.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```php
-$client->studio->projects->snapshots->get(
-    '21m00Tcm4TlvDq8ikWAM',
-    '21m00Tcm4TlvDq8ikWAM',
-);
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**$projectId:** `string` — The ID of the Studio project.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$projectSnapshotId:** `string` — The ID of the Studio project snapshot.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>$client-&gt;studio-&gt;projects-&gt;snapshots-&gt;stream($projectId, $projectSnapshotId, $request) -> StreamInterface</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Stream the audio from a Studio project snapshot.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 📤 Returns
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-A `Psr\Http\Message\StreamInterface` over the response body, read as it arrives: call `read()` until `eof()`. `getContents()` or `(string) $stream` returns the whole body in one call. Call `close()` if you stop reading early.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```php
-$response = $client->studio->projects->snapshots->stream(
-    '21m00Tcm4TlvDq8ikWAM',
-    '21m00Tcm4TlvDq8ikWAM',
-    new BodyStreamStudioProjectAudioV1StudioProjectsProjectIdSnapshotsProjectSnapshotIdStreamPost([]),
-);
-while (!$response->eof()) {
-    echo $response->read(8192);
-}
-// $response->getContents() returns the whole body in one call.
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**$projectId:** `string` — The ID of the project to be used. You can use the [List projects](/docs/api-reference/studio/get-projects) endpoint to list all the available projects.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$projectSnapshotId:** `string` — The ID of the Studio project snapshot.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$convertToMpeg:** `?bool` — Whether to convert the audio to mpeg format.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>$client-&gt;studio-&gt;projects-&gt;snapshots-&gt;streamArchive($projectId, $projectSnapshotId) -> StreamInterface</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Returns a compressed archive of the Studio project's audio.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 📤 Returns
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-A `Psr\Http\Message\StreamInterface` over the response body, read as it arrives: call `read()` until `eof()`. `getContents()` or `(string) $stream` returns the whole body in one call. Call `close()` if you stop reading early.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```php
-$response = $client->studio->projects->snapshots->streamArchive(
-    '21m00Tcm4TlvDq8ikWAM',
-    '21m00Tcm4TlvDq8ikWAM',
-);
-while (!$response->eof()) {
-    echo $response->read(8192);
-}
-// $response->getContents() returns the whole body in one call.
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**$projectId:** `string` — The ID of the project to be used. You can use the [List projects](/docs/api-reference/studio/get-projects) endpoint to list all the available projects.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$projectSnapshotId:** `string` — The ID of the Studio project snapshot.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
 ## Chapters
+<details><summary><code>$client-&gt;studio-&gt;projects-&gt;chapters-&gt;convert($projectId, $chapterId) -> ?ConvertChapterResponseModel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Starts conversion of a specific chapter.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->studio->projects->chapters->convert(
+    '21m00Tcm4TlvDq8ikWAM',
+    '21m00Tcm4TlvDq8ikWAM',
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$projectId:** `string` — The ID of the project to be used. You can use the [List projects](/docs/api-reference/studio/get-projects) endpoint to list all the available projects.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$chapterId:** `string` — The ID of the chapter to be used. You can use the [List project chapters](/docs/api-reference/studio/get-chapters) endpoint to list all the available chapters.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>$client-&gt;studio-&gt;projects-&gt;chapters-&gt;list($projectId) -> ?GetChaptersResponse</code></summary>
 <dl>
 <dd>
@@ -31728,71 +31513,6 @@ $client->studio->projects->chapters->delete(
 </dl>
 </details>
 
-<details><summary><code>$client-&gt;studio-&gt;projects-&gt;chapters-&gt;convert($projectId, $chapterId) -> ?ConvertChapterResponseModel</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Starts conversion of a specific chapter.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```php
-$client->studio->projects->chapters->convert(
-    '21m00Tcm4TlvDq8ikWAM',
-    '21m00Tcm4TlvDq8ikWAM',
-);
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**$projectId:** `string` — The ID of the project to be used. You can use the [List projects](/docs/api-reference/studio/get-projects) endpoint to list all the available projects.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**$chapterId:** `string` — The ID of the chapter to be used. You can use the [List project chapters](/docs/api-reference/studio/get-chapters) endpoint to list all the available chapters.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
 ## Snapshots
 <details><summary><code>$client-&gt;studio-&gt;projects-&gt;chapters-&gt;snapshots-&gt;list($projectId, $chapterId) -> ?ChapterSnapshotsResponse</code></summary>
 <dl>
@@ -32023,6 +31743,303 @@ while (!$response->eof()) {
 <dd>
 
 **$convertToMpeg:** `?bool` — Whether to convert the audio to mpeg format.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Snapshots
+<details><summary><code>$client-&gt;studio-&gt;projects-&gt;snapshots-&gt;list($projectId) -> ?ProjectSnapshotsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Retrieves a list of snapshots for a Studio project.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->studio->projects->snapshots->list(
+    '21m00Tcm4TlvDq8ikWAM',
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$projectId:** `string` — The ID of the Studio project.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;studio-&gt;projects-&gt;snapshots-&gt;get($projectId, $projectSnapshotId) -> ?ProjectSnapshotExtendedResponseModel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns the project snapshot.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->studio->projects->snapshots->get(
+    '21m00Tcm4TlvDq8ikWAM',
+    '21m00Tcm4TlvDq8ikWAM',
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$projectId:** `string` — The ID of the Studio project.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$projectSnapshotId:** `string` — The ID of the Studio project snapshot.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;studio-&gt;projects-&gt;snapshots-&gt;stream($projectId, $projectSnapshotId, $request) -> StreamInterface</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Stream the audio from a Studio project snapshot.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 📤 Returns
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+A `Psr\Http\Message\StreamInterface` over the response body, read as it arrives: call `read()` until `eof()`. `getContents()` or `(string) $stream` returns the whole body in one call. Call `close()` if you stop reading early.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$response = $client->studio->projects->snapshots->stream(
+    '21m00Tcm4TlvDq8ikWAM',
+    '21m00Tcm4TlvDq8ikWAM',
+    new BodyStreamStudioProjectAudioV1StudioProjectsProjectIdSnapshotsProjectSnapshotIdStreamPost([]),
+);
+while (!$response->eof()) {
+    echo $response->read(8192);
+}
+// $response->getContents() returns the whole body in one call.
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$projectId:** `string` — The ID of the project to be used. You can use the [List projects](/docs/api-reference/studio/get-projects) endpoint to list all the available projects.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$projectSnapshotId:** `string` — The ID of the Studio project snapshot.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$convertToMpeg:** `?bool` — Whether to convert the audio to mpeg format.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;studio-&gt;projects-&gt;snapshots-&gt;streamArchive($projectId, $projectSnapshotId) -> StreamInterface</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns a compressed archive of the Studio project's audio.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 📤 Returns
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+A `Psr\Http\Message\StreamInterface` over the response body, read as it arrives: call `read()` until `eof()`. `getContents()` or `(string) $stream` returns the whole body in one call. Call `close()` if you stop reading early.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$response = $client->studio->projects->snapshots->streamArchive(
+    '21m00Tcm4TlvDq8ikWAM',
+    '21m00Tcm4TlvDq8ikWAM',
+);
+while (!$response->eof()) {
+    echo $response->read(8192);
+}
+// $response->getContents() returns the whole body in one call.
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$projectId:** `string` — The ID of the project to be used. You can use the [List projects](/docs/api-reference/studio/get-projects) endpoint to list all the available projects.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$projectSnapshotId:** `string` — The ID of the Studio project snapshot.
     
 </dd>
 </dl>
@@ -45775,9 +45792,6 @@ Create ticket
 ```php
 $client->customerSupport->tickets->create(
     new CreateTicketRequest([
-        'requester' => CreateTicketRequestRequester::userId(new TicketRequesterByUserIdRequest([
-            'value' => 'value',
-        ])),
         'author' => CreateTicketRequestAuthor::requester(new TicketRequesterAuthorRequest([])),
         'subject' => 'subject',
     ]),
@@ -47391,6 +47405,22 @@ One or more video files sent via FormData array (multipart/form-data). They will
 <dd>
 
 **$useAudioAsReference:** `?bool` — When true, analyze the video's audio track and use its genres, BPM, instrumentation, mood, and arc as reference characteristics for music generation.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$finetuneId:** `?string` — The ID of the finetune to use for the generation
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$finetuneStrength:** `?float` — How strongly the finetune influences the generation, where 1 is the strongest..
     
 </dd>
 </dl>

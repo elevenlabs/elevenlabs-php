@@ -10,4 +10,5 @@ enum CampaignConversationType: string
   case Retry = 'retry';
   case Callback = 'callback';
   case Redirect = 'redirect';
+  case Inbound = 'inbound';
 }

@@ -28,6 +28,9 @@ class ChaptersClient extends BaseService
     $this->snapshots = new SnapshotsClient($client, $options);
   }
 
+  /** @var array|null Method-level configuration for convert */
+  protected ?array $convertConfig = null;
+
   /** @var array|null Method-level configuration for list */
   protected ?array $listConfig = null;
 
@@ -43,8 +46,17 @@ class ChaptersClient extends BaseService
   /** @var array|null Method-level configuration for delete */
   protected ?array $deleteConfig = null;
 
-  /** @var array|null Method-level configuration for convert */
-  protected ?array $convertConfig = null;
+  /**
+   * Set method-level configuration for convert.
+   *
+   * @param array $config Configuration overrides for this method
+   * @return $this
+   */
+  public function setConvertConfig(array $config): static
+  {
+    $this->convertConfig = $config;
+    return $this;
+  }
 
   /**
    * Set method-level configuration for list.
@@ -107,15 +119,54 @@ class ChaptersClient extends BaseService
   }
 
   /**
-   * Set method-level configuration for convert.
+   * Starts conversion of a specific chapter.
    *
-   * @param array $config Configuration overrides for this method
-   * @return $this
+   * @param string $projectId The ID of the project to be used. You can use the [List projects](/docs/api-reference/studio/get-projects) endpoint to list all the available projects.
+   * @param string $chapterId The ID of the chapter to be used. You can use the [List project chapters](/docs/api-reference/studio/get-chapters) endpoint to list all the available chapters.
+   * @param ?array{
+   *   baseUrl?: string,
+   *   maxRetries?: int,
+   *   timeout?: float,
+   *   headers?: array<string, string>,
+   *   queryParameters?: array<string, mixed>,
+   *   bodyProperties?: array<string, mixed>,
+   * } $options
+   * @return ?\ElevenLabs\Types\ConvertChapterResponseModel
+   * @throws \ElevenLabs\Exceptions\ElevenlabsException
+   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
    */
-  public function setConvertConfig(array $config): static
-  {
-    $this->convertConfig = $config;
-    return $this;
+  public function convert(
+    string $projectId,
+    string $chapterId,
+    ?array $options = null
+  ): ?\ElevenLabs\Types\ConvertChapterResponseModel {
+    $resolvedConfig = $this->getResolvedConfig($this->convertConfig, $options);
+    $response = $this->sendJsonRequest(
+      new JsonApiRequest(
+        baseUrl: $this->getBaseUrl($resolvedConfig),
+        path: '/v1/studio/projects/' .
+          \ElevenLabs\Core\Client\RawClient::encodePathParam($projectId) .
+          '/chapters/' .
+          \ElevenLabs\Core\Client\RawClient::encodePathParam($chapterId) .
+          '/convert',
+        method: HttpMethod::POST
+      ),
+      $resolvedConfig
+    );
+    $data = $response->getBody()->getContents();
+
+    try {
+      $result = Serializer::deserialize(
+        $data,
+        \ElevenLabs\Types\ConvertChapterResponseModel::class
+      );
+    } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
+      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+        message: "Failed to deserialize the response: {$e->getMessage()}",
+        previous: $e
+      );
+    }
+    return $result;
   }
 
   /**
@@ -351,57 +402,6 @@ class ChaptersClient extends BaseService
 
     try {
       $result = Serializer::deserialize($data, \ElevenLabs\Types\DeleteChapterResponseModel::class);
-    } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
-      throw new \ElevenLabs\Exceptions\ElevenlabsException(
-        message: "Failed to deserialize the response: {$e->getMessage()}",
-        previous: $e
-      );
-    }
-    return $result;
-  }
-
-  /**
-   * Starts conversion of a specific chapter.
-   *
-   * @param string $projectId The ID of the project to be used. You can use the [List projects](/docs/api-reference/studio/get-projects) endpoint to list all the available projects.
-   * @param string $chapterId The ID of the chapter to be used. You can use the [List project chapters](/docs/api-reference/studio/get-chapters) endpoint to list all the available chapters.
-   * @param ?array{
-   *   baseUrl?: string,
-   *   maxRetries?: int,
-   *   timeout?: float,
-   *   headers?: array<string, string>,
-   *   queryParameters?: array<string, mixed>,
-   *   bodyProperties?: array<string, mixed>,
-   * } $options
-   * @return ?\ElevenLabs\Types\ConvertChapterResponseModel
-   * @throws \ElevenLabs\Exceptions\ElevenlabsException
-   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
-   */
-  public function convert(
-    string $projectId,
-    string $chapterId,
-    ?array $options = null
-  ): ?\ElevenLabs\Types\ConvertChapterResponseModel {
-    $resolvedConfig = $this->getResolvedConfig($this->convertConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/studio/projects/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($projectId) .
-          '/chapters/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($chapterId) .
-          '/convert',
-        method: HttpMethod::POST
-      ),
-      $resolvedConfig
-    );
-    $data = $response->getBody()->getContents();
-
-    try {
-      $result = Serializer::deserialize(
-        $data,
-        \ElevenLabs\Types\ConvertChapterResponseModel::class
-      );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",

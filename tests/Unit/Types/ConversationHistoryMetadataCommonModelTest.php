@@ -119,6 +119,12 @@ class ConversationHistoryMetadataCommonModelTest extends TestCase
                 "cold_attempt": 1
             }
         },
+        "campaign": {
+            "campaign_id": "test-value",
+            "campaign_lead_id": "test-value",
+            "cold_attempt": 1,
+            "conversation_type": "initial"
+        },
         "termination_reason": "test-value",
         "error": {
             "code": 1,

@@ -61,7 +61,7 @@ class BuiltInToolsWorkflowOverrideOutput extends JsonSerializableType
   public ?\ElevenLabs\Types\SystemToolConfigOutput $playKeypadTouchTone;
 
   /**
-   * The voicemail detection tool
+   * The voicemail detection tool ends the call when voicemail is detected. It can leave a spoken message before hanging up, run a saved tool after the call ends, or do both.
    */
   #[JsonProperty('voicemail_detection')]
   public ?\ElevenLabs\Types\SystemToolConfigOutput $voicemailDetection;

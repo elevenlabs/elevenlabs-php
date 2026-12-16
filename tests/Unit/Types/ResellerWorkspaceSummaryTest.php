@@ -14,6 +14,9 @@ class ResellerWorkspaceSummaryTest extends TestCase
     {
         "workspace_id": "test-value",
         "business_name": "test-value",
+        "metadata": {
+            "key": "test-value"
+        },
         "billing_tier": "test-value",
         "receptionist_count": 1,
         "calls_last_30_days": 1,
@@ -31,10 +34,7 @@ class ResellerWorkspaceSummaryTest extends TestCase
         "can_delete": true,
         "has_payment_issue": true,
         "owner_email": "test-value",
-        "onboarding_completed_at_unix": 1,
-        "metadata": {
-            "key": "test-value"
-        }
+        "onboarding_completed_at_unix": 1
     }
     JSON;
 

@@ -316,6 +316,8 @@ class TextToVoiceWireTest extends TestCase
     );
     $sdk = new ElevenLabs(options: ['client' => $transport]);
     $outputFormat = \ElevenLabs\Types\AllowedOutputFormats::Mp32205032;
+    $voiceRemixRequestModelModelId =
+      \ElevenLabs\TextToVoice\Types\VoiceRemixRequestModelModelId::ElevenTtvV3->value;
 
     $request = new \ElevenLabs\TextToVoice\Requests\VoiceRemixRequestModel([
       'outputFormat' => $outputFormat->value,
@@ -329,7 +331,8 @@ class TextToVoiceWireTest extends TestCase
       'streamPreviews' => true,
       'remixingSessionId' => 'remixing_session_id',
       'remixingSessionIterationId' => 'remixing_session_iteration_id',
-      'promptStrength' => 0.4
+      'promptStrength' => 0.4,
+      'modelId' => $voiceRemixRequestModelModelId
     ]);
     $sdk->textToVoice->remix(request: $request, voiceId: '21m00Tcm4TlvDq8ikWAM');
 

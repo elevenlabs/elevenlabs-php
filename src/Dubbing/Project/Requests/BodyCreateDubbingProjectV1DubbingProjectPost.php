@@ -47,7 +47,7 @@ class BodyCreateDubbingProjectV1DubbingProjectPost extends JsonSerializableType
   public ?string $sourceLanguage;
 
   /**
-   * Dubbing model (`dubbing_v1` or `dubbing_v2`) every language target of this project is dubbed with. Defaults to `dubbing_v2`. Fixed at create time — the source is prepared for this model, so neither the project nor an individual target can change it later.
+   * Dubbing model (`dubbing_v1`, `dubbing_v2` or `dubbing_v2.5`) every language target of this project is dubbed with. Defaults to `dubbing_v2.5`. Fixed at create time — the source is prepared for this model, so neither the project nor an individual target can change it later.
    */
   #[JsonProperty('model_id'), Union('string', 'null')]
   public ?string $modelId;

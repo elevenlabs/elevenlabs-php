@@ -9,6 +9,9 @@ namespace ElevenLabs\Types;
  */
 enum DubbingLiveMaxLagS: int
 {
+  case Seven = 7;
+  case Eight = 8;
+  case Nine = 9;
   case Ten = 10;
   case Twelve = 12;
   case Fifteen = 15;

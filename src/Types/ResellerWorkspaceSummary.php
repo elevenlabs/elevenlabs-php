@@ -25,6 +25,13 @@ class ResellerWorkspaceSummary extends JsonSerializableType
   #[JsonProperty('business_name', required: true)]
   public string $businessName;
 
+  /**
+   * @var array<string, string>|null
+   * Your own key-value pairs for the workspace.
+   */
+  #[JsonProperty('metadata'), ArrayType(['string' => 'string'])]
+  public ?array $metadata;
+
   #[JsonProperty('billing_tier', required: true)]
   public ?string $billingTier;
 
@@ -74,13 +81,6 @@ class ResellerWorkspaceSummary extends JsonSerializableType
   public ?int $onboardingCompletedAtUnix;
 
   /**
-   * @var array<string, string>|null
-   * Your own key-value pairs for the workspace.
-   */
-  #[JsonProperty('metadata'), ArrayType(['string' => 'string'])]
-  public ?array $metadata;
-
-  /**
    * @param array{
    *   workspaceId: string,
    *   businessName: string,
@@ -88,19 +88,20 @@ class ResellerWorkspaceSummary extends JsonSerializableType
    *   receptionistCount: int,
    *   callsLast30Days: int,
    *   createdAtUnix: int,
+   *   metadata?: array<string, string>|null,
    *   subscription?: ?\ElevenLabs\Types\ResellerWorkspaceSubscription,
    *   chargeCustomer?: ?bool,
    *   canDelete?: ?bool,
    *   hasPaymentIssue?: ?bool,
    *   ownerEmail?: ?string,
    *   onboardingCompletedAtUnix?: ?int,
-   *   metadata?: array<string, string>|null,
    * } $values
    */
   public function __construct(array $values)
   {
     $this->workspaceId = $values['workspaceId'];
     $this->businessName = $values['businessName'];
+    $this->metadata = $values['metadata'] ?? null;
     $this->billingTier = $values['billingTier'];
     $this->receptionistCount = $values['receptionistCount'];
     $this->callsLast30Days = $values['callsLast30Days'];
@@ -111,7 +112,6 @@ class ResellerWorkspaceSummary extends JsonSerializableType
     $this->hasPaymentIssue = $values['hasPaymentIssue'] ?? null;
     $this->ownerEmail = $values['ownerEmail'] ?? null;
     $this->onboardingCompletedAtUnix = $values['onboardingCompletedAtUnix'] ?? null;
-    $this->metadata = $values['metadata'] ?? null;
 
     $this->_dirtyFields = [
       'workspace_id' => true,
@@ -121,6 +121,9 @@ class ResellerWorkspaceSummary extends JsonSerializableType
       'calls_last_30_days' => true,
       'created_at_unix' => true
     ];
+    if (array_key_exists('metadata', $values)) {
+      $this->_dirtyFields['metadata'] = true;
+    }
     if (array_key_exists('subscription', $values)) {
       $this->_dirtyFields['subscription'] = true;
     }
@@ -139,9 +142,6 @@ class ResellerWorkspaceSummary extends JsonSerializableType
     if (array_key_exists('onboardingCompletedAtUnix', $values)) {
       $this->_dirtyFields['onboarding_completed_at_unix'] = true;
     }
-    if (array_key_exists('metadata', $values)) {
-      $this->_dirtyFields['metadata'] = true;
-    }
   }
 
   public function toMultipart(): array
@@ -156,6 +156,14 @@ class ResellerWorkspaceSummary extends JsonSerializableType
       'name' => 'business_name',
       'contents' => $this->businessName
     ];
+
+    if ($this->metadata !== null) {
+      $parts[] = [
+        'name' => 'metadata',
+        'contents' => json_encode($this->metadata),
+        'headers' => ['Content-Type' => 'application/json']
+      ];
+    }
 
     $parts[] = [
       'name' => 'billing_tier',
@@ -217,14 +225,6 @@ class ResellerWorkspaceSummary extends JsonSerializableType
       $parts[] = [
         'name' => 'onboarding_completed_at_unix',
         'contents' => (string) $this->onboardingCompletedAtUnix
-      ];
-    }
-
-    if ($this->metadata !== null) {
-      $parts[] = [
-        'name' => 'metadata',
-        'contents' => json_encode($this->metadata),
-        'headers' => ['Content-Type' => 'application/json']
       ];
     }
 

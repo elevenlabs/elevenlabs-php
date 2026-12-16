@@ -80,6 +80,18 @@ class BodyVideoToMusicV1MusicVideoToMusicPost extends JsonSerializableType
   public ?bool $useAudioAsReference;
 
   /**
+   * The ID of the finetune to use for the generation
+   */
+  #[JsonProperty('finetune_id')]
+  public ?string $finetuneId;
+
+  /**
+   * How strongly the finetune influences the generation, where 1 is the strongest..
+   */
+  #[JsonProperty('finetune_strength')]
+  public ?float $finetuneStrength;
+
+  /**
    * Whether to sign the generated song with C2PA. Applicable only for mp3 files.
    */
   #[JsonProperty('sign_with_c2pa')]
@@ -96,6 +108,8 @@ class BodyVideoToMusicV1MusicVideoToMusicPost extends JsonSerializableType
    *   addSfx?: ?bool,
    *   separateTracks?: ?bool,
    *   useAudioAsReference?: ?bool,
+   *   finetuneId?: ?string,
+   *   finetuneStrength?: ?float,
    *   signWithC2Pa?: ?bool,
    * } $values
    */
@@ -110,6 +124,8 @@ class BodyVideoToMusicV1MusicVideoToMusicPost extends JsonSerializableType
     $this->addSfx = $values['addSfx'] ?? null;
     $this->separateTracks = $values['separateTracks'] ?? null;
     $this->useAudioAsReference = $values['useAudioAsReference'] ?? null;
+    $this->finetuneId = $values['finetuneId'] ?? null;
+    $this->finetuneStrength = $values['finetuneStrength'] ?? null;
     $this->signWithC2Pa = $values['signWithC2Pa'] ?? null;
 
     $this->_dirtyFields = [
@@ -132,6 +148,12 @@ class BodyVideoToMusicV1MusicVideoToMusicPost extends JsonSerializableType
     }
     if (array_key_exists('useAudioAsReference', $values)) {
       $this->_dirtyFields['use_audio_as_reference'] = true;
+    }
+    if (array_key_exists('finetuneId', $values)) {
+      $this->_dirtyFields['finetune_id'] = true;
+    }
+    if (array_key_exists('finetuneStrength', $values)) {
+      $this->_dirtyFields['finetune_strength'] = true;
     }
     if (array_key_exists('signWithC2Pa', $values)) {
       $this->_dirtyFields['sign_with_c2pa'] = true;
@@ -189,6 +211,20 @@ class BodyVideoToMusicV1MusicVideoToMusicPost extends JsonSerializableType
       ];
     }
 
+    if ($this->finetuneId !== null) {
+      $parts[] = [
+        'name' => 'finetune_id',
+        'contents' => $this->finetuneId
+      ];
+    }
+
+    if ($this->finetuneStrength !== null) {
+      $parts[] = [
+        'name' => 'finetune_strength',
+        'contents' => (string) $this->finetuneStrength
+      ];
+    }
+
     if ($this->signWithC2Pa !== null) {
       $parts[] = [
         'name' => 'sign_with_c2pa',
@@ -204,5 +240,7 @@ class BodyVideoToMusicV1MusicVideoToMusicPost extends JsonSerializableType
     Validator::validateArray($this->videos, 'videos', minItems: 1, maxItems: 10);
     Validator::validateString($this->description, 'description', minLength: 1, maxLength: 4100);
     Validator::validateArray($this->tags, 'tags', minItems: 0, maxItems: 10);
+    Validator::validateString($this->finetuneId, 'finetune_id', maxLength: 100);
+    Validator::validateNumber($this->finetuneStrength, 'finetune_strength', max: 1);
   }
 }

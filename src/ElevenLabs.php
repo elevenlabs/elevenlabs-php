@@ -102,8 +102,8 @@ class ElevenLabs
     $defaultHeaders = [
       'X-Fern-Language' => 'PHP',
       'X-Fern-SDK-Name' => 'ElevenLabs',
-      'X-Fern-SDK-Version' => '1.3.1',
-      'User-Agent' => 'elevenlabs/elevenlabs-php/1.3.1'
+      'X-Fern-SDK-Version' => '1.4.0',
+      'User-Agent' => 'elevenlabs/elevenlabs-php/1.4.0'
     ];
     if ($apiKey != null) {
       $defaultHeaders['xi-api-key'] = $apiKey;
@@ -283,9 +283,9 @@ class ElevenLabs
     $this->studio->projects->setBaseUrl($url);
     $this->studio->projects->pronunciationDictionaries->setBaseUrl($url);
     $this->studio->projects->content->setBaseUrl($url);
-    $this->studio->projects->snapshots->setBaseUrl($url);
     $this->studio->projects->chapters->setBaseUrl($url);
     $this->studio->projects->chapters->snapshots->setBaseUrl($url);
+    $this->studio->projects->snapshots->setBaseUrl($url);
     $this->pronunciationDictionaries->setBaseUrl($url);
     $this->pronunciationDictionaries->rules->setBaseUrl($url);
     $this->audioNative->setBaseUrl($url);
