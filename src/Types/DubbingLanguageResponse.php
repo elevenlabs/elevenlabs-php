@@ -53,7 +53,7 @@ class DubbingLanguageResponse extends JsonSerializableType
   public ?string $modelId;
 
   /**
-   * Voice settings applied to every speaker in this language, or null if the defaults apply.
+   * Voice settings applied to every speaker in this language. Null on V1 models when none were set, where the strength is chosen per language pair.
    */
   #[JsonProperty('voice_settings')]
   public ?\ElevenLabs\Types\DubbingVoiceSettings $voiceSettings;

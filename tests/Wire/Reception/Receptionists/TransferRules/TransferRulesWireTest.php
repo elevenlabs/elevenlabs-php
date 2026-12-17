@@ -33,10 +33,10 @@ class TransferRulesWireTest extends TestCase
     $request = new \ElevenLabs\Reception\Receptionists\TransferRules\Requests\ReceptionCreateTransferRuleRequest(
       [
         'xiWorkspaceId' => 'xi-workspace-id',
-        'label' => 'proident vo',
-        'phoneNumber' => 'volupt',
-        'condition' => 'laboris ',
-        'postDialDigits' => '4*'
+        'label' => 'ipsum in ali',
+        'phoneNumber' => 'quisaliquip',
+        'condition' => 'Ut dolo',
+        'postDialDigits' => '27'
       ]
     );
     $sdk->reception->receptionists->transferRules->create(
@@ -76,10 +76,10 @@ class TransferRulesWireTest extends TestCase
     $request = new \ElevenLabs\Reception\Receptionists\TransferRules\Requests\ReceptionUpdateTransferRuleRequest(
       [
         'xiWorkspaceId' => 'xi-workspace-id',
-        'label' => 'adida',
-        'phoneNumber' => 'aliquip ',
-        'condition' => 'volupt',
-        'postDialDigits' => '8343*'
+        'label' => 'pariatur',
+        'phoneNumber' => 'sunt dolo',
+        'condition' => 'officia dolore',
+        'postDialDigits' => '651096W707'
       ]
     );
     $sdk->reception->receptionists->transferRules->update(

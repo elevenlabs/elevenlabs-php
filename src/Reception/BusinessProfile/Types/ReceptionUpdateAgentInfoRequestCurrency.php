@@ -58,4 +58,16 @@ enum ReceptionUpdateAgentInfoRequestCurrency: string
   case Kes = 'KES';
   case Pkr = 'PKR';
   case Gel = 'GEL';
+  case Uyu = 'UYU';
+  case Crc = 'CRC';
+  case Gtq = 'GTQ';
+  case Bob = 'BOB';
+  case Pyg = 'PYG';
+  case Mad = 'MAD';
+  case Jod = 'JOD';
+  case Bhd = 'BHD';
+  case Omr = 'OMR';
+  case Zmw = 'ZMW';
+  case Mkd = 'MKD';
+  case Npr = 'NPR';
 }

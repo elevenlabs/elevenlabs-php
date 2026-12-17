@@ -100,7 +100,10 @@ class ToolFixtureTest extends TestCase
     }
     $this->assertInstanceOf(ToolRequestModel::class, $model);
     $model->validate();
-    $this->assertSame($fixture['expected']['type'], $model->toolConfig->type, $fixture['name']);
+    $type = $model->toolConfig->_isUnknown()
+      ? $model->toolConfig->_asUnknown()['type']
+      : $model->toolConfig->type;
+    $this->assertSame($fixture['expected']['type'], $type, $fixture['name']);
     // The model sends everything the wire format has. (It may add a generated default, such as a
     // response filter's `content_type`.)
     $sent = Wire::toWire($model);

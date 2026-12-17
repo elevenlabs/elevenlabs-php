@@ -58,8 +58,8 @@ class WhatsappAccountsWireTest extends TestCase
     $request = new \ElevenLabs\Agents\WhatsappAccounts\Requests\UpdateWhatsAppAccountRequest([
       'assignedAgentId' => 'assigned_agent_id',
       'enableMessaging' => false,
-      'enableAudioMessageResponse' => false,
-      'enableTypingIndicator' => true
+      'enableAudioMessageResponse' => true,
+      'enableTypingIndicator' => false
     ]);
     $sdk->agents->whatsappAccounts->update(request: $request, phoneNumberId: 'phone_number_id');
 

@@ -73,6 +73,12 @@ class McpToolConfigOverrideCreateRequestModel extends JsonSerializableType
   public ?string $executionMode;
 
   /**
+   * If set, replaces the server's whole large_result_handling setting for this tool.
+   */
+  #[JsonProperty('large_result_handling')]
+  public ?\ElevenLabs\Types\LargeResultHandling $largeResultHandling;
+
+  /**
    * If set, overrides the server's response timeout for this MCP tool.
    */
   #[JsonProperty('response_timeout_secs')]
@@ -125,6 +131,7 @@ class McpToolConfigOverrideCreateRequestModel extends JsonSerializableType
    *   toolCallSound?: ?string,
    *   toolCallSoundBehavior?: ?value-of<\ElevenLabs\Types\ToolCallSoundBehavior>,
    *   executionMode?: ?value-of<\ElevenLabs\Types\ToolExecutionMode>,
+   *   largeResultHandling?: ?\ElevenLabs\Types\LargeResultHandling,
    *   responseTimeoutSecs?: ?int,
    *   assignments?: \ElevenLabs\Types\DynamicVariableAssignment[]|null,
    *   inputOverrides?: array<string, \ElevenLabs\Agents\McpServers\ToolConfigs\Types\McpToolConfigOverrideCreateRequestModelInputOverridesValue>|null,
@@ -141,6 +148,7 @@ class McpToolConfigOverrideCreateRequestModel extends JsonSerializableType
     $this->toolCallSound = $values['toolCallSound'] ?? null;
     $this->toolCallSoundBehavior = $values['toolCallSoundBehavior'] ?? null;
     $this->executionMode = $values['executionMode'] ?? null;
+    $this->largeResultHandling = $values['largeResultHandling'] ?? null;
     $this->responseTimeoutSecs = $values['responseTimeoutSecs'] ?? null;
     $this->assignments = $values['assignments'] ?? null;
     $this->inputOverrides = $values['inputOverrides'] ?? null;
@@ -170,6 +178,9 @@ class McpToolConfigOverrideCreateRequestModel extends JsonSerializableType
     }
     if (array_key_exists('executionMode', $values)) {
       $this->_dirtyFields['execution_mode'] = true;
+    }
+    if (array_key_exists('largeResultHandling', $values)) {
+      $this->_dirtyFields['large_result_handling'] = true;
     }
     if (array_key_exists('responseTimeoutSecs', $values)) {
       $this->_dirtyFields['response_timeout_secs'] = true;
@@ -238,6 +249,14 @@ class McpToolConfigOverrideCreateRequestModel extends JsonSerializableType
       ];
     }
 
+    if ($this->largeResultHandling !== null) {
+      $parts[] = [
+        'name' => 'large_result_handling',
+        'contents' => json_encode($this->largeResultHandling),
+        'headers' => ['Content-Type' => 'application/json']
+      ];
+    }
+
     if ($this->responseTimeoutSecs !== null) {
       $parts[] = [
         'name' => 'response_timeout_secs',
@@ -279,6 +298,7 @@ class McpToolConfigOverrideCreateRequestModel extends JsonSerializableType
 
   public function validate(): void
   {
+    $this->largeResultHandling?->validate();
     Validator::validateNumber(
       $this->responseTimeoutSecs,
       'response_timeout_secs',

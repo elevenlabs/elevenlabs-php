@@ -165,6 +165,12 @@ class McpServerConfigOutput extends JsonSerializableType
   public ?string $executionMode;
 
   /**
+   * How the agent receives a result too large to keep in the conversation. With enabled true, the agent sees a preview and reads the parts it needs; with enabled false, it always gets the whole result. A new server that leaves this out gets enabled true. Applies to every tool from this MCP server unless overridden per tool.
+   */
+  #[JsonProperty('large_result_handling')]
+  public ?\ElevenLabs\Types\LargeResultHandling $largeResultHandling;
+
+  /**
    * The maximum time in seconds to wait for each MCP tool call to complete. Must be between 5 and 300 seconds (inclusive).
    */
   #[JsonProperty('response_timeout_secs')]
@@ -205,6 +211,7 @@ class McpServerConfigOutput extends JsonSerializableType
    *   toolCallSound?: ?value-of<\ElevenLabs\Types\ToolCallSoundType>,
    *   toolCallSoundBehavior?: ?value-of<\ElevenLabs\Types\ToolCallSoundBehavior>,
    *   executionMode?: ?value-of<\ElevenLabs\Types\ToolExecutionMode>,
+   *   largeResultHandling?: ?\ElevenLabs\Types\LargeResultHandling,
    *   responseTimeoutSecs?: ?int,
    *   toolConfigOverrides?: \ElevenLabs\Types\McpToolConfigOverrideOutput[]|null,
    *   disableCompression?: ?bool,
@@ -229,6 +236,7 @@ class McpServerConfigOutput extends JsonSerializableType
     $this->toolCallSound = $values['toolCallSound'] ?? null;
     $this->toolCallSoundBehavior = $values['toolCallSoundBehavior'] ?? null;
     $this->executionMode = $values['executionMode'] ?? null;
+    $this->largeResultHandling = $values['largeResultHandling'] ?? null;
     $this->responseTimeoutSecs = $values['responseTimeoutSecs'] ?? null;
     $this->toolConfigOverrides = $values['toolConfigOverrides'] ?? null;
     $this->disableCompression = $values['disableCompression'] ?? null;
@@ -281,6 +289,9 @@ class McpServerConfigOutput extends JsonSerializableType
     }
     if (array_key_exists('executionMode', $values)) {
       $this->_dirtyFields['execution_mode'] = true;
+    }
+    if (array_key_exists('largeResultHandling', $values)) {
+      $this->_dirtyFields['large_result_handling'] = true;
     }
     if (array_key_exists('responseTimeoutSecs', $values)) {
       $this->_dirtyFields['response_timeout_secs'] = true;
@@ -417,6 +428,14 @@ class McpServerConfigOutput extends JsonSerializableType
       ];
     }
 
+    if ($this->largeResultHandling !== null) {
+      $parts[] = [
+        'name' => 'large_result_handling',
+        'contents' => json_encode($this->largeResultHandling),
+        'headers' => ['Content-Type' => 'application/json']
+      ];
+    }
+
     if ($this->responseTimeoutSecs !== null) {
       $parts[] = [
         'name' => 'response_timeout_secs',
@@ -447,6 +466,7 @@ class McpServerConfigOutput extends JsonSerializableType
     foreach ($this->toolApprovalHashes ?? [] as $item) {
       $item->validate();
     }
+    $this->largeResultHandling?->validate();
     Validator::validateNumber(
       $this->responseTimeoutSecs,
       'response_timeout_secs',

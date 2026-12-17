@@ -25,7 +25,7 @@ class AgentCallLimits extends JsonSerializableType
   public ?int $agentConcurrencyLimit;
 
   /**
-   * The maximum number of conversations per day
+   * The maximum number of conversations per day. -1 indicates that there is no maximum
    */
   #[JsonProperty('daily_limit')]
   public ?int $dailyLimit;

@@ -122,7 +122,8 @@ class ToolBuilderTest extends TestCase
       $warnings[] = $issue->code;
     });
     $this->assertSame(['unknown_tool_type'], $warnings);
-    $this->assertTrue($model->toolConfig->isMcp());
+    $this->assertTrue($model->toolConfig->_isUnknown());
+    $this->assertSame('mcp', $model->toolConfig->_asUnknown()['type']);
     $this->assertSame(Wire::canonical($raw), $tool->toJson());
   }
 

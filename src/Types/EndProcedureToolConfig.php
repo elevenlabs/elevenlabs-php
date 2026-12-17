@@ -41,21 +41,32 @@ class EndProcedureToolConfig extends JsonSerializableType
   public ?array $procedures;
 
   /**
+   * @var ?value-of<\ElevenLabs\Types\EndProcedureCompletionBehavior>
+   */
+  #[JsonProperty('completion_behavior')]
+  public ?string $completionBehavior;
+
+  /**
    * @param array{
    *   systemToolType?: ?value-of<\ElevenLabs\Types\EndProcedureToolConfigSystemToolType>,
    *   procedures?: array<string, \ElevenLabs\Types\ProcedureVersionRef|\ElevenLabs\Types\ProcedureDraftRef>|null,
+   *   completionBehavior?: ?value-of<\ElevenLabs\Types\EndProcedureCompletionBehavior>,
    * } $values
    */
   public function __construct(array $values = [])
   {
     $this->systemToolType = $values['systemToolType'] ?? 'end_procedure';
     $this->procedures = $values['procedures'] ?? null;
+    $this->completionBehavior = $values['completionBehavior'] ?? null;
 
     if (array_key_exists('systemToolType', $values)) {
       $this->_dirtyFields['system_tool_type'] = true;
     }
     if (array_key_exists('procedures', $values)) {
       $this->_dirtyFields['procedures'] = true;
+    }
+    if (array_key_exists('completionBehavior', $values)) {
+      $this->_dirtyFields['completion_behavior'] = true;
     }
   }
 
@@ -74,6 +85,13 @@ class EndProcedureToolConfig extends JsonSerializableType
         'name' => 'procedures',
         'contents' => json_encode($this->procedures),
         'headers' => ['Content-Type' => 'application/json']
+      ];
+    }
+
+    if ($this->completionBehavior !== null) {
+      $parts[] = [
+        'name' => 'completion_behavior',
+        'contents' => $this->completionBehavior
       ];
     }
 

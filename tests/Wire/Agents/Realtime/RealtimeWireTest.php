@@ -329,9 +329,9 @@ class RealtimeWireTest extends TestCase
       'eagerness' => $eagerness,
       'createResponse' => true,
       'interruptResponse' => true,
-      'threshold' => 4.44,
-      'prefixPaddingMs' => 8,
-      'silenceDurationMs' => 6,
+      'threshold' => 0.87,
+      'prefixPaddingMs' => 7,
+      'silenceDurationMs' => 8,
       'turnTimeout' => -1
     ]);
 
@@ -365,7 +365,7 @@ class RealtimeWireTest extends TestCase
       'name' => 'name',
       'description' => 'description',
       'parameters' => [],
-      'responseTimeoutSecs' => 4
+      'responseTimeoutSecs' => 6
     ]);
     $openAiSessionConfigInputToolsItem = \ElevenLabs\Types\OpenAiSessionConfigInputToolsItem::function(
       $openAiFunctionTool
@@ -391,16 +391,16 @@ class RealtimeWireTest extends TestCase
       'eagerness' => $eagerness,
       'createResponse' => true,
       'interruptResponse' => true,
-      'threshold' => 4.44,
-      'prefixPaddingMs' => 8,
-      'silenceDurationMs' => 6,
+      'threshold' => 0.87,
+      'prefixPaddingMs' => 7,
+      'silenceDurationMs' => 8,
       'turnTimeout' => -1
     ]);
 
     $openAiSessionConfigInputTracing =
       \ElevenLabs\Types\OpenAiSessionConfigInputTracing1::Auto->value;
 
-    $openAiSessionConfigInputTruncation = 'deserunt';
+    $openAiSessionConfigInputTruncation = 'proident quis c';
 
     $openAiSessionConfigInput = new \ElevenLabs\Types\OpenAiSessionConfigInput([
       'type' => $openAiSessionConfigInputType,
@@ -426,7 +426,7 @@ class RealtimeWireTest extends TestCase
 
     $expiresAfter = new \ElevenLabs\Types\ExpiresAfter([
       'anchor' => $expiresAfterAnchor,
-      'seconds' => 6
+      'seconds' => 5
     ]);
 
     $request = new \ElevenLabs\Types\CreateClientSecretRequest([

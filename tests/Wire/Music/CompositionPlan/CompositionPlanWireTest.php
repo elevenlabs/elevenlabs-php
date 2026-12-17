@@ -45,7 +45,7 @@ class CompositionPlanWireTest extends TestCase
     $sdk = new ElevenLabs(options: ['client' => $transport]);
 
     $timeRange = new \ElevenLabs\Types\TimeRange([
-      'startMs' => 6,
+      'startMs' => 1,
       'endMs' => 2
     ]);
 
@@ -59,7 +59,7 @@ class CompositionPlanWireTest extends TestCase
       'sectionName' => 'section_name',
       'positiveLocalStyles' => [],
       'negativeLocalStyles' => [],
-      'durationMs' => 37053,
+      'durationMs' => 64422,
       'lines' => [],
       'sourceFrom' => $sectionSource
     ]);
@@ -78,7 +78,7 @@ class CompositionPlanWireTest extends TestCase
       [
         'enableLogging' => true,
         'prompt' => 'prompt',
-        'musicLengthMs' => 283970,
+        'musicLengthMs' => 452046,
         'sourceCompositionPlan' => $bodyGenerateCompositionPlanV1MusicPlanPostSourceCompositionPlan,
         'modelId' => $musicModelId
       ]

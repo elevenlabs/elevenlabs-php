@@ -34,8 +34,8 @@ class BaseService
       [
         'X-Fern-Language' => 'PHP',
         'X-Fern-SDK-Name' => 'ElevenLabs',
-        'X-Fern-SDK-Version' => '1.4.0',
-        'User-Agent' => 'elevenlabs/elevenlabs-php/1.4.0'
+        'X-Fern-SDK-Version' => '1.5.0',
+        'User-Agent' => 'elevenlabs/elevenlabs-php/1.5.0'
       ],
       $this->options['headers'] ?? []
     );

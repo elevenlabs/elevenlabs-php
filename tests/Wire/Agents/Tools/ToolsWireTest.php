@@ -67,8 +67,8 @@ class ToolsWireTest extends TestCase
     $sdk->agents->tools->list(
       request: new \ElevenLabs\Agents\Tools\Requests\ListToolsRequest([
         'search' => 'search',
-        'pageSize' => 58,
-        'showOnlyOwnedDocuments' => false,
+        'pageSize' => 77,
+        'showOnlyOwnedDocuments' => true,
         'createdByUserId' => 'created_by_user_id',
         'types' => [],
         'sortDirection' => $sortDirection->value,
@@ -165,6 +165,12 @@ class ToolsWireTest extends TestCase
 
     $toolErrorHandlingMode = \ElevenLabs\Types\ToolErrorHandlingMode::Auto->value;
 
+    $largeResultHandling = new \ElevenLabs\Types\LargeResultHandling([
+      'enabled' => false,
+      'maxTextResultLength' => 194144,
+      'maxVoiceResultLength' => 70199
+    ]);
+
     $dynamicVariablesConfig = new \ElevenLabs\Types\DynamicVariablesConfig([
       'dynamicVariablePlaceholders' => []
     ]);
@@ -187,7 +193,7 @@ class ToolsWireTest extends TestCase
       'skipIfMissing' => false
     ]);
 
-    $literalJsonSchemaPropertyConstantValue = 'suntut incididu';
+    $literalJsonSchemaPropertyConstantValue = 'aliquip in';
 
     $literalJsonSchemaProperty = new \ElevenLabs\Types\LiteralJsonSchemaProperty([
       'type' => $literalJsonSchemaPropertyType,
@@ -266,7 +272,7 @@ class ToolsWireTest extends TestCase
       'description' => 'description',
       'dynamicVariable' => 'dynamic_variable',
       'constantValue' => [],
-      'isOmitted' => true,
+      'isOmitted' => false,
       'type' => $objectJsonSchemaPropertyInputType,
       'required' => [],
       'properties' => [],
@@ -311,14 +317,15 @@ class ToolsWireTest extends TestCase
       'name' => 'name',
       'description' => 'description',
       'responseTimeoutSecs' => 20,
-      'disableInterruptions' => false,
+      'disableInterruptions' => true,
       'interruptionMode' => $toolInterruptionMode,
-      'forcePreToolSpeech' => true,
+      'forcePreToolSpeech' => false,
       'preToolSpeech' => $preToolSpeechMode,
       'assignments' => [],
       'toolCallSound' => $toolCallSoundType,
       'toolCallSoundBehavior' => $toolCallSoundBehavior,
       'toolErrorHandlingMode' => $toolErrorHandlingMode,
+      'largeResultHandling' => $largeResultHandling,
       'dynamicVariables' => $dynamicVariablesConfig,
       'executionMode' => $toolExecutionMode,
       'apiSchema' => $webhookToolApiSchemaConfigInput,
@@ -348,7 +355,7 @@ class ToolsWireTest extends TestCase
     $toolResponseMockConfigInput = new \ElevenLabs\Types\ToolResponseMockConfigInput([
       'parameterConditions' => [],
       'mockResult' => 'mock_result',
-      'isError' => true
+      'isError' => false
     ]);
 
     $request = new \ElevenLabs\Types\ToolRequestModel([
@@ -517,6 +524,12 @@ class ToolsWireTest extends TestCase
 
     $toolErrorHandlingMode = \ElevenLabs\Types\ToolErrorHandlingMode::Auto->value;
 
+    $largeResultHandling = new \ElevenLabs\Types\LargeResultHandling([
+      'enabled' => false,
+      'maxTextResultLength' => 194144,
+      'maxVoiceResultLength' => 70199
+    ]);
+
     $dynamicVariablesConfig = new \ElevenLabs\Types\DynamicVariablesConfig([
       'dynamicVariablePlaceholders' => []
     ]);
@@ -539,7 +552,7 @@ class ToolsWireTest extends TestCase
       'skipIfMissing' => false
     ]);
 
-    $literalJsonSchemaPropertyConstantValue = 'suntut incididu';
+    $literalJsonSchemaPropertyConstantValue = 'aliquip in';
 
     $literalJsonSchemaProperty = new \ElevenLabs\Types\LiteralJsonSchemaProperty([
       'type' => $literalJsonSchemaPropertyType,
@@ -618,7 +631,7 @@ class ToolsWireTest extends TestCase
       'description' => 'description',
       'dynamicVariable' => 'dynamic_variable',
       'constantValue' => [],
-      'isOmitted' => true,
+      'isOmitted' => false,
       'type' => $objectJsonSchemaPropertyInputType,
       'required' => [],
       'properties' => [],
@@ -663,14 +676,15 @@ class ToolsWireTest extends TestCase
       'name' => 'name',
       'description' => 'description',
       'responseTimeoutSecs' => 20,
-      'disableInterruptions' => false,
+      'disableInterruptions' => true,
       'interruptionMode' => $toolInterruptionMode,
-      'forcePreToolSpeech' => true,
+      'forcePreToolSpeech' => false,
       'preToolSpeech' => $preToolSpeechMode,
       'assignments' => [],
       'toolCallSound' => $toolCallSoundType,
       'toolCallSoundBehavior' => $toolCallSoundBehavior,
       'toolErrorHandlingMode' => $toolErrorHandlingMode,
+      'largeResultHandling' => $largeResultHandling,
       'dynamicVariables' => $dynamicVariablesConfig,
       'executionMode' => $toolExecutionMode,
       'apiSchema' => $webhookToolApiSchemaConfigInput,
@@ -700,7 +714,7 @@ class ToolsWireTest extends TestCase
     $toolResponseMockConfigInput = new \ElevenLabs\Types\ToolResponseMockConfigInput([
       'parameterConditions' => [],
       'mockResult' => 'mock_result',
-      'isError' => true
+      'isError' => false
     ]);
 
     $request = new \ElevenLabs\Types\ToolRequestModel([

@@ -16,6 +16,7 @@ class EndProcedureToolResultSuccessModelTest extends TestCase
         "status": "success",
         "procedure_id": "test-value",
         "procedure_name": "test-value",
+        "completion_behavior": "continue",
         "message": "test-value"
     }
     JSON;

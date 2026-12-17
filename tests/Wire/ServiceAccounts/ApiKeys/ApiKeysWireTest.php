@@ -80,13 +80,13 @@ class ApiKeysWireTest extends TestCase
       [
         'name' => 'name',
         'permissions' => $bodyCreateServiceAccountApiKeyV1ServiceAccountsServiceAccountUserIdApiKeysPostPermissions,
-        'characterLimit' => 8,
+        'characterLimit' => 2,
         'allowedIps' => ['allowed_ips'],
-        'thirdPartyDisableAllowed' => false,
+        'thirdPartyDisableAllowed' => true,
         'ttsConcurrencyLimit' => 6,
-        'dubbingConcurrencyLimit' => 4,
-        'musicConcurrencyLimit' => 6,
-        'expiresAtUnix' => 5
+        'dubbingConcurrencyLimit' => 1,
+        'musicConcurrencyLimit' => 10,
+        'expiresAtUnix' => 10
       ]
     );
     $sdk->serviceAccounts->apiKeys->create(

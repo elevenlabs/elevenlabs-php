@@ -26,7 +26,7 @@ class VoiceRemixRequestModel extends JsonSerializableType
   public ?string $outputFormat;
 
   /**
-   * Description of the changes to make to the voice.
+   * The change to make to the voice, such as 'Make this sound older.'
    */
   #[JsonProperty('voice_description', required: true)]
   public string $voiceDescription;
@@ -44,7 +44,7 @@ class VoiceRemixRequestModel extends JsonSerializableType
   public ?bool $autoGenerateText;
 
   /**
-   * Controls the volume level of the generated voice. -1 is quietest, 1 is loudest, 0 corresponds to roughly -24 LUFS.
+   * Controls the volume level of the generated voice. -1 is quietest, 1 is loudest, 0 corresponds to roughly -24 LUFS. Not supported with eleven_ttv_v4; describe the loudness in the voice description instead, such as 'a soft, whispery voice'.
    */
   #[JsonProperty('loudness')]
   public ?float $loudness;
@@ -56,7 +56,7 @@ class VoiceRemixRequestModel extends JsonSerializableType
   public ?int $seed;
 
   /**
-   * Controls how closely the AI follows the prompt. Lower numbers give the AI more freedom to be creative, while higher numbers force it to stick more to the prompt. High numbers can cause voice to sound artificial or robotic. We recommend to use longer, more detailed prompts at lower Guidance Scale.
+   * Controls how closely the AI follows the prompt. Lower numbers give the AI more freedom to be creative, while higher numbers force it to stick more to the prompt. High numbers can cause voice to sound artificial or robotic. We recommend to use longer, more detailed prompts at lower Guidance Scale. With eleven_ttv_v4, values are limited to 2.5 to 7.5, and remixes don't use it.
    */
   #[JsonProperty('guidance_scale')]
   public ?float $guidanceScale;
@@ -80,7 +80,7 @@ class VoiceRemixRequestModel extends JsonSerializableType
   public ?string $remixingSessionIterationId;
 
   /**
-   * Controls the balance of prompt versus reference audio when generating voice samples. 0 means almost no prompt influence, 1 means almost no reference audio influence. Only supported when using the eleven_ttv_v3 model.
+   * How strongly the prompt edits the voice, from 0 (subtle) to 1 (full edit). Higher values follow the prompt more closely but can sound less like the original voice. Defaults to 0.6 with eleven_ttv_v4.
    */
   #[JsonProperty('prompt_strength')]
   public ?float $promptStrength;

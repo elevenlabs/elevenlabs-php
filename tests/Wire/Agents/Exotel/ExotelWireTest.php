@@ -54,11 +54,11 @@ class ExotelWireTest extends TestCase
       'language' => 'language',
       'modelFamily' => $ttsModelFamily,
       'optimizeStreamingLatency' => $ttsOptimizeStreamingLatency,
-      'stability' => 0.37,
-      'speed' => 0.87,
-      'similarityBoost' => 0.54,
-      'cloneStrength' => 0.56,
-      'gainDb' => -1.21
+      'stability' => 0.56,
+      'speed' => 0.83,
+      'similarityBoost' => 0.04,
+      'cloneStrength' => 0.3,
+      'gainDb' => -0.03
     ]);
 
     $pydanticPronunciationDictionaryVersionLocator = new \ElevenLabs\Types\PydanticPronunciationDictionaryVersionLocator(
@@ -72,17 +72,17 @@ class ExotelWireTest extends TestCase
       'modelId' => $ttsConversationalModel,
       'voiceId' => 'voice_id',
       'supportedVoices' => [],
-      'stability' => 5.13,
-      'speed' => 6.45,
-      'similarityBoost' => 7.91,
-      'cloneStrength' => 4.36,
-      'gainDb' => 7.93,
+      'stability' => 7.29,
+      'speed' => 5.75,
+      'similarityBoost' => 5.08,
+      'cloneStrength' => 6.94,
+      'gainDb' => 8.83,
       'pronunciationDictionaryLocators' => []
     ]);
 
     $conversationConfigOverride = new \ElevenLabs\Types\ConversationConfigOverride([
       'textOnly' => true,
-      'maxDurationSeconds' => 3
+      'maxDurationSeconds' => 2
     ]);
 
     $llm = \ElevenLabs\Types\Llm::Gpt4OMini->value;
@@ -105,7 +105,7 @@ class ExotelWireTest extends TestCase
       'llm' => $llm,
       'reasoningEffort' => $llmReasoningEffort,
       'toolIds' => [],
-      'toolIdsStrict' => true,
+      'toolIdsStrict' => false,
       'nativeMcpServerIds' => [],
       'knowledgeBase' => []
     ]);

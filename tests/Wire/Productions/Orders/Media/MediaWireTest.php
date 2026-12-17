@@ -28,8 +28,8 @@ class MediaWireTest extends TestCase
     );
     $sdk = new ElevenLabs(options: ['client' => $transport]);
     $sdk->productions->orders->media->get(
-      orderId: 'prodorder_uhozfltew590ksm7mw9axjnzx9',
-      mediaId: 'prodmedia_trynt2tmoo3iua9vgcda22az73'
+      orderId: 'prodorder_zbrytxvspw0zaouovm1tk2ia6v',
+      mediaId: 'prodmedia_8jlaex67t608gjcf96ednllfuh'
     );
 
     $this->assertCount(1, $transport->requests);

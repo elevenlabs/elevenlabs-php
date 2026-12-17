@@ -110,7 +110,7 @@ class ServicesWireTest extends TestCase
       request: new \ElevenLabs\Reception\Services\Requests\ListServicesRequest([
         'staffId' => 'staff_id',
         'assetId' => 'asset_id',
-        'isActive' => false,
+        'isActive' => true,
         'kind' => $kind->value,
         'xiWorkspaceId' => 'xi-workspace-id'
       ])
@@ -222,7 +222,7 @@ class ServicesWireTest extends TestCase
 
     $receptionIntakeQuestion = new \ElevenLabs\Types\ReceptionIntakeQuestion([
       'id' => 'intakeq_4801jx8k3m5n7p9q2r4s6t8v0w2y',
-      'label' => 'eu cillu',
+      'label' => 'sedreprehend',
       'kind' => $intakeQuestionKind,
       'options' => [],
       'required' => false,
@@ -230,14 +230,14 @@ class ServicesWireTest extends TestCase
     ]);
 
     $receptionGroupMembership = new \ElevenLabs\Types\ReceptionGroupMembership([
-      'label' => 'voluptate in nu',
-      'rank' => 2
+      'label' => 'tempor reprehen',
+      'rank' => 0
     ]);
 
     $receptionServiceVariant = new \ElevenLabs\Types\ReceptionServiceVariant([
       'id' => 'variant_4801jx8k3m5n7p9q2r4s6t8v0w2y',
       'durationMinutes' => 60,
-      'price' => 6.22,
+      'price' => 6.08,
       'isActive' => true
     ]);
 
@@ -247,8 +247,8 @@ class ServicesWireTest extends TestCase
 
     $receptionAddOn = new \ElevenLabs\Types\ReceptionAddOn([
       'id' => 'addon_4801jx8k3m5n7p9q2r4s6t8v0w2y',
-      'name' => 'adipis',
-      'description' => 'cupidatat',
+      'name' => 'eu ea te',
+      'description' => 'adipisicing',
       'addDurationMinutes' => 10,
       'addPrice' => 5
     ]);
@@ -257,7 +257,7 @@ class ServicesWireTest extends TestCase
 
     $receptionServicePromotion = new \ElevenLabs\Types\ReceptionServicePromotion([
       'id' => 'promo_4801jx8k3m5n7p9q2r4s6t8v0w2y',
-      'name' => 'tempor ea',
+      'name' => 'laborum exerci',
       'target' => $promotionTarget,
       'variantId' => 'variant_id',
       'addOnId' => 'add_on_id',
@@ -273,16 +273,16 @@ class ServicesWireTest extends TestCase
       'pricingMode' => $pricingMode,
       'intakeQuestions' => [],
       'groups' => [],
-      'ungroupedRank' => 2,
-      'name' => 'ad ullamco in',
-      'description' => 'Utofficia D',
+      'ungroupedRank' => 9,
+      'name' => 'est in vo',
+      'description' => 'essela',
       'variants' => [$receptionServiceVariant],
       'kind' => $receptionServiceKind,
       'bufferMinutes' => 15,
       'serviceLocation' => $serviceLocationType,
       'addOns' => [],
-      'maxParticipants' => 110,
-      'capacity' => 1,
+      'maxParticipants' => 81,
+      'capacity' => 2,
       'isActive' => true,
       'anyStaffMember' => true,
       'staffIds' => [],
@@ -513,7 +513,7 @@ class ServicesWireTest extends TestCase
 
     $receptionIntakeQuestion = new \ElevenLabs\Types\ReceptionIntakeQuestion([
       'id' => 'intakeq_4801jx8k3m5n7p9q2r4s6t8v0w2y',
-      'label' => 'eu cillu',
+      'label' => 'sedreprehend',
       'kind' => $intakeQuestionKind,
       'options' => [],
       'required' => false,
@@ -521,14 +521,14 @@ class ServicesWireTest extends TestCase
     ]);
 
     $receptionGroupMembership = new \ElevenLabs\Types\ReceptionGroupMembership([
-      'label' => 'voluptate in nu',
-      'rank' => 2
+      'label' => 'tempor reprehen',
+      'rank' => 0
     ]);
 
     $receptionServiceVariant = new \ElevenLabs\Types\ReceptionServiceVariant([
       'id' => 'variant_4801jx8k3m5n7p9q2r4s6t8v0w2y',
       'durationMinutes' => 60,
-      'price' => 6.22,
+      'price' => 6.08,
       'isActive' => true
     ]);
 
@@ -538,8 +538,8 @@ class ServicesWireTest extends TestCase
 
     $receptionAddOn = new \ElevenLabs\Types\ReceptionAddOn([
       'id' => 'addon_4801jx8k3m5n7p9q2r4s6t8v0w2y',
-      'name' => 'adipis',
-      'description' => 'cupidatat',
+      'name' => 'eu ea te',
+      'description' => 'adipisicing',
       'addDurationMinutes' => 10,
       'addPrice' => 5
     ]);
@@ -548,7 +548,7 @@ class ServicesWireTest extends TestCase
 
     $receptionServicePromotion = new \ElevenLabs\Types\ReceptionServicePromotion([
       'id' => 'promo_4801jx8k3m5n7p9q2r4s6t8v0w2y',
-      'name' => 'tempor ea',
+      'name' => 'laborum exerci',
       'target' => $promotionTarget,
       'variantId' => 'variant_id',
       'addOnId' => 'add_on_id',
@@ -564,29 +564,29 @@ class ServicesWireTest extends TestCase
       'pricingMode' => $pricingMode,
       'intakeQuestions' => [],
       'groups' => [],
-      'ungroupedRank' => 0,
-      'name' => 'deserunt ipsu',
-      'description' => 'id elit al',
+      'ungroupedRank' => 5,
+      'name' => 'ex commodo',
+      'description' => 'officia eu p',
       'variants' => [],
       'kind' => $receptionServiceKind,
       'bufferMinutes' => 15,
       'serviceLocation' => $serviceLocationType,
       'addOns' => [],
-      'maxParticipants' => 14,
-      'capacity' => 3,
+      'maxParticipants' => 136,
+      'capacity' => 10,
       'isActive' => true,
-      'anyStaffMember' => true,
+      'anyStaffMember' => false,
       'staffIds' => [],
       'assetIds' => [],
       'advanceBookingMinutes' => 10080,
       'locationIds' => [],
       'displayOnBookingPage' => true,
       'travelMinutes' => 15,
-      'travelBefore' => false,
-      'travelAfter' => true,
+      'travelBefore' => true,
+      'travelAfter' => false,
       'promotions' => [],
-      'durationMinutes' => 35733,
-      'price' => 2.81
+      'durationMinutes' => 1592,
+      'price' => 2.82
     ]);
     $sdk->reception->services->update(
       request: $request,
@@ -729,7 +729,7 @@ class ServicesWireTest extends TestCase
 
     $receptionIntakeQuestion = new \ElevenLabs\Types\ReceptionIntakeQuestion([
       'id' => 'intakeq_4801jx8k3m5n7p9q2r4s6t8v0w2y',
-      'label' => 'eu cillu',
+      'label' => 'sedreprehend',
       'kind' => $intakeQuestionKind,
       'options' => [],
       'required' => false,
@@ -737,14 +737,14 @@ class ServicesWireTest extends TestCase
     ]);
 
     $receptionGroupMembership = new \ElevenLabs\Types\ReceptionGroupMembership([
-      'label' => 'voluptate in nu',
-      'rank' => 2
+      'label' => 'tempor reprehen',
+      'rank' => 0
     ]);
 
     $receptionServiceVariant = new \ElevenLabs\Types\ReceptionServiceVariant([
       'id' => 'variant_4801jx8k3m5n7p9q2r4s6t8v0w2y',
       'durationMinutes' => 60,
-      'price' => 6.22,
+      'price' => 6.08,
       'isActive' => true
     ]);
 
@@ -754,8 +754,8 @@ class ServicesWireTest extends TestCase
 
     $receptionAddOn = new \ElevenLabs\Types\ReceptionAddOn([
       'id' => 'addon_4801jx8k3m5n7p9q2r4s6t8v0w2y',
-      'name' => 'adipis',
-      'description' => 'cupidatat',
+      'name' => 'eu ea te',
+      'description' => 'adipisicing',
       'addDurationMinutes' => 10,
       'addPrice' => 5
     ]);
@@ -764,7 +764,7 @@ class ServicesWireTest extends TestCase
 
     $receptionServicePromotion = new \ElevenLabs\Types\ReceptionServicePromotion([
       'id' => 'promo_4801jx8k3m5n7p9q2r4s6t8v0w2y',
-      'name' => 'tempor ea',
+      'name' => 'laborum exerci',
       'target' => $promotionTarget,
       'variantId' => 'variant_id',
       'addOnId' => 'add_on_id',
@@ -781,29 +781,29 @@ class ServicesWireTest extends TestCase
       'pricingMode' => $pricingMode,
       'intakeQuestions' => [],
       'groups' => [],
-      'ungroupedRank' => 6,
-      'name' => 'minim ir',
-      'description' => 'elit reprehende',
+      'ungroupedRank' => 4,
+      'name' => 'Ut sint',
+      'description' => 'enim quis e',
       'variants' => [],
       'kind' => $receptionServiceKind,
       'bufferMinutes' => 15,
       'serviceLocation' => $serviceLocationType,
       'addOns' => [],
-      'maxParticipants' => 105,
-      'capacity' => 4,
-      'isActive' => true,
-      'anyStaffMember' => false,
+      'maxParticipants' => 100,
+      'capacity' => 0,
+      'isActive' => false,
+      'anyStaffMember' => true,
       'staffIds' => [],
       'assetIds' => [],
       'advanceBookingMinutes' => 10080,
       'locationIds' => [],
       'displayOnBookingPage' => false,
       'travelMinutes' => 15,
-      'travelBefore' => true,
+      'travelBefore' => false,
       'travelAfter' => true,
       'promotions' => [],
-      'durationMinutes' => 20120,
-      'price' => 9.92
+      'durationMinutes' => 41225,
+      'price' => 9.6
     ]);
     $sdk->reception->services->confirmUpdate(
       request: $request,

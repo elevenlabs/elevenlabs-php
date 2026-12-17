@@ -71,8 +71,8 @@ class UsageWireTest extends TestCase
     $sdk = new ElevenLabs(options: ['client' => $transport]);
     $sdk->reception->workspaces->usage->list(
       request: new \ElevenLabs\Reception\Workspaces\Usage\Requests\ListUsageRequest([
-        'startUnix' => 2,
-        'endUnix' => 6,
+        'startUnix' => 5,
+        'endUnix' => 2,
         'cursor' => 'cursor',
         'pageSize' => 50
       ])
@@ -141,8 +141,8 @@ class UsageWireTest extends TestCase
     $sdk = new ElevenLabs(options: ['client' => $transport]);
     $sdk->reception->workspaces->usage->get(
       request: new \ElevenLabs\Reception\Workspaces\Usage\Requests\GetUsageRequest([
-        'startUnix' => 3,
-        'endUnix' => 3
+        'startUnix' => 1,
+        'endUnix' => 2
       ]),
       workspaceId: '3f2c9a7e1b4d4c8e9a6f0b2d5e7c1a93'
     );

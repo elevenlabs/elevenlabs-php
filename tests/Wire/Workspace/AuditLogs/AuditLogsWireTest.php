@@ -89,8 +89,8 @@ class AuditLogsWireTest extends TestCase
       request: new \ElevenLabs\Workspace\AuditLogs\Requests\ListAuditLogsRequest([
         'limit' => 50,
         'cursor' => 'cursor',
-        'timeFromUnixMs' => 0,
-        'timeToUnixMs' => 3,
+        'timeFromUnixMs' => 2,
+        'timeToUnixMs' => 5,
         'actorUid' => 'actor_uid',
         'className' => $className->value,
         'activityName' => $activityName->value

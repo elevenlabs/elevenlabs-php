@@ -23,7 +23,7 @@ class DubbingRegenerateResponse extends JsonSerializableType
 
   /**
    * @var string[]
-   * The segments this re-dub re-synthesizes: those with edits to apply.
+   * The segments this re-dub re-synthesizes: those with edits to apply and those named in `segment_ids`.
    */
   #[JsonProperty('regenerated_segment_ids', required: true), ArrayType(['string'])]
   public array $regeneratedSegmentIds;

@@ -24,7 +24,7 @@ class SmbToolConfigParams extends JsonSerializableType
   public readonly string $smbToolType;
 
   /**
-   * @var \ElevenLabs\Types\SearchClientsParams|\ElevenLabs\Types\SendCustomEmailParams|\ElevenLabs\Types\ListClientsParams|\ElevenLabs\Types\GetClientByPhoneParams|\ElevenLabs\Types\CreateClientParams|\ElevenLabs\Types\UpdateClientParams|\ElevenLabs\Types\DeleteClientParams|\ElevenLabs\Types\ListStaffParams|\ElevenLabs\Types\CreateStaffParams|\ElevenLabs\Types\UpdateStaffParams|\ElevenLabs\Types\DeleteStaffParams|\ElevenLabs\Types\ListAssetsParams|\ElevenLabs\Types\CreateAssetParams|\ElevenLabs\Types\UpdateAssetParams|\ElevenLabs\Types\DeleteAssetParams|\ElevenLabs\Types\ListServicesParams|\ElevenLabs\Types\CreateServiceParams|\ElevenLabs\Types\UpdateServiceParams|\ElevenLabs\Types\DeleteServiceParams|\ElevenLabs\Types\ListProductsParams|\ElevenLabs\Types\CreateProductParams|\ElevenLabs\Types\UpdateProductParams|\ElevenLabs\Types\DeleteProductParams|\ElevenLabs\Types\CheckServiceAvailabilityParams|\ElevenLabs\Types\CreateClientAppointmentParams|\ElevenLabs\Types\GetClientAppointmentsParams|\ElevenLabs\Types\GetAppointmentByConfirmationNumberParams|\ElevenLabs\Types\CreateOrderParams|\ElevenLabs\Types\GetOrderByConfirmationNumberParams|\ElevenLabs\Types\GetClientOrdersParams|\ElevenLabs\Types\UpdateOrderParams|\ElevenLabs\Types\CancelOrderParams|\ElevenLabs\Types\ListGroupSessionsParams|\ElevenLabs\Types\ScheduleGroupSessionParams|\ElevenLabs\Types\RegisterForGroupSessionParams|\ElevenLabs\Types\CancelGroupSessionRegistrationParams|\ElevenLabs\Types\UpdateGroupSessionSeatsParams|\ElevenLabs\Types\CancelGroupSessionForAllParams|\ElevenLabs\Types\DeleteGroupSessionParams|\ElevenLabs\Types\ListCalendarEventsParams|\ElevenLabs\Types\UpdateCalendarEventParams|\ElevenLabs\Types\CancelCalendarEventParams|\ElevenLabs\Types\RestoreCalendarEventParams|\ElevenLabs\Types\DeleteCalendarEventParams|\ElevenLabs\Types\ListCustomerFacingAgentsParams|\ElevenLabs\Types\GetAgentConfigParams|\ElevenLabs\Types\ListAgentRulesParams|\ElevenLabs\Types\CreateAgentRuleParams|\ElevenLabs\Types\UpdateAgentRuleParams|\ElevenLabs\Types\DeleteAgentRuleParams|\ElevenLabs\Types\ListTransferRulesParams|\ElevenLabs\Types\CreateTransferRuleParams|\ElevenLabs\Types\UpdateTransferRuleParams|\ElevenLabs\Types\DeleteTransferRuleParams|\ElevenLabs\Types\ListAgentProceduresParams|\ElevenLabs\Types\ListAgentReferencesParams|\ElevenLabs\Types\GetConversationDetailsParams|\ElevenLabs\Types\CreateAgentProcedureParams|\ElevenLabs\Types\UpdateAgentProcedureParams|\ElevenLabs\Types\DeleteAgentProcedureParams|\ElevenLabs\Types\ListHolidaysParams|\ElevenLabs\Types\ListKnowledgeGapsParams|\ElevenLabs\Types\AnswerKnowledgeGapParams|\ElevenLabs\Types\ListNewActivityParams|\ElevenLabs\Types\MarkActivityReadParams|\ElevenLabs\Types\CreateHolidayParams|\ElevenLabs\Types\UpdateHolidayParams|\ElevenLabs\Types\DeleteHolidayParams|\ElevenLabs\Types\GetScheduleParams|\ElevenLabs\Types\SubmitBusinessInfoParams|\ElevenLabs\Types\UpdateBusinessInfoParams|\ElevenLabs\Types\UpdateAgentConfigParams|\ElevenLabs\Types\GetAnalyticsSummaryParams|\ElevenLabs\Types\GetWorkspacePlanParams|\ElevenLabs\Types\GetBookingPageSettingsParams|\ElevenLabs\Types\UpdateBookingPageSettingsParams|\ElevenLabs\Types\UpdateBookingPageAppearanceParams|\ElevenLabs\Types\GetBookingSlugStatusParams|\ElevenLabs\Types\ConfirmChangeParams|\ElevenLabs\Types\SetBookingSlugParams|\ElevenLabs\Types\ListClientInteractionsParams|\ElevenLabs\Types\CreateClientInteractionParams|\ElevenLabs\Types\DeleteClientInteractionParams|\ElevenLabs\Types\ListLocationsParams|\ElevenLabs\Types\CreateLocationParams|\ElevenLabs\Types\UpdateLocationParams|\ElevenLabs\Types\DeleteLocationParams|\ElevenLabs\Types\LeaveMessageParams|\ElevenLabs\Types\CreateServiceQuoteRequestParams|\ElevenLabs\Types\CreateProductQuoteRequestParams|\ElevenLabs\Types\ReportKnowledgeGapParams|\ElevenLabs\Types\OptInSmsReminderParams|\ElevenLabs\Types\OptOutSmsReminderParams|\ElevenLabs\Types\TriggerUserVerificationParams|\ElevenLabs\Types\ValidateUserVerificationCodeParams|\ElevenLabs\Types\OwnerListStaffParams|\ElevenLabs\Types\OwnerListAssetsParams|\ElevenLabs\Types\OwnerListLocationsParams|\ElevenLabs\Types\OwnerListServicesParams|\ElevenLabs\Types\OwnerListProductsParams|\ElevenLabs\Types\OwnerGetClientAppointmentsParams|array<string, mixed> The value, exactly one of the variant types
+   * @var \ElevenLabs\Types\SearchClientsParams|\ElevenLabs\Types\SendCustomEmailParams|\ElevenLabs\Types\ListClientsParams|\ElevenLabs\Types\GetClientByPhoneParams|\ElevenLabs\Types\CreateClientParams|\ElevenLabs\Types\UpdateClientParams|\ElevenLabs\Types\DeleteClientParams|\ElevenLabs\Types\ListStaffParams|\ElevenLabs\Types\CreateStaffParams|\ElevenLabs\Types\UpdateStaffParams|\ElevenLabs\Types\DeleteStaffParams|\ElevenLabs\Types\ListAssetsParams|\ElevenLabs\Types\CreateAssetParams|\ElevenLabs\Types\UpdateAssetParams|\ElevenLabs\Types\DeleteAssetParams|\ElevenLabs\Types\ListServicesParams|\ElevenLabs\Types\CreateServiceParams|\ElevenLabs\Types\UpdateServiceParams|\ElevenLabs\Types\DeleteServiceParams|\ElevenLabs\Types\ListProductsParams|\ElevenLabs\Types\CreateProductParams|\ElevenLabs\Types\UpdateProductParams|\ElevenLabs\Types\DeleteProductParams|\ElevenLabs\Types\CheckServiceAvailabilityParams|\ElevenLabs\Types\CreateClientAppointmentParams|\ElevenLabs\Types\GetClientAppointmentsParams|\ElevenLabs\Types\GetAppointmentByConfirmationNumberParams|\ElevenLabs\Types\CreateOrderParams|\ElevenLabs\Types\GetOrderByConfirmationNumberParams|\ElevenLabs\Types\GetClientOrdersParams|\ElevenLabs\Types\UpdateOrderParams|\ElevenLabs\Types\CancelOrderParams|\ElevenLabs\Types\ScheduleGroupSessionParams|\ElevenLabs\Types\RegisterForGroupSessionParams|\ElevenLabs\Types\CancelGroupSessionRegistrationParams|\ElevenLabs\Types\UpdateGroupSessionSeatsParams|\ElevenLabs\Types\CancelGroupSessionForAllParams|\ElevenLabs\Types\DeleteGroupSessionParams|\ElevenLabs\Types\ListCalendarEventsParams|\ElevenLabs\Types\UpdateCalendarEventParams|\ElevenLabs\Types\CancelCalendarEventParams|\ElevenLabs\Types\RestoreCalendarEventParams|\ElevenLabs\Types\DeleteCalendarEventParams|\ElevenLabs\Types\ListCustomerFacingAgentsParams|\ElevenLabs\Types\GetAgentConfigParams|\ElevenLabs\Types\ListAgentRulesParams|\ElevenLabs\Types\CreateAgentRuleParams|\ElevenLabs\Types\UpdateAgentRuleParams|\ElevenLabs\Types\DeleteAgentRuleParams|\ElevenLabs\Types\ListTransferRulesParams|\ElevenLabs\Types\CreateTransferRuleParams|\ElevenLabs\Types\UpdateTransferRuleParams|\ElevenLabs\Types\DeleteTransferRuleParams|\ElevenLabs\Types\ListAgentProceduresParams|\ElevenLabs\Types\ListAgentReferencesParams|\ElevenLabs\Types\GetConversationDetailsParams|\ElevenLabs\Types\CreateAgentProcedureParams|\ElevenLabs\Types\UpdateAgentProcedureParams|\ElevenLabs\Types\DeleteAgentProcedureParams|\ElevenLabs\Types\ListHolidaysParams|\ElevenLabs\Types\ListKnowledgeGapsParams|\ElevenLabs\Types\AnswerKnowledgeGapParams|\ElevenLabs\Types\ListNewActivityParams|\ElevenLabs\Types\MarkActivityReadParams|\ElevenLabs\Types\CreateHolidayParams|\ElevenLabs\Types\UpdateHolidayParams|\ElevenLabs\Types\DeleteHolidayParams|\ElevenLabs\Types\GetScheduleParams|\ElevenLabs\Types\SubmitBusinessInfoParams|\ElevenLabs\Types\UpdateBusinessInfoParams|\ElevenLabs\Types\UpdateAgentConfigParams|\ElevenLabs\Types\GetAnalyticsSummaryParams|\ElevenLabs\Types\GetWorkspacePlanParams|\ElevenLabs\Types\GetBookingPageSettingsParams|\ElevenLabs\Types\UpdateBookingPageSettingsParams|\ElevenLabs\Types\UpdateBookingPageAppearanceParams|\ElevenLabs\Types\GetBookingSlugStatusParams|\ElevenLabs\Types\ConfirmChangeParams|\ElevenLabs\Types\SetBookingSlugParams|\ElevenLabs\Types\ListClientInteractionsParams|\ElevenLabs\Types\CreateClientInteractionParams|\ElevenLabs\Types\DeleteClientInteractionParams|\ElevenLabs\Types\ListLocationsParams|\ElevenLabs\Types\CreateLocationParams|\ElevenLabs\Types\UpdateLocationParams|\ElevenLabs\Types\DeleteLocationParams|\ElevenLabs\Types\LeaveMessageParams|\ElevenLabs\Types\CreateServiceQuoteRequestParams|\ElevenLabs\Types\CreateProductQuoteRequestParams|\ElevenLabs\Types\ReportKnowledgeGapParams|\ElevenLabs\Types\OptInSmsReminderParams|\ElevenLabs\Types\OptOutSmsReminderParams|\ElevenLabs\Types\TriggerUserVerificationParams|\ElevenLabs\Types\ValidateUserVerificationCodeParams|\ElevenLabs\Types\OwnerListStaffParams|\ElevenLabs\Types\OwnerListAssetsParams|\ElevenLabs\Types\OwnerListLocationsParams|\ElevenLabs\Types\OwnerListServicesParams|\ElevenLabs\Types\OwnerListProductsParams|\ElevenLabs\Types\OwnerGetClientAppointmentsParams|array<string, mixed> The value, exactly one of the variant types
    */
   public readonly mixed $value;
 
@@ -67,7 +67,7 @@ class SmbToolConfigParams extends JsonSerializableType
 
   /**
    * Private constructor - use factory methods to create instances
-   * @param \ElevenLabs\Types\SearchClientsParams|\ElevenLabs\Types\SendCustomEmailParams|\ElevenLabs\Types\ListClientsParams|\ElevenLabs\Types\GetClientByPhoneParams|\ElevenLabs\Types\CreateClientParams|\ElevenLabs\Types\UpdateClientParams|\ElevenLabs\Types\DeleteClientParams|\ElevenLabs\Types\ListStaffParams|\ElevenLabs\Types\CreateStaffParams|\ElevenLabs\Types\UpdateStaffParams|\ElevenLabs\Types\DeleteStaffParams|\ElevenLabs\Types\ListAssetsParams|\ElevenLabs\Types\CreateAssetParams|\ElevenLabs\Types\UpdateAssetParams|\ElevenLabs\Types\DeleteAssetParams|\ElevenLabs\Types\ListServicesParams|\ElevenLabs\Types\CreateServiceParams|\ElevenLabs\Types\UpdateServiceParams|\ElevenLabs\Types\DeleteServiceParams|\ElevenLabs\Types\ListProductsParams|\ElevenLabs\Types\CreateProductParams|\ElevenLabs\Types\UpdateProductParams|\ElevenLabs\Types\DeleteProductParams|\ElevenLabs\Types\CheckServiceAvailabilityParams|\ElevenLabs\Types\CreateClientAppointmentParams|\ElevenLabs\Types\GetClientAppointmentsParams|\ElevenLabs\Types\GetAppointmentByConfirmationNumberParams|\ElevenLabs\Types\CreateOrderParams|\ElevenLabs\Types\GetOrderByConfirmationNumberParams|\ElevenLabs\Types\GetClientOrdersParams|\ElevenLabs\Types\UpdateOrderParams|\ElevenLabs\Types\CancelOrderParams|\ElevenLabs\Types\ListGroupSessionsParams|\ElevenLabs\Types\ScheduleGroupSessionParams|\ElevenLabs\Types\RegisterForGroupSessionParams|\ElevenLabs\Types\CancelGroupSessionRegistrationParams|\ElevenLabs\Types\UpdateGroupSessionSeatsParams|\ElevenLabs\Types\CancelGroupSessionForAllParams|\ElevenLabs\Types\DeleteGroupSessionParams|\ElevenLabs\Types\ListCalendarEventsParams|\ElevenLabs\Types\UpdateCalendarEventParams|\ElevenLabs\Types\CancelCalendarEventParams|\ElevenLabs\Types\RestoreCalendarEventParams|\ElevenLabs\Types\DeleteCalendarEventParams|\ElevenLabs\Types\ListCustomerFacingAgentsParams|\ElevenLabs\Types\GetAgentConfigParams|\ElevenLabs\Types\ListAgentRulesParams|\ElevenLabs\Types\CreateAgentRuleParams|\ElevenLabs\Types\UpdateAgentRuleParams|\ElevenLabs\Types\DeleteAgentRuleParams|\ElevenLabs\Types\ListTransferRulesParams|\ElevenLabs\Types\CreateTransferRuleParams|\ElevenLabs\Types\UpdateTransferRuleParams|\ElevenLabs\Types\DeleteTransferRuleParams|\ElevenLabs\Types\ListAgentProceduresParams|\ElevenLabs\Types\ListAgentReferencesParams|\ElevenLabs\Types\GetConversationDetailsParams|\ElevenLabs\Types\CreateAgentProcedureParams|\ElevenLabs\Types\UpdateAgentProcedureParams|\ElevenLabs\Types\DeleteAgentProcedureParams|\ElevenLabs\Types\ListHolidaysParams|\ElevenLabs\Types\ListKnowledgeGapsParams|\ElevenLabs\Types\AnswerKnowledgeGapParams|\ElevenLabs\Types\ListNewActivityParams|\ElevenLabs\Types\MarkActivityReadParams|\ElevenLabs\Types\CreateHolidayParams|\ElevenLabs\Types\UpdateHolidayParams|\ElevenLabs\Types\DeleteHolidayParams|\ElevenLabs\Types\GetScheduleParams|\ElevenLabs\Types\SubmitBusinessInfoParams|\ElevenLabs\Types\UpdateBusinessInfoParams|\ElevenLabs\Types\UpdateAgentConfigParams|\ElevenLabs\Types\GetAnalyticsSummaryParams|\ElevenLabs\Types\GetWorkspacePlanParams|\ElevenLabs\Types\GetBookingPageSettingsParams|\ElevenLabs\Types\UpdateBookingPageSettingsParams|\ElevenLabs\Types\UpdateBookingPageAppearanceParams|\ElevenLabs\Types\GetBookingSlugStatusParams|\ElevenLabs\Types\ConfirmChangeParams|\ElevenLabs\Types\SetBookingSlugParams|\ElevenLabs\Types\ListClientInteractionsParams|\ElevenLabs\Types\CreateClientInteractionParams|\ElevenLabs\Types\DeleteClientInteractionParams|\ElevenLabs\Types\ListLocationsParams|\ElevenLabs\Types\CreateLocationParams|\ElevenLabs\Types\UpdateLocationParams|\ElevenLabs\Types\DeleteLocationParams|\ElevenLabs\Types\LeaveMessageParams|\ElevenLabs\Types\CreateServiceQuoteRequestParams|\ElevenLabs\Types\CreateProductQuoteRequestParams|\ElevenLabs\Types\ReportKnowledgeGapParams|\ElevenLabs\Types\OptInSmsReminderParams|\ElevenLabs\Types\OptOutSmsReminderParams|\ElevenLabs\Types\TriggerUserVerificationParams|\ElevenLabs\Types\ValidateUserVerificationCodeParams|\ElevenLabs\Types\OwnerListStaffParams|\ElevenLabs\Types\OwnerListAssetsParams|\ElevenLabs\Types\OwnerListLocationsParams|\ElevenLabs\Types\OwnerListServicesParams|\ElevenLabs\Types\OwnerListProductsParams|\ElevenLabs\Types\OwnerGetClientAppointmentsParams|array<string, mixed> $value
+   * @param \ElevenLabs\Types\SearchClientsParams|\ElevenLabs\Types\SendCustomEmailParams|\ElevenLabs\Types\ListClientsParams|\ElevenLabs\Types\GetClientByPhoneParams|\ElevenLabs\Types\CreateClientParams|\ElevenLabs\Types\UpdateClientParams|\ElevenLabs\Types\DeleteClientParams|\ElevenLabs\Types\ListStaffParams|\ElevenLabs\Types\CreateStaffParams|\ElevenLabs\Types\UpdateStaffParams|\ElevenLabs\Types\DeleteStaffParams|\ElevenLabs\Types\ListAssetsParams|\ElevenLabs\Types\CreateAssetParams|\ElevenLabs\Types\UpdateAssetParams|\ElevenLabs\Types\DeleteAssetParams|\ElevenLabs\Types\ListServicesParams|\ElevenLabs\Types\CreateServiceParams|\ElevenLabs\Types\UpdateServiceParams|\ElevenLabs\Types\DeleteServiceParams|\ElevenLabs\Types\ListProductsParams|\ElevenLabs\Types\CreateProductParams|\ElevenLabs\Types\UpdateProductParams|\ElevenLabs\Types\DeleteProductParams|\ElevenLabs\Types\CheckServiceAvailabilityParams|\ElevenLabs\Types\CreateClientAppointmentParams|\ElevenLabs\Types\GetClientAppointmentsParams|\ElevenLabs\Types\GetAppointmentByConfirmationNumberParams|\ElevenLabs\Types\CreateOrderParams|\ElevenLabs\Types\GetOrderByConfirmationNumberParams|\ElevenLabs\Types\GetClientOrdersParams|\ElevenLabs\Types\UpdateOrderParams|\ElevenLabs\Types\CancelOrderParams|\ElevenLabs\Types\ScheduleGroupSessionParams|\ElevenLabs\Types\RegisterForGroupSessionParams|\ElevenLabs\Types\CancelGroupSessionRegistrationParams|\ElevenLabs\Types\UpdateGroupSessionSeatsParams|\ElevenLabs\Types\CancelGroupSessionForAllParams|\ElevenLabs\Types\DeleteGroupSessionParams|\ElevenLabs\Types\ListCalendarEventsParams|\ElevenLabs\Types\UpdateCalendarEventParams|\ElevenLabs\Types\CancelCalendarEventParams|\ElevenLabs\Types\RestoreCalendarEventParams|\ElevenLabs\Types\DeleteCalendarEventParams|\ElevenLabs\Types\ListCustomerFacingAgentsParams|\ElevenLabs\Types\GetAgentConfigParams|\ElevenLabs\Types\ListAgentRulesParams|\ElevenLabs\Types\CreateAgentRuleParams|\ElevenLabs\Types\UpdateAgentRuleParams|\ElevenLabs\Types\DeleteAgentRuleParams|\ElevenLabs\Types\ListTransferRulesParams|\ElevenLabs\Types\CreateTransferRuleParams|\ElevenLabs\Types\UpdateTransferRuleParams|\ElevenLabs\Types\DeleteTransferRuleParams|\ElevenLabs\Types\ListAgentProceduresParams|\ElevenLabs\Types\ListAgentReferencesParams|\ElevenLabs\Types\GetConversationDetailsParams|\ElevenLabs\Types\CreateAgentProcedureParams|\ElevenLabs\Types\UpdateAgentProcedureParams|\ElevenLabs\Types\DeleteAgentProcedureParams|\ElevenLabs\Types\ListHolidaysParams|\ElevenLabs\Types\ListKnowledgeGapsParams|\ElevenLabs\Types\AnswerKnowledgeGapParams|\ElevenLabs\Types\ListNewActivityParams|\ElevenLabs\Types\MarkActivityReadParams|\ElevenLabs\Types\CreateHolidayParams|\ElevenLabs\Types\UpdateHolidayParams|\ElevenLabs\Types\DeleteHolidayParams|\ElevenLabs\Types\GetScheduleParams|\ElevenLabs\Types\SubmitBusinessInfoParams|\ElevenLabs\Types\UpdateBusinessInfoParams|\ElevenLabs\Types\UpdateAgentConfigParams|\ElevenLabs\Types\GetAnalyticsSummaryParams|\ElevenLabs\Types\GetWorkspacePlanParams|\ElevenLabs\Types\GetBookingPageSettingsParams|\ElevenLabs\Types\UpdateBookingPageSettingsParams|\ElevenLabs\Types\UpdateBookingPageAppearanceParams|\ElevenLabs\Types\GetBookingSlugStatusParams|\ElevenLabs\Types\ConfirmChangeParams|\ElevenLabs\Types\SetBookingSlugParams|\ElevenLabs\Types\ListClientInteractionsParams|\ElevenLabs\Types\CreateClientInteractionParams|\ElevenLabs\Types\DeleteClientInteractionParams|\ElevenLabs\Types\ListLocationsParams|\ElevenLabs\Types\CreateLocationParams|\ElevenLabs\Types\UpdateLocationParams|\ElevenLabs\Types\DeleteLocationParams|\ElevenLabs\Types\LeaveMessageParams|\ElevenLabs\Types\CreateServiceQuoteRequestParams|\ElevenLabs\Types\CreateProductQuoteRequestParams|\ElevenLabs\Types\ReportKnowledgeGapParams|\ElevenLabs\Types\OptInSmsReminderParams|\ElevenLabs\Types\OptOutSmsReminderParams|\ElevenLabs\Types\TriggerUserVerificationParams|\ElevenLabs\Types\ValidateUserVerificationCodeParams|\ElevenLabs\Types\OwnerListStaffParams|\ElevenLabs\Types\OwnerListAssetsParams|\ElevenLabs\Types\OwnerListLocationsParams|\ElevenLabs\Types\OwnerListServicesParams|\ElevenLabs\Types\OwnerListProductsParams|\ElevenLabs\Types\OwnerGetClientAppointmentsParams|array<string, mixed> $value
    */
   private function __construct($value, int $typeIndex)
   {
@@ -106,75 +106,74 @@ class SmbToolConfigParams extends JsonSerializableType
       29 => 'get_client_orders',
       30 => 'update_order',
       31 => 'cancel_order',
-      32 => 'list_group_sessions',
-      33 => 'schedule_group_session',
-      34 => 'register_for_group_session',
-      35 => 'cancel_group_session_registration',
-      36 => 'update_group_session_seats',
-      37 => 'cancel_group_session_for_all',
-      38 => 'delete_group_session',
-      39 => 'list_calendar_events',
-      40 => 'update_calendar_event',
-      41 => 'cancel_calendar_event',
-      42 => 'restore_calendar_event',
-      43 => 'delete_calendar_event',
-      44 => 'list_customer_facing_agents',
-      45 => 'get_agent_config',
-      46 => 'list_agent_rules',
-      47 => 'create_agent_rule',
-      48 => 'update_agent_rule',
-      49 => 'delete_agent_rule',
-      50 => 'list_transfer_rules',
-      51 => 'create_transfer_rule',
-      52 => 'update_transfer_rule',
-      53 => 'delete_transfer_rule',
-      54 => 'list_agent_procedures',
-      55 => 'list_agent_references',
-      56 => 'get_conversation_details',
-      57 => 'create_agent_procedure',
-      58 => 'update_agent_procedure',
-      59 => 'delete_agent_procedure',
-      60 => 'list_holidays',
-      61 => 'list_knowledge_gaps',
-      62 => 'answer_knowledge_gap',
-      63 => 'list_new_activity',
-      64 => 'mark_activity_read',
-      65 => 'create_holiday',
-      66 => 'update_holiday',
-      67 => 'delete_holiday',
-      68 => 'get_schedule',
-      69 => 'submit_business_info',
-      70 => 'update_business_info',
-      71 => 'update_agent_config',
-      72 => 'get_analytics_summary',
-      73 => 'get_workspace_plan',
-      74 => 'get_booking_page_settings',
-      75 => 'update_booking_page_settings',
-      76 => 'update_booking_page_appearance',
-      77 => 'get_booking_slug_status',
-      78 => 'smb_confirm_change',
-      79 => 'set_booking_slug',
-      80 => 'list_client_interactions',
-      81 => 'create_client_interaction',
-      82 => 'delete_client_interaction',
-      83 => 'list_locations',
-      84 => 'create_location',
-      85 => 'update_location',
-      86 => 'delete_location',
-      87 => 'leave_message',
-      88 => 'create_service_quote_request',
-      89 => 'create_product_quote_request',
-      90 => 'report_knowledge_gap',
-      91 => 'opt_in_sms_reminder',
-      92 => 'opt_out_sms_reminder',
-      93 => 'trigger_user_verification',
-      94 => 'validate_user_verification_code',
-      95 => 'owner_list_staff',
-      96 => 'owner_list_assets',
-      97 => 'owner_list_locations',
-      98 => 'owner_list_services',
-      99 => 'owner_list_products',
-      100 => 'owner_get_client_appointments',
+      32 => 'schedule_group_session',
+      33 => 'register_for_group_session',
+      34 => 'cancel_group_session_registration',
+      35 => 'update_group_session_seats',
+      36 => 'cancel_group_session_for_all',
+      37 => 'delete_group_session',
+      38 => 'list_calendar_events',
+      39 => 'update_calendar_event',
+      40 => 'cancel_calendar_event',
+      41 => 'restore_calendar_event',
+      42 => 'delete_calendar_event',
+      43 => 'list_customer_facing_agents',
+      44 => 'get_agent_config',
+      45 => 'list_agent_rules',
+      46 => 'create_agent_rule',
+      47 => 'update_agent_rule',
+      48 => 'delete_agent_rule',
+      49 => 'list_transfer_rules',
+      50 => 'create_transfer_rule',
+      51 => 'update_transfer_rule',
+      52 => 'delete_transfer_rule',
+      53 => 'list_agent_procedures',
+      54 => 'list_agent_references',
+      55 => 'get_conversation_details',
+      56 => 'create_agent_procedure',
+      57 => 'update_agent_procedure',
+      58 => 'delete_agent_procedure',
+      59 => 'list_holidays',
+      60 => 'list_knowledge_gaps',
+      61 => 'answer_knowledge_gap',
+      62 => 'list_new_activity',
+      63 => 'mark_activity_read',
+      64 => 'create_holiday',
+      65 => 'update_holiday',
+      66 => 'delete_holiday',
+      67 => 'get_schedule',
+      68 => 'submit_business_info',
+      69 => 'update_business_info',
+      70 => 'update_agent_config',
+      71 => 'get_analytics_summary',
+      72 => 'get_workspace_plan',
+      73 => 'get_booking_page_settings',
+      74 => 'update_booking_page_settings',
+      75 => 'update_booking_page_appearance',
+      76 => 'get_booking_slug_status',
+      77 => 'smb_confirm_change',
+      78 => 'set_booking_slug',
+      79 => 'list_client_interactions',
+      80 => 'create_client_interaction',
+      81 => 'delete_client_interaction',
+      82 => 'list_locations',
+      83 => 'create_location',
+      84 => 'update_location',
+      85 => 'delete_location',
+      86 => 'leave_message',
+      87 => 'create_service_quote_request',
+      88 => 'create_product_quote_request',
+      89 => 'report_knowledge_gap',
+      90 => 'opt_in_sms_reminder',
+      91 => 'opt_out_sms_reminder',
+      92 => 'trigger_user_verification',
+      93 => 'validate_user_verification_code',
+      94 => 'owner_list_staff',
+      95 => 'owner_list_assets',
+      96 => 'owner_list_locations',
+      97 => 'owner_list_services',
+      98 => 'owner_list_products',
+      99 => 'owner_get_client_appointments',
       self::UNKNOWN => '_unknown',
       default => throw new \UnexpectedValueException("Unknown type index: $typeIndex")
     };
@@ -446,21 +445,12 @@ class SmbToolConfigParams extends JsonSerializableType
   }
 
   /**
-   * Create a SmbToolConfigParams instance containing a \ElevenLabs\Types\ListGroupSessionsParams
-   */
-  public static function listGroupSessions(
-    \ElevenLabs\Types\ListGroupSessionsParams $listGroupSessions
-  ): self {
-    return new self($listGroupSessions, 32);
-  }
-
-  /**
    * Create a SmbToolConfigParams instance containing a \ElevenLabs\Types\ScheduleGroupSessionParams
    */
   public static function scheduleGroupSession(
     \ElevenLabs\Types\ScheduleGroupSessionParams $scheduleGroupSession
   ): self {
-    return new self($scheduleGroupSession, 33);
+    return new self($scheduleGroupSession, 32);
   }
 
   /**
@@ -469,7 +459,7 @@ class SmbToolConfigParams extends JsonSerializableType
   public static function registerForGroupSession(
     \ElevenLabs\Types\RegisterForGroupSessionParams $registerForGroupSession
   ): self {
-    return new self($registerForGroupSession, 34);
+    return new self($registerForGroupSession, 33);
   }
 
   /**
@@ -478,7 +468,7 @@ class SmbToolConfigParams extends JsonSerializableType
   public static function cancelGroupSessionRegistration(
     \ElevenLabs\Types\CancelGroupSessionRegistrationParams $cancelGroupSessionRegistration
   ): self {
-    return new self($cancelGroupSessionRegistration, 35);
+    return new self($cancelGroupSessionRegistration, 34);
   }
 
   /**
@@ -487,7 +477,7 @@ class SmbToolConfigParams extends JsonSerializableType
   public static function updateGroupSessionSeats(
     \ElevenLabs\Types\UpdateGroupSessionSeatsParams $updateGroupSessionSeats
   ): self {
-    return new self($updateGroupSessionSeats, 36);
+    return new self($updateGroupSessionSeats, 35);
   }
 
   /**
@@ -496,7 +486,7 @@ class SmbToolConfigParams extends JsonSerializableType
   public static function cancelGroupSessionForAll(
     \ElevenLabs\Types\CancelGroupSessionForAllParams $cancelGroupSessionForAll
   ): self {
-    return new self($cancelGroupSessionForAll, 37);
+    return new self($cancelGroupSessionForAll, 36);
   }
 
   /**
@@ -505,7 +495,7 @@ class SmbToolConfigParams extends JsonSerializableType
   public static function deleteGroupSession(
     \ElevenLabs\Types\DeleteGroupSessionParams $deleteGroupSession
   ): self {
-    return new self($deleteGroupSession, 38);
+    return new self($deleteGroupSession, 37);
   }
 
   /**
@@ -514,7 +504,7 @@ class SmbToolConfigParams extends JsonSerializableType
   public static function listCalendarEvents(
     \ElevenLabs\Types\ListCalendarEventsParams $listCalendarEvents
   ): self {
-    return new self($listCalendarEvents, 39);
+    return new self($listCalendarEvents, 38);
   }
 
   /**
@@ -523,7 +513,7 @@ class SmbToolConfigParams extends JsonSerializableType
   public static function updateCalendarEvent(
     \ElevenLabs\Types\UpdateCalendarEventParams $updateCalendarEvent
   ): self {
-    return new self($updateCalendarEvent, 40);
+    return new self($updateCalendarEvent, 39);
   }
 
   /**
@@ -532,7 +522,7 @@ class SmbToolConfigParams extends JsonSerializableType
   public static function cancelCalendarEvent(
     \ElevenLabs\Types\CancelCalendarEventParams $cancelCalendarEvent
   ): self {
-    return new self($cancelCalendarEvent, 41);
+    return new self($cancelCalendarEvent, 40);
   }
 
   /**
@@ -541,7 +531,7 @@ class SmbToolConfigParams extends JsonSerializableType
   public static function restoreCalendarEvent(
     \ElevenLabs\Types\RestoreCalendarEventParams $restoreCalendarEvent
   ): self {
-    return new self($restoreCalendarEvent, 42);
+    return new self($restoreCalendarEvent, 41);
   }
 
   /**
@@ -550,7 +540,7 @@ class SmbToolConfigParams extends JsonSerializableType
   public static function deleteCalendarEvent(
     \ElevenLabs\Types\DeleteCalendarEventParams $deleteCalendarEvent
   ): self {
-    return new self($deleteCalendarEvent, 43);
+    return new self($deleteCalendarEvent, 42);
   }
 
   /**
@@ -559,7 +549,7 @@ class SmbToolConfigParams extends JsonSerializableType
   public static function listCustomerFacingAgents(
     \ElevenLabs\Types\ListCustomerFacingAgentsParams $listCustomerFacingAgents
   ): self {
-    return new self($listCustomerFacingAgents, 44);
+    return new self($listCustomerFacingAgents, 43);
   }
 
   /**
@@ -568,7 +558,7 @@ class SmbToolConfigParams extends JsonSerializableType
   public static function getAgentConfig(
     \ElevenLabs\Types\GetAgentConfigParams $getAgentConfig
   ): self {
-    return new self($getAgentConfig, 45);
+    return new self($getAgentConfig, 44);
   }
 
   /**
@@ -577,7 +567,7 @@ class SmbToolConfigParams extends JsonSerializableType
   public static function listAgentRules(
     \ElevenLabs\Types\ListAgentRulesParams $listAgentRules
   ): self {
-    return new self($listAgentRules, 46);
+    return new self($listAgentRules, 45);
   }
 
   /**
@@ -586,7 +576,7 @@ class SmbToolConfigParams extends JsonSerializableType
   public static function createAgentRule(
     \ElevenLabs\Types\CreateAgentRuleParams $createAgentRule
   ): self {
-    return new self($createAgentRule, 47);
+    return new self($createAgentRule, 46);
   }
 
   /**
@@ -595,7 +585,7 @@ class SmbToolConfigParams extends JsonSerializableType
   public static function updateAgentRule(
     \ElevenLabs\Types\UpdateAgentRuleParams $updateAgentRule
   ): self {
-    return new self($updateAgentRule, 48);
+    return new self($updateAgentRule, 47);
   }
 
   /**
@@ -604,7 +594,7 @@ class SmbToolConfigParams extends JsonSerializableType
   public static function deleteAgentRule(
     \ElevenLabs\Types\DeleteAgentRuleParams $deleteAgentRule
   ): self {
-    return new self($deleteAgentRule, 49);
+    return new self($deleteAgentRule, 48);
   }
 
   /**
@@ -613,7 +603,7 @@ class SmbToolConfigParams extends JsonSerializableType
   public static function listTransferRules(
     \ElevenLabs\Types\ListTransferRulesParams $listTransferRules
   ): self {
-    return new self($listTransferRules, 50);
+    return new self($listTransferRules, 49);
   }
 
   /**
@@ -622,7 +612,7 @@ class SmbToolConfigParams extends JsonSerializableType
   public static function createTransferRule(
     \ElevenLabs\Types\CreateTransferRuleParams $createTransferRule
   ): self {
-    return new self($createTransferRule, 51);
+    return new self($createTransferRule, 50);
   }
 
   /**
@@ -631,7 +621,7 @@ class SmbToolConfigParams extends JsonSerializableType
   public static function updateTransferRule(
     \ElevenLabs\Types\UpdateTransferRuleParams $updateTransferRule
   ): self {
-    return new self($updateTransferRule, 52);
+    return new self($updateTransferRule, 51);
   }
 
   /**
@@ -640,7 +630,7 @@ class SmbToolConfigParams extends JsonSerializableType
   public static function deleteTransferRule(
     \ElevenLabs\Types\DeleteTransferRuleParams $deleteTransferRule
   ): self {
-    return new self($deleteTransferRule, 53);
+    return new self($deleteTransferRule, 52);
   }
 
   /**
@@ -649,7 +639,7 @@ class SmbToolConfigParams extends JsonSerializableType
   public static function listAgentProcedures(
     \ElevenLabs\Types\ListAgentProceduresParams $listAgentProcedures
   ): self {
-    return new self($listAgentProcedures, 54);
+    return new self($listAgentProcedures, 53);
   }
 
   /**
@@ -658,7 +648,7 @@ class SmbToolConfigParams extends JsonSerializableType
   public static function listAgentReferences(
     \ElevenLabs\Types\ListAgentReferencesParams $listAgentReferences
   ): self {
-    return new self($listAgentReferences, 55);
+    return new self($listAgentReferences, 54);
   }
 
   /**
@@ -667,7 +657,7 @@ class SmbToolConfigParams extends JsonSerializableType
   public static function getConversationDetails(
     \ElevenLabs\Types\GetConversationDetailsParams $getConversationDetails
   ): self {
-    return new self($getConversationDetails, 56);
+    return new self($getConversationDetails, 55);
   }
 
   /**
@@ -676,7 +666,7 @@ class SmbToolConfigParams extends JsonSerializableType
   public static function createAgentProcedure(
     \ElevenLabs\Types\CreateAgentProcedureParams $createAgentProcedure
   ): self {
-    return new self($createAgentProcedure, 57);
+    return new self($createAgentProcedure, 56);
   }
 
   /**
@@ -685,7 +675,7 @@ class SmbToolConfigParams extends JsonSerializableType
   public static function updateAgentProcedure(
     \ElevenLabs\Types\UpdateAgentProcedureParams $updateAgentProcedure
   ): self {
-    return new self($updateAgentProcedure, 58);
+    return new self($updateAgentProcedure, 57);
   }
 
   /**
@@ -694,7 +684,7 @@ class SmbToolConfigParams extends JsonSerializableType
   public static function deleteAgentProcedure(
     \ElevenLabs\Types\DeleteAgentProcedureParams $deleteAgentProcedure
   ): self {
-    return new self($deleteAgentProcedure, 59);
+    return new self($deleteAgentProcedure, 58);
   }
 
   /**
@@ -702,7 +692,7 @@ class SmbToolConfigParams extends JsonSerializableType
    */
   public static function listHolidays(\ElevenLabs\Types\ListHolidaysParams $listHolidays): self
   {
-    return new self($listHolidays, 60);
+    return new self($listHolidays, 59);
   }
 
   /**
@@ -711,7 +701,7 @@ class SmbToolConfigParams extends JsonSerializableType
   public static function listKnowledgeGaps(
     \ElevenLabs\Types\ListKnowledgeGapsParams $listKnowledgeGaps
   ): self {
-    return new self($listKnowledgeGaps, 61);
+    return new self($listKnowledgeGaps, 60);
   }
 
   /**
@@ -720,7 +710,7 @@ class SmbToolConfigParams extends JsonSerializableType
   public static function answerKnowledgeGap(
     \ElevenLabs\Types\AnswerKnowledgeGapParams $answerKnowledgeGap
   ): self {
-    return new self($answerKnowledgeGap, 62);
+    return new self($answerKnowledgeGap, 61);
   }
 
   /**
@@ -729,7 +719,7 @@ class SmbToolConfigParams extends JsonSerializableType
   public static function listNewActivity(
     \ElevenLabs\Types\ListNewActivityParams $listNewActivity
   ): self {
-    return new self($listNewActivity, 63);
+    return new self($listNewActivity, 62);
   }
 
   /**
@@ -738,7 +728,7 @@ class SmbToolConfigParams extends JsonSerializableType
   public static function markActivityRead(
     \ElevenLabs\Types\MarkActivityReadParams $markActivityRead
   ): self {
-    return new self($markActivityRead, 64);
+    return new self($markActivityRead, 63);
   }
 
   /**
@@ -746,7 +736,7 @@ class SmbToolConfigParams extends JsonSerializableType
    */
   public static function createHoliday(\ElevenLabs\Types\CreateHolidayParams $createHoliday): self
   {
-    return new self($createHoliday, 65);
+    return new self($createHoliday, 64);
   }
 
   /**
@@ -754,7 +744,7 @@ class SmbToolConfigParams extends JsonSerializableType
    */
   public static function updateHoliday(\ElevenLabs\Types\UpdateHolidayParams $updateHoliday): self
   {
-    return new self($updateHoliday, 66);
+    return new self($updateHoliday, 65);
   }
 
   /**
@@ -762,7 +752,7 @@ class SmbToolConfigParams extends JsonSerializableType
    */
   public static function deleteHoliday(\ElevenLabs\Types\DeleteHolidayParams $deleteHoliday): self
   {
-    return new self($deleteHoliday, 67);
+    return new self($deleteHoliday, 66);
   }
 
   /**
@@ -770,7 +760,7 @@ class SmbToolConfigParams extends JsonSerializableType
    */
   public static function getSchedule(\ElevenLabs\Types\GetScheduleParams $getSchedule): self
   {
-    return new self($getSchedule, 68);
+    return new self($getSchedule, 67);
   }
 
   /**
@@ -779,7 +769,7 @@ class SmbToolConfigParams extends JsonSerializableType
   public static function submitBusinessInfo(
     \ElevenLabs\Types\SubmitBusinessInfoParams $submitBusinessInfo
   ): self {
-    return new self($submitBusinessInfo, 69);
+    return new self($submitBusinessInfo, 68);
   }
 
   /**
@@ -788,7 +778,7 @@ class SmbToolConfigParams extends JsonSerializableType
   public static function updateBusinessInfo(
     \ElevenLabs\Types\UpdateBusinessInfoParams $updateBusinessInfo
   ): self {
-    return new self($updateBusinessInfo, 70);
+    return new self($updateBusinessInfo, 69);
   }
 
   /**
@@ -797,7 +787,7 @@ class SmbToolConfigParams extends JsonSerializableType
   public static function updateAgentConfig(
     \ElevenLabs\Types\UpdateAgentConfigParams $updateAgentConfig
   ): self {
-    return new self($updateAgentConfig, 71);
+    return new self($updateAgentConfig, 70);
   }
 
   /**
@@ -806,7 +796,7 @@ class SmbToolConfigParams extends JsonSerializableType
   public static function getAnalyticsSummary(
     \ElevenLabs\Types\GetAnalyticsSummaryParams $getAnalyticsSummary
   ): self {
-    return new self($getAnalyticsSummary, 72);
+    return new self($getAnalyticsSummary, 71);
   }
 
   /**
@@ -815,7 +805,7 @@ class SmbToolConfigParams extends JsonSerializableType
   public static function getWorkspacePlan(
     \ElevenLabs\Types\GetWorkspacePlanParams $getWorkspacePlan
   ): self {
-    return new self($getWorkspacePlan, 73);
+    return new self($getWorkspacePlan, 72);
   }
 
   /**
@@ -824,7 +814,7 @@ class SmbToolConfigParams extends JsonSerializableType
   public static function getBookingPageSettings(
     \ElevenLabs\Types\GetBookingPageSettingsParams $getBookingPageSettings
   ): self {
-    return new self($getBookingPageSettings, 74);
+    return new self($getBookingPageSettings, 73);
   }
 
   /**
@@ -833,7 +823,7 @@ class SmbToolConfigParams extends JsonSerializableType
   public static function updateBookingPageSettings(
     \ElevenLabs\Types\UpdateBookingPageSettingsParams $updateBookingPageSettings
   ): self {
-    return new self($updateBookingPageSettings, 75);
+    return new self($updateBookingPageSettings, 74);
   }
 
   /**
@@ -842,7 +832,7 @@ class SmbToolConfigParams extends JsonSerializableType
   public static function updateBookingPageAppearance(
     \ElevenLabs\Types\UpdateBookingPageAppearanceParams $updateBookingPageAppearance
   ): self {
-    return new self($updateBookingPageAppearance, 76);
+    return new self($updateBookingPageAppearance, 75);
   }
 
   /**
@@ -851,7 +841,7 @@ class SmbToolConfigParams extends JsonSerializableType
   public static function getBookingSlugStatus(
     \ElevenLabs\Types\GetBookingSlugStatusParams $getBookingSlugStatus
   ): self {
-    return new self($getBookingSlugStatus, 77);
+    return new self($getBookingSlugStatus, 76);
   }
 
   /**
@@ -860,7 +850,7 @@ class SmbToolConfigParams extends JsonSerializableType
   public static function smbConfirmChange(
     \ElevenLabs\Types\ConfirmChangeParams $smbConfirmChange
   ): self {
-    return new self($smbConfirmChange, 78);
+    return new self($smbConfirmChange, 77);
   }
 
   /**
@@ -869,7 +859,7 @@ class SmbToolConfigParams extends JsonSerializableType
   public static function setBookingSlug(
     \ElevenLabs\Types\SetBookingSlugParams $setBookingSlug
   ): self {
-    return new self($setBookingSlug, 79);
+    return new self($setBookingSlug, 78);
   }
 
   /**
@@ -878,7 +868,7 @@ class SmbToolConfigParams extends JsonSerializableType
   public static function listClientInteractions(
     \ElevenLabs\Types\ListClientInteractionsParams $listClientInteractions
   ): self {
-    return new self($listClientInteractions, 80);
+    return new self($listClientInteractions, 79);
   }
 
   /**
@@ -887,7 +877,7 @@ class SmbToolConfigParams extends JsonSerializableType
   public static function createClientInteraction(
     \ElevenLabs\Types\CreateClientInteractionParams $createClientInteraction
   ): self {
-    return new self($createClientInteraction, 81);
+    return new self($createClientInteraction, 80);
   }
 
   /**
@@ -896,7 +886,7 @@ class SmbToolConfigParams extends JsonSerializableType
   public static function deleteClientInteraction(
     \ElevenLabs\Types\DeleteClientInteractionParams $deleteClientInteraction
   ): self {
-    return new self($deleteClientInteraction, 82);
+    return new self($deleteClientInteraction, 81);
   }
 
   /**
@@ -904,7 +894,7 @@ class SmbToolConfigParams extends JsonSerializableType
    */
   public static function listLocations(\ElevenLabs\Types\ListLocationsParams $listLocations): self
   {
-    return new self($listLocations, 83);
+    return new self($listLocations, 82);
   }
 
   /**
@@ -913,7 +903,7 @@ class SmbToolConfigParams extends JsonSerializableType
   public static function createLocation(
     \ElevenLabs\Types\CreateLocationParams $createLocation
   ): self {
-    return new self($createLocation, 84);
+    return new self($createLocation, 83);
   }
 
   /**
@@ -922,7 +912,7 @@ class SmbToolConfigParams extends JsonSerializableType
   public static function updateLocation(
     \ElevenLabs\Types\UpdateLocationParams $updateLocation
   ): self {
-    return new self($updateLocation, 85);
+    return new self($updateLocation, 84);
   }
 
   /**
@@ -931,7 +921,7 @@ class SmbToolConfigParams extends JsonSerializableType
   public static function deleteLocation(
     \ElevenLabs\Types\DeleteLocationParams $deleteLocation
   ): self {
-    return new self($deleteLocation, 86);
+    return new self($deleteLocation, 85);
   }
 
   /**
@@ -939,7 +929,7 @@ class SmbToolConfigParams extends JsonSerializableType
    */
   public static function leaveMessage(\ElevenLabs\Types\LeaveMessageParams $leaveMessage): self
   {
-    return new self($leaveMessage, 87);
+    return new self($leaveMessage, 86);
   }
 
   /**
@@ -948,7 +938,7 @@ class SmbToolConfigParams extends JsonSerializableType
   public static function createServiceQuoteRequest(
     \ElevenLabs\Types\CreateServiceQuoteRequestParams $createServiceQuoteRequest
   ): self {
-    return new self($createServiceQuoteRequest, 88);
+    return new self($createServiceQuoteRequest, 87);
   }
 
   /**
@@ -957,7 +947,7 @@ class SmbToolConfigParams extends JsonSerializableType
   public static function createProductQuoteRequest(
     \ElevenLabs\Types\CreateProductQuoteRequestParams $createProductQuoteRequest
   ): self {
-    return new self($createProductQuoteRequest, 89);
+    return new self($createProductQuoteRequest, 88);
   }
 
   /**
@@ -966,7 +956,7 @@ class SmbToolConfigParams extends JsonSerializableType
   public static function reportKnowledgeGap(
     \ElevenLabs\Types\ReportKnowledgeGapParams $reportKnowledgeGap
   ): self {
-    return new self($reportKnowledgeGap, 90);
+    return new self($reportKnowledgeGap, 89);
   }
 
   /**
@@ -975,7 +965,7 @@ class SmbToolConfigParams extends JsonSerializableType
   public static function optInSmsReminder(
     \ElevenLabs\Types\OptInSmsReminderParams $optInSmsReminder
   ): self {
-    return new self($optInSmsReminder, 91);
+    return new self($optInSmsReminder, 90);
   }
 
   /**
@@ -984,7 +974,7 @@ class SmbToolConfigParams extends JsonSerializableType
   public static function optOutSmsReminder(
     \ElevenLabs\Types\OptOutSmsReminderParams $optOutSmsReminder
   ): self {
-    return new self($optOutSmsReminder, 92);
+    return new self($optOutSmsReminder, 91);
   }
 
   /**
@@ -993,7 +983,7 @@ class SmbToolConfigParams extends JsonSerializableType
   public static function triggerUserVerification(
     \ElevenLabs\Types\TriggerUserVerificationParams $triggerUserVerification
   ): self {
-    return new self($triggerUserVerification, 93);
+    return new self($triggerUserVerification, 92);
   }
 
   /**
@@ -1002,7 +992,7 @@ class SmbToolConfigParams extends JsonSerializableType
   public static function validateUserVerificationCode(
     \ElevenLabs\Types\ValidateUserVerificationCodeParams $validateUserVerificationCode
   ): self {
-    return new self($validateUserVerificationCode, 94);
+    return new self($validateUserVerificationCode, 93);
   }
 
   /**
@@ -1011,7 +1001,7 @@ class SmbToolConfigParams extends JsonSerializableType
   public static function ownerListStaff(
     \ElevenLabs\Types\OwnerListStaffParams $ownerListStaff
   ): self {
-    return new self($ownerListStaff, 95);
+    return new self($ownerListStaff, 94);
   }
 
   /**
@@ -1020,7 +1010,7 @@ class SmbToolConfigParams extends JsonSerializableType
   public static function ownerListAssets(
     \ElevenLabs\Types\OwnerListAssetsParams $ownerListAssets
   ): self {
-    return new self($ownerListAssets, 96);
+    return new self($ownerListAssets, 95);
   }
 
   /**
@@ -1029,7 +1019,7 @@ class SmbToolConfigParams extends JsonSerializableType
   public static function ownerListLocations(
     \ElevenLabs\Types\OwnerListLocationsParams $ownerListLocations
   ): self {
-    return new self($ownerListLocations, 97);
+    return new self($ownerListLocations, 96);
   }
 
   /**
@@ -1038,7 +1028,7 @@ class SmbToolConfigParams extends JsonSerializableType
   public static function ownerListServices(
     \ElevenLabs\Types\OwnerListServicesParams $ownerListServices
   ): self {
-    return new self($ownerListServices, 98);
+    return new self($ownerListServices, 97);
   }
 
   /**
@@ -1047,7 +1037,7 @@ class SmbToolConfigParams extends JsonSerializableType
   public static function ownerListProducts(
     \ElevenLabs\Types\OwnerListProductsParams $ownerListProducts
   ): self {
-    return new self($ownerListProducts, 99);
+    return new self($ownerListProducts, 98);
   }
 
   /**
@@ -1056,7 +1046,7 @@ class SmbToolConfigParams extends JsonSerializableType
   public static function ownerGetClientAppointments(
     \ElevenLabs\Types\OwnerGetClientAppointmentsParams $ownerGetClientAppointments
   ): self {
-    return new self($ownerGetClientAppointments, 100);
+    return new self($ownerGetClientAppointments, 99);
   }
 
   // Type checking methods
@@ -1317,19 +1307,11 @@ class SmbToolConfigParams extends JsonSerializableType
   }
 
   /**
-   * Check if this SmbToolConfigParams contains a \ElevenLabs\Types\ListGroupSessionsParams
-   */
-  public function isListGroupSessions(): bool
-  {
-    return $this->typeIndex === 32;
-  }
-
-  /**
    * Check if this SmbToolConfigParams contains a \ElevenLabs\Types\ScheduleGroupSessionParams
    */
   public function isScheduleGroupSession(): bool
   {
-    return $this->typeIndex === 33;
+    return $this->typeIndex === 32;
   }
 
   /**
@@ -1337,7 +1319,7 @@ class SmbToolConfigParams extends JsonSerializableType
    */
   public function isRegisterForGroupSession(): bool
   {
-    return $this->typeIndex === 34;
+    return $this->typeIndex === 33;
   }
 
   /**
@@ -1345,7 +1327,7 @@ class SmbToolConfigParams extends JsonSerializableType
    */
   public function isCancelGroupSessionRegistration(): bool
   {
-    return $this->typeIndex === 35;
+    return $this->typeIndex === 34;
   }
 
   /**
@@ -1353,7 +1335,7 @@ class SmbToolConfigParams extends JsonSerializableType
    */
   public function isUpdateGroupSessionSeats(): bool
   {
-    return $this->typeIndex === 36;
+    return $this->typeIndex === 35;
   }
 
   /**
@@ -1361,7 +1343,7 @@ class SmbToolConfigParams extends JsonSerializableType
    */
   public function isCancelGroupSessionForAll(): bool
   {
-    return $this->typeIndex === 37;
+    return $this->typeIndex === 36;
   }
 
   /**
@@ -1369,7 +1351,7 @@ class SmbToolConfigParams extends JsonSerializableType
    */
   public function isDeleteGroupSession(): bool
   {
-    return $this->typeIndex === 38;
+    return $this->typeIndex === 37;
   }
 
   /**
@@ -1377,7 +1359,7 @@ class SmbToolConfigParams extends JsonSerializableType
    */
   public function isListCalendarEvents(): bool
   {
-    return $this->typeIndex === 39;
+    return $this->typeIndex === 38;
   }
 
   /**
@@ -1385,7 +1367,7 @@ class SmbToolConfigParams extends JsonSerializableType
    */
   public function isUpdateCalendarEvent(): bool
   {
-    return $this->typeIndex === 40;
+    return $this->typeIndex === 39;
   }
 
   /**
@@ -1393,7 +1375,7 @@ class SmbToolConfigParams extends JsonSerializableType
    */
   public function isCancelCalendarEvent(): bool
   {
-    return $this->typeIndex === 41;
+    return $this->typeIndex === 40;
   }
 
   /**
@@ -1401,7 +1383,7 @@ class SmbToolConfigParams extends JsonSerializableType
    */
   public function isRestoreCalendarEvent(): bool
   {
-    return $this->typeIndex === 42;
+    return $this->typeIndex === 41;
   }
 
   /**
@@ -1409,7 +1391,7 @@ class SmbToolConfigParams extends JsonSerializableType
    */
   public function isDeleteCalendarEvent(): bool
   {
-    return $this->typeIndex === 43;
+    return $this->typeIndex === 42;
   }
 
   /**
@@ -1417,7 +1399,7 @@ class SmbToolConfigParams extends JsonSerializableType
    */
   public function isListCustomerFacingAgents(): bool
   {
-    return $this->typeIndex === 44;
+    return $this->typeIndex === 43;
   }
 
   /**
@@ -1425,7 +1407,7 @@ class SmbToolConfigParams extends JsonSerializableType
    */
   public function isGetAgentConfig(): bool
   {
-    return $this->typeIndex === 45;
+    return $this->typeIndex === 44;
   }
 
   /**
@@ -1433,7 +1415,7 @@ class SmbToolConfigParams extends JsonSerializableType
    */
   public function isListAgentRules(): bool
   {
-    return $this->typeIndex === 46;
+    return $this->typeIndex === 45;
   }
 
   /**
@@ -1441,7 +1423,7 @@ class SmbToolConfigParams extends JsonSerializableType
    */
   public function isCreateAgentRule(): bool
   {
-    return $this->typeIndex === 47;
+    return $this->typeIndex === 46;
   }
 
   /**
@@ -1449,7 +1431,7 @@ class SmbToolConfigParams extends JsonSerializableType
    */
   public function isUpdateAgentRule(): bool
   {
-    return $this->typeIndex === 48;
+    return $this->typeIndex === 47;
   }
 
   /**
@@ -1457,7 +1439,7 @@ class SmbToolConfigParams extends JsonSerializableType
    */
   public function isDeleteAgentRule(): bool
   {
-    return $this->typeIndex === 49;
+    return $this->typeIndex === 48;
   }
 
   /**
@@ -1465,7 +1447,7 @@ class SmbToolConfigParams extends JsonSerializableType
    */
   public function isListTransferRules(): bool
   {
-    return $this->typeIndex === 50;
+    return $this->typeIndex === 49;
   }
 
   /**
@@ -1473,7 +1455,7 @@ class SmbToolConfigParams extends JsonSerializableType
    */
   public function isCreateTransferRule(): bool
   {
-    return $this->typeIndex === 51;
+    return $this->typeIndex === 50;
   }
 
   /**
@@ -1481,7 +1463,7 @@ class SmbToolConfigParams extends JsonSerializableType
    */
   public function isUpdateTransferRule(): bool
   {
-    return $this->typeIndex === 52;
+    return $this->typeIndex === 51;
   }
 
   /**
@@ -1489,7 +1471,7 @@ class SmbToolConfigParams extends JsonSerializableType
    */
   public function isDeleteTransferRule(): bool
   {
-    return $this->typeIndex === 53;
+    return $this->typeIndex === 52;
   }
 
   /**
@@ -1497,7 +1479,7 @@ class SmbToolConfigParams extends JsonSerializableType
    */
   public function isListAgentProcedures(): bool
   {
-    return $this->typeIndex === 54;
+    return $this->typeIndex === 53;
   }
 
   /**
@@ -1505,7 +1487,7 @@ class SmbToolConfigParams extends JsonSerializableType
    */
   public function isListAgentReferences(): bool
   {
-    return $this->typeIndex === 55;
+    return $this->typeIndex === 54;
   }
 
   /**
@@ -1513,7 +1495,7 @@ class SmbToolConfigParams extends JsonSerializableType
    */
   public function isGetConversationDetails(): bool
   {
-    return $this->typeIndex === 56;
+    return $this->typeIndex === 55;
   }
 
   /**
@@ -1521,7 +1503,7 @@ class SmbToolConfigParams extends JsonSerializableType
    */
   public function isCreateAgentProcedure(): bool
   {
-    return $this->typeIndex === 57;
+    return $this->typeIndex === 56;
   }
 
   /**
@@ -1529,7 +1511,7 @@ class SmbToolConfigParams extends JsonSerializableType
    */
   public function isUpdateAgentProcedure(): bool
   {
-    return $this->typeIndex === 58;
+    return $this->typeIndex === 57;
   }
 
   /**
@@ -1537,7 +1519,7 @@ class SmbToolConfigParams extends JsonSerializableType
    */
   public function isDeleteAgentProcedure(): bool
   {
-    return $this->typeIndex === 59;
+    return $this->typeIndex === 58;
   }
 
   /**
@@ -1545,7 +1527,7 @@ class SmbToolConfigParams extends JsonSerializableType
    */
   public function isListHolidays(): bool
   {
-    return $this->typeIndex === 60;
+    return $this->typeIndex === 59;
   }
 
   /**
@@ -1553,7 +1535,7 @@ class SmbToolConfigParams extends JsonSerializableType
    */
   public function isListKnowledgeGaps(): bool
   {
-    return $this->typeIndex === 61;
+    return $this->typeIndex === 60;
   }
 
   /**
@@ -1561,7 +1543,7 @@ class SmbToolConfigParams extends JsonSerializableType
    */
   public function isAnswerKnowledgeGap(): bool
   {
-    return $this->typeIndex === 62;
+    return $this->typeIndex === 61;
   }
 
   /**
@@ -1569,7 +1551,7 @@ class SmbToolConfigParams extends JsonSerializableType
    */
   public function isListNewActivity(): bool
   {
-    return $this->typeIndex === 63;
+    return $this->typeIndex === 62;
   }
 
   /**
@@ -1577,7 +1559,7 @@ class SmbToolConfigParams extends JsonSerializableType
    */
   public function isMarkActivityRead(): bool
   {
-    return $this->typeIndex === 64;
+    return $this->typeIndex === 63;
   }
 
   /**
@@ -1585,7 +1567,7 @@ class SmbToolConfigParams extends JsonSerializableType
    */
   public function isCreateHoliday(): bool
   {
-    return $this->typeIndex === 65;
+    return $this->typeIndex === 64;
   }
 
   /**
@@ -1593,7 +1575,7 @@ class SmbToolConfigParams extends JsonSerializableType
    */
   public function isUpdateHoliday(): bool
   {
-    return $this->typeIndex === 66;
+    return $this->typeIndex === 65;
   }
 
   /**
@@ -1601,7 +1583,7 @@ class SmbToolConfigParams extends JsonSerializableType
    */
   public function isDeleteHoliday(): bool
   {
-    return $this->typeIndex === 67;
+    return $this->typeIndex === 66;
   }
 
   /**
@@ -1609,7 +1591,7 @@ class SmbToolConfigParams extends JsonSerializableType
    */
   public function isGetSchedule(): bool
   {
-    return $this->typeIndex === 68;
+    return $this->typeIndex === 67;
   }
 
   /**
@@ -1617,7 +1599,7 @@ class SmbToolConfigParams extends JsonSerializableType
    */
   public function isSubmitBusinessInfo(): bool
   {
-    return $this->typeIndex === 69;
+    return $this->typeIndex === 68;
   }
 
   /**
@@ -1625,7 +1607,7 @@ class SmbToolConfigParams extends JsonSerializableType
    */
   public function isUpdateBusinessInfo(): bool
   {
-    return $this->typeIndex === 70;
+    return $this->typeIndex === 69;
   }
 
   /**
@@ -1633,7 +1615,7 @@ class SmbToolConfigParams extends JsonSerializableType
    */
   public function isUpdateAgentConfig(): bool
   {
-    return $this->typeIndex === 71;
+    return $this->typeIndex === 70;
   }
 
   /**
@@ -1641,7 +1623,7 @@ class SmbToolConfigParams extends JsonSerializableType
    */
   public function isGetAnalyticsSummary(): bool
   {
-    return $this->typeIndex === 72;
+    return $this->typeIndex === 71;
   }
 
   /**
@@ -1649,7 +1631,7 @@ class SmbToolConfigParams extends JsonSerializableType
    */
   public function isGetWorkspacePlan(): bool
   {
-    return $this->typeIndex === 73;
+    return $this->typeIndex === 72;
   }
 
   /**
@@ -1657,7 +1639,7 @@ class SmbToolConfigParams extends JsonSerializableType
    */
   public function isGetBookingPageSettings(): bool
   {
-    return $this->typeIndex === 74;
+    return $this->typeIndex === 73;
   }
 
   /**
@@ -1665,7 +1647,7 @@ class SmbToolConfigParams extends JsonSerializableType
    */
   public function isUpdateBookingPageSettings(): bool
   {
-    return $this->typeIndex === 75;
+    return $this->typeIndex === 74;
   }
 
   /**
@@ -1673,7 +1655,7 @@ class SmbToolConfigParams extends JsonSerializableType
    */
   public function isUpdateBookingPageAppearance(): bool
   {
-    return $this->typeIndex === 76;
+    return $this->typeIndex === 75;
   }
 
   /**
@@ -1681,7 +1663,7 @@ class SmbToolConfigParams extends JsonSerializableType
    */
   public function isGetBookingSlugStatus(): bool
   {
-    return $this->typeIndex === 77;
+    return $this->typeIndex === 76;
   }
 
   /**
@@ -1689,7 +1671,7 @@ class SmbToolConfigParams extends JsonSerializableType
    */
   public function isSmbConfirmChange(): bool
   {
-    return $this->typeIndex === 78;
+    return $this->typeIndex === 77;
   }
 
   /**
@@ -1697,7 +1679,7 @@ class SmbToolConfigParams extends JsonSerializableType
    */
   public function isSetBookingSlug(): bool
   {
-    return $this->typeIndex === 79;
+    return $this->typeIndex === 78;
   }
 
   /**
@@ -1705,7 +1687,7 @@ class SmbToolConfigParams extends JsonSerializableType
    */
   public function isListClientInteractions(): bool
   {
-    return $this->typeIndex === 80;
+    return $this->typeIndex === 79;
   }
 
   /**
@@ -1713,7 +1695,7 @@ class SmbToolConfigParams extends JsonSerializableType
    */
   public function isCreateClientInteraction(): bool
   {
-    return $this->typeIndex === 81;
+    return $this->typeIndex === 80;
   }
 
   /**
@@ -1721,7 +1703,7 @@ class SmbToolConfigParams extends JsonSerializableType
    */
   public function isDeleteClientInteraction(): bool
   {
-    return $this->typeIndex === 82;
+    return $this->typeIndex === 81;
   }
 
   /**
@@ -1729,7 +1711,7 @@ class SmbToolConfigParams extends JsonSerializableType
    */
   public function isListLocations(): bool
   {
-    return $this->typeIndex === 83;
+    return $this->typeIndex === 82;
   }
 
   /**
@@ -1737,7 +1719,7 @@ class SmbToolConfigParams extends JsonSerializableType
    */
   public function isCreateLocation(): bool
   {
-    return $this->typeIndex === 84;
+    return $this->typeIndex === 83;
   }
 
   /**
@@ -1745,7 +1727,7 @@ class SmbToolConfigParams extends JsonSerializableType
    */
   public function isUpdateLocation(): bool
   {
-    return $this->typeIndex === 85;
+    return $this->typeIndex === 84;
   }
 
   /**
@@ -1753,7 +1735,7 @@ class SmbToolConfigParams extends JsonSerializableType
    */
   public function isDeleteLocation(): bool
   {
-    return $this->typeIndex === 86;
+    return $this->typeIndex === 85;
   }
 
   /**
@@ -1761,7 +1743,7 @@ class SmbToolConfigParams extends JsonSerializableType
    */
   public function isLeaveMessage(): bool
   {
-    return $this->typeIndex === 87;
+    return $this->typeIndex === 86;
   }
 
   /**
@@ -1769,7 +1751,7 @@ class SmbToolConfigParams extends JsonSerializableType
    */
   public function isCreateServiceQuoteRequest(): bool
   {
-    return $this->typeIndex === 88;
+    return $this->typeIndex === 87;
   }
 
   /**
@@ -1777,7 +1759,7 @@ class SmbToolConfigParams extends JsonSerializableType
    */
   public function isCreateProductQuoteRequest(): bool
   {
-    return $this->typeIndex === 89;
+    return $this->typeIndex === 88;
   }
 
   /**
@@ -1785,7 +1767,7 @@ class SmbToolConfigParams extends JsonSerializableType
    */
   public function isReportKnowledgeGap(): bool
   {
-    return $this->typeIndex === 90;
+    return $this->typeIndex === 89;
   }
 
   /**
@@ -1793,7 +1775,7 @@ class SmbToolConfigParams extends JsonSerializableType
    */
   public function isOptInSmsReminder(): bool
   {
-    return $this->typeIndex === 91;
+    return $this->typeIndex === 90;
   }
 
   /**
@@ -1801,7 +1783,7 @@ class SmbToolConfigParams extends JsonSerializableType
    */
   public function isOptOutSmsReminder(): bool
   {
-    return $this->typeIndex === 92;
+    return $this->typeIndex === 91;
   }
 
   /**
@@ -1809,7 +1791,7 @@ class SmbToolConfigParams extends JsonSerializableType
    */
   public function isTriggerUserVerification(): bool
   {
-    return $this->typeIndex === 93;
+    return $this->typeIndex === 92;
   }
 
   /**
@@ -1817,7 +1799,7 @@ class SmbToolConfigParams extends JsonSerializableType
    */
   public function isValidateUserVerificationCode(): bool
   {
-    return $this->typeIndex === 94;
+    return $this->typeIndex === 93;
   }
 
   /**
@@ -1825,7 +1807,7 @@ class SmbToolConfigParams extends JsonSerializableType
    */
   public function isOwnerListStaff(): bool
   {
-    return $this->typeIndex === 95;
+    return $this->typeIndex === 94;
   }
 
   /**
@@ -1833,7 +1815,7 @@ class SmbToolConfigParams extends JsonSerializableType
    */
   public function isOwnerListAssets(): bool
   {
-    return $this->typeIndex === 96;
+    return $this->typeIndex === 95;
   }
 
   /**
@@ -1841,7 +1823,7 @@ class SmbToolConfigParams extends JsonSerializableType
    */
   public function isOwnerListLocations(): bool
   {
-    return $this->typeIndex === 97;
+    return $this->typeIndex === 96;
   }
 
   /**
@@ -1849,7 +1831,7 @@ class SmbToolConfigParams extends JsonSerializableType
    */
   public function isOwnerListServices(): bool
   {
-    return $this->typeIndex === 98;
+    return $this->typeIndex === 97;
   }
 
   /**
@@ -1857,7 +1839,7 @@ class SmbToolConfigParams extends JsonSerializableType
    */
   public function isOwnerListProducts(): bool
   {
-    return $this->typeIndex === 99;
+    return $this->typeIndex === 98;
   }
 
   /**
@@ -1865,7 +1847,7 @@ class SmbToolConfigParams extends JsonSerializableType
    */
   public function isOwnerGetClientAppointments(): bool
   {
-    return $this->typeIndex === 100;
+    return $this->typeIndex === 99;
   }
 
   // Throwing getters (fail-fast)
@@ -2312,20 +2294,6 @@ class SmbToolConfigParams extends JsonSerializableType
     if (!$this->isCancelOrder()) {
       throw new \RuntimeException(
         'SmbToolConfigParams does not contain \ElevenLabs\Types\CancelOrderParams'
-      );
-    }
-    return $this->value;
-  }
-
-  /**
-   * Get the \ElevenLabs\Types\ListGroupSessionsParams value
-   * @throws \RuntimeException if this SmbToolConfigParams does not contain a \ElevenLabs\Types\ListGroupSessionsParams
-   */
-  public function asListGroupSessions(): \ElevenLabs\Types\ListGroupSessionsParams
-  {
-    if (!$this->isListGroupSessions()) {
-      throw new \RuntimeException(
-        'SmbToolConfigParams does not contain \ElevenLabs\Types\ListGroupSessionsParams'
       );
     }
     return $this->value;
@@ -3573,15 +3541,6 @@ class SmbToolConfigParams extends JsonSerializableType
   }
 
   /**
-   * Try to get the \ElevenLabs\Types\ListGroupSessionsParams value
-   * @return \ElevenLabs\Types\ListGroupSessionsParams|null Returns the value if this SmbToolConfigParams contains a \ElevenLabs\Types\ListGroupSessionsParams, null otherwise
-   */
-  public function tryAsListGroupSessions(): ?\ElevenLabs\Types\ListGroupSessionsParams
-  {
-    return $this->isListGroupSessions() ? $this->value : null;
-  }
-
-  /**
    * Try to get the \ElevenLabs\Types\ScheduleGroupSessionParams value
    * @return \ElevenLabs\Types\ScheduleGroupSessionParams|null Returns the value if this SmbToolConfigParams contains a \ElevenLabs\Types\ScheduleGroupSessionParams, null otherwise
    */
@@ -4228,7 +4187,6 @@ class SmbToolConfigParams extends JsonSerializableType
    * @param callable(\ElevenLabs\Types\GetClientOrdersParams): T $onGetClientOrders
    * @param callable(\ElevenLabs\Types\UpdateOrderParams): T $onUpdateOrder
    * @param callable(\ElevenLabs\Types\CancelOrderParams): T $onCancelOrder
-   * @param callable(\ElevenLabs\Types\ListGroupSessionsParams): T $onListGroupSessions
    * @param callable(\ElevenLabs\Types\ScheduleGroupSessionParams): T $onScheduleGroupSession
    * @param callable(\ElevenLabs\Types\RegisterForGroupSessionParams): T $onRegisterForGroupSession
    * @param callable(\ElevenLabs\Types\CancelGroupSessionRegistrationParams): T $onCancelGroupSessionRegistration
@@ -4332,7 +4290,6 @@ class SmbToolConfigParams extends JsonSerializableType
     callable $onGetClientOrders,
     callable $onUpdateOrder,
     callable $onCancelOrder,
-    callable $onListGroupSessions,
     callable $onScheduleGroupSession,
     callable $onRegisterForGroupSession,
     callable $onCancelGroupSessionRegistration,
@@ -4435,75 +4392,74 @@ class SmbToolConfigParams extends JsonSerializableType
       29 => $onGetClientOrders($this->value),
       30 => $onUpdateOrder($this->value),
       31 => $onCancelOrder($this->value),
-      32 => $onListGroupSessions($this->value),
-      33 => $onScheduleGroupSession($this->value),
-      34 => $onRegisterForGroupSession($this->value),
-      35 => $onCancelGroupSessionRegistration($this->value),
-      36 => $onUpdateGroupSessionSeats($this->value),
-      37 => $onCancelGroupSessionForAll($this->value),
-      38 => $onDeleteGroupSession($this->value),
-      39 => $onListCalendarEvents($this->value),
-      40 => $onUpdateCalendarEvent($this->value),
-      41 => $onCancelCalendarEvent($this->value),
-      42 => $onRestoreCalendarEvent($this->value),
-      43 => $onDeleteCalendarEvent($this->value),
-      44 => $onListCustomerFacingAgents($this->value),
-      45 => $onGetAgentConfig($this->value),
-      46 => $onListAgentRules($this->value),
-      47 => $onCreateAgentRule($this->value),
-      48 => $onUpdateAgentRule($this->value),
-      49 => $onDeleteAgentRule($this->value),
-      50 => $onListTransferRules($this->value),
-      51 => $onCreateTransferRule($this->value),
-      52 => $onUpdateTransferRule($this->value),
-      53 => $onDeleteTransferRule($this->value),
-      54 => $onListAgentProcedures($this->value),
-      55 => $onListAgentReferences($this->value),
-      56 => $onGetConversationDetails($this->value),
-      57 => $onCreateAgentProcedure($this->value),
-      58 => $onUpdateAgentProcedure($this->value),
-      59 => $onDeleteAgentProcedure($this->value),
-      60 => $onListHolidays($this->value),
-      61 => $onListKnowledgeGaps($this->value),
-      62 => $onAnswerKnowledgeGap($this->value),
-      63 => $onListNewActivity($this->value),
-      64 => $onMarkActivityRead($this->value),
-      65 => $onCreateHoliday($this->value),
-      66 => $onUpdateHoliday($this->value),
-      67 => $onDeleteHoliday($this->value),
-      68 => $onGetSchedule($this->value),
-      69 => $onSubmitBusinessInfo($this->value),
-      70 => $onUpdateBusinessInfo($this->value),
-      71 => $onUpdateAgentConfig($this->value),
-      72 => $onGetAnalyticsSummary($this->value),
-      73 => $onGetWorkspacePlan($this->value),
-      74 => $onGetBookingPageSettings($this->value),
-      75 => $onUpdateBookingPageSettings($this->value),
-      76 => $onUpdateBookingPageAppearance($this->value),
-      77 => $onGetBookingSlugStatus($this->value),
-      78 => $onSmbConfirmChange($this->value),
-      79 => $onSetBookingSlug($this->value),
-      80 => $onListClientInteractions($this->value),
-      81 => $onCreateClientInteraction($this->value),
-      82 => $onDeleteClientInteraction($this->value),
-      83 => $onListLocations($this->value),
-      84 => $onCreateLocation($this->value),
-      85 => $onUpdateLocation($this->value),
-      86 => $onDeleteLocation($this->value),
-      87 => $onLeaveMessage($this->value),
-      88 => $onCreateServiceQuoteRequest($this->value),
-      89 => $onCreateProductQuoteRequest($this->value),
-      90 => $onReportKnowledgeGap($this->value),
-      91 => $onOptInSmsReminder($this->value),
-      92 => $onOptOutSmsReminder($this->value),
-      93 => $onTriggerUserVerification($this->value),
-      94 => $onValidateUserVerificationCode($this->value),
-      95 => $onOwnerListStaff($this->value),
-      96 => $onOwnerListAssets($this->value),
-      97 => $onOwnerListLocations($this->value),
-      98 => $onOwnerListServices($this->value),
-      99 => $onOwnerListProducts($this->value),
-      100 => $onOwnerGetClientAppointments($this->value),
+      32 => $onScheduleGroupSession($this->value),
+      33 => $onRegisterForGroupSession($this->value),
+      34 => $onCancelGroupSessionRegistration($this->value),
+      35 => $onUpdateGroupSessionSeats($this->value),
+      36 => $onCancelGroupSessionForAll($this->value),
+      37 => $onDeleteGroupSession($this->value),
+      38 => $onListCalendarEvents($this->value),
+      39 => $onUpdateCalendarEvent($this->value),
+      40 => $onCancelCalendarEvent($this->value),
+      41 => $onRestoreCalendarEvent($this->value),
+      42 => $onDeleteCalendarEvent($this->value),
+      43 => $onListCustomerFacingAgents($this->value),
+      44 => $onGetAgentConfig($this->value),
+      45 => $onListAgentRules($this->value),
+      46 => $onCreateAgentRule($this->value),
+      47 => $onUpdateAgentRule($this->value),
+      48 => $onDeleteAgentRule($this->value),
+      49 => $onListTransferRules($this->value),
+      50 => $onCreateTransferRule($this->value),
+      51 => $onUpdateTransferRule($this->value),
+      52 => $onDeleteTransferRule($this->value),
+      53 => $onListAgentProcedures($this->value),
+      54 => $onListAgentReferences($this->value),
+      55 => $onGetConversationDetails($this->value),
+      56 => $onCreateAgentProcedure($this->value),
+      57 => $onUpdateAgentProcedure($this->value),
+      58 => $onDeleteAgentProcedure($this->value),
+      59 => $onListHolidays($this->value),
+      60 => $onListKnowledgeGaps($this->value),
+      61 => $onAnswerKnowledgeGap($this->value),
+      62 => $onListNewActivity($this->value),
+      63 => $onMarkActivityRead($this->value),
+      64 => $onCreateHoliday($this->value),
+      65 => $onUpdateHoliday($this->value),
+      66 => $onDeleteHoliday($this->value),
+      67 => $onGetSchedule($this->value),
+      68 => $onSubmitBusinessInfo($this->value),
+      69 => $onUpdateBusinessInfo($this->value),
+      70 => $onUpdateAgentConfig($this->value),
+      71 => $onGetAnalyticsSummary($this->value),
+      72 => $onGetWorkspacePlan($this->value),
+      73 => $onGetBookingPageSettings($this->value),
+      74 => $onUpdateBookingPageSettings($this->value),
+      75 => $onUpdateBookingPageAppearance($this->value),
+      76 => $onGetBookingSlugStatus($this->value),
+      77 => $onSmbConfirmChange($this->value),
+      78 => $onSetBookingSlug($this->value),
+      79 => $onListClientInteractions($this->value),
+      80 => $onCreateClientInteraction($this->value),
+      81 => $onDeleteClientInteraction($this->value),
+      82 => $onListLocations($this->value),
+      83 => $onCreateLocation($this->value),
+      84 => $onUpdateLocation($this->value),
+      85 => $onDeleteLocation($this->value),
+      86 => $onLeaveMessage($this->value),
+      87 => $onCreateServiceQuoteRequest($this->value),
+      88 => $onCreateProductQuoteRequest($this->value),
+      89 => $onReportKnowledgeGap($this->value),
+      90 => $onOptInSmsReminder($this->value),
+      91 => $onOptOutSmsReminder($this->value),
+      92 => $onTriggerUserVerification($this->value),
+      93 => $onValidateUserVerificationCode($this->value),
+      94 => $onOwnerListStaff($this->value),
+      95 => $onOwnerListAssets($this->value),
+      96 => $onOwnerListLocations($this->value),
+      97 => $onOwnerListServices($this->value),
+      98 => $onOwnerListProducts($this->value),
+      99 => $onOwnerGetClientAppointments($this->value),
       default => throw new \UnexpectedValueException("Unknown type index: $this->typeIndex")
     };
   }
@@ -4530,24 +4486,24 @@ class SmbToolConfigParams extends JsonSerializableType
     if (is_array($data) && isset($data['smb_tool_type']) && is_string($data['smb_tool_type'])) {
       switch ($data['smb_tool_type']) {
         case 'answer_knowledge_gap':
-          return new self(\ElevenLabs\Types\AnswerKnowledgeGapParams::fromArray($data), 62);
+          return new self(\ElevenLabs\Types\AnswerKnowledgeGapParams::fromArray($data), 61);
         case 'cancel_calendar_event':
-          return new self(\ElevenLabs\Types\CancelCalendarEventParams::fromArray($data), 41);
+          return new self(\ElevenLabs\Types\CancelCalendarEventParams::fromArray($data), 40);
         case 'cancel_group_session_for_all':
-          return new self(\ElevenLabs\Types\CancelGroupSessionForAllParams::fromArray($data), 37);
+          return new self(\ElevenLabs\Types\CancelGroupSessionForAllParams::fromArray($data), 36);
         case 'cancel_group_session_registration':
           return new self(
             \ElevenLabs\Types\CancelGroupSessionRegistrationParams::fromArray($data),
-            35
+            34
           );
         case 'cancel_order':
           return new self(\ElevenLabs\Types\CancelOrderParams::fromArray($data), 31);
         case 'check_service_availability':
           return new self(\ElevenLabs\Types\CheckServiceAvailabilityParams::fromArray($data), 23);
         case 'create_agent_procedure':
-          return new self(\ElevenLabs\Types\CreateAgentProcedureParams::fromArray($data), 57);
+          return new self(\ElevenLabs\Types\CreateAgentProcedureParams::fromArray($data), 56);
         case 'create_agent_rule':
-          return new self(\ElevenLabs\Types\CreateAgentRuleParams::fromArray($data), 47);
+          return new self(\ElevenLabs\Types\CreateAgentRuleParams::fromArray($data), 46);
         case 'create_asset':
           return new self(\ElevenLabs\Types\CreateAssetParams::fromArray($data), 12);
         case 'create_client':
@@ -4555,43 +4511,43 @@ class SmbToolConfigParams extends JsonSerializableType
         case 'create_client_appointment':
           return new self(\ElevenLabs\Types\CreateClientAppointmentParams::fromArray($data), 24);
         case 'create_client_interaction':
-          return new self(\ElevenLabs\Types\CreateClientInteractionParams::fromArray($data), 81);
+          return new self(\ElevenLabs\Types\CreateClientInteractionParams::fromArray($data), 80);
         case 'create_holiday':
-          return new self(\ElevenLabs\Types\CreateHolidayParams::fromArray($data), 65);
+          return new self(\ElevenLabs\Types\CreateHolidayParams::fromArray($data), 64);
         case 'create_location':
-          return new self(\ElevenLabs\Types\CreateLocationParams::fromArray($data), 84);
+          return new self(\ElevenLabs\Types\CreateLocationParams::fromArray($data), 83);
         case 'create_order':
           return new self(\ElevenLabs\Types\CreateOrderParams::fromArray($data), 27);
         case 'create_product':
           return new self(\ElevenLabs\Types\CreateProductParams::fromArray($data), 20);
         case 'create_product_quote_request':
-          return new self(\ElevenLabs\Types\CreateProductQuoteRequestParams::fromArray($data), 89);
+          return new self(\ElevenLabs\Types\CreateProductQuoteRequestParams::fromArray($data), 88);
         case 'create_service':
           return new self(\ElevenLabs\Types\CreateServiceParams::fromArray($data), 16);
         case 'create_service_quote_request':
-          return new self(\ElevenLabs\Types\CreateServiceQuoteRequestParams::fromArray($data), 88);
+          return new self(\ElevenLabs\Types\CreateServiceQuoteRequestParams::fromArray($data), 87);
         case 'create_staff':
           return new self(\ElevenLabs\Types\CreateStaffParams::fromArray($data), 8);
         case 'create_transfer_rule':
-          return new self(\ElevenLabs\Types\CreateTransferRuleParams::fromArray($data), 51);
+          return new self(\ElevenLabs\Types\CreateTransferRuleParams::fromArray($data), 50);
         case 'delete_agent_procedure':
-          return new self(\ElevenLabs\Types\DeleteAgentProcedureParams::fromArray($data), 59);
+          return new self(\ElevenLabs\Types\DeleteAgentProcedureParams::fromArray($data), 58);
         case 'delete_agent_rule':
-          return new self(\ElevenLabs\Types\DeleteAgentRuleParams::fromArray($data), 49);
+          return new self(\ElevenLabs\Types\DeleteAgentRuleParams::fromArray($data), 48);
         case 'delete_asset':
           return new self(\ElevenLabs\Types\DeleteAssetParams::fromArray($data), 14);
         case 'delete_calendar_event':
-          return new self(\ElevenLabs\Types\DeleteCalendarEventParams::fromArray($data), 43);
+          return new self(\ElevenLabs\Types\DeleteCalendarEventParams::fromArray($data), 42);
         case 'delete_client':
           return new self(\ElevenLabs\Types\DeleteClientParams::fromArray($data), 6);
         case 'delete_client_interaction':
-          return new self(\ElevenLabs\Types\DeleteClientInteractionParams::fromArray($data), 82);
+          return new self(\ElevenLabs\Types\DeleteClientInteractionParams::fromArray($data), 81);
         case 'delete_group_session':
-          return new self(\ElevenLabs\Types\DeleteGroupSessionParams::fromArray($data), 38);
+          return new self(\ElevenLabs\Types\DeleteGroupSessionParams::fromArray($data), 37);
         case 'delete_holiday':
-          return new self(\ElevenLabs\Types\DeleteHolidayParams::fromArray($data), 67);
+          return new self(\ElevenLabs\Types\DeleteHolidayParams::fromArray($data), 66);
         case 'delete_location':
-          return new self(\ElevenLabs\Types\DeleteLocationParams::fromArray($data), 86);
+          return new self(\ElevenLabs\Types\DeleteLocationParams::fromArray($data), 85);
         case 'delete_product':
           return new self(\ElevenLabs\Types\DeleteProductParams::fromArray($data), 22);
         case 'delete_service':
@@ -4599,20 +4555,20 @@ class SmbToolConfigParams extends JsonSerializableType
         case 'delete_staff':
           return new self(\ElevenLabs\Types\DeleteStaffParams::fromArray($data), 10);
         case 'delete_transfer_rule':
-          return new self(\ElevenLabs\Types\DeleteTransferRuleParams::fromArray($data), 53);
+          return new self(\ElevenLabs\Types\DeleteTransferRuleParams::fromArray($data), 52);
         case 'get_agent_config':
-          return new self(\ElevenLabs\Types\GetAgentConfigParams::fromArray($data), 45);
+          return new self(\ElevenLabs\Types\GetAgentConfigParams::fromArray($data), 44);
         case 'get_analytics_summary':
-          return new self(\ElevenLabs\Types\GetAnalyticsSummaryParams::fromArray($data), 72);
+          return new self(\ElevenLabs\Types\GetAnalyticsSummaryParams::fromArray($data), 71);
         case 'get_appointment_by_confirmation_number':
           return new self(
             \ElevenLabs\Types\GetAppointmentByConfirmationNumberParams::fromArray($data),
             26
           );
         case 'get_booking_page_settings':
-          return new self(\ElevenLabs\Types\GetBookingPageSettingsParams::fromArray($data), 74);
+          return new self(\ElevenLabs\Types\GetBookingPageSettingsParams::fromArray($data), 73);
         case 'get_booking_slug_status':
-          return new self(\ElevenLabs\Types\GetBookingSlugStatusParams::fromArray($data), 77);
+          return new self(\ElevenLabs\Types\GetBookingSlugStatusParams::fromArray($data), 76);
         case 'get_client_appointments':
           return new self(\ElevenLabs\Types\GetClientAppointmentsParams::fromArray($data), 25);
         case 'get_client_by_phone':
@@ -4620,44 +4576,42 @@ class SmbToolConfigParams extends JsonSerializableType
         case 'get_client_orders':
           return new self(\ElevenLabs\Types\GetClientOrdersParams::fromArray($data), 29);
         case 'get_conversation_details':
-          return new self(\ElevenLabs\Types\GetConversationDetailsParams::fromArray($data), 56);
+          return new self(\ElevenLabs\Types\GetConversationDetailsParams::fromArray($data), 55);
         case 'get_order_by_confirmation_number':
           return new self(
             \ElevenLabs\Types\GetOrderByConfirmationNumberParams::fromArray($data),
             28
           );
         case 'get_schedule':
-          return new self(\ElevenLabs\Types\GetScheduleParams::fromArray($data), 68);
+          return new self(\ElevenLabs\Types\GetScheduleParams::fromArray($data), 67);
         case 'get_workspace_plan':
-          return new self(\ElevenLabs\Types\GetWorkspacePlanParams::fromArray($data), 73);
+          return new self(\ElevenLabs\Types\GetWorkspacePlanParams::fromArray($data), 72);
         case 'leave_message':
-          return new self(\ElevenLabs\Types\LeaveMessageParams::fromArray($data), 87);
+          return new self(\ElevenLabs\Types\LeaveMessageParams::fromArray($data), 86);
         case 'list_agent_procedures':
-          return new self(\ElevenLabs\Types\ListAgentProceduresParams::fromArray($data), 54);
+          return new self(\ElevenLabs\Types\ListAgentProceduresParams::fromArray($data), 53);
         case 'list_agent_references':
-          return new self(\ElevenLabs\Types\ListAgentReferencesParams::fromArray($data), 55);
+          return new self(\ElevenLabs\Types\ListAgentReferencesParams::fromArray($data), 54);
         case 'list_agent_rules':
-          return new self(\ElevenLabs\Types\ListAgentRulesParams::fromArray($data), 46);
+          return new self(\ElevenLabs\Types\ListAgentRulesParams::fromArray($data), 45);
         case 'list_assets':
           return new self(\ElevenLabs\Types\ListAssetsParams::fromArray($data), 11);
         case 'list_calendar_events':
-          return new self(\ElevenLabs\Types\ListCalendarEventsParams::fromArray($data), 39);
+          return new self(\ElevenLabs\Types\ListCalendarEventsParams::fromArray($data), 38);
         case 'list_client_interactions':
-          return new self(\ElevenLabs\Types\ListClientInteractionsParams::fromArray($data), 80);
+          return new self(\ElevenLabs\Types\ListClientInteractionsParams::fromArray($data), 79);
         case 'list_clients':
           return new self(\ElevenLabs\Types\ListClientsParams::fromArray($data), 2);
         case 'list_customer_facing_agents':
-          return new self(\ElevenLabs\Types\ListCustomerFacingAgentsParams::fromArray($data), 44);
-        case 'list_group_sessions':
-          return new self(\ElevenLabs\Types\ListGroupSessionsParams::fromArray($data), 32);
+          return new self(\ElevenLabs\Types\ListCustomerFacingAgentsParams::fromArray($data), 43);
         case 'list_holidays':
-          return new self(\ElevenLabs\Types\ListHolidaysParams::fromArray($data), 60);
+          return new self(\ElevenLabs\Types\ListHolidaysParams::fromArray($data), 59);
         case 'list_knowledge_gaps':
-          return new self(\ElevenLabs\Types\ListKnowledgeGapsParams::fromArray($data), 61);
+          return new self(\ElevenLabs\Types\ListKnowledgeGapsParams::fromArray($data), 60);
         case 'list_locations':
-          return new self(\ElevenLabs\Types\ListLocationsParams::fromArray($data), 83);
+          return new self(\ElevenLabs\Types\ListLocationsParams::fromArray($data), 82);
         case 'list_new_activity':
-          return new self(\ElevenLabs\Types\ListNewActivityParams::fromArray($data), 63);
+          return new self(\ElevenLabs\Types\ListNewActivityParams::fromArray($data), 62);
         case 'list_products':
           return new self(\ElevenLabs\Types\ListProductsParams::fromArray($data), 19);
         case 'list_services':
@@ -4665,75 +4619,72 @@ class SmbToolConfigParams extends JsonSerializableType
         case 'list_staff':
           return new self(\ElevenLabs\Types\ListStaffParams::fromArray($data), 7);
         case 'list_transfer_rules':
-          return new self(\ElevenLabs\Types\ListTransferRulesParams::fromArray($data), 50);
+          return new self(\ElevenLabs\Types\ListTransferRulesParams::fromArray($data), 49);
         case 'mark_activity_read':
-          return new self(\ElevenLabs\Types\MarkActivityReadParams::fromArray($data), 64);
+          return new self(\ElevenLabs\Types\MarkActivityReadParams::fromArray($data), 63);
         case 'opt_in_sms_reminder':
-          return new self(\ElevenLabs\Types\OptInSmsReminderParams::fromArray($data), 91);
+          return new self(\ElevenLabs\Types\OptInSmsReminderParams::fromArray($data), 90);
         case 'opt_out_sms_reminder':
-          return new self(\ElevenLabs\Types\OptOutSmsReminderParams::fromArray($data), 92);
+          return new self(\ElevenLabs\Types\OptOutSmsReminderParams::fromArray($data), 91);
         case 'owner_get_client_appointments':
-          return new self(
-            \ElevenLabs\Types\OwnerGetClientAppointmentsParams::fromArray($data),
-            100
-          );
+          return new self(\ElevenLabs\Types\OwnerGetClientAppointmentsParams::fromArray($data), 99);
         case 'owner_list_assets':
-          return new self(\ElevenLabs\Types\OwnerListAssetsParams::fromArray($data), 96);
+          return new self(\ElevenLabs\Types\OwnerListAssetsParams::fromArray($data), 95);
         case 'owner_list_locations':
-          return new self(\ElevenLabs\Types\OwnerListLocationsParams::fromArray($data), 97);
+          return new self(\ElevenLabs\Types\OwnerListLocationsParams::fromArray($data), 96);
         case 'owner_list_products':
-          return new self(\ElevenLabs\Types\OwnerListProductsParams::fromArray($data), 99);
+          return new self(\ElevenLabs\Types\OwnerListProductsParams::fromArray($data), 98);
         case 'owner_list_services':
-          return new self(\ElevenLabs\Types\OwnerListServicesParams::fromArray($data), 98);
+          return new self(\ElevenLabs\Types\OwnerListServicesParams::fromArray($data), 97);
         case 'owner_list_staff':
-          return new self(\ElevenLabs\Types\OwnerListStaffParams::fromArray($data), 95);
+          return new self(\ElevenLabs\Types\OwnerListStaffParams::fromArray($data), 94);
         case 'register_for_group_session':
-          return new self(\ElevenLabs\Types\RegisterForGroupSessionParams::fromArray($data), 34);
+          return new self(\ElevenLabs\Types\RegisterForGroupSessionParams::fromArray($data), 33);
         case 'report_knowledge_gap':
-          return new self(\ElevenLabs\Types\ReportKnowledgeGapParams::fromArray($data), 90);
+          return new self(\ElevenLabs\Types\ReportKnowledgeGapParams::fromArray($data), 89);
         case 'restore_calendar_event':
-          return new self(\ElevenLabs\Types\RestoreCalendarEventParams::fromArray($data), 42);
+          return new self(\ElevenLabs\Types\RestoreCalendarEventParams::fromArray($data), 41);
         case 'schedule_group_session':
-          return new self(\ElevenLabs\Types\ScheduleGroupSessionParams::fromArray($data), 33);
+          return new self(\ElevenLabs\Types\ScheduleGroupSessionParams::fromArray($data), 32);
         case 'search_clients':
           return new self(\ElevenLabs\Types\SearchClientsParams::fromArray($data), 0);
         case 'send_custom_email':
           return new self(\ElevenLabs\Types\SendCustomEmailParams::fromArray($data), 1);
         case 'set_booking_slug':
-          return new self(\ElevenLabs\Types\SetBookingSlugParams::fromArray($data), 79);
+          return new self(\ElevenLabs\Types\SetBookingSlugParams::fromArray($data), 78);
         case 'smb_confirm_change':
-          return new self(\ElevenLabs\Types\ConfirmChangeParams::fromArray($data), 78);
+          return new self(\ElevenLabs\Types\ConfirmChangeParams::fromArray($data), 77);
         case 'submit_business_info':
-          return new self(\ElevenLabs\Types\SubmitBusinessInfoParams::fromArray($data), 69);
+          return new self(\ElevenLabs\Types\SubmitBusinessInfoParams::fromArray($data), 68);
         case 'trigger_user_verification':
-          return new self(\ElevenLabs\Types\TriggerUserVerificationParams::fromArray($data), 93);
+          return new self(\ElevenLabs\Types\TriggerUserVerificationParams::fromArray($data), 92);
         case 'update_agent_config':
-          return new self(\ElevenLabs\Types\UpdateAgentConfigParams::fromArray($data), 71);
+          return new self(\ElevenLabs\Types\UpdateAgentConfigParams::fromArray($data), 70);
         case 'update_agent_procedure':
-          return new self(\ElevenLabs\Types\UpdateAgentProcedureParams::fromArray($data), 58);
+          return new self(\ElevenLabs\Types\UpdateAgentProcedureParams::fromArray($data), 57);
         case 'update_agent_rule':
-          return new self(\ElevenLabs\Types\UpdateAgentRuleParams::fromArray($data), 48);
+          return new self(\ElevenLabs\Types\UpdateAgentRuleParams::fromArray($data), 47);
         case 'update_asset':
           return new self(\ElevenLabs\Types\UpdateAssetParams::fromArray($data), 13);
         case 'update_booking_page_appearance':
           return new self(
             \ElevenLabs\Types\UpdateBookingPageAppearanceParams::fromArray($data),
-            76
+            75
           );
         case 'update_booking_page_settings':
-          return new self(\ElevenLabs\Types\UpdateBookingPageSettingsParams::fromArray($data), 75);
+          return new self(\ElevenLabs\Types\UpdateBookingPageSettingsParams::fromArray($data), 74);
         case 'update_business_info':
-          return new self(\ElevenLabs\Types\UpdateBusinessInfoParams::fromArray($data), 70);
+          return new self(\ElevenLabs\Types\UpdateBusinessInfoParams::fromArray($data), 69);
         case 'update_calendar_event':
-          return new self(\ElevenLabs\Types\UpdateCalendarEventParams::fromArray($data), 40);
+          return new self(\ElevenLabs\Types\UpdateCalendarEventParams::fromArray($data), 39);
         case 'update_client':
           return new self(\ElevenLabs\Types\UpdateClientParams::fromArray($data), 5);
         case 'update_group_session_seats':
-          return new self(\ElevenLabs\Types\UpdateGroupSessionSeatsParams::fromArray($data), 36);
+          return new self(\ElevenLabs\Types\UpdateGroupSessionSeatsParams::fromArray($data), 35);
         case 'update_holiday':
-          return new self(\ElevenLabs\Types\UpdateHolidayParams::fromArray($data), 66);
+          return new self(\ElevenLabs\Types\UpdateHolidayParams::fromArray($data), 65);
         case 'update_location':
-          return new self(\ElevenLabs\Types\UpdateLocationParams::fromArray($data), 85);
+          return new self(\ElevenLabs\Types\UpdateLocationParams::fromArray($data), 84);
         case 'update_order':
           return new self(\ElevenLabs\Types\UpdateOrderParams::fromArray($data), 30);
         case 'update_product':
@@ -4743,11 +4694,11 @@ class SmbToolConfigParams extends JsonSerializableType
         case 'update_staff':
           return new self(\ElevenLabs\Types\UpdateStaffParams::fromArray($data), 9);
         case 'update_transfer_rule':
-          return new self(\ElevenLabs\Types\UpdateTransferRuleParams::fromArray($data), 52);
+          return new self(\ElevenLabs\Types\UpdateTransferRuleParams::fromArray($data), 51);
         case 'validate_user_verification_code':
           return new self(
             \ElevenLabs\Types\ValidateUserVerificationCodeParams::fromArray($data),
-            94
+            93
           );
         default:
           // A variant the API added after this SDK was generated: kept, not rejected.
@@ -5142,22 +5093,10 @@ class SmbToolConfigParams extends JsonSerializableType
     }
 
     try {
-      $candidate = \ElevenLabs\Types\ListGroupSessionsParams::fromArray($data);
-      // Keys the variant actually mapped = input keys minus the ones it could not place.
-      $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 32, 'score' => $score];
-    } catch (\Throwable $e) {
-      // Throwable, because under fernMode "this variant does not match" arrives as whatever
-      // the shared deserializer raises — a JsonException for a missing required field, not
-      // just a TypeError. Narrowing it turns a non-matching variant into a fatal.
-      // \ElevenLabs\Types\ListGroupSessionsParams didn't match, continue to next type
-    }
-
-    try {
       $candidate = \ElevenLabs\Types\ScheduleGroupSessionParams::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 33, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 32, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -5169,7 +5108,7 @@ class SmbToolConfigParams extends JsonSerializableType
       $candidate = \ElevenLabs\Types\RegisterForGroupSessionParams::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 34, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 33, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -5181,7 +5120,7 @@ class SmbToolConfigParams extends JsonSerializableType
       $candidate = \ElevenLabs\Types\CancelGroupSessionRegistrationParams::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 35, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 34, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -5193,7 +5132,7 @@ class SmbToolConfigParams extends JsonSerializableType
       $candidate = \ElevenLabs\Types\UpdateGroupSessionSeatsParams::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 36, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 35, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -5205,7 +5144,7 @@ class SmbToolConfigParams extends JsonSerializableType
       $candidate = \ElevenLabs\Types\CancelGroupSessionForAllParams::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 37, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 36, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -5217,7 +5156,7 @@ class SmbToolConfigParams extends JsonSerializableType
       $candidate = \ElevenLabs\Types\DeleteGroupSessionParams::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 38, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 37, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -5229,7 +5168,7 @@ class SmbToolConfigParams extends JsonSerializableType
       $candidate = \ElevenLabs\Types\ListCalendarEventsParams::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 39, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 38, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -5241,7 +5180,7 @@ class SmbToolConfigParams extends JsonSerializableType
       $candidate = \ElevenLabs\Types\UpdateCalendarEventParams::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 40, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 39, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -5253,7 +5192,7 @@ class SmbToolConfigParams extends JsonSerializableType
       $candidate = \ElevenLabs\Types\CancelCalendarEventParams::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 41, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 40, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -5265,7 +5204,7 @@ class SmbToolConfigParams extends JsonSerializableType
       $candidate = \ElevenLabs\Types\RestoreCalendarEventParams::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 42, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 41, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -5277,7 +5216,7 @@ class SmbToolConfigParams extends JsonSerializableType
       $candidate = \ElevenLabs\Types\DeleteCalendarEventParams::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 43, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 42, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -5289,7 +5228,7 @@ class SmbToolConfigParams extends JsonSerializableType
       $candidate = \ElevenLabs\Types\ListCustomerFacingAgentsParams::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 44, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 43, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -5301,7 +5240,7 @@ class SmbToolConfigParams extends JsonSerializableType
       $candidate = \ElevenLabs\Types\GetAgentConfigParams::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 45, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 44, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -5313,7 +5252,7 @@ class SmbToolConfigParams extends JsonSerializableType
       $candidate = \ElevenLabs\Types\ListAgentRulesParams::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 46, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 45, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -5325,7 +5264,7 @@ class SmbToolConfigParams extends JsonSerializableType
       $candidate = \ElevenLabs\Types\CreateAgentRuleParams::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 47, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 46, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -5337,7 +5276,7 @@ class SmbToolConfigParams extends JsonSerializableType
       $candidate = \ElevenLabs\Types\UpdateAgentRuleParams::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 48, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 47, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -5349,7 +5288,7 @@ class SmbToolConfigParams extends JsonSerializableType
       $candidate = \ElevenLabs\Types\DeleteAgentRuleParams::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 49, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 48, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -5361,7 +5300,7 @@ class SmbToolConfigParams extends JsonSerializableType
       $candidate = \ElevenLabs\Types\ListTransferRulesParams::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 50, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 49, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -5373,7 +5312,7 @@ class SmbToolConfigParams extends JsonSerializableType
       $candidate = \ElevenLabs\Types\CreateTransferRuleParams::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 51, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 50, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -5385,7 +5324,7 @@ class SmbToolConfigParams extends JsonSerializableType
       $candidate = \ElevenLabs\Types\UpdateTransferRuleParams::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 52, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 51, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -5397,7 +5336,7 @@ class SmbToolConfigParams extends JsonSerializableType
       $candidate = \ElevenLabs\Types\DeleteTransferRuleParams::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 53, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 52, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -5409,7 +5348,7 @@ class SmbToolConfigParams extends JsonSerializableType
       $candidate = \ElevenLabs\Types\ListAgentProceduresParams::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 54, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 53, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -5421,7 +5360,7 @@ class SmbToolConfigParams extends JsonSerializableType
       $candidate = \ElevenLabs\Types\ListAgentReferencesParams::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 55, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 54, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -5433,7 +5372,7 @@ class SmbToolConfigParams extends JsonSerializableType
       $candidate = \ElevenLabs\Types\GetConversationDetailsParams::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 56, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 55, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -5445,7 +5384,7 @@ class SmbToolConfigParams extends JsonSerializableType
       $candidate = \ElevenLabs\Types\CreateAgentProcedureParams::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 57, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 56, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -5457,7 +5396,7 @@ class SmbToolConfigParams extends JsonSerializableType
       $candidate = \ElevenLabs\Types\UpdateAgentProcedureParams::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 58, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 57, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -5469,7 +5408,7 @@ class SmbToolConfigParams extends JsonSerializableType
       $candidate = \ElevenLabs\Types\DeleteAgentProcedureParams::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 59, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 58, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -5481,7 +5420,7 @@ class SmbToolConfigParams extends JsonSerializableType
       $candidate = \ElevenLabs\Types\ListHolidaysParams::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 60, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 59, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -5493,7 +5432,7 @@ class SmbToolConfigParams extends JsonSerializableType
       $candidate = \ElevenLabs\Types\ListKnowledgeGapsParams::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 61, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 60, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -5505,7 +5444,7 @@ class SmbToolConfigParams extends JsonSerializableType
       $candidate = \ElevenLabs\Types\AnswerKnowledgeGapParams::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 62, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 61, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -5517,7 +5456,7 @@ class SmbToolConfigParams extends JsonSerializableType
       $candidate = \ElevenLabs\Types\ListNewActivityParams::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 63, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 62, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -5529,7 +5468,7 @@ class SmbToolConfigParams extends JsonSerializableType
       $candidate = \ElevenLabs\Types\MarkActivityReadParams::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 64, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 63, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -5541,7 +5480,7 @@ class SmbToolConfigParams extends JsonSerializableType
       $candidate = \ElevenLabs\Types\CreateHolidayParams::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 65, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 64, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -5553,7 +5492,7 @@ class SmbToolConfigParams extends JsonSerializableType
       $candidate = \ElevenLabs\Types\UpdateHolidayParams::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 66, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 65, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -5565,7 +5504,7 @@ class SmbToolConfigParams extends JsonSerializableType
       $candidate = \ElevenLabs\Types\DeleteHolidayParams::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 67, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 66, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -5577,7 +5516,7 @@ class SmbToolConfigParams extends JsonSerializableType
       $candidate = \ElevenLabs\Types\GetScheduleParams::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 68, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 67, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -5589,7 +5528,7 @@ class SmbToolConfigParams extends JsonSerializableType
       $candidate = \ElevenLabs\Types\SubmitBusinessInfoParams::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 69, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 68, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -5601,7 +5540,7 @@ class SmbToolConfigParams extends JsonSerializableType
       $candidate = \ElevenLabs\Types\UpdateBusinessInfoParams::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 70, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 69, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -5613,7 +5552,7 @@ class SmbToolConfigParams extends JsonSerializableType
       $candidate = \ElevenLabs\Types\UpdateAgentConfigParams::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 71, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 70, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -5625,7 +5564,7 @@ class SmbToolConfigParams extends JsonSerializableType
       $candidate = \ElevenLabs\Types\GetAnalyticsSummaryParams::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 72, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 71, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -5637,7 +5576,7 @@ class SmbToolConfigParams extends JsonSerializableType
       $candidate = \ElevenLabs\Types\GetWorkspacePlanParams::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 73, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 72, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -5649,7 +5588,7 @@ class SmbToolConfigParams extends JsonSerializableType
       $candidate = \ElevenLabs\Types\GetBookingPageSettingsParams::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 74, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 73, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -5661,7 +5600,7 @@ class SmbToolConfigParams extends JsonSerializableType
       $candidate = \ElevenLabs\Types\UpdateBookingPageSettingsParams::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 75, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 74, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -5673,7 +5612,7 @@ class SmbToolConfigParams extends JsonSerializableType
       $candidate = \ElevenLabs\Types\UpdateBookingPageAppearanceParams::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 76, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 75, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -5685,7 +5624,7 @@ class SmbToolConfigParams extends JsonSerializableType
       $candidate = \ElevenLabs\Types\GetBookingSlugStatusParams::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 77, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 76, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -5697,7 +5636,7 @@ class SmbToolConfigParams extends JsonSerializableType
       $candidate = \ElevenLabs\Types\ConfirmChangeParams::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 78, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 77, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -5709,7 +5648,7 @@ class SmbToolConfigParams extends JsonSerializableType
       $candidate = \ElevenLabs\Types\SetBookingSlugParams::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 79, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 78, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -5721,7 +5660,7 @@ class SmbToolConfigParams extends JsonSerializableType
       $candidate = \ElevenLabs\Types\ListClientInteractionsParams::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 80, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 79, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -5733,7 +5672,7 @@ class SmbToolConfigParams extends JsonSerializableType
       $candidate = \ElevenLabs\Types\CreateClientInteractionParams::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 81, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 80, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -5745,7 +5684,7 @@ class SmbToolConfigParams extends JsonSerializableType
       $candidate = \ElevenLabs\Types\DeleteClientInteractionParams::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 82, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 81, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -5757,7 +5696,7 @@ class SmbToolConfigParams extends JsonSerializableType
       $candidate = \ElevenLabs\Types\ListLocationsParams::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 83, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 82, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -5769,7 +5708,7 @@ class SmbToolConfigParams extends JsonSerializableType
       $candidate = \ElevenLabs\Types\CreateLocationParams::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 84, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 83, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -5781,7 +5720,7 @@ class SmbToolConfigParams extends JsonSerializableType
       $candidate = \ElevenLabs\Types\UpdateLocationParams::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 85, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 84, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -5793,7 +5732,7 @@ class SmbToolConfigParams extends JsonSerializableType
       $candidate = \ElevenLabs\Types\DeleteLocationParams::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 86, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 85, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -5805,7 +5744,7 @@ class SmbToolConfigParams extends JsonSerializableType
       $candidate = \ElevenLabs\Types\LeaveMessageParams::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 87, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 86, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -5817,7 +5756,7 @@ class SmbToolConfigParams extends JsonSerializableType
       $candidate = \ElevenLabs\Types\CreateServiceQuoteRequestParams::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 88, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 87, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -5829,7 +5768,7 @@ class SmbToolConfigParams extends JsonSerializableType
       $candidate = \ElevenLabs\Types\CreateProductQuoteRequestParams::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 89, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 88, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -5841,7 +5780,7 @@ class SmbToolConfigParams extends JsonSerializableType
       $candidate = \ElevenLabs\Types\ReportKnowledgeGapParams::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 90, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 89, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -5853,7 +5792,7 @@ class SmbToolConfigParams extends JsonSerializableType
       $candidate = \ElevenLabs\Types\OptInSmsReminderParams::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 91, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 90, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -5865,7 +5804,7 @@ class SmbToolConfigParams extends JsonSerializableType
       $candidate = \ElevenLabs\Types\OptOutSmsReminderParams::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 92, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 91, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -5877,7 +5816,7 @@ class SmbToolConfigParams extends JsonSerializableType
       $candidate = \ElevenLabs\Types\TriggerUserVerificationParams::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 93, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 92, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -5889,7 +5828,7 @@ class SmbToolConfigParams extends JsonSerializableType
       $candidate = \ElevenLabs\Types\ValidateUserVerificationCodeParams::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 94, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 93, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -5901,7 +5840,7 @@ class SmbToolConfigParams extends JsonSerializableType
       $candidate = \ElevenLabs\Types\OwnerListStaffParams::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 95, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 94, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -5913,7 +5852,7 @@ class SmbToolConfigParams extends JsonSerializableType
       $candidate = \ElevenLabs\Types\OwnerListAssetsParams::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 96, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 95, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -5925,7 +5864,7 @@ class SmbToolConfigParams extends JsonSerializableType
       $candidate = \ElevenLabs\Types\OwnerListLocationsParams::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 97, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 96, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -5937,7 +5876,7 @@ class SmbToolConfigParams extends JsonSerializableType
       $candidate = \ElevenLabs\Types\OwnerListServicesParams::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 98, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 97, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -5949,7 +5888,7 @@ class SmbToolConfigParams extends JsonSerializableType
       $candidate = \ElevenLabs\Types\OwnerListProductsParams::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 99, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 98, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -5961,7 +5900,7 @@ class SmbToolConfigParams extends JsonSerializableType
       $candidate = \ElevenLabs\Types\OwnerGetClientAppointmentsParams::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 100, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 99, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not

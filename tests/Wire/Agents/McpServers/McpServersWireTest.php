@@ -106,6 +106,11 @@ class McpServersWireTest extends TestCase
               "tool_call_sound": "typing",
               "tool_call_sound_behavior": "auto",
               "execution_mode": "immediate",
+              "large_result_handling": {
+                  "enabled": true,
+                  "max_text_result_length": 262144,
+                  "max_voice_result_length": 262144
+              },
               "response_timeout_secs": 5,
               "tool_config_overrides": [
                   {
@@ -186,6 +191,12 @@ class McpServersWireTest extends TestCase
 
     $toolExecutionMode = \ElevenLabs\Types\ToolExecutionMode::Immediate->value;
 
+    $largeResultHandling = new \ElevenLabs\Types\LargeResultHandling([
+      'enabled' => false,
+      'maxTextResultLength' => 194144,
+      'maxVoiceResultLength' => 70199
+    ]);
+
     $mcpToolConfigOverrideInputToolCallSound = \ElevenLabs\Types\ToolCallSoundType::Typing->value;
 
     $dynamicVariableAssignmentSource =
@@ -201,7 +212,7 @@ class McpServersWireTest extends TestCase
 
     $constantSchemaOverrideSource = \ElevenLabs\Types\ConstantSchemaOverrideSource::Constant->value;
 
-    $constantSchemaOverrideConstantValue = 'irure ullamco';
+    $constantSchemaOverrideConstantValue = 'amet lab';
 
     $constantSchemaOverride = new \ElevenLabs\Types\ConstantSchemaOverride([
       'source' => $constantSchemaOverrideSource,
@@ -230,7 +241,7 @@ class McpServersWireTest extends TestCase
     $toolResponseMockConfigInput = new \ElevenLabs\Types\ToolResponseMockConfigInput([
       'parameterConditions' => [],
       'mockResult' => 'mock_result',
-      'isError' => true
+      'isError' => false
     ]);
 
     $mcpToolConfigOverrideInput = new \ElevenLabs\Types\McpToolConfigOverrideInput([
@@ -242,7 +253,8 @@ class McpServersWireTest extends TestCase
       'toolCallSound' => $mcpToolConfigOverrideInputToolCallSound,
       'toolCallSoundBehavior' => $toolCallSoundBehavior,
       'executionMode' => $toolExecutionMode,
-      'responseTimeoutSecs' => 259,
+      'largeResultHandling' => $largeResultHandling,
+      'responseTimeoutSecs' => 211,
       'assignments' => [],
       'inputOverrides' => [],
       'responseMocks' => []
@@ -259,16 +271,17 @@ class McpServersWireTest extends TestCase
       'authConnection' => $mcpServerConfigInputAuthConnection,
       'name' => 'name',
       'description' => 'description',
-      'forcePreToolSpeech' => false,
+      'forcePreToolSpeech' => true,
       'preToolSpeech' => $preToolSpeechMode,
-      'disableInterruptions' => false,
+      'disableInterruptions' => true,
       'interruptionMode' => $toolInterruptionMode,
       'toolCallSound' => $toolCallSoundType,
       'toolCallSoundBehavior' => $toolCallSoundBehavior,
       'executionMode' => $toolExecutionMode,
+      'largeResultHandling' => $largeResultHandling,
       'responseTimeoutSecs' => 30,
       'toolConfigOverrides' => [],
-      'disableCompression' => false
+      'disableCompression' => true
     ]);
 
     $request = new \ElevenLabs\Agents\McpServers\Requests\McpServerRequestModel([
@@ -325,6 +338,11 @@ class McpServersWireTest extends TestCase
               "tool_call_sound": "typing",
               "tool_call_sound_behavior": "auto",
               "execution_mode": "immediate",
+              "large_result_handling": {
+                  "enabled": true,
+                  "max_text_result_length": 262144,
+                  "max_voice_result_length": 262144
+              },
               "response_timeout_secs": 5,
               "tool_config_overrides": [
                   {
@@ -412,6 +430,11 @@ class McpServersWireTest extends TestCase
               "tool_call_sound": "typing",
               "tool_call_sound_behavior": "auto",
               "execution_mode": "immediate",
+              "large_result_handling": {
+                  "enabled": true,
+                  "max_text_result_length": 262144,
+                  "max_voice_result_length": 262144
+              },
               "response_timeout_secs": 5,
               "tool_config_overrides": [
                   {
@@ -462,6 +485,12 @@ class McpServersWireTest extends TestCase
 
     $toolExecutionMode = \ElevenLabs\Types\ToolExecutionMode::Immediate->value;
 
+    $largeResultHandling = new \ElevenLabs\Types\LargeResultHandling([
+      'enabled' => false,
+      'maxTextResultLength' => 194144,
+      'maxVoiceResultLength' => 70199
+    ]);
+
     $mcpServerConfigUpdateRequestModelRequestHeadersValue = new \ElevenLabs\Types\ConvAiSecretLocator(
       [
         'secretId' => 'secret_id'
@@ -482,17 +511,18 @@ class McpServersWireTest extends TestCase
 
     $request = new \ElevenLabs\Agents\McpServers\Requests\McpServerConfigUpdateRequestModel([
       'approvalPolicy' => $mcpApprovalPolicy,
-      'forcePreToolSpeech' => false,
+      'forcePreToolSpeech' => true,
       'preToolSpeech' => $preToolSpeechMode,
       'disableInterruptions' => false,
       'interruptionMode' => $toolInterruptionMode,
       'toolCallSound' => $toolCallSoundType,
       'toolCallSoundBehavior' => $toolCallSoundBehavior,
       'executionMode' => $toolExecutionMode,
-      'responseTimeoutSecs' => 172,
+      'largeResultHandling' => $largeResultHandling,
+      'responseTimeoutSecs' => 148,
       'requestHeaders' => [],
       'requestMeta' => [],
-      'disableCompression' => true,
+      'disableCompression' => false,
       'secretToken' => $convAiSecretLocator,
       'authConnection' => $mcpServerConfigUpdateRequestModelAuthConnection
     ]);

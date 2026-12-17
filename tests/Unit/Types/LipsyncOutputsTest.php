@@ -6,17 +6,17 @@ namespace ElevenLabs\Tests\Unit\Types;
 
 use PHPUnit\Framework\TestCase;
 
-class ListGroupSessionsParamsTest extends TestCase
+class LipsyncOutputsTest extends TestCase
 {
   public function testFullyPopulatedRoundTrip(): void
   {
     $json = <<<'JSON'
     {
-        "smb_tool_type": "list_group_sessions"
+        "synced_video": "test-value"
     }
     JSON;
 
-    $instance = \ElevenLabs\Types\ListGroupSessionsParams::fromArray(json_decode($json, true));
+    $instance = \ElevenLabs\Types\LipsyncOutputs::fromArray(json_decode($json, true));
 
     $this->assertJsonStringEqualsJsonString($json, json_encode($instance));
   }

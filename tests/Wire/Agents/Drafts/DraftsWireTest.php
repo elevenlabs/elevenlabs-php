@@ -37,8 +37,8 @@ class DraftsWireTest extends TestCase
     );
 
     $positionInput = new \ElevenLabs\Types\PositionInput([
-      'x' => 3.07,
-      'y' => 4.39
+      'x' => 5.95,
+      'y' => 4.88
     ]);
 
     $workflowEdgeModelInput = new \ElevenLabs\Types\WorkflowEdgeModelInput([
@@ -65,7 +65,7 @@ class DraftsWireTest extends TestCase
     $agentWorkflowRequestModel = new \ElevenLabs\Types\AgentWorkflowRequestModel([
       'edges' => [],
       'nodes' => [],
-      'preventSubagentLoops' => false
+      'preventSubagentLoops' => true
     ]);
 
     $request = new \ElevenLabs\Agents\Drafts\Requests\BodyCreateAgentDraftV1ConvaiAgentsAgentIdDraftsPost(

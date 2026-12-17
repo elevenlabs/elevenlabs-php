@@ -96,6 +96,12 @@ class ApiIntegrationWebhookToolConfigOutput extends JsonSerializableType
   #[JsonProperty('tool_error_handling_mode', required: true)]
   public string $toolErrorHandlingMode;
 
+  /**
+   * How the agent receives a result too large to keep in the conversation. With enabled true, the agent sees a preview of a large result and reads the parts it needs; webhook and API integration tools then accept responses up to 2 MiB when the conversation has read_tool_result. With enabled false, the agent always gets the whole result, and webhook and API integration responses over 256 KiB fail. When omitted or null, a new tool gets enabled true and an update keeps the stored value. A tool returned with null behaves as enabled false.
+   */
+  #[JsonProperty('large_result_handling', required: true)]
+  public ?\ElevenLabs\Types\LargeResultHandling $largeResultHandling;
+
   #[JsonProperty('dynamic_variables', required: true)]
   public \ElevenLabs\Types\DynamicVariablesConfig $dynamicVariables;
 
@@ -137,6 +143,7 @@ class ApiIntegrationWebhookToolConfigOutput extends JsonSerializableType
    *   toolCallSound: ?value-of<\ElevenLabs\Types\ToolCallSoundType>,
    *   toolCallSoundBehavior: value-of<\ElevenLabs\Types\ToolCallSoundBehavior>,
    *   toolErrorHandlingMode: value-of<\ElevenLabs\Types\ToolErrorHandlingMode>,
+   *   largeResultHandling: ?\ElevenLabs\Types\LargeResultHandling,
    *   dynamicVariables: \ElevenLabs\Types\DynamicVariablesConfig,
    *   executionMode: value-of<\ElevenLabs\Types\ToolExecutionMode>,
    *   toolVersion: string,
@@ -159,6 +166,7 @@ class ApiIntegrationWebhookToolConfigOutput extends JsonSerializableType
     $this->toolCallSound = $values['toolCallSound'];
     $this->toolCallSoundBehavior = $values['toolCallSoundBehavior'];
     $this->toolErrorHandlingMode = $values['toolErrorHandlingMode'];
+    $this->largeResultHandling = $values['largeResultHandling'];
     $this->dynamicVariables = $values['dynamicVariables'];
     $this->executionMode = $values['executionMode'];
     $this->toolVersion = $values['toolVersion'];
@@ -179,6 +187,7 @@ class ApiIntegrationWebhookToolConfigOutput extends JsonSerializableType
       'tool_call_sound' => true,
       'tool_call_sound_behavior' => true,
       'tool_error_handling_mode' => true,
+      'large_result_handling' => true,
       'dynamic_variables' => true,
       'execution_mode' => true,
       'tool_version' => true,
@@ -253,6 +262,12 @@ class ApiIntegrationWebhookToolConfigOutput extends JsonSerializableType
     ];
 
     $parts[] = [
+      'name' => 'large_result_handling',
+      'contents' => json_encode($this->largeResultHandling),
+      'headers' => ['Content-Type' => 'application/json']
+    ];
+
+    $parts[] = [
       'name' => 'dynamic_variables',
       'contents' => json_encode($this->dynamicVariables),
       'headers' => ['Content-Type' => 'application/json']
@@ -300,6 +315,7 @@ class ApiIntegrationWebhookToolConfigOutput extends JsonSerializableType
     foreach ($this->assignments as $item) {
       $item->validate();
     }
+    $this->largeResultHandling?->validate();
     $this->dynamicVariables->validate();
     $this->apiSchemaOverrides?->validate();
   }

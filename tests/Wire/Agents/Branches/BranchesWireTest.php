@@ -64,7 +64,7 @@ class BranchesWireTest extends TestCase
         'includeArchived' => true,
         'limit' => 100,
         'page' => 1,
-        'includeCommitStatus' => false
+        'includeCommitStatus' => true
       ]),
       agentId: 'agent_3701k3ttaq12ewp8b7qv5rfyszkz'
     );
@@ -106,8 +106,8 @@ class BranchesWireTest extends TestCase
     );
 
     $positionInput = new \ElevenLabs\Types\PositionInput([
-      'x' => 3.07,
-      'y' => 4.39
+      'x' => 5.95,
+      'y' => 4.88
     ]);
 
     $workflowEdgeModelInput = new \ElevenLabs\Types\WorkflowEdgeModelInput([
@@ -134,7 +134,7 @@ class BranchesWireTest extends TestCase
     $agentWorkflowRequestModel = new \ElevenLabs\Types\AgentWorkflowRequestModel([
       'edges' => [],
       'nodes' => [],
-      'preventSubagentLoops' => false
+      'preventSubagentLoops' => true
     ]);
 
     $request = new \ElevenLabs\Agents\Branches\Requests\BodyCreateANewBranchV1ConvaiAgentsAgentIdBranchesPost(
@@ -145,7 +145,7 @@ class BranchesWireTest extends TestCase
         'conversationConfig' => [],
         'platformSettings' => [],
         'workflow' => $agentWorkflowRequestModel,
-        'includeDraft' => true
+        'includeDraft' => false
       ]
     );
     $sdk->agents->branches->create(
@@ -328,7 +328,7 @@ class BranchesWireTest extends TestCase
         'description' => 'description',
         'isArchived' => false,
         'protectionStatus' => $branchProtectionStatus,
-        'autoRebase' => false,
+        'autoRebase' => true,
         'syncBranchId' => 'sync_branch_id'
       ]
     );
@@ -703,7 +703,7 @@ class BranchesWireTest extends TestCase
     $sdk->agents->branches->previewMerge(
       request: new \ElevenLabs\Agents\Branches\Requests\PreviewMergeBranchesRequest([
         'targetBranchId' => 'agtbrch_8901k4t9z5defmb8vh3e9361y7nj',
-        'force' => true,
+        'force' => false,
         'includeProcedureGeneratedWorkflowElements' => true
       ]),
       agentId: 'agent_3701k3ttaq12ewp8b7qv5rfyszkz',
@@ -742,7 +742,7 @@ class BranchesWireTest extends TestCase
       [
         'targetBranchId' => 'agtbrch_8901k4t9z5defmb8vh3e9361y7nj',
         'archiveSourceBranch' => true,
-        'force' => false,
+        'force' => true,
         'conflictResolutions' => [],
         'sourceTipId' => 'source_tip_id',
         'targetTipId' => 'target_tip_id'
