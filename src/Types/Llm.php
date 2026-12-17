@@ -80,6 +80,7 @@ enum Llm: string
   case Glm52 = 'glm-52';
   case DeepseekV41Flash = 'deepseek-v41-flash';
   case DeepseekV41Flash1214 = 'deepseek-v41-flash-1214';
+  case Qwen435Ba3B = 'qwen4-35b-a3b';
   case Nemotron35SuperVlNvfp4 = 'nemotron-35-super-vl-nvfp4';
   case Gemini25FlashPreview092025 = 'gemini-2.5-flash-preview-09-2025';
   case Gemini25FlashLitePreview092025 = 'gemini-2.5-flash-lite-preview-09-2025';

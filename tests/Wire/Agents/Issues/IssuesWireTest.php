@@ -562,7 +562,7 @@ class IssuesWireTest extends TestCase
     $sdk = new ElevenLabs(options: ['client' => $transport]);
 
     $turnCommentRequestModel = new \ElevenLabs\Types\TurnCommentRequestModel([
-      'turnIndex' => 8,
+      'turnIndex' => 3,
       'comment' => 'comment'
     ]);
 
@@ -1093,7 +1093,7 @@ class IssuesWireTest extends TestCase
     $sdk = new ElevenLabs(options: ['client' => $transport]);
 
     $request = new \ElevenLabs\Types\AddTurnCommentRequestModel([
-      'turnIndex' => 3,
+      'turnIndex' => 8,
       'comment' => 'comment'
     ]);
     $sdk->agents->issues->addTurnComment(request: $request, issueId: 'issue_id');

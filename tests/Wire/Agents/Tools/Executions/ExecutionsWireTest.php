@@ -59,11 +59,11 @@ class ExecutionsWireTest extends TestCase
       request: new \ElevenLabs\Agents\Tools\Executions\Requests\GetExecutionsRequest([
         'cursor' => 'cursor',
         'pageSize' => 30,
-        'isError' => false,
+        'isError' => true,
         'agentId' => 'agent_id',
         'branchId' => 'branch_id',
-        'startTime' => 6.31,
-        'endTime' => 2.78
+        'startTime' => 6.87,
+        'endTime' => 9.37
       ]),
       toolId: 'tool_id'
     );

@@ -96,6 +96,12 @@ class McpToolConfigInput extends JsonSerializableType
   public ?string $toolErrorHandlingMode;
 
   /**
+   * How the agent receives a result too large to keep in the conversation. With enabled true, the agent sees a preview of a large result and reads the parts it needs; webhook and API integration tools then accept responses up to 2 MiB when the conversation has read_tool_result. With enabled false, the agent always gets the whole result, and webhook and API integration responses over 256 KiB fail. When omitted or null, a new tool gets enabled true and an update keeps the stored value. A tool returned with null behaves as enabled false.
+   */
+  #[JsonProperty('large_result_handling')]
+  public ?\ElevenLabs\Types\LargeResultHandling $largeResultHandling;
+
+  /**
    * @var value-of<\ElevenLabs\Types\IntegrationType>
    */
   #[JsonProperty('integration_type', required: true)]
@@ -180,6 +186,7 @@ class McpToolConfigInput extends JsonSerializableType
    *   toolCallSound?: ?value-of<\ElevenLabs\Types\ToolCallSoundType>,
    *   toolCallSoundBehavior?: ?value-of<\ElevenLabs\Types\ToolCallSoundBehavior>,
    *   toolErrorHandlingMode?: ?value-of<\ElevenLabs\Types\ToolErrorHandlingMode>,
+   *   largeResultHandling?: ?\ElevenLabs\Types\LargeResultHandling,
    *   parameters?: ?\ElevenLabs\Types\ObjectJsonSchemaPropertyInput,
    *   approvalPolicy?: ?value-of<\ElevenLabs\Types\McpApprovalPolicy>,
    *   mcpInputSchema?: array<string, mixed>|null,
@@ -201,6 +208,7 @@ class McpToolConfigInput extends JsonSerializableType
     $this->toolCallSound = $values['toolCallSound'] ?? null;
     $this->toolCallSoundBehavior = $values['toolCallSoundBehavior'] ?? null;
     $this->toolErrorHandlingMode = $values['toolErrorHandlingMode'] ?? null;
+    $this->largeResultHandling = $values['largeResultHandling'] ?? null;
     $this->integrationType = $values['integrationType'];
     $this->parameters = $values['parameters'] ?? null;
     $this->approvalPolicy = $values['approvalPolicy'] ?? null;
@@ -250,6 +258,9 @@ class McpToolConfigInput extends JsonSerializableType
     }
     if (array_key_exists('toolErrorHandlingMode', $values)) {
       $this->_dirtyFields['tool_error_handling_mode'] = true;
+    }
+    if (array_key_exists('largeResultHandling', $values)) {
+      $this->_dirtyFields['large_result_handling'] = true;
     }
     if (array_key_exists('parameters', $values)) {
       $this->_dirtyFields['parameters'] = true;
@@ -352,6 +363,14 @@ class McpToolConfigInput extends JsonSerializableType
       ];
     }
 
+    if ($this->largeResultHandling !== null) {
+      $parts[] = [
+        'name' => 'large_result_handling',
+        'contents' => json_encode($this->largeResultHandling),
+        'headers' => ['Content-Type' => 'application/json']
+      ];
+    }
+
     $parts[] = [
       'name' => 'integration_type',
       'contents' => $this->integrationType
@@ -431,6 +450,7 @@ class McpToolConfigInput extends JsonSerializableType
     foreach ($this->assignments ?? [] as $item) {
       $item->validate();
     }
+    $this->largeResultHandling?->validate();
     $this->parameters?->validate();
   }
 }

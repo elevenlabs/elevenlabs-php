@@ -562,7 +562,7 @@ class TriageTicketsWireTest extends TestCase
     $sdk = new ElevenLabs(options: ['client' => $transport]);
 
     $turnCommentRequestModel = new \ElevenLabs\Types\TurnCommentRequestModel([
-      'turnIndex' => 8,
+      'turnIndex' => 3,
       'comment' => 'comment'
     ]);
 
@@ -1096,7 +1096,7 @@ class TriageTicketsWireTest extends TestCase
     $sdk = new ElevenLabs(options: ['client' => $transport]);
 
     $request = new \ElevenLabs\Types\AddTurnCommentRequestModel([
-      'turnIndex' => 3,
+      'turnIndex' => 8,
       'comment' => 'comment'
     ]);
     $sdk->agents->triageTickets->addTurnComment(

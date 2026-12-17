@@ -27,7 +27,7 @@ class UpdateAuthConnectionsResponse extends JsonSerializableType
   public readonly string $authType;
 
   /**
-   * @var \ElevenLabs\Types\OAuth2ClientCredsResponse|\ElevenLabs\Types\RefreshTokenAuthResponse|\ElevenLabs\Types\BasicAuthResponse|\ElevenLabs\Types\BearerAuthResponse|\ElevenLabs\Types\OAuth2JwtResponse|\ElevenLabs\Types\PrivateKeyJwtResponse|\ElevenLabs\Types\MtlsAuthResponse|\ElevenLabs\Types\CustomHeaderAuthResponse|\ElevenLabs\Types\ApiIntegrationOAuth2AuthCodeResponse|\ElevenLabs\Types\ApiIntegrationOAuth2CustomAppResponse|\ElevenLabs\Types\WhatsAppAuthResponse|\ElevenLabs\Types\SlackBotAuthResponse|\ElevenLabs\Types\UrlSecretAuthResponse|array<string, mixed> The value, exactly one of the variant types
+   * @var \ElevenLabs\Types\OAuth2ClientCredsResponse|\ElevenLabs\Types\RefreshTokenAuthResponse|\ElevenLabs\Types\OAuth2PasswordGrantResponse|\ElevenLabs\Types\BasicAuthResponse|\ElevenLabs\Types\BearerAuthResponse|\ElevenLabs\Types\OAuth2JwtResponse|\ElevenLabs\Types\PrivateKeyJwtResponse|\ElevenLabs\Types\MtlsAuthResponse|\ElevenLabs\Types\CustomHeaderAuthResponse|\ElevenLabs\Types\ApiIntegrationOAuth2AuthCodeResponse|\ElevenLabs\Types\ApiIntegrationOAuth2CustomAppResponse|\ElevenLabs\Types\WhatsAppAuthResponse|\ElevenLabs\Types\SlackBotAuthResponse|\ElevenLabs\Types\UrlSecretAuthResponse|array<string, mixed> The value, exactly one of the variant types
    */
   public readonly mixed $value;
 
@@ -72,7 +72,7 @@ class UpdateAuthConnectionsResponse extends JsonSerializableType
 
   /**
    * Private constructor - use factory methods to create instances
-   * @param \ElevenLabs\Types\OAuth2ClientCredsResponse|\ElevenLabs\Types\RefreshTokenAuthResponse|\ElevenLabs\Types\BasicAuthResponse|\ElevenLabs\Types\BearerAuthResponse|\ElevenLabs\Types\OAuth2JwtResponse|\ElevenLabs\Types\PrivateKeyJwtResponse|\ElevenLabs\Types\MtlsAuthResponse|\ElevenLabs\Types\CustomHeaderAuthResponse|\ElevenLabs\Types\ApiIntegrationOAuth2AuthCodeResponse|\ElevenLabs\Types\ApiIntegrationOAuth2CustomAppResponse|\ElevenLabs\Types\WhatsAppAuthResponse|\ElevenLabs\Types\SlackBotAuthResponse|\ElevenLabs\Types\UrlSecretAuthResponse|array<string, mixed> $value
+   * @param \ElevenLabs\Types\OAuth2ClientCredsResponse|\ElevenLabs\Types\RefreshTokenAuthResponse|\ElevenLabs\Types\OAuth2PasswordGrantResponse|\ElevenLabs\Types\BasicAuthResponse|\ElevenLabs\Types\BearerAuthResponse|\ElevenLabs\Types\OAuth2JwtResponse|\ElevenLabs\Types\PrivateKeyJwtResponse|\ElevenLabs\Types\MtlsAuthResponse|\ElevenLabs\Types\CustomHeaderAuthResponse|\ElevenLabs\Types\ApiIntegrationOAuth2AuthCodeResponse|\ElevenLabs\Types\ApiIntegrationOAuth2CustomAppResponse|\ElevenLabs\Types\WhatsAppAuthResponse|\ElevenLabs\Types\SlackBotAuthResponse|\ElevenLabs\Types\UrlSecretAuthResponse|array<string, mixed> $value
    */
   private function __construct($value, int $typeIndex)
   {
@@ -81,17 +81,18 @@ class UpdateAuthConnectionsResponse extends JsonSerializableType
     $this->authType = match ($typeIndex) {
       0 => 'oauth2_client_credentials',
       1 => 'refresh_token_auth',
-      2 => 'basic_auth',
-      3 => 'bearer_auth',
-      4 => 'oauth2_jwt',
-      5 => 'private_key_jwt',
-      6 => 'mtls',
-      7 => 'custom_header_auth',
-      8 => 'api_integration_oauth2_auth_code',
-      9 => 'api_integration_oauth2_custom_app',
-      10 => 'whatsapp_auth',
-      11 => 'slack_bot_auth',
-      12 => 'url_secret',
+      2 => 'oauth2_password_grant',
+      3 => 'basic_auth',
+      4 => 'bearer_auth',
+      5 => 'oauth2_jwt',
+      6 => 'private_key_jwt',
+      7 => 'mtls',
+      8 => 'custom_header_auth',
+      9 => 'api_integration_oauth2_auth_code',
+      10 => 'api_integration_oauth2_custom_app',
+      11 => 'whatsapp_auth',
+      12 => 'slack_bot_auth',
+      13 => 'url_secret',
       self::UNKNOWN => '_unknown',
       default => throw new \UnexpectedValueException("Unknown type index: $typeIndex")
     };
@@ -117,11 +118,20 @@ class UpdateAuthConnectionsResponse extends JsonSerializableType
   }
 
   /**
+   * Create a UpdateAuthConnectionsResponse instance containing a \ElevenLabs\Types\OAuth2PasswordGrantResponse
+   */
+  public static function oauth2PasswordGrant(
+    \ElevenLabs\Types\OAuth2PasswordGrantResponse $oauth2PasswordGrant
+  ): self {
+    return new self($oauth2PasswordGrant, 2);
+  }
+
+  /**
    * Create a UpdateAuthConnectionsResponse instance containing a \ElevenLabs\Types\BasicAuthResponse
    */
   public static function basicAuth(\ElevenLabs\Types\BasicAuthResponse $basicAuth): self
   {
-    return new self($basicAuth, 2);
+    return new self($basicAuth, 3);
   }
 
   /**
@@ -129,7 +139,7 @@ class UpdateAuthConnectionsResponse extends JsonSerializableType
    */
   public static function bearerAuth(\ElevenLabs\Types\BearerAuthResponse $bearerAuth): self
   {
-    return new self($bearerAuth, 3);
+    return new self($bearerAuth, 4);
   }
 
   /**
@@ -137,7 +147,7 @@ class UpdateAuthConnectionsResponse extends JsonSerializableType
    */
   public static function oauth2Jwt(\ElevenLabs\Types\OAuth2JwtResponse $oauth2Jwt): self
   {
-    return new self($oauth2Jwt, 4);
+    return new self($oauth2Jwt, 5);
   }
 
   /**
@@ -145,7 +155,7 @@ class UpdateAuthConnectionsResponse extends JsonSerializableType
    */
   public static function privateKeyJwt(\ElevenLabs\Types\PrivateKeyJwtResponse $privateKeyJwt): self
   {
-    return new self($privateKeyJwt, 5);
+    return new self($privateKeyJwt, 6);
   }
 
   /**
@@ -153,7 +163,7 @@ class UpdateAuthConnectionsResponse extends JsonSerializableType
    */
   public static function mtls(\ElevenLabs\Types\MtlsAuthResponse $mtls): self
   {
-    return new self($mtls, 6);
+    return new self($mtls, 7);
   }
 
   /**
@@ -162,7 +172,7 @@ class UpdateAuthConnectionsResponse extends JsonSerializableType
   public static function customHeaderAuth(
     \ElevenLabs\Types\CustomHeaderAuthResponse $customHeaderAuth
   ): self {
-    return new self($customHeaderAuth, 7);
+    return new self($customHeaderAuth, 8);
   }
 
   /**
@@ -171,7 +181,7 @@ class UpdateAuthConnectionsResponse extends JsonSerializableType
   public static function apiIntegrationOauth2AuthCode(
     \ElevenLabs\Types\ApiIntegrationOAuth2AuthCodeResponse $apiIntegrationOauth2AuthCode
   ): self {
-    return new self($apiIntegrationOauth2AuthCode, 8);
+    return new self($apiIntegrationOauth2AuthCode, 9);
   }
 
   /**
@@ -180,7 +190,7 @@ class UpdateAuthConnectionsResponse extends JsonSerializableType
   public static function apiIntegrationOauth2CustomApp(
     \ElevenLabs\Types\ApiIntegrationOAuth2CustomAppResponse $apiIntegrationOauth2CustomApp
   ): self {
-    return new self($apiIntegrationOauth2CustomApp, 9);
+    return new self($apiIntegrationOauth2CustomApp, 10);
   }
 
   /**
@@ -188,7 +198,7 @@ class UpdateAuthConnectionsResponse extends JsonSerializableType
    */
   public static function whatsappAuth(\ElevenLabs\Types\WhatsAppAuthResponse $whatsappAuth): self
   {
-    return new self($whatsappAuth, 10);
+    return new self($whatsappAuth, 11);
   }
 
   /**
@@ -196,7 +206,7 @@ class UpdateAuthConnectionsResponse extends JsonSerializableType
    */
   public static function slackBotAuth(\ElevenLabs\Types\SlackBotAuthResponse $slackBotAuth): self
   {
-    return new self($slackBotAuth, 11);
+    return new self($slackBotAuth, 12);
   }
 
   /**
@@ -204,7 +214,7 @@ class UpdateAuthConnectionsResponse extends JsonSerializableType
    */
   public static function urlSecret(\ElevenLabs\Types\UrlSecretAuthResponse $urlSecret): self
   {
-    return new self($urlSecret, 12);
+    return new self($urlSecret, 13);
   }
 
   // Type checking methods
@@ -225,11 +235,19 @@ class UpdateAuthConnectionsResponse extends JsonSerializableType
   }
 
   /**
+   * Check if this UpdateAuthConnectionsResponse contains a \ElevenLabs\Types\OAuth2PasswordGrantResponse
+   */
+  public function isOauth2PasswordGrant(): bool
+  {
+    return $this->typeIndex === 2;
+  }
+
+  /**
    * Check if this UpdateAuthConnectionsResponse contains a \ElevenLabs\Types\BasicAuthResponse
    */
   public function isBasicAuth(): bool
   {
-    return $this->typeIndex === 2;
+    return $this->typeIndex === 3;
   }
 
   /**
@@ -237,7 +255,7 @@ class UpdateAuthConnectionsResponse extends JsonSerializableType
    */
   public function isBearerAuth(): bool
   {
-    return $this->typeIndex === 3;
+    return $this->typeIndex === 4;
   }
 
   /**
@@ -245,7 +263,7 @@ class UpdateAuthConnectionsResponse extends JsonSerializableType
    */
   public function isOauth2Jwt(): bool
   {
-    return $this->typeIndex === 4;
+    return $this->typeIndex === 5;
   }
 
   /**
@@ -253,7 +271,7 @@ class UpdateAuthConnectionsResponse extends JsonSerializableType
    */
   public function isPrivateKeyJwt(): bool
   {
-    return $this->typeIndex === 5;
+    return $this->typeIndex === 6;
   }
 
   /**
@@ -261,7 +279,7 @@ class UpdateAuthConnectionsResponse extends JsonSerializableType
    */
   public function isMtls(): bool
   {
-    return $this->typeIndex === 6;
+    return $this->typeIndex === 7;
   }
 
   /**
@@ -269,7 +287,7 @@ class UpdateAuthConnectionsResponse extends JsonSerializableType
    */
   public function isCustomHeaderAuth(): bool
   {
-    return $this->typeIndex === 7;
+    return $this->typeIndex === 8;
   }
 
   /**
@@ -277,7 +295,7 @@ class UpdateAuthConnectionsResponse extends JsonSerializableType
    */
   public function isApiIntegrationOauth2AuthCode(): bool
   {
-    return $this->typeIndex === 8;
+    return $this->typeIndex === 9;
   }
 
   /**
@@ -285,7 +303,7 @@ class UpdateAuthConnectionsResponse extends JsonSerializableType
    */
   public function isApiIntegrationOauth2CustomApp(): bool
   {
-    return $this->typeIndex === 9;
+    return $this->typeIndex === 10;
   }
 
   /**
@@ -293,7 +311,7 @@ class UpdateAuthConnectionsResponse extends JsonSerializableType
    */
   public function isWhatsappAuth(): bool
   {
-    return $this->typeIndex === 10;
+    return $this->typeIndex === 11;
   }
 
   /**
@@ -301,7 +319,7 @@ class UpdateAuthConnectionsResponse extends JsonSerializableType
    */
   public function isSlackBotAuth(): bool
   {
-    return $this->typeIndex === 11;
+    return $this->typeIndex === 12;
   }
 
   /**
@@ -309,7 +327,7 @@ class UpdateAuthConnectionsResponse extends JsonSerializableType
    */
   public function isUrlSecret(): bool
   {
-    return $this->typeIndex === 12;
+    return $this->typeIndex === 13;
   }
 
   // Throwing getters (fail-fast)
@@ -336,6 +354,20 @@ class UpdateAuthConnectionsResponse extends JsonSerializableType
     if (!$this->isRefreshTokenAuth()) {
       throw new \RuntimeException(
         'UpdateAuthConnectionsResponse does not contain \ElevenLabs\Types\RefreshTokenAuthResponse'
+      );
+    }
+    return $this->value;
+  }
+
+  /**
+   * Get the \ElevenLabs\Types\OAuth2PasswordGrantResponse value
+   * @throws \RuntimeException if this UpdateAuthConnectionsResponse does not contain a \ElevenLabs\Types\OAuth2PasswordGrantResponse
+   */
+  public function asOauth2PasswordGrant(): \ElevenLabs\Types\OAuth2PasswordGrantResponse
+  {
+    if (!$this->isOauth2PasswordGrant()) {
+      throw new \RuntimeException(
+        'UpdateAuthConnectionsResponse does not contain \ElevenLabs\Types\OAuth2PasswordGrantResponse'
       );
     }
     return $this->value;
@@ -515,6 +547,15 @@ class UpdateAuthConnectionsResponse extends JsonSerializableType
   }
 
   /**
+   * Try to get the \ElevenLabs\Types\OAuth2PasswordGrantResponse value
+   * @return \ElevenLabs\Types\OAuth2PasswordGrantResponse|null Returns the value if this UpdateAuthConnectionsResponse contains a \ElevenLabs\Types\OAuth2PasswordGrantResponse, null otherwise
+   */
+  public function tryAsOauth2PasswordGrant(): ?\ElevenLabs\Types\OAuth2PasswordGrantResponse
+  {
+    return $this->isOauth2PasswordGrant() ? $this->value : null;
+  }
+
+  /**
    * Try to get the \ElevenLabs\Types\BasicAuthResponse value
    * @return \ElevenLabs\Types\BasicAuthResponse|null Returns the value if this UpdateAuthConnectionsResponse contains a \ElevenLabs\Types\BasicAuthResponse, null otherwise
    */
@@ -618,6 +659,7 @@ class UpdateAuthConnectionsResponse extends JsonSerializableType
    * @template T
    * @param callable(\ElevenLabs\Types\OAuth2ClientCredsResponse): T $onOauth2ClientCredentials
    * @param callable(\ElevenLabs\Types\RefreshTokenAuthResponse): T $onRefreshTokenAuth
+   * @param callable(\ElevenLabs\Types\OAuth2PasswordGrantResponse): T $onOauth2PasswordGrant
    * @param callable(\ElevenLabs\Types\BasicAuthResponse): T $onBasicAuth
    * @param callable(\ElevenLabs\Types\BearerAuthResponse): T $onBearerAuth
    * @param callable(\ElevenLabs\Types\OAuth2JwtResponse): T $onOauth2Jwt
@@ -634,6 +676,7 @@ class UpdateAuthConnectionsResponse extends JsonSerializableType
   public function match(
     callable $onOauth2ClientCredentials,
     callable $onRefreshTokenAuth,
+    callable $onOauth2PasswordGrant,
     callable $onBasicAuth,
     callable $onBearerAuth,
     callable $onOauth2Jwt,
@@ -649,17 +692,18 @@ class UpdateAuthConnectionsResponse extends JsonSerializableType
     return match ($this->typeIndex) {
       0 => $onOauth2ClientCredentials($this->value),
       1 => $onRefreshTokenAuth($this->value),
-      2 => $onBasicAuth($this->value),
-      3 => $onBearerAuth($this->value),
-      4 => $onOauth2Jwt($this->value),
-      5 => $onPrivateKeyJwt($this->value),
-      6 => $onMtls($this->value),
-      7 => $onCustomHeaderAuth($this->value),
-      8 => $onApiIntegrationOauth2AuthCode($this->value),
-      9 => $onApiIntegrationOauth2CustomApp($this->value),
-      10 => $onWhatsappAuth($this->value),
-      11 => $onSlackBotAuth($this->value),
-      12 => $onUrlSecret($this->value),
+      2 => $onOauth2PasswordGrant($this->value),
+      3 => $onBasicAuth($this->value),
+      4 => $onBearerAuth($this->value),
+      5 => $onOauth2Jwt($this->value),
+      6 => $onPrivateKeyJwt($this->value),
+      7 => $onMtls($this->value),
+      8 => $onCustomHeaderAuth($this->value),
+      9 => $onApiIntegrationOauth2AuthCode($this->value),
+      10 => $onApiIntegrationOauth2CustomApp($this->value),
+      11 => $onWhatsappAuth($this->value),
+      12 => $onSlackBotAuth($this->value),
+      13 => $onUrlSecret($this->value),
       default => throw new \UnexpectedValueException("Unknown type index: $this->typeIndex")
     };
   }
@@ -689,34 +733,36 @@ class UpdateAuthConnectionsResponse extends JsonSerializableType
           return new self(\ElevenLabs\Types\OAuth2ClientCredsResponse::fromArray($data), 0);
         case 'refresh_token_auth':
           return new self(\ElevenLabs\Types\RefreshTokenAuthResponse::fromArray($data), 1);
+        case 'oauth2_password_grant':
+          return new self(\ElevenLabs\Types\OAuth2PasswordGrantResponse::fromArray($data), 2);
         case 'basic_auth':
-          return new self(\ElevenLabs\Types\BasicAuthResponse::fromArray($data), 2);
+          return new self(\ElevenLabs\Types\BasicAuthResponse::fromArray($data), 3);
         case 'bearer_auth':
-          return new self(\ElevenLabs\Types\BearerAuthResponse::fromArray($data), 3);
+          return new self(\ElevenLabs\Types\BearerAuthResponse::fromArray($data), 4);
         case 'oauth2_jwt':
-          return new self(\ElevenLabs\Types\OAuth2JwtResponse::fromArray($data), 4);
+          return new self(\ElevenLabs\Types\OAuth2JwtResponse::fromArray($data), 5);
         case 'private_key_jwt':
-          return new self(\ElevenLabs\Types\PrivateKeyJwtResponse::fromArray($data), 5);
+          return new self(\ElevenLabs\Types\PrivateKeyJwtResponse::fromArray($data), 6);
         case 'mtls':
-          return new self(\ElevenLabs\Types\MtlsAuthResponse::fromArray($data), 6);
+          return new self(\ElevenLabs\Types\MtlsAuthResponse::fromArray($data), 7);
         case 'custom_header_auth':
-          return new self(\ElevenLabs\Types\CustomHeaderAuthResponse::fromArray($data), 7);
+          return new self(\ElevenLabs\Types\CustomHeaderAuthResponse::fromArray($data), 8);
         case 'api_integration_oauth2_auth_code':
           return new self(
             \ElevenLabs\Types\ApiIntegrationOAuth2AuthCodeResponse::fromArray($data),
-            8
+            9
           );
         case 'api_integration_oauth2_custom_app':
           return new self(
             \ElevenLabs\Types\ApiIntegrationOAuth2CustomAppResponse::fromArray($data),
-            9
+            10
           );
         case 'whatsapp_auth':
-          return new self(\ElevenLabs\Types\WhatsAppAuthResponse::fromArray($data), 10);
+          return new self(\ElevenLabs\Types\WhatsAppAuthResponse::fromArray($data), 11);
         case 'slack_bot_auth':
-          return new self(\ElevenLabs\Types\SlackBotAuthResponse::fromArray($data), 11);
+          return new self(\ElevenLabs\Types\SlackBotAuthResponse::fromArray($data), 12);
         case 'url_secret':
-          return new self(\ElevenLabs\Types\UrlSecretAuthResponse::fromArray($data), 12);
+          return new self(\ElevenLabs\Types\UrlSecretAuthResponse::fromArray($data), 13);
         default:
           // A variant the API added after this SDK was generated: kept, not rejected.
           return new self($data, self::UNKNOWN);
@@ -750,10 +796,22 @@ class UpdateAuthConnectionsResponse extends JsonSerializableType
     }
 
     try {
-      $candidate = \ElevenLabs\Types\BasicAuthResponse::fromArray($data);
+      $candidate = \ElevenLabs\Types\OAuth2PasswordGrantResponse::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
       $candidates[] = ['instance' => $candidate, 'idx' => 2, 'score' => $score];
+    } catch (\Throwable $e) {
+      // Throwable, because under fernMode "this variant does not match" arrives as whatever
+      // the shared deserializer raises — a JsonException for a missing required field, not
+      // just a TypeError. Narrowing it turns a non-matching variant into a fatal.
+      // \ElevenLabs\Types\OAuth2PasswordGrantResponse didn't match, continue to next type
+    }
+
+    try {
+      $candidate = \ElevenLabs\Types\BasicAuthResponse::fromArray($data);
+      // Keys the variant actually mapped = input keys minus the ones it could not place.
+      $score = count($data) - count($candidate->getAdditionalProperties());
+      $candidates[] = ['instance' => $candidate, 'idx' => 3, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -765,7 +823,7 @@ class UpdateAuthConnectionsResponse extends JsonSerializableType
       $candidate = \ElevenLabs\Types\BearerAuthResponse::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 3, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 4, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -777,7 +835,7 @@ class UpdateAuthConnectionsResponse extends JsonSerializableType
       $candidate = \ElevenLabs\Types\OAuth2JwtResponse::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 4, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 5, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -789,7 +847,7 @@ class UpdateAuthConnectionsResponse extends JsonSerializableType
       $candidate = \ElevenLabs\Types\PrivateKeyJwtResponse::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 5, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 6, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -801,7 +859,7 @@ class UpdateAuthConnectionsResponse extends JsonSerializableType
       $candidate = \ElevenLabs\Types\MtlsAuthResponse::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 6, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 7, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -813,7 +871,7 @@ class UpdateAuthConnectionsResponse extends JsonSerializableType
       $candidate = \ElevenLabs\Types\CustomHeaderAuthResponse::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 7, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 8, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -825,7 +883,7 @@ class UpdateAuthConnectionsResponse extends JsonSerializableType
       $candidate = \ElevenLabs\Types\ApiIntegrationOAuth2AuthCodeResponse::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 8, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 9, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -837,7 +895,7 @@ class UpdateAuthConnectionsResponse extends JsonSerializableType
       $candidate = \ElevenLabs\Types\ApiIntegrationOAuth2CustomAppResponse::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 9, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 10, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -849,7 +907,7 @@ class UpdateAuthConnectionsResponse extends JsonSerializableType
       $candidate = \ElevenLabs\Types\WhatsAppAuthResponse::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 10, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 11, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -861,7 +919,7 @@ class UpdateAuthConnectionsResponse extends JsonSerializableType
       $candidate = \ElevenLabs\Types\SlackBotAuthResponse::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 11, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 12, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not
@@ -873,7 +931,7 @@ class UpdateAuthConnectionsResponse extends JsonSerializableType
       $candidate = \ElevenLabs\Types\UrlSecretAuthResponse::fromArray($data);
       // Keys the variant actually mapped = input keys minus the ones it could not place.
       $score = count($data) - count($candidate->getAdditionalProperties());
-      $candidates[] = ['instance' => $candidate, 'idx' => 12, 'score' => $score];
+      $candidates[] = ['instance' => $candidate, 'idx' => 13, 'score' => $score];
     } catch (\Throwable $e) {
       // Throwable, because under fernMode "this variant does not match" arrives as whatever
       // the shared deserializer raises — a JsonException for a missing required field, not

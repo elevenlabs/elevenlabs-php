@@ -117,13 +117,13 @@ class StaffWireTest extends TestCase
     $sdk = new ElevenLabs(options: ['client' => $transport]);
 
     $receptionGroupMembership = new \ElevenLabs\Types\ReceptionGroupMembership([
-      'label' => 'voluptate in nu',
-      'rank' => 2
+      'label' => 'tempor reprehen',
+      'rank' => 0
     ]);
 
     $timeRangeModel = new \ElevenLabs\Types\TimeRangeModel([
       'startHour' => 9,
-      'startMinute' => 0,
+      'startMinute' => 1,
       'endHour' => 17,
       'endMinute' => 30
     ]);
@@ -136,18 +136,18 @@ class StaffWireTest extends TestCase
     $request = new \ElevenLabs\Reception\Staff\Requests\ReceptionCreateStaffRequest([
       'xiWorkspaceId' => 'xi-workspace-id',
       'groups' => [],
-      'ungroupedRank' => 0,
-      'name' => 'qui officia de',
-      'description' => 'adid culpa a',
+      'ungroupedRank' => 5,
+      'name' => 'adipisicin',
+      'description' => 'ut eu exercitat',
       'isActive' => true,
       'email' => 'jane@example.com',
-      'phone' => 'est Ut des',
+      'phone' => 'nostrud ',
       'smsNotificationsOptedIn' => false,
       'photoUrl' => 'https://male-coal.com/',
       'locationId' => 'location_id',
       'workingHours' => $workingHours,
       'displayOnBookingPage' => true,
-      'customerFacingName' => 'dolore fu'
+      'customerFacingName' => 'sit occaecat'
     ]);
     $sdk->reception->staff->create(request: $request);
 
@@ -266,13 +266,13 @@ class StaffWireTest extends TestCase
     $sdk = new ElevenLabs(options: ['client' => $transport]);
 
     $receptionGroupMembership = new \ElevenLabs\Types\ReceptionGroupMembership([
-      'label' => 'voluptate in nu',
-      'rank' => 2
+      'label' => 'tempor reprehen',
+      'rank' => 0
     ]);
 
     $timeRangeModel = new \ElevenLabs\Types\TimeRangeModel([
       'startHour' => 9,
-      'startMinute' => 0,
+      'startMinute' => 1,
       'endHour' => 17,
       'endMinute' => 30
     ]);
@@ -285,18 +285,18 @@ class StaffWireTest extends TestCase
     $request = new \ElevenLabs\Reception\Staff\Requests\ReceptionUpdateStaffRequestPatch([
       'xiWorkspaceId' => 'xi-workspace-id',
       'groups' => [],
-      'ungroupedRank' => 9,
-      'name' => 'Utaliqua',
-      'description' => 'reprehenderi',
-      'isActive' => true,
+      'ungroupedRank' => 6,
+      'name' => 'culpa ',
+      'description' => 'labore ea irur',
+      'isActive' => false,
       'email' => 'jane@example.com',
-      'phone' => 'cillum cupidata',
+      'phone' => 'offici',
       'smsNotificationsOptedIn' => true,
       'photoUrl' => 'https://male-coal.com/',
       'locationId' => 'location_id',
       'workingHours' => $workingHours,
       'displayOnBookingPage' => false,
-      'customerFacingName' => 'sunt '
+      'customerFacingName' => 'innon l'
     ]);
     $sdk->reception->staff->update(
       request: $request,

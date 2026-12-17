@@ -10,6 +10,10 @@ use ElevenLabs\Core\Json\JsonProperty;
 use ElevenLabs\Core\Types\ArrayType;
 
 /**
+ * For the escalate system tool in a simulation, `is_error` picks the outcome
+ * (false: handed over, true: failed) and `mock_result` is ignored. An exact
+ * condition on `escalation_rule` limits the mock to that rule.
+ *
  * The reflective deserializer reconstructs this model with `new static($values)`, so a subclass has
  * to keep a constructor it can call with one associative array.
  *

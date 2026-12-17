@@ -44,6 +44,11 @@ class McpServerResponseModelTest extends TestCase
             "tool_call_sound": "typing",
             "tool_call_sound_behavior": "auto",
             "execution_mode": "immediate",
+            "large_result_handling": {
+                "enabled": true,
+                "max_text_result_length": 262144,
+                "max_voice_result_length": 262144
+            },
             "response_timeout_secs": 5,
             "tool_config_overrides": [
                 {

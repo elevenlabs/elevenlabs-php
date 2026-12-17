@@ -570,13 +570,13 @@ class VoicesWireTest extends TestCase
         'useCases' => [],
         'descriptives' => [],
         'featured' => true,
-        'minNoticePeriodDays' => 6,
-        'includeCustomRates' => true,
+        'minNoticePeriodDays' => 8,
+        'includeCustomRates' => false,
         'includeLiveModerated' => true,
         'readerAppEnabled' => true,
         'ownerId' => 'owner_id',
         'sort' => $sort->value,
-        'page' => 0
+        'page' => 1
       ])
     );
 

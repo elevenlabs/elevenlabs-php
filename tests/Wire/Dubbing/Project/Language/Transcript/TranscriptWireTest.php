@@ -155,7 +155,11 @@ class TranscriptWireTest extends TestCase
     );
     $sdk = new ElevenLabs(options: ['client' => $transport]);
 
-    $request = new \ElevenLabs\Dubbing\Project\Language\Transcript\Requests\BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost();
+    $request = new \ElevenLabs\Dubbing\Project\Language\Transcript\Requests\BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost(
+      [
+        'segmentIds' => []
+      ]
+    );
     $sdk->dubbing->project->language->transcript->regenerate(
       request: $request,
       projectId: 'project_id',

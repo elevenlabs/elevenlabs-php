@@ -59,8 +59,8 @@ class SecretsWireTest extends TestCase
     $sdk = new ElevenLabs(options: ['client' => $transport]);
     $sdk->agents->secrets->list(
       request: new \ElevenLabs\Agents\Secrets\Requests\ListSecretsRequest([
-        'pageSize' => 14,
-        'dependencyLimit' => 52,
+        'pageSize' => 33,
+        'dependencyLimit' => 41,
         'search' => 'search',
         'includeDependencies' => true,
         'cursor' => 'cursor'

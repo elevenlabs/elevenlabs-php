@@ -63,7 +63,7 @@ class InvitesWireTest extends TestCase
         'emails' => [],
         'seatType' => $seatType,
         'groupIds' => [],
-        'usageLimit' => 7
+        'usageLimit' => 5
       ]
     );
     $sdk->workspace->invites->createBatch(request: $request);

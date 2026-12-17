@@ -71,8 +71,8 @@ class ProceduresWireTest extends TestCase
     $request = new \ElevenLabs\Reception\Receptionists\Procedures\Requests\ReceptionCreateProcedureRequest(
       [
         'xiWorkspaceId' => 'xi-workspace-id',
-        'name' => 'paria',
-        'trigger' => 'nostrud',
+        'name' => 'ad nostrud ',
+        'trigger' => 'in Lorem n',
         'body' =>
           "1. Ask for the caller\'s name and order number.\n2. Look up the order and read back its status."
       ]
@@ -114,8 +114,8 @@ class ProceduresWireTest extends TestCase
     $request = new \ElevenLabs\Reception\Receptionists\Procedures\Requests\ReceptionUpdateProcedureRequest(
       [
         'xiWorkspaceId' => 'xi-workspace-id',
-        'name' => 'proident',
-        'trigger' => 'dolor qu',
+        'name' => 'in id cillum',
+        'trigger' => 'ad qui',
         'body' =>
           "1. Ask for the caller\'s name and order number.\n2. Look up the order and read back its status."
       ]

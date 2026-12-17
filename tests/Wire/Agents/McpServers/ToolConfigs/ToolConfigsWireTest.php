@@ -50,6 +50,11 @@ class ToolConfigsWireTest extends TestCase
               "tool_call_sound": "typing",
               "tool_call_sound_behavior": "auto",
               "execution_mode": "immediate",
+              "large_result_handling": {
+                  "enabled": true,
+                  "max_text_result_length": 262144,
+                  "max_voice_result_length": 262144
+              },
               "response_timeout_secs": 5,
               "tool_config_overrides": [
                   {
@@ -99,6 +104,12 @@ class ToolConfigsWireTest extends TestCase
 
     $toolExecutionMode = \ElevenLabs\Types\ToolExecutionMode::Immediate->value;
 
+    $largeResultHandling = new \ElevenLabs\Types\LargeResultHandling([
+      'enabled' => false,
+      'maxTextResultLength' => 194144,
+      'maxVoiceResultLength' => 70199
+    ]);
+
     $dynamicVariableAssignmentSource =
       \ElevenLabs\Types\DynamicVariableAssignmentSource::Response->value;
 
@@ -112,7 +123,7 @@ class ToolConfigsWireTest extends TestCase
 
     $constantSchemaOverrideSource = \ElevenLabs\Types\ConstantSchemaOverrideSource::Constant->value;
 
-    $constantSchemaOverrideConstantValue = 'irure ullamco';
+    $constantSchemaOverrideConstantValue = 'amet lab';
 
     $constantSchemaOverride = new \ElevenLabs\Types\ConstantSchemaOverride([
       'source' => $constantSchemaOverrideSource,
@@ -141,20 +152,21 @@ class ToolConfigsWireTest extends TestCase
     $toolResponseMockConfigInput = new \ElevenLabs\Types\ToolResponseMockConfigInput([
       'parameterConditions' => [],
       'mockResult' => 'mock_result',
-      'isError' => true
+      'isError' => false
     ]);
 
     $request = new \ElevenLabs\Agents\McpServers\ToolConfigs\Requests\McpToolConfigOverrideCreateRequestModel(
       [
         'environment' => 'production',
-        'forcePreToolSpeech' => false,
+        'forcePreToolSpeech' => true,
         'preToolSpeech' => $preToolSpeechMode,
-        'disableInterruptions' => false,
+        'disableInterruptions' => true,
         'interruptionMode' => $toolInterruptionMode,
         'toolCallSound' => $mcpToolConfigOverrideCreateRequestModelToolCallSound,
         'toolCallSoundBehavior' => $toolCallSoundBehavior,
         'executionMode' => $toolExecutionMode,
-        'responseTimeoutSecs' => 38,
+        'largeResultHandling' => $largeResultHandling,
+        'responseTimeoutSecs' => 85,
         'assignments' => [],
         'inputOverrides' => [],
         'responseMocks' => [],
@@ -188,6 +200,11 @@ class ToolConfigsWireTest extends TestCase
           "tool_call_sound": "typing",
           "tool_call_sound_behavior": "auto",
           "execution_mode": "immediate",
+          "large_result_handling": {
+              "enabled": true,
+              "max_text_result_length": 262144,
+              "max_voice_result_length": 262144
+          },
           "response_timeout_secs": 5,
           "assignments": [
               {
@@ -271,6 +288,11 @@ class ToolConfigsWireTest extends TestCase
               "tool_call_sound": "typing",
               "tool_call_sound_behavior": "auto",
               "execution_mode": "immediate",
+              "large_result_handling": {
+                  "enabled": true,
+                  "max_text_result_length": 262144,
+                  "max_voice_result_length": 262144
+              },
               "response_timeout_secs": 5,
               "tool_config_overrides": [
                   {
@@ -320,6 +342,12 @@ class ToolConfigsWireTest extends TestCase
 
     $toolExecutionMode = \ElevenLabs\Types\ToolExecutionMode::Immediate->value;
 
+    $largeResultHandling = new \ElevenLabs\Types\LargeResultHandling([
+      'enabled' => false,
+      'maxTextResultLength' => 194144,
+      'maxVoiceResultLength' => 70199
+    ]);
+
     $dynamicVariableAssignmentSource =
       \ElevenLabs\Types\DynamicVariableAssignmentSource::Response->value;
 
@@ -333,7 +361,7 @@ class ToolConfigsWireTest extends TestCase
 
     $constantSchemaOverrideSource = \ElevenLabs\Types\ConstantSchemaOverrideSource::Constant->value;
 
-    $constantSchemaOverrideConstantValue = 'irure ullamco';
+    $constantSchemaOverrideConstantValue = 'amet lab';
 
     $constantSchemaOverride = new \ElevenLabs\Types\ConstantSchemaOverride([
       'source' => $constantSchemaOverrideSource,
@@ -362,7 +390,7 @@ class ToolConfigsWireTest extends TestCase
     $toolResponseMockConfigInput = new \ElevenLabs\Types\ToolResponseMockConfigInput([
       'parameterConditions' => [],
       'mockResult' => 'mock_result',
-      'isError' => true
+      'isError' => false
     ]);
 
     $request = new \ElevenLabs\Agents\McpServers\ToolConfigs\Requests\McpToolConfigOverrideUpdateRequestModel(
@@ -370,12 +398,13 @@ class ToolConfigsWireTest extends TestCase
         'environment' => 'production',
         'forcePreToolSpeech' => false,
         'preToolSpeech' => $preToolSpeechMode,
-        'disableInterruptions' => false,
+        'disableInterruptions' => true,
         'interruptionMode' => $toolInterruptionMode,
         'toolCallSound' => $mcpToolConfigOverrideUpdateRequestModelToolCallSound,
         'toolCallSoundBehavior' => $toolCallSoundBehavior,
         'executionMode' => $toolExecutionMode,
-        'responseTimeoutSecs' => 183,
+        'largeResultHandling' => $largeResultHandling,
+        'responseTimeoutSecs' => 159,
         'assignments' => [],
         'inputOverrides' => [],
         'responseMocks' => []
@@ -436,6 +465,11 @@ class ToolConfigsWireTest extends TestCase
               "tool_call_sound": "typing",
               "tool_call_sound_behavior": "auto",
               "execution_mode": "immediate",
+              "large_result_handling": {
+                  "enabled": true,
+                  "max_text_result_length": 262144,
+                  "max_voice_result_length": 262144
+              },
               "response_timeout_secs": 5,
               "tool_config_overrides": [
                   {

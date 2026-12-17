@@ -36,8 +36,8 @@ class DocumentsWireTest extends TestCase
         'name' => 'name',
         'parentFolderId' => 'parent_folder_id',
         'enableAutoSync' => false,
-        'autoRemove' => false,
-        'minimumFrequencyDays' => 44
+        'autoRemove' => true,
+        'minimumFrequencyDays' => 64
       ]
     );
     $sdk->agents->knowledgeBase->documents->createFromUrl(request: $request);
@@ -115,7 +115,7 @@ class DocumentsWireTest extends TestCase
         'parentFolderId' => 'parent_folder_id',
         'enableAutoSync' => false,
         'autoRemove' => false,
-        'minimumFrequencyDays' => 7
+        'minimumFrequencyDays' => 51
       ]
     );
     $sdk->agents->knowledgeBase->documents->createFolder(request: $request);
@@ -253,8 +253,8 @@ class DocumentsWireTest extends TestCase
         'name' => 'name',
         'content' => 'content',
         'enableAutoSync' => true,
-        'autoRemove' => false,
-        'minimumFrequencyDays' => 132,
+        'autoRemove' => true,
+        'minimumFrequencyDays' => 23,
         'tightenOnly' => true
       ]
     );
@@ -365,8 +365,8 @@ class DocumentsWireTest extends TestCase
     $sdk = new ElevenLabs(options: ['client' => $transport]);
 
     $chunkingOverrideRequestModel = new \ElevenLabs\Types\ChunkingOverrideRequestModel([
-      'maxChunkSize' => 5522912155024196,
-      'overlapPercentage' => 3,
+      'maxChunkSize' => 8786939384819739,
+      'overlapPercentage' => 5,
       'customSeparators' => []
     ]);
 
@@ -591,7 +591,7 @@ class DocumentsWireTest extends TestCase
     $request = new \ElevenLabs\Agents\KnowledgeBase\Documents\Requests\BodyBulkDeleteKnowledgeBaseDocumentsV1ConvaiKnowledgeBaseBulkDeletePost(
       [
         'documentIds' => ['document_ids'],
-        'force' => true
+        'force' => false
       ]
     );
     $sdk->agents->knowledgeBase->documents->bulkDelete(request: $request);

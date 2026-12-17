@@ -41,6 +41,7 @@ enum WorkspaceGroupPermission: string
   case GroupMembersManage = 'group_members_manage';
   case WorkspaceMembersInvite = 'workspace_members_invite';
   case WorkspaceMembersRemove = 'workspace_members_remove';
+  case WorkspaceMembersUpdate = 'workspace_members_update';
   case TermsOfServiceAccept = 'terms_of_service_accept';
   case AuditLogRead = 'audit_log_read';
   case ConversationPrivacyManage = 'conversation_privacy_manage';

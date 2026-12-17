@@ -104,7 +104,7 @@ class AuthConnectionsWireTest extends TestCase
       'tokenUrl' => 'token_url',
       'scopes' => [],
       'extraParams' => [],
-      'basicAuthInHeader' => true,
+      'basicAuthInHeader' => false,
       'clientSecret' => 'client_secret',
       'customHeaders' => []
     ]);

@@ -114,7 +114,7 @@ class WebhooksWireTest extends TestCase
       [
         'isDisabled' => true,
         'name' => 'My Callback Webhook',
-        'retryEnabled' => true,
+        'retryEnabled' => false,
         'requestHeaders' => [],
         'events' => [],
         'logRedactedFields' => []

@@ -88,7 +88,7 @@ class SlaPoliciesWireTest extends TestCase
     $ticketSlaPolicyTargetInput = new \ElevenLabs\Types\TicketSlaPolicyTargetInput([
       'metric' => $slaMetric,
       'priority' => $ticketPriority,
-      'durationSecs' => 6
+      'durationSecs' => 0
     ]);
 
     $request = new \ElevenLabs\CustomerSupport\SlaPolicies\Requests\CreateTicketSlaPolicyRequest([
@@ -173,14 +173,14 @@ class SlaPoliciesWireTest extends TestCase
     $ticketSlaPolicyTargetInput = new \ElevenLabs\Types\TicketSlaPolicyTargetInput([
       'metric' => $slaMetric,
       'priority' => $ticketPriority,
-      'durationSecs' => 6
+      'durationSecs' => 0
     ]);
 
     $request = new \ElevenLabs\CustomerSupport\SlaPolicies\Requests\UpdateTicketSlaPolicyRequest([
       'name' => 'name',
       'description' => 'description',
       'targets' => [$ticketSlaPolicyTargetInput],
-      'archived' => false
+      'archived' => true
     ]);
     $sdk->customerSupport->slaPolicies->update(request: $request, policyId: 'policy_id');
 

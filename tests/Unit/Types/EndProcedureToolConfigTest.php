@@ -18,7 +18,8 @@ class EndProcedureToolConfigTest extends TestCase
                 "procedure_id": "test-value",
                 "version_id": "test-value"
             }
-        }
+        },
+        "completion_behavior": "continue"
     }
     JSON;
 

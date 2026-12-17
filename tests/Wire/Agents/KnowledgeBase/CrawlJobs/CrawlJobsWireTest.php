@@ -93,8 +93,8 @@ class CrawlJobsWireTest extends TestCase
         'parentFolderId' => 'parent_folder_id',
         'enableAutoSync' => true,
         'autoRemove' => false,
-        'autoDiscover' => true,
-        'minimumFrequencyDays' => 99
+        'autoDiscover' => false,
+        'minimumFrequencyDays' => 7
       ]
     );
     $sdk->agents->knowledgeBase->crawlJobs->create(request: $request);

@@ -82,9 +82,9 @@ class TextToSpeechWireTest extends TestCase
       \ElevenLabs\Types\ElevenFlashV25RequestModelId::ElevenFlashV25->value;
 
     $elevenFlashV25VoiceSettings = new \ElevenLabs\Types\ElevenFlashV25VoiceSettings([
-      'stability' => 0.08,
-      'similarityBoost' => 0.73,
-      'speed' => 1.13
+      'stability' => 0.72,
+      'similarityBoost' => 0.22,
+      'speed' => 0.79
     ]);
 
     $request = new \ElevenLabs\Types\ElevenFlashV25Request([

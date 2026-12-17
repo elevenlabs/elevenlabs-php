@@ -36,6 +36,12 @@ class EndProcedureToolResultSuccessModel extends JsonSerializableType
   #[JsonProperty('procedure_name', required: true)]
   public string $procedureName;
 
+  /**
+   * @var ?value-of<\ElevenLabs\Types\EndProcedureCompletionBehavior>
+   */
+  #[JsonProperty('completion_behavior')]
+  public ?string $completionBehavior;
+
   #[JsonProperty('message')]
   public ?string $message;
 
@@ -45,6 +51,7 @@ class EndProcedureToolResultSuccessModel extends JsonSerializableType
    *   procedureName: string,
    *   resultType?: ?value-of<\ElevenLabs\Types\EndProcedureToolResultSuccessModelResultType>,
    *   status?: ?value-of<\ElevenLabs\Types\EndProcedureToolResultSuccessModelStatus>,
+   *   completionBehavior?: ?value-of<\ElevenLabs\Types\EndProcedureCompletionBehavior>,
    *   message?: ?string,
    * } $values
    */
@@ -54,6 +61,7 @@ class EndProcedureToolResultSuccessModel extends JsonSerializableType
     $this->status = $values['status'] ?? 'success';
     $this->procedureId = $values['procedureId'];
     $this->procedureName = $values['procedureName'];
+    $this->completionBehavior = $values['completionBehavior'] ?? null;
     $this->message = $values['message'] ?? null;
 
     $this->_dirtyFields = [
@@ -65,6 +73,9 @@ class EndProcedureToolResultSuccessModel extends JsonSerializableType
     }
     if (array_key_exists('status', $values)) {
       $this->_dirtyFields['status'] = true;
+    }
+    if (array_key_exists('completionBehavior', $values)) {
+      $this->_dirtyFields['completion_behavior'] = true;
     }
     if (array_key_exists('message', $values)) {
       $this->_dirtyFields['message'] = true;
@@ -97,6 +108,13 @@ class EndProcedureToolResultSuccessModel extends JsonSerializableType
       'name' => 'procedure_name',
       'contents' => $this->procedureName
     ];
+
+    if ($this->completionBehavior !== null) {
+      $parts[] = [
+        'name' => 'completion_behavior',
+        'contents' => $this->completionBehavior
+      ];
+    }
 
     if ($this->message !== null) {
       $parts[] = [

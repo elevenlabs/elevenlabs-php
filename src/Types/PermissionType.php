@@ -22,6 +22,8 @@ enum PermissionType: string
   case VoiceGeneration = 'voice_generation';
   case DubbingRead = 'dubbing_read';
   case DubbingWrite = 'dubbing_write';
+  case LipsyncRead = 'lipsync_read';
+  case LipsyncWrite = 'lipsync_write';
   case PronunciationDictionariesRead = 'pronunciation_dictionaries_read';
   case PronunciationDictionariesWrite = 'pronunciation_dictionaries_write';
   case UserRead = 'user_read';
@@ -53,6 +55,7 @@ enum PermissionType: string
   case GroupMembersManage = 'group_members_manage';
   case WorkspaceMembersRead = 'workspace_members_read';
   case WorkspaceMembersInvite = 'workspace_members_invite';
+  case WorkspaceMembersUpdate = 'workspace_members_update';
   case WorkspaceMembersRemove = 'workspace_members_remove';
   case TermsOfServiceAccept = 'terms_of_service_accept';
   case AuditLogRead = 'audit_log_read';

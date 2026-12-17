@@ -21,6 +21,7 @@ use ElevenLabs\User\UserClient;
 use ElevenLabs\Studio\StudioClient;
 use ElevenLabs\PronunciationDictionaries\PronunciationDictionariesClient;
 use ElevenLabs\AudioNative\AudioNativeClient;
+use ElevenLabs\Lipsync\LipsyncClient;
 use ElevenLabs\SpeechToText\SpeechToTextClient;
 use ElevenLabs\Models\ModelsClient;
 use ElevenLabs\ContentProvenance\ContentProvenanceClient;
@@ -71,6 +72,7 @@ class ElevenLabs
   public StudioClient $studio;
   public PronunciationDictionariesClient $pronunciationDictionaries;
   public AudioNativeClient $audioNative;
+  public LipsyncClient $lipsync;
   public SpeechToTextClient $speechToText;
   public ModelsClient $models;
   public ContentProvenanceClient $contentProvenance;
@@ -102,8 +104,8 @@ class ElevenLabs
     $defaultHeaders = [
       'X-Fern-Language' => 'PHP',
       'X-Fern-SDK-Name' => 'ElevenLabs',
-      'X-Fern-SDK-Version' => '1.4.0',
-      'User-Agent' => 'elevenlabs/elevenlabs-php/1.4.0'
+      'X-Fern-SDK-Version' => '1.5.0',
+      'User-Agent' => 'elevenlabs/elevenlabs-php/1.5.0'
     ];
     if ($apiKey != null) {
       $defaultHeaders['xi-api-key'] = $apiKey;
@@ -135,6 +137,7 @@ class ElevenLabs
       $this->options
     );
     $this->audioNative = new AudioNativeClient($this->client, $this->options);
+    $this->lipsync = new LipsyncClient($this->client, $this->options);
     $this->speechToText = new SpeechToTextClient($this->client, $this->options);
     $this->models = new ModelsClient($this->client, $this->options);
     $this->contentProvenance = new ContentProvenanceClient($this->client, $this->options);
@@ -289,6 +292,7 @@ class ElevenLabs
     $this->pronunciationDictionaries->setBaseUrl($url);
     $this->pronunciationDictionaries->rules->setBaseUrl($url);
     $this->audioNative->setBaseUrl($url);
+    $this->lipsync->setBaseUrl($url);
     $this->speechToText->setBaseUrl($url);
     $this->speechToText->transcripts->setBaseUrl($url);
     $this->models->setBaseUrl($url);

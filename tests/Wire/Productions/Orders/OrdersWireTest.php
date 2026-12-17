@@ -37,7 +37,7 @@ class OrdersWireTest extends TestCase
     $sdk->productions->orders->list(
       request: new \ElevenLabs\Productions\Orders\Requests\ListOrdersRequest([
         'pageSize' => 20,
-        'offset' => 7,
+        'offset' => 9,
         'status' => [],
         'startDate' => new \DateTime('2023-07-20T21:03:51.582Z'),
         'endDate' => new \DateTime('2023-07-20T21:03:51.582Z')
@@ -67,7 +67,7 @@ class OrdersWireTest extends TestCase
     $sdk = new ElevenLabs(options: ['client' => $transport]);
 
     $request = new \ElevenLabs\Types\CreateOrderRequest([
-      'sandbox' => true
+      'sandbox' => false
     ]);
     $sdk->productions->orders->create(request: $request);
 
@@ -122,7 +122,7 @@ class OrdersWireTest extends TestCase
       JSON
     );
     $sdk = new ElevenLabs(options: ['client' => $transport]);
-    $sdk->productions->orders->get(orderId: 'prodorder_6c1dtw8bnuc48f630g94hprtlw');
+    $sdk->productions->orders->get(orderId: 'prodorder_7z8jh3g5e8j249pxq0junwpjga');
 
     $this->assertCount(1, $transport->requests);
     $sent = $transport->requests[0];
@@ -156,7 +156,7 @@ class OrdersWireTest extends TestCase
     );
     $sdk->productions->orders->update(
       request: $request,
-      orderId: 'prodorder_mxxkxpu9nsh2o0ihren6kh2coz'
+      orderId: 'prodorder_f21lwlhim1dh7g4qha3j4sfqyd'
     );
 
     $this->assertCount(1, $transport->requests);
@@ -183,7 +183,7 @@ class OrdersWireTest extends TestCase
       JSON
     );
     $sdk = new ElevenLabs(options: ['client' => $transport]);
-    $sdk->productions->orders->submit(orderId: 'prodorder_zap6tq1b0ew3akekfliya7i826');
+    $sdk->productions->orders->submit(orderId: 'prodorder_97m1huh7fmv7mx174ittp321rp');
 
     $this->assertCount(1, $transport->requests);
     $sent = $transport->requests[0];

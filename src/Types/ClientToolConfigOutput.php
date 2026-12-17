@@ -97,6 +97,12 @@ class ClientToolConfigOutput extends JsonSerializableType
   public ?string $toolErrorHandlingMode;
 
   /**
+   * How the agent receives a result too large to keep in the conversation. With enabled true, the agent sees a preview of a large result and reads the parts it needs; webhook and API integration tools then accept responses up to 2 MiB when the conversation has read_tool_result. With enabled false, the agent always gets the whole result, and webhook and API integration responses over 256 KiB fail. When omitted or null, a new tool gets enabled true and an update keeps the stored value. A tool returned with null behaves as enabled false.
+   */
+  #[JsonProperty('large_result_handling')]
+  public ?\ElevenLabs\Types\LargeResultHandling $largeResultHandling;
+
+  /**
    * Schema for any parameters to pass to the client
    */
   #[JsonProperty('parameters')]
@@ -131,6 +137,7 @@ class ClientToolConfigOutput extends JsonSerializableType
    *   toolCallSound?: ?value-of<\ElevenLabs\Types\ToolCallSoundType>,
    *   toolCallSoundBehavior?: ?value-of<\ElevenLabs\Types\ToolCallSoundBehavior>,
    *   toolErrorHandlingMode?: ?value-of<\ElevenLabs\Types\ToolErrorHandlingMode>,
+   *   largeResultHandling?: ?\ElevenLabs\Types\LargeResultHandling,
    *   parameters?: ?\ElevenLabs\Types\ObjectJsonSchemaPropertyOutput,
    *   expectsResponse?: ?bool,
    *   dynamicVariables?: ?\ElevenLabs\Types\DynamicVariablesConfig,
@@ -151,6 +158,7 @@ class ClientToolConfigOutput extends JsonSerializableType
     $this->toolCallSound = $values['toolCallSound'] ?? null;
     $this->toolCallSoundBehavior = $values['toolCallSoundBehavior'] ?? null;
     $this->toolErrorHandlingMode = $values['toolErrorHandlingMode'] ?? null;
+    $this->largeResultHandling = $values['largeResultHandling'] ?? null;
     $this->parameters = $values['parameters'] ?? null;
     $this->expectsResponse = $values['expectsResponse'] ?? null;
     $this->dynamicVariables = $values['dynamicVariables'] ?? null;
@@ -189,6 +197,9 @@ class ClientToolConfigOutput extends JsonSerializableType
     }
     if (array_key_exists('toolErrorHandlingMode', $values)) {
       $this->_dirtyFields['tool_error_handling_mode'] = true;
+    }
+    if (array_key_exists('largeResultHandling', $values)) {
+      $this->_dirtyFields['large_result_handling'] = true;
     }
     if (array_key_exists('parameters', $values)) {
       $this->_dirtyFields['parameters'] = true;
@@ -288,6 +299,14 @@ class ClientToolConfigOutput extends JsonSerializableType
       ];
     }
 
+    if ($this->largeResultHandling !== null) {
+      $parts[] = [
+        'name' => 'large_result_handling',
+        'contents' => json_encode($this->largeResultHandling),
+        'headers' => ['Content-Type' => 'application/json']
+      ];
+    }
+
     if ($this->parameters !== null) {
       $parts[] = [
         'name' => 'parameters',
@@ -334,6 +353,7 @@ class ClientToolConfigOutput extends JsonSerializableType
     foreach ($this->assignments ?? [] as $item) {
       $item->validate();
     }
+    $this->largeResultHandling?->validate();
     $this->parameters?->validate();
     $this->dynamicVariables?->validate();
   }
