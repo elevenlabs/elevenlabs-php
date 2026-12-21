@@ -15,7 +15,7 @@ use ElevenLabs\Utils\Validator;
  *
  * @phpstan-consistent-constructor
  */
-class CreateRealtimeConversationGroupRequestModel extends JsonSerializableType
+class CreateConversationGroupRequestModel extends JsonSerializableType
 {
   use ReflectiveSerialization;
 

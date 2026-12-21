@@ -12,6 +12,8 @@ use ElevenLabs\Utils\Validator;
 
 use ElevenLabs\Core\Client\SseStream;
 
+use ElevenLabs\Exceptions\HttpValidationErrorException;
+
 use ElevenLabs\Agents\Conversations\Audio\AudioClient;
 use ElevenLabs\Agents\Conversations\Files\FilesClient;
 use ElevenLabs\Agents\Conversations\Feedback\FeedbackClient;
@@ -287,27 +289,38 @@ class ConversationsClient extends BaseService
     $debugEventsRequest = $request->debugEventsRequest;
 
     $resolvedConfig = $this->getResolvedConfig($this->getSignedUrlConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/conversation/get-signed-url',
-        method: HttpMethod::GET,
-        query: [
-          'agent_id' => $agentId,
-          'include_conversation_id' => $includeConversationId,
-          'branch_id' => $branchId,
-          'version_id' => $versionId,
-          'environment' => $environment,
-          'debug_events_request' => $debugEventsRequest
-        ]
+
+    $response = $this->sendRequest(
+      'get',
+      '/v1/convai/conversation/get-signed-url',
+      array_merge(
+        [
+          'query' => [
+            'agent_id' => $agentId,
+            'include_conversation_id' => $includeConversationId,
+            'branch_id' => $branchId,
+            'version_id' => $versionId,
+            'environment' => $environment,
+            'debug_events_request' => $debugEventsRequest
+          ]
+        ],
+        ['http_errors' => false]
       ),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
+        $body,
         \ElevenLabs\Types\ConversationSignedUrlResponseModel::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
@@ -347,26 +360,37 @@ class ConversationsClient extends BaseService
     $debugEventsRequest = $request->debugEventsRequest;
 
     $resolvedConfig = $this->getResolvedConfig($this->getWebrtcTokenConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/conversation/token',
-        method: HttpMethod::GET,
-        query: [
-          'agent_id' => $agentId,
-          'participant_name' => $participantName,
-          'branch_id' => $branchId,
-          'version_id' => $versionId,
-          'environment' => $environment,
-          'debug_events_request' => $debugEventsRequest
-        ]
+
+    $response = $this->sendRequest(
+      'get',
+      '/v1/convai/conversation/token',
+      array_merge(
+        [
+          'query' => [
+            'agent_id' => $agentId,
+            'participant_name' => $participantName,
+            'branch_id' => $branchId,
+            'version_id' => $versionId,
+            'environment' => $environment,
+            'debug_events_request' => $debugEventsRequest
+          ]
+        ],
+        ['http_errors' => false]
       ),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\TokenResponseModel::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\TokenResponseModel::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -453,69 +477,80 @@ class ConversationsClient extends BaseService
     Validator::validateNumber($pageSize, 'page_size', min: 1, max: 100);
 
     $resolvedConfig = $this->getResolvedConfig($this->listConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/conversations',
-        method: HttpMethod::GET,
-        query: [
-          'cursor' => $cursor,
-          'agent_id' => $agentId,
-          'visited_agent_ids' => $visitedAgentIds,
-          'visited_agent_branch_ids' => $visitedAgentBranchIds,
-          'triggered_procedure_ids' => $triggeredProcedureIds,
-          'call_successful' => $callSuccessful,
-          'call_start_before_unix' => $callStartBeforeUnix,
-          'call_start_after_unix' => $callStartAfterUnix,
-          'call_duration_min_secs' => $callDurationMinSecs,
-          'call_duration_max_secs' => $callDurationMaxSecs,
-          'rating_max' => $ratingMax,
-          'rating_min' => $ratingMin,
-          'has_feedback_comment' => $hasFeedbackComment,
-          'user_id' => $userId,
-          'evaluation_params' => $evaluationParams,
-          'data_collection_params' => $dataCollectionParams,
-          'dynamic_variable_params' => $dynamicVariableParams,
-          'data_collection_filter' => $dataCollectionFilter,
-          'dynamic_variable_filter' => $dynamicVariableFilter,
-          'data_collection_ids' => $dataCollectionIds,
-          'evaluation_criteria_ids' => $evaluationCriteriaIds,
-          'tool_names' => $toolNames,
-          'tool_names_successful' => $toolNamesSuccessful,
-          'tool_names_errored' => $toolNamesErrored,
-          'tool_ids' => $toolIds,
-          'tool_ids_successful' => $toolIdsSuccessful,
-          'tool_ids_errored' => $toolIdsErrored,
-          'include_invalid_tool_calls' => $includeInvalidToolCalls,
-          'main_languages' => $mainLanguages,
-          'phone_number_ids' => $phoneNumberIds,
-          'whatsapp_phone_number_ids' => $whatsappPhoneNumberIds,
-          'page_size' => $pageSize,
-          'summary_mode' => $summaryMode,
-          'search' => $search,
-          'conversation_initiation_source' => $conversationInitiationSource,
-          'text_only' => $textOnly,
-          'conversation_product_type' => $conversationProductType,
-          'branch_id' => $branchId,
-          'version_id' => $versionId,
-          'parent_conversation_id' => $parentConversationId,
-          'topic_ids' => $topicIds,
-          'exclude_statuses' => $excludeStatuses,
-          'tag_ids' => $tagIds,
-          'workflow_node_entered_id' => $workflowNodeEnteredId,
-          'termination_reasons' => $terminationReasons,
-          'guardrail_types' => $guardrailTypes,
-          'custom_guardrail_names' => $customGuardrailNames,
-          'sort_direction' => $sortDirection
-        ]
+
+    $response = $this->sendRequest(
+      'get',
+      '/v1/convai/conversations',
+      array_merge(
+        [
+          'query' => [
+            'cursor' => $cursor,
+            'agent_id' => $agentId,
+            'visited_agent_ids' => $visitedAgentIds,
+            'visited_agent_branch_ids' => $visitedAgentBranchIds,
+            'triggered_procedure_ids' => $triggeredProcedureIds,
+            'call_successful' => $callSuccessful,
+            'call_start_before_unix' => $callStartBeforeUnix,
+            'call_start_after_unix' => $callStartAfterUnix,
+            'call_duration_min_secs' => $callDurationMinSecs,
+            'call_duration_max_secs' => $callDurationMaxSecs,
+            'rating_max' => $ratingMax,
+            'rating_min' => $ratingMin,
+            'has_feedback_comment' => $hasFeedbackComment,
+            'user_id' => $userId,
+            'evaluation_params' => $evaluationParams,
+            'data_collection_params' => $dataCollectionParams,
+            'dynamic_variable_params' => $dynamicVariableParams,
+            'data_collection_filter' => $dataCollectionFilter,
+            'dynamic_variable_filter' => $dynamicVariableFilter,
+            'data_collection_ids' => $dataCollectionIds,
+            'evaluation_criteria_ids' => $evaluationCriteriaIds,
+            'tool_names' => $toolNames,
+            'tool_names_successful' => $toolNamesSuccessful,
+            'tool_names_errored' => $toolNamesErrored,
+            'tool_ids' => $toolIds,
+            'tool_ids_successful' => $toolIdsSuccessful,
+            'tool_ids_errored' => $toolIdsErrored,
+            'include_invalid_tool_calls' => $includeInvalidToolCalls,
+            'main_languages' => $mainLanguages,
+            'phone_number_ids' => $phoneNumberIds,
+            'whatsapp_phone_number_ids' => $whatsappPhoneNumberIds,
+            'page_size' => $pageSize,
+            'summary_mode' => $summaryMode,
+            'search' => $search,
+            'conversation_initiation_source' => $conversationInitiationSource,
+            'text_only' => $textOnly,
+            'conversation_product_type' => $conversationProductType,
+            'branch_id' => $branchId,
+            'version_id' => $versionId,
+            'parent_conversation_id' => $parentConversationId,
+            'topic_ids' => $topicIds,
+            'exclude_statuses' => $excludeStatuses,
+            'tag_ids' => $tagIds,
+            'workflow_node_entered_id' => $workflowNodeEnteredId,
+            'termination_reasons' => $terminationReasons,
+            'guardrail_types' => $guardrailTypes,
+            'custom_guardrail_names' => $customGuardrailNames,
+            'sort_direction' => $sortDirection
+          ]
+        ],
+        ['http_errors' => false]
       ),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
+        $body,
         \ElevenLabs\Types\GetConversationsPageResponseModel::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
@@ -550,20 +585,26 @@ class ConversationsClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->createConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/conversations',
-        method: HttpMethod::POST,
-        body: $request
-      ),
+
+    $response = $this->sendRequest(
+      'post',
+      '/v1/convai/conversations',
+      array_merge(['json' => $request], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
+        $body,
         \ElevenLabs\Types\CreateAgentConversationResponse::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
@@ -599,23 +640,34 @@ class ConversationsClient extends BaseService
     $reference = $request->reference;
 
     $resolvedConfig = $this->getResolvedConfig($this->resolveConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/conversations/resolve',
-        method: HttpMethod::GET,
-        query: [
-          'agent_id' => $agentId,
-          'reference' => $reference
-        ]
+
+    $response = $this->sendRequest(
+      'get',
+      '/v1/convai/conversations/resolve',
+      array_merge(
+        [
+          'query' => [
+            'agent_id' => $agentId,
+            'reference' => $reference
+          ]
+        ],
+        ['http_errors' => false]
       ),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
+        $body,
         \ElevenLabs\Types\GetConversationResponseModel::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
@@ -652,23 +704,34 @@ class ConversationsClient extends BaseService
     $format = $request->format;
 
     $resolvedConfig = $this->getResolvedConfig($this->getConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/conversations/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($conversationId),
-        method: HttpMethod::GET,
-        query: [
-          'format' => $format
-        ]
+
+    $response = $this->sendRequest(
+      'get',
+      '/v1/convai/conversations/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($conversationId),
+      array_merge(
+        [
+          'query' => [
+            'format' => $format
+          ]
+        ],
+        ['http_errors' => false]
       ),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
+        $body,
         \ElevenLabs\Types\GetConversationResponseModel::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
@@ -699,19 +762,26 @@ class ConversationsClient extends BaseService
   public function delete(string $conversationId, ?array $options = null): mixed
   {
     $resolvedConfig = $this->getResolvedConfig($this->deleteConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/conversations/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($conversationId),
-        method: HttpMethod::DELETE
-      ),
+
+    $response = $this->sendRequest(
+      'delete',
+      '/v1/convai/conversations/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($conversationId),
+      array_merge([], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = $this->decodeJson($data);
+      $result = $this->decodeJson($body);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -748,24 +818,35 @@ class ConversationsClient extends BaseService
     Validator::validateNumber($maxMessages, 'max_messages', min: 1, max: 200);
 
     $resolvedConfig = $this->getResolvedConfig($this->getSummaryConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/conversations/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($conversationId) .
-          '/summary',
-        method: HttpMethod::GET,
-        query: [
-          'max_messages' => $maxMessages
-        ]
+
+    $response = $this->sendRequest(
+      'get',
+      '/v1/convai/conversations/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($conversationId) .
+        '/summary',
+      array_merge(
+        [
+          'query' => [
+            'max_messages' => $maxMessages
+          ]
+        ],
+        ['http_errors' => false]
       ),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
+        $body,
         \ElevenLabs\Types\GetConversationSummaryResponseModel::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
@@ -805,24 +886,35 @@ class ConversationsClient extends BaseService
     Validator::validateNumber($pageSize, 'page_size', min: 1, max: 20);
 
     $resolvedConfig = $this->getResolvedConfig($this->getSipMessagesConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/conversations/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($conversationId) .
-          '/sip-messages',
-        method: HttpMethod::GET,
-        query: [
-          'page_size' => $pageSize,
-          'cursor' => $cursor
-        ]
+
+    $response = $this->sendRequest(
+      'get',
+      '/v1/convai/conversations/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($conversationId) .
+        '/sip-messages',
+      array_merge(
+        [
+          'query' => [
+            'page_size' => $pageSize,
+            'cursor' => $cursor
+          ]
+        ],
+        ['http_errors' => false]
       ),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\GetSipLogMessagesResponse::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\GetSipLogMessagesResponse::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -857,21 +949,27 @@ class ConversationsClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->sendMessageConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/conversations/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($conversationId) .
-          '/messages',
-        method: HttpMethod::POST,
-        body: $request
-      ),
+
+    $response = $this->sendRequest(
+      'post',
+      '/v1/convai/conversations/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($conversationId) .
+        '/messages',
+      array_merge(['json' => $request], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\ConversationTurn::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\ConversationTurn::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -938,21 +1036,28 @@ class ConversationsClient extends BaseService
     Validator::validateString($turnId, 'turn_id', maxLength: 20, pattern: '^[1-9][0-9]*$');
 
     $resolvedConfig = $this->getResolvedConfig($this->getTurnConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/conversations/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($conversationId) .
-          '/turns/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($turnId),
-        method: HttpMethod::GET
-      ),
+
+    $response = $this->sendRequest(
+      'get',
+      '/v1/convai/conversations/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($conversationId) .
+        '/turns/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($turnId),
+      array_merge([], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\ConversationTurn::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\ConversationTurn::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -987,21 +1092,27 @@ class ConversationsClient extends BaseService
     $request?->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->stopTurnConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/conversations/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($conversationId) .
-          '/stop',
-        method: HttpMethod::POST,
-        body: $request
-      ),
+
+    $response = $this->sendRequest(
+      'post',
+      '/v1/convai/conversations/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($conversationId) .
+        '/stop',
+      array_merge(['json' => $request], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\ConversationTurn::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\ConversationTurn::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",

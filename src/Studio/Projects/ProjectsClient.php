@@ -9,6 +9,8 @@ use ElevenLabs\Core\Json\JsonApiRequest;
 use ElevenLabs\Core\Client\HttpMethod;
 use ElevenLabs\Utils\Serializer;
 
+use ElevenLabs\Exceptions\HttpValidationErrorException;
+
 use ElevenLabs\Studio\Projects\PronunciationDictionaries\PronunciationDictionariesClient;
 use ElevenLabs\Studio\Projects\Content\ContentClient;
 use ElevenLabs\Studio\Projects\Chapters\ChaptersClient;
@@ -160,18 +162,25 @@ class ProjectsClient extends BaseService
   public function list(?array $options = null): ?\ElevenLabs\Types\GetProjectsResponse
   {
     $resolvedConfig = $this->getResolvedConfig($this->listConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/studio/projects',
-        method: HttpMethod::GET
-      ),
+
+    $response = $this->sendRequest(
+      'get',
+      '/v1/studio/projects',
+      array_merge([], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\GetProjectsResponse::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\GetProjectsResponse::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -204,16 +213,25 @@ class ProjectsClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->createConfig, $options);
+
     $response = $this->sendRequest(
       'post',
       '/v1/studio/projects',
-      ['multipart' => $request->toMultipart()],
+      array_merge(['multipart' => $request->toMultipart()], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\AddProjectResponseModel::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\AddProjectResponseModel::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -248,22 +266,32 @@ class ProjectsClient extends BaseService
     $shareId = $request->shareId;
 
     $resolvedConfig = $this->getResolvedConfig($this->getConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/studio/projects/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($projectId),
-        method: HttpMethod::GET,
-        query: [
-          'share_id' => $shareId
-        ]
+
+    $response = $this->sendRequest(
+      'get',
+      '/v1/studio/projects/' . \ElevenLabs\Core\Client\RawClient::encodePathParam($projectId),
+      array_merge(
+        [
+          'query' => [
+            'share_id' => $shareId
+          ]
+        ],
+        ['http_errors' => false]
       ),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\ProjectExtendedResponse::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\ProjectExtendedResponse::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -298,20 +326,25 @@ class ProjectsClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->updateConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/studio/projects/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($projectId),
-        method: HttpMethod::POST,
-        body: $request
-      ),
+
+    $response = $this->sendRequest(
+      'post',
+      '/v1/studio/projects/' . \ElevenLabs\Core\Client\RawClient::encodePathParam($projectId),
+      array_merge(['json' => $request], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\EditProjectResponseModel::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\EditProjectResponseModel::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -342,19 +375,25 @@ class ProjectsClient extends BaseService
     ?array $options = null
   ): ?\ElevenLabs\Types\DeleteProjectResponseModel {
     $resolvedConfig = $this->getResolvedConfig($this->deleteConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/studio/projects/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($projectId),
-        method: HttpMethod::DELETE
-      ),
+
+    $response = $this->sendRequest(
+      'delete',
+      '/v1/studio/projects/' . \ElevenLabs\Core\Client\RawClient::encodePathParam($projectId),
+      array_merge([], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\DeleteProjectResponseModel::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\DeleteProjectResponseModel::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -368,6 +407,7 @@ class ProjectsClient extends BaseService
    * Starts conversion of a Studio project and all of its chapters.
    *
    * @param string $projectId The ID of the project to be used. You can use the [List projects](/docs/api-reference/studio/get-projects) endpoint to list all the available projects.
+   * @param \ElevenLabs\Studio\Projects\Requests\ConvertProjectsRequest $request Request parameters
    * @param ?array{
    *   baseUrl?: string,
    *   maxRetries?: int,
@@ -382,24 +422,41 @@ class ProjectsClient extends BaseService
    */
   public function convert(
     string $projectId,
+    \ElevenLabs\Studio\Projects\Requests\ConvertProjectsRequest $request = new \ElevenLabs\Studio\Projects\Requests\ConvertProjectsRequest(),
     ?array $options = null
   ): ?\ElevenLabs\Types\ConvertProjectResponseModel {
+    $regenerateOutdated = $request->regenerateOutdated;
+
     $resolvedConfig = $this->getResolvedConfig($this->convertConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/studio/projects/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($projectId) .
-          '/convert',
-        method: HttpMethod::POST
+
+    $response = $this->sendRequest(
+      'post',
+      '/v1/studio/projects/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($projectId) .
+        '/convert',
+      array_merge(
+        [
+          'query' => [
+            'regenerate_outdated' => $regenerateOutdated
+          ]
+        ],
+        ['http_errors' => false]
       ),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
+        $body,
         \ElevenLabs\Types\ConvertProjectResponseModel::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
@@ -432,21 +489,28 @@ class ProjectsClient extends BaseService
     ?array $options = null
   ): ?\ElevenLabs\Types\ProjectMutedTracksResponseModel {
     $resolvedConfig = $this->getResolvedConfig($this->getMutedTracksConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/studio/projects/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($projectId) .
-          '/muted-tracks',
-        method: HttpMethod::GET
-      ),
+
+    $response = $this->sendRequest(
+      'get',
+      '/v1/studio/projects/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($projectId) .
+        '/muted-tracks',
+      array_merge([], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
+        $body,
         \ElevenLabs\Types\ProjectMutedTracksResponseModel::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {

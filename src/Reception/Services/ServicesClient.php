@@ -9,6 +9,8 @@ use ElevenLabs\Core\Json\JsonApiRequest;
 use ElevenLabs\Core\Client\HttpMethod;
 use ElevenLabs\Utils\Serializer;
 
+use ElevenLabs\Exceptions\HttpValidationErrorException;
+
 /**
  * Service class containing API endpoint methods.
  *
@@ -135,27 +137,38 @@ class ServicesClient extends BaseService
     $xiWorkspaceId = $request->xiWorkspaceId;
 
     $resolvedConfig = $this->getResolvedConfig($this->listConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/reception/services',
-        method: HttpMethod::GET,
-        headers: [
-          'xi-workspace-id' => $xiWorkspaceId
+
+    $response = $this->sendRequest(
+      'get',
+      '/v1/reception/services',
+      array_merge(
+        [
+          'headers' => [
+            'xi-workspace-id' => $xiWorkspaceId
+          ],
+          'query' => [
+            'staff_id' => $staffId,
+            'asset_id' => $assetId,
+            'is_active' => $isActive,
+            'kind' => $kind
+          ]
         ],
-        query: [
-          'staff_id' => $staffId,
-          'asset_id' => $assetId,
-          'is_active' => $isActive,
-          'kind' => $kind
-        ]
+        ['http_errors' => false]
       ),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\ReceptionService::class . '[]');
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\ReceptionService::class . '[]');
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -190,22 +203,33 @@ class ServicesClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->createConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/reception/services',
-        method: HttpMethod::POST,
-        headers: [
-          'xi-workspace-id' => $xiWorkspaceId
+
+    $response = $this->sendRequest(
+      'post',
+      '/v1/reception/services',
+      array_merge(
+        [
+          'json' => $request,
+          'headers' => [
+            'xi-workspace-id' => $xiWorkspaceId
+          ]
         ],
-        body: $request
+        ['http_errors' => false]
       ),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\ReceptionService::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\ReceptionService::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -240,22 +264,32 @@ class ServicesClient extends BaseService
     $xiWorkspaceId = $request->xiWorkspaceId;
 
     $resolvedConfig = $this->getResolvedConfig($this->getConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/reception/services/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($serviceId),
-        method: HttpMethod::GET,
-        headers: [
-          'xi-workspace-id' => $xiWorkspaceId
-        ]
+
+    $response = $this->sendRequest(
+      'get',
+      '/v1/reception/services/' . \ElevenLabs\Core\Client\RawClient::encodePathParam($serviceId),
+      array_merge(
+        [
+          'headers' => [
+            'xi-workspace-id' => $xiWorkspaceId
+          ]
+        ],
+        ['http_errors' => false]
       ),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\ReceptionService::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\ReceptionService::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -292,24 +326,34 @@ class ServicesClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->updateConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/reception/services/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($serviceId),
-        method: HttpMethod::PUT,
-        headers: [
-          'xi-workspace-id' => $xiWorkspaceId
+
+    $response = $this->sendRequest(
+      'put',
+      '/v1/reception/services/' . \ElevenLabs\Core\Client\RawClient::encodePathParam($serviceId),
+      array_merge(
+        [
+          'json' => $request,
+          'headers' => [
+            'xi-workspace-id' => $xiWorkspaceId
+          ]
         ],
-        body: $request
+        ['http_errors' => false]
       ),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
+        $body,
         \ElevenLabs\Types\ReceptionServiceUpdateResponse::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
@@ -346,22 +390,32 @@ class ServicesClient extends BaseService
     $xiWorkspaceId = $request->xiWorkspaceId;
 
     $resolvedConfig = $this->getResolvedConfig($this->deleteConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/reception/services/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($serviceId),
-        method: HttpMethod::DELETE,
-        headers: [
-          'xi-workspace-id' => $xiWorkspaceId
-        ]
+
+    $response = $this->sendRequest(
+      'delete',
+      '/v1/reception/services/' . \ElevenLabs\Core\Client\RawClient::encodePathParam($serviceId),
+      array_merge(
+        [
+          'headers' => [
+            'xi-workspace-id' => $xiWorkspaceId
+          ]
+        ],
+        ['http_errors' => false]
       ),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = $this->decodeJson($data);
+      $result = $this->decodeJson($body);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -399,28 +453,39 @@ class ServicesClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->confirmUpdateConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/reception/services/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($serviceId) .
-          '/confirm-update',
-        method: HttpMethod::POST,
-        headers: [
-          'xi-workspace-id' => $xiWorkspaceId
+
+    $response = $this->sendRequest(
+      'post',
+      '/v1/reception/services/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($serviceId) .
+        '/confirm-update',
+      array_merge(
+        [
+          'json' => $request,
+          'headers' => [
+            'xi-workspace-id' => $xiWorkspaceId
+          ],
+          'query' => [
+            'reprice' => $reprice
+          ]
         ],
-        query: [
-          'reprice' => $reprice
-        ],
-        body: $request
+        ['http_errors' => false]
       ),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
+        $body,
         \ElevenLabs\Types\ReceptionServiceUpdateResponse::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {

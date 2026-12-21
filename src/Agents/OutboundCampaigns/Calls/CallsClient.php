@@ -10,6 +10,8 @@ use ElevenLabs\Core\Client\HttpMethod;
 use ElevenLabs\Utils\Serializer;
 use ElevenLabs\Utils\Validator;
 
+use ElevenLabs\Exceptions\HttpValidationErrorException;
+
 /**
  * Service class containing API endpoint methods.
  *
@@ -81,28 +83,39 @@ class CallsClient extends BaseService
     Validator::validateNumber($pageSize, 'page_size', min: 1, max: 500);
 
     $resolvedConfig = $this->getResolvedConfig($this->listConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/outbound-campaigns/campaigns/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($campaignId) .
-          '/calls',
-        method: HttpMethod::GET,
-        query: [
-          'page_size' => $pageSize,
-          'lead_id' => $leadId,
-          'status' => $status,
-          'call_result' => $callResult,
-          'stage' => $stage,
-          'cursor' => $cursor
-        ]
+
+    $response = $this->sendRequest(
+      'get',
+      '/v1/convai/outbound-campaigns/campaigns/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($campaignId) .
+        '/calls',
+      array_merge(
+        [
+          'query' => [
+            'page_size' => $pageSize,
+            'lead_id' => $leadId,
+            'status' => $status,
+            'call_result' => $callResult,
+            'stage' => $stage,
+            'cursor' => $cursor
+          ]
+        ],
+        ['http_errors' => false]
       ),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\CampaignCallsResponse::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\CampaignCallsResponse::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -139,21 +152,34 @@ class CallsClient extends BaseService
     Validator::validateNumber($limit, 'limit', min: 1);
 
     $resolvedConfig = $this->getResolvedConfig($this->exportConfig, $options);
-    $response = $this->sendBinaryStreamJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/outbound-campaigns/campaigns/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($campaignId) .
-          '/export',
-        method: HttpMethod::GET,
-        query: [
-          'limit' => $limit
-        ]
+
+    $response = $this->sendBinaryStreamRequest(
+      'get',
+      '/v1/convai/outbound-campaigns/campaigns/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($campaignId) .
+        '/export',
+      array_merge(
+        [
+          'query' => [
+            'limit' => $limit
+          ]
+        ],
+        ['http_errors' => false]
       ),
       $resolvedConfig
     );
-    $data = $response->getBody();
 
-    return $data;
+    $body = $response->getBody();
+
+    if ($response->getStatusCode() >= 300) {
+      $this->handleErrorResponse($response, $body->getContents(), [
+        422 => [
+          'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+          'exceptionClass' => HttpValidationErrorException::class
+        ]
+      ]);
+    }
+
+    return $body;
   }
 }

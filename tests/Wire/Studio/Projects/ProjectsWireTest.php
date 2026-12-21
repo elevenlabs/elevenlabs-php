@@ -60,6 +60,11 @@ class ProjectsWireTest extends TestCase
                       "text_font": "test-value",
                       "text_scale": 1,
                       "text_color": "test-value",
+                      "text_align": "start",
+                      "text_style": "normal",
+                      "text_weight": "normal",
+                      "text_transform": "none",
+                      "text_blend_mode": "normal",
                       "background_enabled": true,
                       "background_color": "test-value",
                       "background_opacity": 1,
@@ -82,6 +87,11 @@ class ProjectsWireTest extends TestCase
                           "text_font": "test-value",
                           "text_scale": 1,
                           "text_color": "test-value",
+                          "text_align": "start",
+                          "text_style": "normal",
+                          "text_weight": "normal",
+                          "text_transform": "none",
+                          "text_blend_mode": "normal",
                           "background_enabled": true,
                           "background_color": "test-value",
                           "background_opacity": 1,
@@ -399,6 +409,7 @@ class ProjectsWireTest extends TestCase
                   "audio_track_ready": true,
                   "export_format_ready": true,
                   "current_snapshot_id": "test-value",
+                  "type": "video",
                   "playback_speed": 1,
                   "opacity": 0,
                   "track_id": "test-value",
@@ -442,6 +453,9 @@ class ProjectsWireTest extends TestCase
                   "category": "generated",
                   "fine_tuning": {
                       "is_allowed_to_fine_tune": true,
+                      "state": {
+                          "key": "not_started"
+                      },
                       "verification_failures": [
                           "test-value"
                       ],
@@ -479,6 +493,7 @@ class ProjectsWireTest extends TestCase
                       "clone_strength": 0
                   },
                   "sharing": {
+                      "status": "enabled",
                       "history_item_sample_id": "test-value",
                       "date_unix": 1,
                       "whitelisted_emails": [
@@ -495,6 +510,7 @@ class ProjectsWireTest extends TestCase
                       "disable_at_unix": 1,
                       "voice_mixing_allowed": true,
                       "featured": true,
+                      "category": "generated",
                       "reader_app_enabled": true,
                       "image_url": "test-value",
                       "ban_reason": "test-value",
@@ -505,6 +521,7 @@ class ProjectsWireTest extends TestCase
                       "labels": {
                           "key": "test-value"
                       },
+                      "review_status": "not_requested",
                       "review_message": "test-value",
                       "enabled_in_library": true,
                       "instagram_username": "test-value",
@@ -640,6 +657,7 @@ class ProjectsWireTest extends TestCase
               "sample_config": {
                   "is_sample": true,
                   "parent_id": "test-value",
+                  "parent_type": "read",
                   "chapter_ids": [
                       "test-value"
                   ]
@@ -648,6 +666,9 @@ class ProjectsWireTest extends TestCase
                   "review_status": "approved",
                   "reviewed_at_unix": 1,
                   "reviewed_by": "test-value",
+                  "reject_reasons": [
+                      "lacks_structure"
+                  ],
                   "scores_breakdown": {
                       "key": 1
                   },
@@ -730,6 +751,11 @@ class ProjectsWireTest extends TestCase
                   "text_font": "test-value",
                   "text_scale": 1,
                   "text_color": "test-value",
+                  "text_align": "start",
+                  "text_style": "normal",
+                  "text_weight": "normal",
+                  "text_transform": "none",
+                  "text_blend_mode": "normal",
                   "background_enabled": true,
                   "background_color": "test-value",
                   "background_opacity": 1,
@@ -752,6 +778,11 @@ class ProjectsWireTest extends TestCase
                       "text_font": "test-value",
                       "text_scale": 1,
                       "text_color": "test-value",
+                      "text_align": "start",
+                      "text_style": "normal",
+                      "text_weight": "normal",
+                      "text_transform": "none",
+                      "text_blend_mode": "normal",
                       "background_enabled": true,
                       "background_color": "test-value",
                       "background_opacity": 1,
@@ -844,7 +875,12 @@ class ProjectsWireTest extends TestCase
       JSON
     );
     $sdk = new ElevenLabs(options: ['client' => $transport]);
-    $sdk->studio->projects->convert(projectId: '21m00Tcm4TlvDq8ikWAM');
+    $sdk->studio->projects->convert(
+      request: new \ElevenLabs\Studio\Projects\Requests\ConvertProjectsRequest([
+        'regenerateOutdated' => true
+      ]),
+      projectId: '21m00Tcm4TlvDq8ikWAM'
+    );
 
     $this->assertCount(1, $transport->requests);
     $sent = $transport->requests[0];

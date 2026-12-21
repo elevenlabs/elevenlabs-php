@@ -10,6 +10,8 @@ use ElevenLabs\Core\Client\HttpMethod;
 use ElevenLabs\Utils\Serializer;
 use ElevenLabs\Utils\Validator;
 
+use ElevenLabs\Exceptions\HttpValidationErrorException;
+
 use ElevenLabs\Agents\KnowledgeBase\Documents\DocumentsClient;
 use ElevenLabs\Agents\KnowledgeBase\CrawlJobs\CrawlJobsClient;
 use ElevenLabs\Agents\KnowledgeBase\Document\DocumentClient;
@@ -116,21 +118,28 @@ class KnowledgeBaseClient extends BaseService
     ?array $options = null
   ): ?\ElevenLabs\Types\GetAgentKnowledgebaseSizeResponseModel {
     $resolvedConfig = $this->getResolvedConfig($this->sizeConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/agent/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($agentId) .
-          '/knowledge-base/size',
-        method: HttpMethod::GET
-      ),
+
+    $response = $this->sendRequest(
+      'get',
+      '/v1/convai/agent/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($agentId) .
+        '/knowledge-base/size',
+      array_merge([], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
+        $body,
         \ElevenLabs\Types\GetAgentKnowledgebaseSizeResponseModel::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
@@ -177,32 +186,43 @@ class KnowledgeBaseClient extends BaseService
     Validator::validateNumber($pageSize, 'page_size', min: 1, max: 100);
 
     $resolvedConfig = $this->getResolvedConfig($this->listConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/knowledge-base',
-        method: HttpMethod::GET,
-        query: [
-          'page_size' => $pageSize,
-          'search' => $search,
-          'show_only_owned_documents' => $showOnlyOwnedDocuments,
-          'created_by_user_id' => $createdByUserId,
-          'types' => $types,
-          'parent_folder_id' => $parentFolderId,
-          'ancestor_folder_id' => $ancestorFolderId,
-          'folders_first' => $foldersFirst,
-          'sort_direction' => $sortDirection,
-          'sort_by' => $sortBy,
-          'cursor' => $cursor
-        ]
+
+    $response = $this->sendRequest(
+      'get',
+      '/v1/convai/knowledge-base',
+      array_merge(
+        [
+          'query' => [
+            'page_size' => $pageSize,
+            'search' => $search,
+            'show_only_owned_documents' => $showOnlyOwnedDocuments,
+            'created_by_user_id' => $createdByUserId,
+            'types' => $types,
+            'parent_folder_id' => $parentFolderId,
+            'ancestor_folder_id' => $ancestorFolderId,
+            'folders_first' => $foldersFirst,
+            'sort_direction' => $sortDirection,
+            'sort_by' => $sortBy,
+            'cursor' => $cursor
+          ]
+        ],
+        ['http_errors' => false]
       ),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
+        $body,
         \ElevenLabs\Types\GetKnowledgeBaseListResponseModel::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
@@ -237,19 +257,25 @@ class KnowledgeBaseClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->getOrCreateRagIndexesConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/knowledge-base/rag-index',
-        method: HttpMethod::POST,
-        body: $request
-      ),
+
+    $response = $this->sendRequest(
+      'post',
+      '/v1/convai/knowledge-base/rag-index',
+      array_merge(['json' => $request], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = $this->decodeJson($data);
+      $result = $this->decodeJson($body);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -287,25 +313,36 @@ class KnowledgeBaseClient extends BaseService
     Validator::validateNumber($pageSize, 'page_size', min: 1, max: 100);
 
     $resolvedConfig = $this->getResolvedConfig($this->searchConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/knowledge-base/search',
-        method: HttpMethod::GET,
-        query: [
-          'query' => $query,
-          'page_size' => $pageSize,
-          'types' => $types,
-          'cursor' => $cursor
-        ]
+
+    $response = $this->sendRequest(
+      'get',
+      '/v1/convai/knowledge-base/search',
+      array_merge(
+        [
+          'query' => [
+            'query' => $query,
+            'page_size' => $pageSize,
+            'types' => $types,
+            'cursor' => $cursor
+          ]
+        ],
+        ['http_errors' => false]
       ),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
+        $body,
         \ElevenLabs\Types\KnowledgeBaseContentSearchResponseModel::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {

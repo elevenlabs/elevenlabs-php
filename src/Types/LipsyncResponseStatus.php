@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace ElevenLabs\Types;
 
 /**
- * `processing` while the media is being prepared and lipsynced, `completed` once the lipsynced video is ready, or `failed`.
+ * `preparing` while the media is fetched and prepared, `queued` while it waits for a lipsync worker, `processing` while it is lipsynced, `completed` once the lipsynced video is ready, `rejected` when the source can't be lipsynced (too long, no audio, unreadable), or `failed`.
  */
 enum LipsyncResponseStatus: string
 {
@@ -14,4 +14,5 @@ enum LipsyncResponseStatus: string
   case Processing = 'processing';
   case Completed = 'completed';
   case Failed = 'failed';
+  case Rejected = 'rejected';
 }

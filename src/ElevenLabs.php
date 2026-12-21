@@ -104,8 +104,8 @@ class ElevenLabs
     $defaultHeaders = [
       'X-Fern-Language' => 'PHP',
       'X-Fern-SDK-Name' => 'ElevenLabs',
-      'X-Fern-SDK-Version' => '1.5.0',
-      'User-Agent' => 'elevenlabs/elevenlabs-php/1.5.0'
+      'X-Fern-SDK-Version' => '1.6.0',
+      'User-Agent' => 'elevenlabs/elevenlabs-php/1.6.0'
     ];
     if ($apiKey != null) {
       $defaultHeaders['xi-api-key'] = $apiKey;
@@ -299,10 +299,12 @@ class ElevenLabs
     $this->contentProvenance->setBaseUrl($url);
     $this->reception->receptionists->setBaseUrl($url);
     $this->reception->receptionists->rules->setBaseUrl($url);
+    $this->reception->receptionists->conversations->setBaseUrl($url);
     $this->reception->receptionists->procedures->setBaseUrl($url);
     $this->reception->receptionists->transferRules->setBaseUrl($url);
     $this->reception->team->members->setBaseUrl($url);
     $this->reception->team->invites->setBaseUrl($url);
+    $this->reception->conversations->setBaseUrl($url);
     $this->reception->phoneNumbers->setBaseUrl($url);
     $this->reception->assets->setBaseUrl($url);
     $this->reception->workspaces->setBaseUrl($url);

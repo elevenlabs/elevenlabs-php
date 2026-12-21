@@ -34,6 +34,9 @@ class GetVoicesV2ResponseTest extends TestCase
                 "category": "generated",
                 "fine_tuning": {
                     "is_allowed_to_fine_tune": true,
+                    "state": {
+                        "key": "not_started"
+                    },
                     "verification_failures": [
                         "test-value"
                     ],
@@ -71,6 +74,7 @@ class GetVoicesV2ResponseTest extends TestCase
                     "clone_strength": 0
                 },
                 "sharing": {
+                    "status": "enabled",
                     "history_item_sample_id": "test-value",
                     "date_unix": 1,
                     "whitelisted_emails": [
@@ -87,6 +91,7 @@ class GetVoicesV2ResponseTest extends TestCase
                     "disable_at_unix": 1,
                     "voice_mixing_allowed": true,
                     "featured": true,
+                    "category": "generated",
                     "reader_app_enabled": true,
                     "image_url": "test-value",
                     "ban_reason": "test-value",
@@ -97,6 +102,7 @@ class GetVoicesV2ResponseTest extends TestCase
                     "labels": {
                         "key": "test-value"
                     },
+                    "review_status": "not_requested",
                     "review_message": "test-value",
                     "enabled_in_library": true,
                     "instagram_username": "test-value",

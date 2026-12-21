@@ -10,6 +10,8 @@ use ElevenLabs\Core\Client\HttpMethod;
 use ElevenLabs\Utils\Serializer;
 use ElevenLabs\Utils\Validator;
 
+use ElevenLabs\Exceptions\HttpValidationErrorException;
+
 /**
  * Service class containing API endpoint methods.
  *
@@ -79,25 +81,36 @@ class UsageClient extends BaseService
     Validator::validateNumber($pageSize, 'page_size', min: 1, max: 100);
 
     $resolvedConfig = $this->getResolvedConfig($this->listConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/reception/reseller/workspaces/usage',
-        method: HttpMethod::GET,
-        query: [
-          'start_unix' => $startUnix,
-          'end_unix' => $endUnix,
-          'cursor' => $cursor,
-          'page_size' => $pageSize
-        ]
+
+    $response = $this->sendRequest(
+      'get',
+      '/v1/reception/reseller/workspaces/usage',
+      array_merge(
+        [
+          'query' => [
+            'start_unix' => $startUnix,
+            'end_unix' => $endUnix,
+            'cursor' => $cursor,
+            'page_size' => $pageSize
+          ]
+        ],
+        ['http_errors' => false]
       ),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
+        $body,
         \ElevenLabs\Types\ResellerWorkspacesUsageResponse::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
@@ -138,24 +151,35 @@ class UsageClient extends BaseService
     Validator::validateNumber($endUnix, 'end_unix', min: 0);
 
     $resolvedConfig = $this->getResolvedConfig($this->getConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/reception/reseller/workspaces/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($workspaceId) .
-          '/usage',
-        method: HttpMethod::GET,
-        query: [
-          'start_unix' => $startUnix,
-          'end_unix' => $endUnix
-        ]
+
+    $response = $this->sendRequest(
+      'get',
+      '/v1/reception/reseller/workspaces/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($workspaceId) .
+        '/usage',
+      array_merge(
+        [
+          'query' => [
+            'start_unix' => $startUnix,
+            'end_unix' => $endUnix
+          ]
+        ],
+        ['http_errors' => false]
       ),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\ResellerWorkspaceUsage::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\ResellerWorkspaceUsage::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",

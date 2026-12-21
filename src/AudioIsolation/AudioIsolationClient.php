@@ -10,6 +10,8 @@ use ElevenLabs\Core\Client\HttpMethod;
 use ElevenLabs\Utils\Serializer;
 use ElevenLabs\Utils\Validator;
 
+use ElevenLabs\Exceptions\HttpValidationErrorException;
+
 /**
  * Service class containing API endpoint methods.
  *
@@ -102,15 +104,26 @@ class AudioIsolationClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->convertConfig, $options);
+
     $response = $this->sendBinaryStreamRequest(
       'post',
       '/v1/audio-isolation',
-      ['multipart' => $request->toMultipart()],
+      array_merge(['multipart' => $request->toMultipart()], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody();
 
-    return $data;
+    $body = $response->getBody();
+
+    if ($response->getStatusCode() >= 300) {
+      $this->handleErrorResponse($response, $body->getContents(), [
+        422 => [
+          'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+          'exceptionClass' => HttpValidationErrorException::class
+        ]
+      ]);
+    }
+
+    return $body;
   }
 
   /**
@@ -141,24 +154,35 @@ class AudioIsolationClient extends BaseService
     Validator::validateNumber($page, 'page', min: 1);
 
     $resolvedConfig = $this->getResolvedConfig($this->listConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/audio-isolation/history',
-        method: HttpMethod::GET,
-        query: [
-          'page_size' => $pageSize,
-          'page' => $page,
-          'search' => $search
-        ]
+
+    $response = $this->sendRequest(
+      'get',
+      '/v1/audio-isolation/history',
+      array_merge(
+        [
+          'query' => [
+            'page_size' => $pageSize,
+            'page' => $page,
+            'search' => $search
+          ]
+        ],
+        ['http_errors' => false]
       ),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
+        $body,
         \ElevenLabs\Types\GetAudioIsolationHistoryResponseModel::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
@@ -189,15 +213,23 @@ class AudioIsolationClient extends BaseService
   public function delete(string $historyItemId, ?array $options = null): void
   {
     $resolvedConfig = $this->getResolvedConfig($this->deleteConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/audio-isolation/history/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($historyItemId),
-        method: HttpMethod::DELETE
-      ),
+
+    $response = $this->sendRequest(
+      'delete',
+      '/v1/audio-isolation/history/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($historyItemId),
+      array_merge([], ['http_errors' => false]),
       $resolvedConfig
     );
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
   }
 
   /**
@@ -223,14 +255,25 @@ class AudioIsolationClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->streamConfig, $options);
+
     $response = $this->sendBinaryStreamRequest(
       'post',
       '/v1/audio-isolation/stream',
-      ['multipart' => $request->toMultipart()],
+      array_merge(['multipart' => $request->toMultipart()], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody();
 
-    return $data;
+    $body = $response->getBody();
+
+    if ($response->getStatusCode() >= 300) {
+      $this->handleErrorResponse($response, $body->getContents(), [
+        422 => [
+          'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+          'exceptionClass' => HttpValidationErrorException::class
+        ]
+      ]);
+    }
+
+    return $body;
   }
 }

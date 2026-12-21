@@ -10,6 +10,8 @@ use ElevenLabs\Core\Client\HttpMethod;
 use ElevenLabs\Utils\Serializer;
 use ElevenLabs\Utils\Validator;
 
+use ElevenLabs\Exceptions\HttpValidationErrorException;
+
 /**
  * Service class containing API endpoint methods.
  *
@@ -138,25 +140,36 @@ class SpeechEngineClient extends BaseService
     Validator::validateNumber($pageSize, 'page_size', max: 100);
 
     $resolvedConfig = $this->getResolvedConfig($this->listConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/speech-engine',
-        method: HttpMethod::GET,
-        query: [
-          'page_size' => $pageSize,
-          'search' => $search,
-          'sort_direction' => $sortDirection,
-          'sort_by' => $sortBy,
-          'cursor' => $cursor
-        ]
+
+    $response = $this->sendRequest(
+      'get',
+      '/v1/speech-engine',
+      array_merge(
+        [
+          'query' => [
+            'page_size' => $pageSize,
+            'search' => $search,
+            'sort_direction' => $sortDirection,
+            'sort_by' => $sortBy,
+            'cursor' => $cursor
+          ]
+        ],
+        ['http_errors' => false]
       ),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\ListSpeechEnginesResponse::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\ListSpeechEnginesResponse::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -189,19 +202,25 @@ class SpeechEngineClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->createConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/speech-engine',
-        method: HttpMethod::POST,
-        body: $request
-      ),
+
+    $response = $this->sendRequest(
+      'post',
+      '/v1/speech-engine',
+      array_merge(['json' => $request], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\SpeechEngineResponse::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\SpeechEngineResponse::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -232,19 +251,25 @@ class SpeechEngineClient extends BaseService
     ?array $options = null
   ): ?\ElevenLabs\Types\SpeechEngineResponse {
     $resolvedConfig = $this->getResolvedConfig($this->getConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/speech-engine/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($speechEngineId),
-        method: HttpMethod::GET
-      ),
+
+    $response = $this->sendRequest(
+      'get',
+      '/v1/speech-engine/' . \ElevenLabs\Core\Client\RawClient::encodePathParam($speechEngineId),
+      array_merge([], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\SpeechEngineResponse::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\SpeechEngineResponse::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -279,20 +304,25 @@ class SpeechEngineClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->updateConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/speech-engine/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($speechEngineId),
-        method: HttpMethod::PATCH,
-        body: $request
-      ),
+
+    $response = $this->sendRequest(
+      'patch',
+      '/v1/speech-engine/' . \ElevenLabs\Core\Client\RawClient::encodePathParam($speechEngineId),
+      array_merge(['json' => $request], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\SpeechEngineResponse::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\SpeechEngineResponse::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -321,15 +351,22 @@ class SpeechEngineClient extends BaseService
   public function delete(string $speechEngineId, ?array $options = null): void
   {
     $resolvedConfig = $this->getResolvedConfig($this->deleteConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/speech-engine/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($speechEngineId),
-        method: HttpMethod::DELETE
-      ),
+
+    $response = $this->sendRequest(
+      'delete',
+      '/v1/speech-engine/' . \ElevenLabs\Core\Client\RawClient::encodePathParam($speechEngineId),
+      array_merge([], ['http_errors' => false]),
       $resolvedConfig
     );
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
   }
 
   /**
@@ -357,21 +394,27 @@ class SpeechEngineClient extends BaseService
     $request?->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->duplicateConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/speech-engine/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($speechEngineId) .
-          '/duplicate',
-        method: HttpMethod::POST,
-        body: $request
-      ),
+
+    $response = $this->sendRequest(
+      'post',
+      '/v1/speech-engine/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($speechEngineId) .
+        '/duplicate',
+      array_merge(['json' => $request], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\SpeechEngineResponse::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\SpeechEngineResponse::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",

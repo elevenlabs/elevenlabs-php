@@ -25,6 +25,10 @@ class WorkspaceServiceAccountListResponseModelTest extends TestCase
                         "service_account_user_id": "test-value",
                         "created_at_unix": 1,
                         "is_disabled": true,
+                        "permissions": [
+                            "text_to_speech"
+                        ],
+                        "disable_reason": "trial_ended",
                         "character_limit": 1,
                         "character_count": 1,
                         "hashed_xi_api_key": "test-value",

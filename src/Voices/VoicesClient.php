@@ -9,6 +9,8 @@ use ElevenLabs\Core\Json\JsonApiRequest;
 use ElevenLabs\Core\Client\HttpMethod;
 use ElevenLabs\Utils\Serializer;
 
+use ElevenLabs\Exceptions\HttpValidationErrorException;
+
 use ElevenLabs\Voices\Pvc\PvcClient;
 use ElevenLabs\Voices\Samples\SamplesClient;
 use ElevenLabs\Voices\Collections\CollectionsClient;
@@ -188,21 +190,32 @@ class VoicesClient extends BaseService
     $withSettings = $request->withSettings;
 
     $resolvedConfig = $this->getResolvedConfig($this->getConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/voices/' . \ElevenLabs\Core\Client\RawClient::encodePathParam($voiceId),
-        method: HttpMethod::GET,
-        query: [
-          'with_settings' => $withSettings
-        ]
+
+    $response = $this->sendRequest(
+      'get',
+      '/v1/voices/' . \ElevenLabs\Core\Client\RawClient::encodePathParam($voiceId),
+      array_merge(
+        [
+          'query' => [
+            'with_settings' => $withSettings
+          ]
+        ],
+        ['http_errors' => false]
       ),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\Voice::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\Voice::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -233,18 +246,25 @@ class VoicesClient extends BaseService
     ?array $options = null
   ): ?\ElevenLabs\Types\DeleteVoiceResponseModel {
     $resolvedConfig = $this->getResolvedConfig($this->deleteConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/voices/' . \ElevenLabs\Core\Client\RawClient::encodePathParam($voiceId),
-        method: HttpMethod::DELETE
-      ),
+
+    $response = $this->sendRequest(
+      'delete',
+      '/v1/voices/' . \ElevenLabs\Core\Client\RawClient::encodePathParam($voiceId),
+      array_merge([], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\DeleteVoiceResponseModel::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\DeleteVoiceResponseModel::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -279,16 +299,25 @@ class VoicesClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->updateConfig, $options);
+
     $response = $this->sendRequest(
       'post',
       '/v1/voices/' . \ElevenLabs\Core\Client\RawClient::encodePathParam($voiceId) . '/edit',
-      ['multipart' => $request->toMultipart()],
+      array_merge(['multipart' => $request->toMultipart()], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\EditVoiceResponseModel::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\EditVoiceResponseModel::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -340,40 +369,51 @@ class VoicesClient extends BaseService
     $voiceIds = $request->voiceIds;
 
     $resolvedConfig = $this->getResolvedConfig($this->searchConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v2/voices',
-        method: HttpMethod::GET,
-        query: [
-          'next_page_token' => $nextPageToken,
-          'page_size' => $pageSize,
-          'search' => $search,
-          'sort' => $sort,
-          'sort_direction' => $sortDirection,
-          'voice_type' => $voiceType,
-          'category' => $category,
-          'fine_tuning_state' => $fineTuningState,
-          'collection_id' => $collectionId,
-          'gender' => $gender,
-          'age' => $age,
-          'language' => $language,
-          'accent' => $accent,
-          'use_cases' => $useCases,
-          'min_notice_period_days' => $minNoticePeriodDays,
-          'include_custom_rates' => $includeCustomRates,
-          'include_live_moderated' => $includeLiveModerated,
-          'high_quality' => $highQuality,
-          'include_total_count' => $includeTotalCount,
-          'voice_ids' => $voiceIds
-        ]
+
+    $response = $this->sendRequest(
+      'get',
+      '/v2/voices',
+      array_merge(
+        [
+          'query' => [
+            'next_page_token' => $nextPageToken,
+            'page_size' => $pageSize,
+            'search' => $search,
+            'sort' => $sort,
+            'sort_direction' => $sortDirection,
+            'voice_type' => $voiceType,
+            'category' => $category,
+            'fine_tuning_state' => $fineTuningState,
+            'collection_id' => $collectionId,
+            'gender' => $gender,
+            'age' => $age,
+            'language' => $language,
+            'accent' => $accent,
+            'use_cases' => $useCases,
+            'min_notice_period_days' => $minNoticePeriodDays,
+            'include_custom_rates' => $includeCustomRates,
+            'include_live_moderated' => $includeLiveModerated,
+            'high_quality' => $highQuality,
+            'include_total_count' => $includeTotalCount,
+            'voice_ids' => $voiceIds
+          ]
+        ],
+        ['http_errors' => false]
       ),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\GetVoicesV2Response::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\GetVoicesV2Response::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -411,22 +451,28 @@ class VoicesClient extends BaseService
       $this->replicateToIsolatedEnvironmentConfig,
       $options
     );
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/voices/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($voiceId) .
-          '/replicate-to-isolated-environment',
-        method: HttpMethod::POST,
-        body: $request
-      ),
+
+    $response = $this->sendRequest(
+      'post',
+      '/v1/voices/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($voiceId) .
+        '/replicate-to-isolated-environment',
+      array_merge(['json' => $request], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
+        $body,
         \ElevenLabs\Types\ReplicateVoiceToIsolatedEnvironmentResponseModel::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
@@ -465,22 +511,28 @@ class VoicesClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->shareConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/voices/add/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($publicUserId) .
-          '/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($voiceId),
-        method: HttpMethod::POST,
-        body: $request
-      ),
+
+    $response = $this->sendRequest(
+      'post',
+      '/v1/voices/add/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($publicUserId) .
+        '/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($voiceId),
+      array_merge(['json' => $request], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\AddVoiceResponseModel::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\AddVoiceResponseModel::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -522,28 +574,40 @@ class VoicesClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->findSimilarVoicesConfig, $options);
+
     $response = $this->sendRequest(
       'post',
       '/v1/similar-voices',
-      [
-        'multipart' => $request->toMultipart(),
-        'query' => [
-          'category' => $category,
-          'gender' => $gender,
-          'age' => $age,
-          'use_cases' => $useCases,
-          'min_notice_period_days' => $minNoticePeriodDays,
-          'include_custom_rates' => $includeCustomRates,
-          'include_live_moderated' => $includeLiveModerated,
-          'owner_id' => $ownerId
-        ]
-      ],
+      array_merge(
+        [
+          'multipart' => $request->toMultipart(),
+          'query' => [
+            'category' => $category,
+            'gender' => $gender,
+            'age' => $age,
+            'use_cases' => $useCases,
+            'min_notice_period_days' => $minNoticePeriodDays,
+            'include_custom_rates' => $includeCustomRates,
+            'include_live_moderated' => $includeLiveModerated,
+            'owner_id' => $ownerId
+          ]
+        ],
+        ['http_errors' => false]
+      ),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\GetLibraryVoicesResponse::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\GetLibraryVoicesResponse::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -593,38 +657,49 @@ class VoicesClient extends BaseService
     $page = $request->page;
 
     $resolvedConfig = $this->getResolvedConfig($this->getSharedConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/shared-voices',
-        method: HttpMethod::GET,
-        query: [
-          'page_size' => $pageSize,
-          'category' => $category,
-          'gender' => $gender,
-          'age' => $age,
-          'accent' => $accent,
-          'language' => $language,
-          'locale' => $locale,
-          'search' => $search,
-          'use_cases' => $useCases,
-          'descriptives' => $descriptives,
-          'featured' => $featured,
-          'min_notice_period_days' => $minNoticePeriodDays,
-          'include_custom_rates' => $includeCustomRates,
-          'include_live_moderated' => $includeLiveModerated,
-          'reader_app_enabled' => $readerAppEnabled,
-          'owner_id' => $ownerId,
-          'sort' => $sort,
-          'page' => $page
-        ]
+
+    $response = $this->sendRequest(
+      'get',
+      '/v1/shared-voices',
+      array_merge(
+        [
+          'query' => [
+            'page_size' => $pageSize,
+            'category' => $category,
+            'gender' => $gender,
+            'age' => $age,
+            'accent' => $accent,
+            'language' => $language,
+            'locale' => $locale,
+            'search' => $search,
+            'use_cases' => $useCases,
+            'descriptives' => $descriptives,
+            'featured' => $featured,
+            'min_notice_period_days' => $minNoticePeriodDays,
+            'include_custom_rates' => $includeCustomRates,
+            'include_live_moderated' => $includeLiveModerated,
+            'reader_app_enabled' => $readerAppEnabled,
+            'owner_id' => $ownerId,
+            'sort' => $sort,
+            'page' => $page
+          ]
+        ],
+        ['http_errors' => false]
       ),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\GetLibraryVoicesResponse::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\GetLibraryVoicesResponse::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",

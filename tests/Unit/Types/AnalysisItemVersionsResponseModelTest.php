@@ -19,6 +19,9 @@ class AnalysisItemVersionsResponseModelTest extends TestCase
                 "created_at_unix_secs": 1,
                 "definition": {
                     "name": "test-value",
+                    "source": "user",
+                    "llm": "gpt-4o-mini",
+                    "kind": "evaluation",
                     "conversation_goal_prompt": "test-value",
                     "use_knowledge_base": true
                 }

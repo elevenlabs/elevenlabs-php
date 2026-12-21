@@ -10,6 +10,8 @@ use ElevenLabs\Core\Client\HttpMethod;
 use ElevenLabs\Utils\Serializer;
 use ElevenLabs\Utils\Validator;
 
+use ElevenLabs\Exceptions\HttpValidationErrorException;
+
 /**
  * Service class containing API endpoint methods.
  *
@@ -60,22 +62,33 @@ class LiveCountClient extends BaseService
     Validator::validateArray($agentIds, 'agent_ids', maxItems: 25);
 
     $resolvedConfig = $this->getResolvedConfig($this->getConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/analytics/live-count',
-        method: HttpMethod::GET,
-        query: [
-          'agent_id' => $agentId,
-          'agent_ids' => $agentIds
-        ]
+
+    $response = $this->sendRequest(
+      'get',
+      '/v1/convai/analytics/live-count',
+      array_merge(
+        [
+          'query' => [
+            'agent_id' => $agentId,
+            'agent_ids' => $agentIds
+          ]
+        ],
+        ['http_errors' => false]
       ),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\GetLiveCountResponse::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\GetLiveCountResponse::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",

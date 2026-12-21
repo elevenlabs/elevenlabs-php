@@ -47,7 +47,9 @@ class GetTestSuiteInvocationResponseModelTest extends TestCase
                     "dynamic_variables": {
                         "key": "test-value"
                     },
+                    "conversation_initiation_source": "unknown",
                     "environment": "test-value",
+                    "type": "llm",
                     "success_condition": "test-value"
                 },
                 "test_invocation_id": "test-value",
@@ -66,7 +68,9 @@ class GetTestSuiteInvocationResponseModelTest extends TestCase
                         "time_in_call_secs": 1,
                         "interrupted": true,
                         "ignored_as_backchannel": true,
+                        "platform_event": "user_turn_timeout",
                         "original_message": "test-value",
+                        "source_medium": "audio",
                         "source_event_id": 1,
                         "used_static_kb_document_ids": [
                             "test-value"
@@ -79,7 +83,8 @@ class GetTestSuiteInvocationResponseModelTest extends TestCase
                 "triggered_guardrails": [
                     {
                         "guardrail_type": "custom",
-                        "guardrail_name": "test-value"
+                        "guardrail_name": "test-value",
+                        "execution_mode": "streaming"
                     }
                 ],
                 "test_id": "test-value",
@@ -91,7 +96,8 @@ class GetTestSuiteInvocationResponseModelTest extends TestCase
                 "metadata": {
                     "workspace_id": "test-value",
                     "test_name": "test-value",
-                    "ran_by_user_email": "test-value"
+                    "ran_by_user_email": "test-value",
+                    "test_type": "llm"
                 },
                 "root_folder_id": "test-value",
                 "root_folder_name": "test-value",

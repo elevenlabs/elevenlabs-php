@@ -10,6 +10,8 @@ use ElevenLabs\Core\Client\HttpMethod;
 use ElevenLabs\Utils\Serializer;
 use ElevenLabs\Utils\Validator;
 
+use ElevenLabs\Exceptions\HttpValidationErrorException;
+
 /**
  * Service class containing API endpoint methods.
  *
@@ -147,19 +149,25 @@ class BatchCallsClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->createConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/batch-calling/submit',
-        method: HttpMethod::POST,
-        body: $request
-      ),
+
+    $response = $this->sendRequest(
+      'post',
+      '/v1/convai/batch-calling/submit',
+      array_merge(['json' => $request], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\BatchCallResponse::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\BatchCallResponse::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -194,24 +202,35 @@ class BatchCallsClient extends BaseService
     $agentId = $request->agentId;
 
     $resolvedConfig = $this->getResolvedConfig($this->listConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/batch-calling/workspace',
-        method: HttpMethod::GET,
-        query: [
-          'limit' => $limit,
-          'last_doc' => $lastDoc,
-          'agent_id' => $agentId
-        ]
+
+    $response = $this->sendRequest(
+      'get',
+      '/v1/convai/batch-calling/workspace',
+      array_merge(
+        [
+          'query' => [
+            'limit' => $limit,
+            'last_doc' => $lastDoc,
+            'agent_id' => $agentId
+          ]
+        ],
+        ['http_errors' => false]
       ),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
+        $body,
         \ElevenLabs\Types\WorkspaceBatchCallsResponse::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
@@ -244,19 +263,25 @@ class BatchCallsClient extends BaseService
     ?array $options = null
   ): ?\ElevenLabs\Types\BatchCallDetailedResponse {
     $resolvedConfig = $this->getResolvedConfig($this->getConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/batch-calling/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($batchId),
-        method: HttpMethod::GET
-      ),
+
+    $response = $this->sendRequest(
+      'get',
+      '/v1/convai/batch-calling/' . \ElevenLabs\Core\Client\RawClient::encodePathParam($batchId),
+      array_merge([], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\BatchCallDetailedResponse::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\BatchCallDetailedResponse::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -285,15 +310,22 @@ class BatchCallsClient extends BaseService
   public function delete(string $batchId, ?array $options = null): void
   {
     $resolvedConfig = $this->getResolvedConfig($this->deleteConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/batch-calling/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($batchId),
-        method: HttpMethod::DELETE
-      ),
+
+    $response = $this->sendRequest(
+      'delete',
+      '/v1/convai/batch-calling/' . \ElevenLabs\Core\Client\RawClient::encodePathParam($batchId),
+      array_merge([], ['http_errors' => false]),
       $resolvedConfig
     );
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
   }
 
   /**
@@ -317,20 +349,27 @@ class BatchCallsClient extends BaseService
     ?array $options = null
   ): ?\ElevenLabs\Types\BatchCallResponse {
     $resolvedConfig = $this->getResolvedConfig($this->cancelConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/batch-calling/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($batchId) .
-          '/cancel',
-        method: HttpMethod::POST
-      ),
+
+    $response = $this->sendRequest(
+      'post',
+      '/v1/convai/batch-calling/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($batchId) .
+        '/cancel',
+      array_merge([], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\BatchCallResponse::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\BatchCallResponse::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -361,20 +400,27 @@ class BatchCallsClient extends BaseService
     ?array $options = null
   ): ?\ElevenLabs\Types\BatchCallResponse {
     $resolvedConfig = $this->getResolvedConfig($this->retryConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/batch-calling/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($batchId) .
-          '/retry',
-        method: HttpMethod::POST
-      ),
+
+    $response = $this->sendRequest(
+      'post',
+      '/v1/convai/batch-calling/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($batchId) .
+        '/retry',
+      array_merge([], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\BatchCallResponse::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\BatchCallResponse::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -411,21 +457,34 @@ class BatchCallsClient extends BaseService
     Validator::validateNumber($limit, 'limit', min: 1);
 
     $resolvedConfig = $this->getResolvedConfig($this->exportConfig, $options);
-    $response = $this->sendBinaryStreamJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/batch-calling/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($batchId) .
-          '/export',
-        method: HttpMethod::GET,
-        query: [
-          'limit' => $limit
-        ]
+
+    $response = $this->sendBinaryStreamRequest(
+      'get',
+      '/v1/convai/batch-calling/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($batchId) .
+        '/export',
+      array_merge(
+        [
+          'query' => [
+            'limit' => $limit
+          ]
+        ],
+        ['http_errors' => false]
       ),
       $resolvedConfig
     );
-    $data = $response->getBody();
 
-    return $data;
+    $body = $response->getBody();
+
+    if ($response->getStatusCode() >= 300) {
+      $this->handleErrorResponse($response, $body->getContents(), [
+        422 => [
+          'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+          'exceptionClass' => HttpValidationErrorException::class
+        ]
+      ]);
+    }
+
+    return $body;
   }
 }

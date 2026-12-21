@@ -9,6 +9,8 @@ use ElevenLabs\Core\Json\JsonApiRequest;
 use ElevenLabs\Core\Client\HttpMethod;
 use ElevenLabs\Utils\Serializer;
 
+use ElevenLabs\Exceptions\HttpValidationErrorException;
+
 use ElevenLabs\TextToVoice\Preview\PreviewClient;
 
 /**
@@ -96,19 +98,25 @@ class TextToVoiceClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->createConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/text-to-voice',
-        method: HttpMethod::POST,
-        body: $request
-      ),
+
+    $response = $this->sendRequest(
+      'post',
+      '/v1/text-to-voice',
+      array_merge(['json' => $request], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\Voice::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\Voice::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -143,22 +151,33 @@ class TextToVoiceClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->designConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/text-to-voice/design',
-        method: HttpMethod::POST,
-        query: [
-          'output_format' => $outputFormat
+
+    $response = $this->sendRequest(
+      'post',
+      '/v1/text-to-voice/design',
+      array_merge(
+        [
+          'json' => $request,
+          'query' => [
+            'output_format' => $outputFormat
+          ]
         ],
-        body: $request
+        ['http_errors' => false]
       ),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\VoiceDesignPreviewResponse::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\VoiceDesignPreviewResponse::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -195,24 +214,35 @@ class TextToVoiceClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->remixConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/text-to-voice/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($voiceId) .
-          '/remix',
-        method: HttpMethod::POST,
-        query: [
-          'output_format' => $outputFormat
+
+    $response = $this->sendRequest(
+      'post',
+      '/v1/text-to-voice/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($voiceId) .
+        '/remix',
+      array_merge(
+        [
+          'json' => $request,
+          'query' => [
+            'output_format' => $outputFormat
+          ]
         ],
-        body: $request
+        ['http_errors' => false]
       ),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\VoiceDesignPreviewResponse::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\VoiceDesignPreviewResponse::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",

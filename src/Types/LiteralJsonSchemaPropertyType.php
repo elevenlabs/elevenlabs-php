@@ -42,8 +42,8 @@ class LiteralJsonSchemaPropertyType extends JsonSerializableType
   {
     $mappedValues = [];
     foreach ($values as $value) {
-      if ($value instanceof \ElevenLabs\Types\Type11) {
-        $mappedValues['type11'] = $value;
+      if ($value instanceof \ElevenLabs\Types\Type12) {
+        $mappedValues['type12'] = $value;
       }
       if (is_array($value) && array_is_list($value)) {
         $mappedValues['array'] = $value;
@@ -54,11 +54,11 @@ class LiteralJsonSchemaPropertyType extends JsonSerializableType
 
   // Check presence methods
   /**
-   * Check if this LiteralJsonSchemaPropertyType contains a \ElevenLabs\Types\Type11
+   * Check if this LiteralJsonSchemaPropertyType contains a \ElevenLabs\Types\Type12
    */
-  public function hasType11(): bool
+  public function hasType12(): bool
   {
-    return isset($this->values['type11']);
+    return isset($this->values['type12']);
   }
 
   /**
@@ -71,12 +71,12 @@ class LiteralJsonSchemaPropertyType extends JsonSerializableType
 
   // Getter methods
   /**
-   * Get the \ElevenLabs\Types\Type11 value if present
-   * @return \ElevenLabs\Types\Type11|null
+   * Get the \ElevenLabs\Types\Type12 value if present
+   * @return \ElevenLabs\Types\Type12|null
    */
-  public function getType11(): ?\ElevenLabs\Types\Type11
+  public function getType12(): ?\ElevenLabs\Types\Type12
   {
-    return $this->values['type11'] ?? null;
+    return $this->values['type12'] ?? null;
   }
 
   /**
@@ -110,9 +110,9 @@ class LiteralJsonSchemaPropertyType extends JsonSerializableType
     // Try each type and collect successful matches
     if (
       (is_string($data) || is_int($data)) &&
-      ($enumValue = \ElevenLabs\Types\Type11::tryFrom($data)) !== null
+      ($enumValue = \ElevenLabs\Types\Type12::tryFrom($data)) !== null
     ) {
-      $matches['type11'] = $enumValue;
+      $matches['type12'] = $enumValue;
     }
 
     if (is_array($data) && array_is_list($data)) {

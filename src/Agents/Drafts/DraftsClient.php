@@ -9,6 +9,8 @@ use ElevenLabs\Core\Json\JsonApiRequest;
 use ElevenLabs\Core\Client\HttpMethod;
 use ElevenLabs\Utils\Serializer;
 
+use ElevenLabs\Exceptions\HttpValidationErrorException;
+
 /**
  * Service class containing API endpoint methods.
  *
@@ -75,24 +77,35 @@ class DraftsClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->createConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/agents/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($agentId) .
-          '/drafts',
-        method: HttpMethod::POST,
-        query: [
-          'branch_id' => $branchId
+
+    $response = $this->sendRequest(
+      'post',
+      '/v1/convai/agents/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($agentId) .
+        '/drafts',
+      array_merge(
+        [
+          'json' => $request,
+          'query' => [
+            'branch_id' => $branchId
+          ]
         ],
-        body: $request
+        ['http_errors' => false]
       ),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = $this->decodeJson($data);
+      $result = $this->decodeJson($body);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -127,23 +140,34 @@ class DraftsClient extends BaseService
     $branchId = $request->branchId;
 
     $resolvedConfig = $this->getResolvedConfig($this->deleteConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/agents/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($agentId) .
-          '/drafts',
-        method: HttpMethod::DELETE,
-        query: [
-          'branch_id' => $branchId
-        ]
+
+    $response = $this->sendRequest(
+      'delete',
+      '/v1/convai/agents/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($agentId) .
+        '/drafts',
+      array_merge(
+        [
+          'query' => [
+            'branch_id' => $branchId
+          ]
+        ],
+        ['http_errors' => false]
       ),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = $this->decodeJson($data);
+      $result = $this->decodeJson($body);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",

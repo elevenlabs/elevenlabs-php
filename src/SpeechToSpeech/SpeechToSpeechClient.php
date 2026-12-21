@@ -7,6 +7,8 @@ namespace ElevenLabs\SpeechToSpeech;
 use ElevenLabs\Services\BaseService;
 use ElevenLabs\Utils\Serializer;
 
+use ElevenLabs\Exceptions\HttpValidationErrorException;
+
 /**
  * Service class containing API endpoint methods.
  *
@@ -75,22 +77,36 @@ class SpeechToSpeechClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->convertConfig, $options);
+
     $response = $this->sendBinaryStreamRequest(
       'post',
       '/v1/voice-changer/' . \ElevenLabs\Core\Client\RawClient::encodePathParam($voiceId),
-      [
-        'multipart' => $request->toMultipart(),
-        'query' => [
-          'enable_logging' => $enableLogging,
-          'optimize_streaming_latency' => $optimizeStreamingLatency,
-          'output_format' => $outputFormat
-        ]
-      ],
+      array_merge(
+        [
+          'multipart' => $request->toMultipart(),
+          'query' => [
+            'enable_logging' => $enableLogging,
+            'optimize_streaming_latency' => $optimizeStreamingLatency,
+            'output_format' => $outputFormat
+          ]
+        ],
+        ['http_errors' => false]
+      ),
       $resolvedConfig
     );
-    $data = $response->getBody();
 
-    return $data;
+    $body = $response->getBody();
+
+    if ($response->getStatusCode() >= 300) {
+      $this->handleErrorResponse($response, $body->getContents(), [
+        422 => [
+          'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+          'exceptionClass' => HttpValidationErrorException::class
+        ]
+      ]);
+    }
+
+    return $body;
   }
 
   /**
@@ -122,23 +138,37 @@ class SpeechToSpeechClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->streamConfig, $options);
+
     $response = $this->sendBinaryStreamRequest(
       'post',
       '/v1/voice-changer/' .
         \ElevenLabs\Core\Client\RawClient::encodePathParam($voiceId) .
         '/stream',
-      [
-        'multipart' => $request->toMultipart(),
-        'query' => [
-          'enable_logging' => $enableLogging,
-          'optimize_streaming_latency' => $optimizeStreamingLatency,
-          'output_format' => $outputFormat
-        ]
-      ],
+      array_merge(
+        [
+          'multipart' => $request->toMultipart(),
+          'query' => [
+            'enable_logging' => $enableLogging,
+            'optimize_streaming_latency' => $optimizeStreamingLatency,
+            'output_format' => $outputFormat
+          ]
+        ],
+        ['http_errors' => false]
+      ),
       $resolvedConfig
     );
-    $data = $response->getBody();
 
-    return $data;
+    $body = $response->getBody();
+
+    if ($response->getStatusCode() >= 300) {
+      $this->handleErrorResponse($response, $body->getContents(), [
+        422 => [
+          'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+          'exceptionClass' => HttpValidationErrorException::class
+        ]
+      ]);
+    }
+
+    return $body;
   }
 }

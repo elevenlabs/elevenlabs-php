@@ -10,6 +10,8 @@ use ElevenLabs\Core\Client\HttpMethod;
 use ElevenLabs\Utils\Serializer;
 use ElevenLabs\Utils\Validator;
 
+use ElevenLabs\Exceptions\HttpValidationErrorException;
+
 /**
  * Service class containing API endpoint methods.
  *
@@ -224,36 +226,47 @@ class TriageTicketsClient extends BaseService
     Validator::validateString($search, 'search', maxLength: 200);
 
     $resolvedConfig = $this->getResolvedConfig($this->listConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/agents/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($agentId) .
-          '/triage-tickets',
-        method: HttpMethod::GET,
-        query: [
-          'page_size' => $pageSize,
-          'conversation_id' => $conversationId,
-          'status' => $status,
-          'sources' => $sources,
-          'priorities' => $priorities,
-          'sort_by' => $sortBy,
-          'owner_user_id' => $ownerUserId,
-          'assignee_user_id' => $assigneeUserId,
-          'label' => $label,
-          'merged_into_issue_id' => $mergedIntoIssueId,
-          'merged_into_ticket_id' => $mergedIntoTicketId,
-          'search' => $search,
-          'cursor' => $cursor
-        ]
+
+    $response = $this->sendRequest(
+      'get',
+      '/v1/convai/agents/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($agentId) .
+        '/triage-tickets',
+      array_merge(
+        [
+          'query' => [
+            'page_size' => $pageSize,
+            'conversation_id' => $conversationId,
+            'status' => $status,
+            'sources' => $sources,
+            'priorities' => $priorities,
+            'sort_by' => $sortBy,
+            'owner_user_id' => $ownerUserId,
+            'assignee_user_id' => $assigneeUserId,
+            'label' => $label,
+            'merged_into_issue_id' => $mergedIntoIssueId,
+            'merged_into_ticket_id' => $mergedIntoTicketId,
+            'search' => $search,
+            'cursor' => $cursor
+          ]
+        ],
+        ['http_errors' => false]
       ),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
+        $body,
         \ElevenLabs\Types\GetAgentIssuesPageResponseModel::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
@@ -290,21 +303,27 @@ class TriageTicketsClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->createManualConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/agents/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($agentId) .
-          '/triage-tickets',
-        method: HttpMethod::POST,
-        body: $request
-      ),
+
+    $response = $this->sendRequest(
+      'post',
+      '/v1/convai/agents/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($agentId) .
+        '/triage-tickets',
+      array_merge(['json' => $request], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\AgentIssueResponseModel::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\AgentIssueResponseModel::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -353,35 +372,46 @@ class TriageTicketsClient extends BaseService
     Validator::validateString($search, 'search', maxLength: 200);
 
     $resolvedConfig = $this->getResolvedConfig($this->listForWorkspaceConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/triage-tickets',
-        method: HttpMethod::GET,
-        query: [
-          'page_size' => $pageSize,
-          'agent_id' => $agentId,
-          'conversation_id' => $conversationId,
-          'status' => $status,
-          'sources' => $sources,
-          'priorities' => $priorities,
-          'sort_by' => $sortBy,
-          'owner_user_id' => $ownerUserId,
-          'assignee_user_id' => $assigneeUserId,
-          'label' => $label,
-          'merged_into_issue_id' => $mergedIntoIssueId,
-          'merged_into_ticket_id' => $mergedIntoTicketId,
-          'search' => $search,
-          'cursor' => $cursor
-        ]
+
+    $response = $this->sendRequest(
+      'get',
+      '/v1/convai/triage-tickets',
+      array_merge(
+        [
+          'query' => [
+            'page_size' => $pageSize,
+            'agent_id' => $agentId,
+            'conversation_id' => $conversationId,
+            'status' => $status,
+            'sources' => $sources,
+            'priorities' => $priorities,
+            'sort_by' => $sortBy,
+            'owner_user_id' => $ownerUserId,
+            'assignee_user_id' => $assigneeUserId,
+            'label' => $label,
+            'merged_into_issue_id' => $mergedIntoIssueId,
+            'merged_into_ticket_id' => $mergedIntoTicketId,
+            'search' => $search,
+            'cursor' => $cursor
+          ]
+        ],
+        ['http_errors' => false]
       ),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
+        $body,
         \ElevenLabs\Types\GetAgentIssuesPageResponseModel::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
@@ -416,19 +446,25 @@ class TriageTicketsClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->createConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/triage-tickets',
-        method: HttpMethod::POST,
-        body: $request
-      ),
+
+    $response = $this->sendRequest(
+      'post',
+      '/v1/convai/triage-tickets',
+      array_merge(['json' => $request], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\AgentIssueResponseModel::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\AgentIssueResponseModel::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -457,21 +493,28 @@ class TriageTicketsClient extends BaseService
   public function listAssignableUsers(string $agentId, ?array $options = null): ?array
   {
     $resolvedConfig = $this->getResolvedConfig($this->listAssignableUsersConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/agents/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($agentId) .
-          '/triage-tickets/assignable-users',
-        method: HttpMethod::GET
-      ),
+
+    $response = $this->sendRequest(
+      'get',
+      '/v1/convai/agents/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($agentId) .
+        '/triage-tickets/assignable-users',
+      array_merge([], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
+        $body,
         \ElevenLabs\Types\AssignableUserResponseModel::class . '[]'
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
@@ -504,19 +547,26 @@ class TriageTicketsClient extends BaseService
     ?array $options = null
   ): ?\ElevenLabs\Types\AgentIssueResponseModel {
     $resolvedConfig = $this->getResolvedConfig($this->getConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/triage-tickets/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($agentqaTicketId),
-        method: HttpMethod::GET
-      ),
+
+    $response = $this->sendRequest(
+      'get',
+      '/v1/convai/triage-tickets/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($agentqaTicketId),
+      array_merge([], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\AgentIssueResponseModel::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\AgentIssueResponseModel::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -527,7 +577,7 @@ class TriageTicketsClient extends BaseService
   }
 
   /**
-   * Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.
+   * Update an agent issue's title, comment, status, priority, labels, and/or assignee. Requires viewer access to the issue's agent.
    *
    * @param string $agentqaTicketId
    * @param \ElevenLabs\Types\PatchAgentIssueRequestModel $request Request body
@@ -551,20 +601,26 @@ class TriageTicketsClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->updateConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/triage-tickets/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($agentqaTicketId),
-        method: HttpMethod::PATCH,
-        body: $request
-      ),
+
+    $response = $this->sendRequest(
+      'patch',
+      '/v1/convai/triage-tickets/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($agentqaTicketId),
+      array_merge(['json' => $request], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\AgentIssueResponseModel::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\AgentIssueResponseModel::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -593,15 +649,23 @@ class TriageTicketsClient extends BaseService
   public function delete(string $agentqaTicketId, ?array $options = null): void
   {
     $resolvedConfig = $this->getResolvedConfig($this->deleteConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/triage-tickets/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($agentqaTicketId),
-        method: HttpMethod::DELETE
-      ),
+
+    $response = $this->sendRequest(
+      'delete',
+      '/v1/convai/triage-tickets/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($agentqaTicketId),
+      array_merge([], ['http_errors' => false]),
       $resolvedConfig
     );
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
   }
 
   /**
@@ -629,21 +693,27 @@ class TriageTicketsClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->addCommentConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/triage-tickets/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($agentqaTicketId) .
-          '/comments',
-        method: HttpMethod::POST,
-        body: $request
-      ),
+
+    $response = $this->sendRequest(
+      'post',
+      '/v1/convai/triage-tickets/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($agentqaTicketId) .
+        '/comments',
+      array_merge(['json' => $request], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\AgentIssueResponseModel::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\AgentIssueResponseModel::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -678,21 +748,27 @@ class TriageTicketsClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->mergeConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/triage-tickets/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($agentqaTicketId) .
-          '/merge',
-        method: HttpMethod::POST,
-        body: $request
-      ),
+
+    $response = $this->sendRequest(
+      'post',
+      '/v1/convai/triage-tickets/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($agentqaTicketId) .
+        '/merge',
+      array_merge(['json' => $request], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\AgentIssueResponseModel::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\AgentIssueResponseModel::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -727,21 +803,27 @@ class TriageTicketsClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->addTurnCommentConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/triage-tickets/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($agentqaTicketId) .
-          '/turn-comments',
-        method: HttpMethod::POST,
-        body: $request
-      ),
+
+    $response = $this->sendRequest(
+      'post',
+      '/v1/convai/triage-tickets/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($agentqaTicketId) .
+        '/turn-comments',
+      array_merge(['json' => $request], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\AgentIssueResponseModel::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\AgentIssueResponseModel::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",

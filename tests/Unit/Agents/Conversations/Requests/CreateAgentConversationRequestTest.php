@@ -18,6 +18,7 @@ class CreateAgentConversationRequestTest extends TestCase
             "branch_id": "test-value",
             "overrides": {
                 "prompt": "test-value",
+                "llm": "gpt-4o-mini",
                 "language": "test-value",
                 "tool_ids": [
                     "test-value"

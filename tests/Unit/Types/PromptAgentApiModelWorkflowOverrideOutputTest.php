@@ -26,81 +26,129 @@ class PromptAgentApiModelWorkflowOverrideOutputTest extends TestCase
         "tool_ids_strict": true,
         "built_in_tools": {
             "transfer_to_agent": {
+                "type": "system",
                 "name": "test-value",
                 "description": "test-value",
                 "response_timeout_secs": 1,
                 "disable_interruptions": true,
+                "interruption_mode": "allow",
                 "force_pre_tool_speech": true,
+                "pre_tool_speech": "auto",
+                "tool_call_sound": "typing",
+                "tool_call_sound_behavior": "auto",
+                "tool_error_handling_mode": "auto",
                 "params": {
                     "system_tool_type": "end_call"
                 }
             },
             "update_state": {
+                "type": "system",
                 "name": "test-value",
                 "description": "test-value",
                 "response_timeout_secs": 1,
                 "disable_interruptions": true,
+                "interruption_mode": "allow",
                 "force_pre_tool_speech": true,
+                "pre_tool_speech": "auto",
+                "tool_call_sound": "typing",
+                "tool_call_sound_behavior": "auto",
+                "tool_error_handling_mode": "auto",
                 "params": {
                     "system_tool_type": "end_call"
                 }
             },
             "end_call": {
+                "type": "system",
                 "name": "test-value",
                 "description": "test-value",
                 "response_timeout_secs": 1,
                 "disable_interruptions": true,
+                "interruption_mode": "allow",
                 "force_pre_tool_speech": true,
+                "pre_tool_speech": "auto",
+                "tool_call_sound": "typing",
+                "tool_call_sound_behavior": "auto",
+                "tool_error_handling_mode": "auto",
                 "params": {
                     "system_tool_type": "end_call"
                 }
             },
             "language_detection": {
+                "type": "system",
                 "name": "test-value",
                 "description": "test-value",
                 "response_timeout_secs": 1,
                 "disable_interruptions": true,
+                "interruption_mode": "allow",
                 "force_pre_tool_speech": true,
+                "pre_tool_speech": "auto",
+                "tool_call_sound": "typing",
+                "tool_call_sound_behavior": "auto",
+                "tool_error_handling_mode": "auto",
                 "params": {
                     "system_tool_type": "end_call"
                 }
             },
             "transfer_to_number": {
+                "type": "system",
                 "name": "test-value",
                 "description": "test-value",
                 "response_timeout_secs": 1,
                 "disable_interruptions": true,
+                "interruption_mode": "allow",
                 "force_pre_tool_speech": true,
+                "pre_tool_speech": "auto",
+                "tool_call_sound": "typing",
+                "tool_call_sound_behavior": "auto",
+                "tool_error_handling_mode": "auto",
                 "params": {
                     "system_tool_type": "end_call"
                 }
             },
             "skip_turn": {
+                "type": "system",
                 "name": "test-value",
                 "description": "test-value",
                 "response_timeout_secs": 1,
                 "disable_interruptions": true,
+                "interruption_mode": "allow",
                 "force_pre_tool_speech": true,
+                "pre_tool_speech": "auto",
+                "tool_call_sound": "typing",
+                "tool_call_sound_behavior": "auto",
+                "tool_error_handling_mode": "auto",
                 "params": {
                     "system_tool_type": "end_call"
                 }
             },
             "play_keypad_touch_tone": {
+                "type": "system",
                 "name": "test-value",
                 "description": "test-value",
                 "response_timeout_secs": 1,
                 "disable_interruptions": true,
+                "interruption_mode": "allow",
                 "force_pre_tool_speech": true,
+                "pre_tool_speech": "auto",
+                "tool_call_sound": "typing",
+                "tool_call_sound_behavior": "auto",
+                "tool_error_handling_mode": "auto",
                 "params": {
                     "system_tool_type": "end_call"
                 }
             },
             "voicemail_detection": {
+                "type": "system",
                 "name": "test-value",
                 "description": "test-value",
                 "response_timeout_secs": 1,
                 "disable_interruptions": true,
+                "interruption_mode": "allow",
                 "force_pre_tool_speech": true,
+                "pre_tool_speech": "auto",
+                "tool_call_sound": "typing",
+                "tool_call_sound_behavior": "auto",
+                "tool_error_handling_mode": "auto",
                 "params": {
                     "system_tool_type": "end_call"
                 }
@@ -162,13 +210,22 @@ class PromptAgentApiModelWorkflowOverrideOutputTest extends TestCase
         "cascade_timeout_seconds": 1,
         "tools": [
             {
+                "type": "webhook",
                 "name": "test-value",
                 "description": "test-value",
                 "response_timeout_secs": 5,
                 "disable_interruptions": true,
+                "interruption_mode": "allow",
                 "force_pre_tool_speech": true,
+                "pre_tool_speech": "auto",
+                "tool_call_sound": "typing",
+                "tool_call_sound_behavior": "auto",
+                "tool_error_handling_mode": "auto",
+                "execution_mode": "immediate",
                 "api_schema": {
                     "url": "test-value",
+                    "method": "GET",
+                    "content_type": "application/json",
                     "auth_resolved_params": [
                         "test-value"
                     ]

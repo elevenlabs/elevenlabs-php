@@ -562,7 +562,7 @@ class IssuesWireTest extends TestCase
     $sdk = new ElevenLabs(options: ['client' => $transport]);
 
     $turnCommentRequestModel = new \ElevenLabs\Types\TurnCommentRequestModel([
-      'turnIndex' => 3,
+      'turnIndex' => 9,
       'comment' => 'comment'
     ]);
 
@@ -792,7 +792,8 @@ class IssuesWireTest extends TestCase
       'qaComment' => 'qa_comment',
       'status' => $agentIssueStatus,
       'assigneeUserId' => 'assignee_user_id',
-      'priority' => $agentIssuePriority
+      'priority' => $agentIssuePriority,
+      'labels' => []
     ]);
     $sdk->agents->issues->update(request: $request, issueId: 'issue_id');
 
@@ -1093,7 +1094,7 @@ class IssuesWireTest extends TestCase
     $sdk = new ElevenLabs(options: ['client' => $transport]);
 
     $request = new \ElevenLabs\Types\AddTurnCommentRequestModel([
-      'turnIndex' => 8,
+      'turnIndex' => 5,
       'comment' => 'comment'
     ]);
     $sdk->agents->issues->addTurnComment(request: $request, issueId: 'issue_id');

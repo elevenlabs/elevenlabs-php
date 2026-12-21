@@ -23,6 +23,9 @@ class AnalysisItemsWireTest extends TestCase
                   "id": "test-value",
                   "definition": {
                       "name": "test-value",
+                      "source": "user",
+                      "llm": "gpt-4o-mini",
+                      "kind": "evaluation",
                       "conversation_goal_prompt": "test-value",
                       "use_knowledge_base": true
                   },
@@ -30,7 +33,9 @@ class AnalysisItemsWireTest extends TestCase
                       "is_creator": true,
                       "creator_name": "test-value",
                       "creator_email": "test-value",
-                      "role": "admin"
+                      "role": "admin",
+                      "anonymous_access_level_override": "admin",
+                      "access_source": "creator"
                   },
                   "created_at_unix_secs": 1,
                   "updated_at_unix_secs": 1,
@@ -49,7 +54,7 @@ class AnalysisItemsWireTest extends TestCase
     $sdk->agents->analysisItems->list(
       request: new \ElevenLabs\Agents\AnalysisItems\Requests\ListAnalysisItemsRequest([
         'search' => 'search',
-        'pageSize' => 81,
+        'pageSize' => 10,
         'kind' => $kind->value,
         'analysisItemIds' => ['analysis_item_ids'],
         'createdByUserId' => 'created_by_user_id',
@@ -76,6 +81,9 @@ class AnalysisItemsWireTest extends TestCase
           "id": "test-value",
           "definition": {
               "name": "test-value",
+              "source": "user",
+              "llm": "gpt-4o-mini",
+              "kind": "evaluation",
               "conversation_goal_prompt": "test-value",
               "use_knowledge_base": true
           },
@@ -194,6 +202,9 @@ class AnalysisItemsWireTest extends TestCase
           "id": "test-value",
           "definition": {
               "name": "test-value",
+              "source": "user",
+              "llm": "gpt-4o-mini",
+              "kind": "evaluation",
               "conversation_goal_prompt": "test-value",
               "use_knowledge_base": true
           },
@@ -233,6 +244,9 @@ class AnalysisItemsWireTest extends TestCase
           "id": "test-value",
           "definition": {
               "name": "test-value",
+              "source": "user",
+              "llm": "gpt-4o-mini",
+              "kind": "evaluation",
               "conversation_goal_prompt": "test-value",
               "use_knowledge_base": true
           },
@@ -302,7 +316,7 @@ class AnalysisItemsWireTest extends TestCase
     $sdk = new ElevenLabs(options: ['client' => $transport]);
     $sdk->agents->analysisItems->delete(
       request: new \ElevenLabs\Agents\AnalysisItems\Requests\DeleteAnalysisItemsRequest([
-        'force' => true
+        'force' => false
       ]),
       analysisItemId: 'analysis_item_id'
     );
@@ -329,6 +343,9 @@ class AnalysisItemsWireTest extends TestCase
                   "created_at_unix_secs": 1,
                   "definition": {
                       "name": "test-value",
+                      "source": "user",
+                      "llm": "gpt-4o-mini",
+                      "kind": "evaluation",
                       "conversation_goal_prompt": "test-value",
                       "use_knowledge_base": true
                   }
@@ -367,6 +384,9 @@ class AnalysisItemsWireTest extends TestCase
           "id": "test-value",
           "definition": {
               "name": "test-value",
+              "source": "user",
+              "llm": "gpt-4o-mini",
+              "kind": "evaluation",
               "conversation_goal_prompt": "test-value",
               "use_knowledge_base": true
           },

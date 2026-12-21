@@ -28,6 +28,7 @@ class RunsWireTest extends TestCase
                       "key": {
                           "id": "test-value",
                           "status": "pending",
+                          "failure_reason": "timeout",
                           "error_message": "test-value",
                           "content_url": "test-value",
                           "content_mime_type": "test-value",
@@ -74,6 +75,7 @@ class RunsWireTest extends TestCase
               "key": {
                   "id": "test-value",
                   "status": "pending",
+                  "failure_reason": "timeout",
                   "error_message": "test-value",
                   "content_url": "test-value",
                   "content_mime_type": "test-value",
@@ -134,6 +136,7 @@ class RunsWireTest extends TestCase
               "key": {
                   "id": "test-value",
                   "status": "pending",
+                  "failure_reason": "timeout",
                   "error_message": "test-value",
                   "content_url": "test-value",
                   "content_mime_type": "test-value",

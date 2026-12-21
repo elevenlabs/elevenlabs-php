@@ -24,6 +24,9 @@ class ChaptersWireTest extends TestCase
     );
     $sdk = new ElevenLabs(options: ['client' => $transport]);
     $sdk->studio->projects->chapters->convert(
+      request: new \ElevenLabs\Studio\Projects\Chapters\Requests\ConvertChaptersRequest([
+        'regenerateOutdated' => false
+      ]),
       projectId: '21m00Tcm4TlvDq8ikWAM',
       chapterId: '21m00Tcm4TlvDq8ikWAM'
     );

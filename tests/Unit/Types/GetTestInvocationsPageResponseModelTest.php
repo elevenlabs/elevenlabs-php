@@ -37,7 +37,9 @@ class GetTestInvocationsPageResponseModelTest extends TestCase
                     "is_creator": true,
                     "creator_name": "test-value",
                     "creator_email": "test-value",
-                    "role": "admin"
+                    "role": "admin",
+                    "anonymous_access_level_override": "admin",
+                    "access_source": "creator"
                 },
                 "repeat_count": 1,
                 "cancelled": true,

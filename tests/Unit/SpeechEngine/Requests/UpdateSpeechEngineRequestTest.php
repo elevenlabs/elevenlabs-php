@@ -36,6 +36,8 @@ class UpdateSpeechEngineRequestTest extends TestCase
                     "voice_id": "test-value",
                     "description": "test-value",
                     "language": "test-value",
+                    "model_family": "turbo",
+                    "optimize_streaming_latency": 0,
                     "stability": 0,
                     "speed": 0.7,
                     "similarity_boost": 0,
@@ -114,6 +116,8 @@ class UpdateSpeechEngineRequestTest extends TestCase
                 "redact_input": true
             },
             "background_sound": {
+                "source_type": "preset",
+                "source_id": "office2",
                 "volume": 0.01,
                 "crossfade_loop": true
             },
@@ -128,12 +132,16 @@ class UpdateSpeechEngineRequestTest extends TestCase
             "zero_retention_mode": true,
             "conversation_history_redaction": {
                 "enabled": true,
+                "entities": [
+                    "name"
+                ],
                 "excluded_data_collection_ids": [
                     "test-value"
                 ]
             },
             "user_memory": {
-                "enabled": true
+                "enabled": true,
+                "scale": "minimal"
             }
         },
         "call_limits": {

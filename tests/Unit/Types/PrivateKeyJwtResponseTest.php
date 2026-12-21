@@ -33,6 +33,7 @@ class PrivateKeyJwtResponseTest extends TestCase
                 {
                     "id": "test-value",
                     "name": "test-value",
+                    "type": "available",
                     "created_at_unix_secs": 1,
                     "access_level": "admin"
                 }
@@ -41,6 +42,7 @@ class PrivateKeyJwtResponseTest extends TestCase
                 {
                     "id": "test-value",
                     "name": "test-value",
+                    "type": "available",
                     "created_at_unix_secs": 1,
                     "access_level": "admin"
                 }
@@ -49,6 +51,12 @@ class PrivateKeyJwtResponseTest extends TestCase
                 {
                     "id": "test-value",
                     "name": "test-value"
+                }
+            ],
+            "environment_variables": [
+                {
+                    "id": "test-value",
+                    "label": "test-value"
                 }
             ]
         },

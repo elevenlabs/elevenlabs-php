@@ -17,6 +17,7 @@ class TwilioColdBlindTransferConfigOutputTest extends TestCase
             "type": "phone"
         },
         "post_dial_digits": {
+            "type": "static",
             "value": "test-value"
         },
         "type": "twilio_cold_blind_transfer"

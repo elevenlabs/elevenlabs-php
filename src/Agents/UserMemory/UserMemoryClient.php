@@ -9,6 +9,8 @@ use ElevenLabs\Core\Json\JsonApiRequest;
 use ElevenLabs\Core\Client\HttpMethod;
 use ElevenLabs\Utils\Serializer;
 
+use ElevenLabs\Exceptions\HttpValidationErrorException;
+
 use ElevenLabs\Agents\UserMemory\Facts\FactsClient;
 use ElevenLabs\Agents\UserMemory\Entities\EntitiesClient;
 
@@ -86,22 +88,28 @@ class UserMemoryClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->eraseConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/agents/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($agentId) .
-          '/user-memory/erase',
-        method: HttpMethod::POST,
-        body: $request
-      ),
+
+    $response = $this->sendRequest(
+      'post',
+      '/v1/convai/agents/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($agentId) .
+        '/user-memory/erase',
+      array_merge(['json' => $request], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
+        $body,
         \ElevenLabs\Types\EraseUserMemoryResponseModel::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
@@ -138,22 +146,28 @@ class UserMemoryClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->exportConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/agents/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($agentId) .
-          '/user-memory/export',
-        method: HttpMethod::POST,
-        body: $request
-      ),
+
+    $response = $this->sendRequest(
+      'post',
+      '/v1/convai/agents/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($agentId) .
+        '/user-memory/export',
+      array_merge(['json' => $request], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
+        $body,
         \ElevenLabs\Types\ExportUserMemoryResponseModel::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {

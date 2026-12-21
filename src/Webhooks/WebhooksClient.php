@@ -9,6 +9,8 @@ use ElevenLabs\Core\Json\JsonApiRequest;
 use ElevenLabs\Core\Client\HttpMethod;
 use ElevenLabs\Utils\Serializer;
 
+use ElevenLabs\Exceptions\HttpValidationErrorException;
+
 /**
  * Service class containing API endpoint methods.
  *
@@ -131,22 +133,33 @@ class WebhooksClient extends BaseService
     $includeUsages = $request->includeUsages;
 
     $resolvedConfig = $this->getResolvedConfig($this->listConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/workspace/webhooks',
-        method: HttpMethod::GET,
-        query: [
-          'include_usages' => $includeUsages
-        ]
+
+    $response = $this->sendRequest(
+      'get',
+      '/v1/workspace/webhooks',
+      array_merge(
+        [
+          'query' => [
+            'include_usages' => $includeUsages
+          ]
+        ],
+        ['http_errors' => false]
       ),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
+        $body,
         \ElevenLabs\Types\WorkspaceWebhookListResponseModel::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
@@ -181,20 +194,26 @@ class WebhooksClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->createConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/workspace/webhooks',
-        method: HttpMethod::POST,
-        body: $request
-      ),
+
+    $response = $this->sendRequest(
+      'post',
+      '/v1/workspace/webhooks',
+      array_merge(['json' => $request], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
+        $body,
         \ElevenLabs\Types\WorkspaceCreateWebhookResponseModel::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
@@ -231,21 +250,26 @@ class WebhooksClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->updateConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/workspace/webhooks/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($webhookId),
-        method: HttpMethod::PATCH,
-        body: $request
-      ),
+
+    $response = $this->sendRequest(
+      'patch',
+      '/v1/workspace/webhooks/' . \ElevenLabs\Core\Client\RawClient::encodePathParam($webhookId),
+      array_merge(['json' => $request], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
+        $body,
         \ElevenLabs\Types\PatchWorkspaceWebhookResponseModel::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
@@ -278,20 +302,26 @@ class WebhooksClient extends BaseService
     ?array $options = null
   ): ?\ElevenLabs\Types\DeleteWorkspaceWebhookResponseModel {
     $resolvedConfig = $this->getResolvedConfig($this->deleteConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/workspace/webhooks/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($webhookId),
-        method: HttpMethod::DELETE
-      ),
+
+    $response = $this->sendRequest(
+      'delete',
+      '/v1/workspace/webhooks/' . \ElevenLabs\Core\Client\RawClient::encodePathParam($webhookId),
+      array_merge([], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
+        $body,
         \ElevenLabs\Types\DeleteWorkspaceWebhookResponseModel::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
@@ -328,22 +358,28 @@ class WebhooksClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->testConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/workspace/webhooks/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($webhookId) .
-          '/test',
-        method: HttpMethod::POST,
-        body: $request
-      ),
+
+    $response = $this->sendRequest(
+      'post',
+      '/v1/workspace/webhooks/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($webhookId) .
+        '/test',
+      array_merge(['json' => $request], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
+        $body,
         \ElevenLabs\Types\WebhookSendResultResponseModel::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
@@ -378,23 +414,30 @@ class WebhooksClient extends BaseService
     ?array $options = null
   ): ?\ElevenLabs\Types\WebhookSendResultResponseModel {
     $resolvedConfig = $this->getResolvedConfig($this->redeliverConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/workspace/webhooks/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($webhookId) .
-          '/deliveries/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($deliveryId) .
-          '/redeliver',
-        method: HttpMethod::POST
-      ),
+
+    $response = $this->sendRequest(
+      'post',
+      '/v1/workspace/webhooks/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($webhookId) .
+        '/deliveries/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($deliveryId) .
+        '/redeliver',
+      array_merge([], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
+        $body,
         \ElevenLabs\Types\WebhookSendResultResponseModel::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {

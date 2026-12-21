@@ -9,6 +9,8 @@ use ElevenLabs\Core\Json\JsonApiRequest;
 use ElevenLabs\Core\Client\HttpMethod;
 use ElevenLabs\Utils\Serializer;
 
+use ElevenLabs\Exceptions\HttpValidationErrorException;
+
 /**
  * Service class containing API endpoint methods.
  *
@@ -90,24 +92,35 @@ class RulesClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->createConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/reception/customer-facing-agents/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($agentId) .
-          '/rules',
-        method: HttpMethod::POST,
-        headers: [
-          'xi-workspace-id' => $xiWorkspaceId
+
+    $response = $this->sendRequest(
+      'post',
+      '/v1/reception/customer-facing-agents/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($agentId) .
+        '/rules',
+      array_merge(
+        [
+          'json' => $request,
+          'headers' => [
+            'xi-workspace-id' => $xiWorkspaceId
+          ]
         ],
-        body: $request
+        ['http_errors' => false]
       ),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\AgentRule::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\AgentRule::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -146,25 +159,36 @@ class RulesClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->updateConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/reception/customer-facing-agents/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($agentId) .
-          '/rules/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($ruleId),
-        method: HttpMethod::PUT,
-        headers: [
-          'xi-workspace-id' => $xiWorkspaceId
+
+    $response = $this->sendRequest(
+      'put',
+      '/v1/reception/customer-facing-agents/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($agentId) .
+        '/rules/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($ruleId),
+      array_merge(
+        [
+          'json' => $request,
+          'headers' => [
+            'xi-workspace-id' => $xiWorkspaceId
+          ]
         ],
-        body: $request
+        ['http_errors' => false]
       ),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\AgentRule::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\AgentRule::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -201,24 +225,35 @@ class RulesClient extends BaseService
     $xiWorkspaceId = $request->xiWorkspaceId;
 
     $resolvedConfig = $this->getResolvedConfig($this->deleteConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/reception/customer-facing-agents/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($agentId) .
-          '/rules/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($ruleId),
-        method: HttpMethod::DELETE,
-        headers: [
-          'xi-workspace-id' => $xiWorkspaceId
-        ]
+
+    $response = $this->sendRequest(
+      'delete',
+      '/v1/reception/customer-facing-agents/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($agentId) .
+        '/rules/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($ruleId),
+      array_merge(
+        [
+          'headers' => [
+            'xi-workspace-id' => $xiWorkspaceId
+          ]
+        ],
+        ['http_errors' => false]
       ),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = $this->decodeJson($data);
+      $result = $this->decodeJson($body);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",

@@ -16,6 +16,7 @@ class StreamEnvelopeTest extends TestCase
         "turn_id": "test-value",
         "created_at_unix_ms": 1,
         "event": {
+            "type": "stream_ended",
             "stream_ended_event": {
                 "status": "in_progress"
             }

@@ -16,11 +16,18 @@ class McpServersResponseModelTest extends TestCase
             {
                 "id": "test-value",
                 "config": {
+                    "approval_policy": "auto_approve_all",
+                    "transport": "SSE",
                     "url": "test-value",
                     "name": "test-value",
                     "description": "test-value",
                     "force_pre_tool_speech": true,
+                    "pre_tool_speech": "auto",
                     "disable_interruptions": true,
+                    "interruption_mode": "allow",
+                    "tool_call_sound": "typing",
+                    "tool_call_sound_behavior": "auto",
+                    "execution_mode": "immediate",
                     "response_timeout_secs": 5,
                     "disable_compression": true
                 },
@@ -28,7 +35,9 @@ class McpServersResponseModelTest extends TestCase
                     "is_creator": true,
                     "creator_name": "test-value",
                     "creator_email": "test-value",
-                    "role": "admin"
+                    "role": "admin",
+                    "anonymous_access_level_override": "admin",
+                    "access_source": "creator"
                 },
                 "dependent_agents": [
                     {
@@ -37,6 +46,7 @@ class McpServersResponseModelTest extends TestCase
                         ],
                         "id": "test-value",
                         "name": "test-value",
+                        "type": "available",
                         "created_at_unix_secs": 1,
                         "access_level": "admin"
                     }

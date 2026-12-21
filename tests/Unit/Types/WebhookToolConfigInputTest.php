@@ -81,31 +81,37 @@ class WebhookToolConfigInputTest extends TestCase
                 ]
             },
             "request_body_schema": {
+                "property_kind": "array",
                 "description": "test-value",
                 "dynamic_variable": "test-value",
                 "constant_value": {
                     "key": "test-value"
                 },
                 "is_omitted": true,
+                "type": "object",
                 "required": [
                     "test-value"
                 ]
             },
             "response_body_schema": {
+                "property_kind": "array",
                 "description": "test-value",
                 "dynamic_variable": "test-value",
                 "constant_value": {
                     "key": "test-value"
                 },
                 "is_omitted": true,
+                "type": "object",
                 "required": [
                     "test-value"
                 ]
             },
             "response_filter": {
+                "mode": "all",
                 "filters": [
                     "test-value"
-                ]
+                ],
+                "content_type": "application/json"
             },
             "content_type": "application/json",
             "auth_resolved_params": [

@@ -7,6 +7,8 @@ namespace ElevenLabs\Agents\Widget\Avatar;
 use ElevenLabs\Services\BaseService;
 use ElevenLabs\Utils\Serializer;
 
+use ElevenLabs\Exceptions\HttpValidationErrorException;
+
 /**
  * Service class containing API endpoint methods.
  *
@@ -56,19 +58,28 @@ class AvatarClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->createConfig, $options);
+
     $response = $this->sendRequest(
       'post',
       '/v1/convai/agents/' .
         \ElevenLabs\Core\Client\RawClient::encodePathParam($agentId) .
         '/avatar',
-      ['multipart' => $request->toMultipart()],
+      array_merge(['multipart' => $request->toMultipart()], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
+        $body,
         \ElevenLabs\Types\PostAgentAvatarResponseModel::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {

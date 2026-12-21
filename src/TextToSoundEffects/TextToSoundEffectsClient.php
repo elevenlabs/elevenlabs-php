@@ -9,6 +9,8 @@ use ElevenLabs\Core\Json\JsonApiRequest;
 use ElevenLabs\Core\Client\HttpMethod;
 use ElevenLabs\Utils\Serializer;
 
+use ElevenLabs\Exceptions\HttpValidationErrorException;
+
 /**
  * Service class containing API endpoint methods.
  *
@@ -59,21 +61,34 @@ class TextToSoundEffectsClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->convertConfig, $options);
-    $response = $this->sendBinaryStreamJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/sound-generation',
-        method: HttpMethod::POST,
-        query: [
-          'output_format' => $outputFormat,
-          'enable_logging' => $enableLogging
+
+    $response = $this->sendBinaryStreamRequest(
+      'post',
+      '/v1/sound-generation',
+      array_merge(
+        [
+          'json' => $request,
+          'query' => [
+            'output_format' => $outputFormat,
+            'enable_logging' => $enableLogging
+          ]
         ],
-        body: $request
+        ['http_errors' => false]
       ),
       $resolvedConfig
     );
-    $data = $response->getBody();
 
-    return $data;
+    $body = $response->getBody();
+
+    if ($response->getStatusCode() >= 300) {
+      $this->handleErrorResponse($response, $body->getContents(), [
+        422 => [
+          'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+          'exceptionClass' => HttpValidationErrorException::class
+        ]
+      ]);
+    }
+
+    return $body;
   }
 }

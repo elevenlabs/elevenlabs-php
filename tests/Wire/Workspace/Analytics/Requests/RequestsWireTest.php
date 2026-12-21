@@ -42,7 +42,7 @@ class RequestsWireTest extends TestCase
 
     $columnFilterOperation = \ElevenLabs\Types\ColumnFilterOperation::In->value;
 
-    $columnFilterValuesItem = 'deseru';
+    $columnFilterValuesItem = 'enim ';
 
     $columnFilter = new \ElevenLabs\Types\ColumnFilter([
       'column' => 'column',
@@ -52,8 +52,8 @@ class RequestsWireTest extends TestCase
 
     $request = new \ElevenLabs\Workspace\Analytics\Requests\Requests\BodyListApiRequestsV1WorkspaceAnalyticsRequestsPost(
       [
-        'startTime' => 4271749642721145,
-        'endTime' => 3160991172090509,
+        'startTime' => 5881835962488791,
+        'endTime' => 3914511561042777,
         'limit' => 100,
         'sort' => $bodyListApiRequestsV1WorkspaceAnalyticsRequestsPostSort,
         'filters' => [],

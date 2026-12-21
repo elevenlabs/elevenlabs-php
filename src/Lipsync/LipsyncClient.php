@@ -9,6 +9,8 @@ use ElevenLabs\Core\Json\JsonApiRequest;
 use ElevenLabs\Core\Client\HttpMethod;
 use ElevenLabs\Utils\Serializer;
 
+use ElevenLabs\Exceptions\HttpValidationErrorException;
+
 /**
  * Service class containing API endpoint methods.
  *
@@ -66,9 +68,9 @@ class LipsyncClient extends BaseService
   /**
    * Create a lipsync job, which re-renders the speakers' lip movements in a video to match an audio track: the video's own audio, or separately supplied audio (`audio_file` or `audio_url`) that replaces it.
    *
-   * Returns as soon as the job exists, before the media has been fetched. The job starts `processing`; fetch it until it is `completed`, when `outputs.synced_video` holds the lipsynced video, or `failed`.
+   * Returns as soon as the job exists, before the media has been fetched. The job starts `preparing`, is `queued` until a lipsync worker picks it up, then `processing`; fetch it until it is `completed`, when `outputs.synced_video` holds the lipsynced video, `rejected` if the source can't be lipsynced, or `failed`.
    *
-   * The video can be at most 60 minutes long. The lipsynced video keeps the source's resolution, up to 4K. Videos above 1080p can be at most 15 minutes long. A workspace can have at most 2 jobs processing at once, or 5 on an enterprise plan.
+   * The video can be at most 60 minutes long. The lipsynced video keeps the source's resolution, up to 4K. Videos above 1080p can be at most 15 minutes long. A workspace can have at most 2 jobs in progress at once, or 5 on an enterprise plan.
    *
    * @param \ElevenLabs\Lipsync\Requests\BodyCreateLipsyncJobV1LipsyncPost $request Request body
    * @param ?array{
@@ -90,16 +92,25 @@ class LipsyncClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->createConfig, $options);
+
     $response = $this->sendRequest(
       'post',
       '/v1/lipsync',
-      ['multipart' => $request->toMultipart()],
+      array_merge(['multipart' => $request->toMultipart()], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\LipsyncResponse::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\LipsyncResponse::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -110,7 +121,7 @@ class LipsyncClient extends BaseService
   }
 
   /**
-   * Get a lipsync job's status. Once it is `completed`, `outputs.synced_video` holds a signed download URL for the lipsynced video; if it `failed`, `error` says why.
+   * Get a lipsync job's status. Once it is `completed`, `outputs.synced_video` holds a signed download URL for the lipsynced video; if it `failed` or was `rejected`, `error` says why.
    *
    * @param string $lipsyncId Identifier of the lipsync job to fetch.
    * @param ?array{
@@ -128,18 +139,25 @@ class LipsyncClient extends BaseService
   public function get(string $lipsyncId, ?array $options = null): ?\ElevenLabs\Types\LipsyncResponse
   {
     $resolvedConfig = $this->getResolvedConfig($this->getConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/lipsync/' . \ElevenLabs\Core\Client\RawClient::encodePathParam($lipsyncId),
-        method: HttpMethod::GET
-      ),
+
+    $response = $this->sendRequest(
+      'get',
+      '/v1/lipsync/' . \ElevenLabs\Core\Client\RawClient::encodePathParam($lipsyncId),
+      array_merge([], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\LipsyncResponse::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\LipsyncResponse::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -168,13 +186,21 @@ class LipsyncClient extends BaseService
   public function delete(string $lipsyncId, ?array $options = null): void
   {
     $resolvedConfig = $this->getResolvedConfig($this->deleteConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/lipsync/' . \ElevenLabs\Core\Client\RawClient::encodePathParam($lipsyncId),
-        method: HttpMethod::DELETE
-      ),
+
+    $response = $this->sendRequest(
+      'delete',
+      '/v1/lipsync/' . \ElevenLabs\Core\Client\RawClient::encodePathParam($lipsyncId),
+      array_merge([], ['http_errors' => false]),
       $resolvedConfig
     );
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
   }
 }

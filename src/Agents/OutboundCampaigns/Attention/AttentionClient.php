@@ -10,6 +10,8 @@ use ElevenLabs\Core\Client\HttpMethod;
 use ElevenLabs\Utils\Serializer;
 use ElevenLabs\Utils\Validator;
 
+use ElevenLabs\Exceptions\HttpValidationErrorException;
+
 /**
  * Service class containing API endpoint methods.
  *
@@ -92,24 +94,35 @@ class AttentionClient extends BaseService
     Validator::validateNumber($pageSize, 'page_size', min: 1, max: 500);
 
     $resolvedConfig = $this->getResolvedConfig($this->listConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/outbound-campaigns/attention',
-        method: HttpMethod::GET,
-        query: [
-          'campaign_id' => $campaignId,
-          'include_resolved' => $includeResolved,
-          'page_size' => $pageSize,
-          'cursor' => $cursor
-        ]
+
+    $response = $this->sendRequest(
+      'get',
+      '/v1/convai/outbound-campaigns/attention',
+      array_merge(
+        [
+          'query' => [
+            'campaign_id' => $campaignId,
+            'include_resolved' => $includeResolved,
+            'page_size' => $pageSize,
+            'cursor' => $cursor
+          ]
+        ],
+        ['http_errors' => false]
       ),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\AttentionPageResponse::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\AttentionPageResponse::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -140,20 +153,27 @@ class AttentionClient extends BaseService
     ?array $options = null
   ): ?\ElevenLabs\Types\AttentionView {
     $resolvedConfig = $this->getResolvedConfig($this->retryConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/outbound-campaigns/attention/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($attentionId) .
-          '/retry',
-        method: HttpMethod::POST
-      ),
+
+    $response = $this->sendRequest(
+      'post',
+      '/v1/convai/outbound-campaigns/attention/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($attentionId) .
+        '/retry',
+      array_merge([], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\AttentionView::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\AttentionView::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -188,21 +208,27 @@ class AttentionClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->resolveConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/outbound-campaigns/attention/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($attentionId) .
-          '/resolve',
-        method: HttpMethod::POST,
-        body: $request
-      ),
+
+    $response = $this->sendRequest(
+      'post',
+      '/v1/convai/outbound-campaigns/attention/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($attentionId) .
+        '/resolve',
+      array_merge(['json' => $request], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\AttentionView::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\AttentionView::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",

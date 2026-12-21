@@ -20,9 +20,7 @@ class OpenAiSessionConfigOutputTest extends TestCase
         ],
         "audio": {
             "input": {
-                "format": {
-                    "rate": 1
-                }
+                "pacing": "realtime"
             },
             "output": {
                 "voice": "test-value"
@@ -30,6 +28,7 @@ class OpenAiSessionConfigOutputTest extends TestCase
         },
         "tools": [
             {
+                "type": "function",
                 "name": "test-value",
                 "description": "test-value",
                 "parameters": {

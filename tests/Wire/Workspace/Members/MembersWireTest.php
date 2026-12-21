@@ -109,7 +109,7 @@ class MembersWireTest extends TestCase
     $sdk = new ElevenLabs(options: ['client' => $transport]);
 
     $request = new \ElevenLabs\Workspace\Members\Requests\UpdateMemberUsageLimitRequestModel([
-      'usageLimit' => 4
+      'usageLimit' => 1
     ]);
     $sdk->workspace->members->updateUsageLimit(request: $request, userId: 'user_id');
 

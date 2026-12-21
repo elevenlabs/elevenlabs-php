@@ -10,6 +10,8 @@ use ElevenLabs\Core\Client\HttpMethod;
 use ElevenLabs\Utils\Serializer;
 use ElevenLabs\Utils\Validator;
 
+use ElevenLabs\Exceptions\HttpValidationErrorException;
+
 use ElevenLabs\Productions\Orders\Media\MediaClient;
 use ElevenLabs\Productions\Orders\Items\ItemsClient;
 use ElevenLabs\Productions\Orders\Deliverables\DeliverablesClient;
@@ -145,25 +147,36 @@ class OrdersClient extends BaseService
     Validator::validateNumber($offset, 'offset', min: 0);
 
     $resolvedConfig = $this->getResolvedConfig($this->listConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/productions/orders',
-        method: HttpMethod::GET,
-        query: [
-          'page_size' => $pageSize,
-          'offset' => $offset,
-          'status' => $status,
-          'start_date' => $startDate,
-          'end_date' => $endDate
-        ]
+
+    $response = $this->sendRequest(
+      'get',
+      '/v1/productions/orders',
+      array_merge(
+        [
+          'query' => [
+            'page_size' => $pageSize,
+            'offset' => $offset,
+            'status' => $status,
+            'start_date' => $startDate,
+            'end_date' => $endDate
+          ]
+        ],
+        ['http_errors' => false]
       ),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\ListOrdersResponse::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\ListOrdersResponse::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -196,19 +209,25 @@ class OrdersClient extends BaseService
     $request?->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->createConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/productions/orders',
-        method: HttpMethod::POST,
-        body: $request
-      ),
+
+    $response = $this->sendRequest(
+      'post',
+      '/v1/productions/orders',
+      array_merge(['json' => $request], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\CreateOrderResponse::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\CreateOrderResponse::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -241,19 +260,25 @@ class OrdersClient extends BaseService
     Validator::validateString($orderId, 'order_id', pattern: '^prodorder_[a-z0-9]{26}$');
 
     $resolvedConfig = $this->getResolvedConfig($this->getConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/productions/orders/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($orderId),
-        method: HttpMethod::GET
-      ),
+
+    $response = $this->sendRequest(
+      'get',
+      '/v1/productions/orders/' . \ElevenLabs\Core\Client\RawClient::encodePathParam($orderId),
+      array_merge([], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\OrderResponse::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\OrderResponse::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -289,20 +314,25 @@ class OrdersClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->updateConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/productions/orders/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($orderId),
-        method: HttpMethod::PATCH,
-        body: $request
-      ),
+
+    $response = $this->sendRequest(
+      'patch',
+      '/v1/productions/orders/' . \ElevenLabs\Core\Client\RawClient::encodePathParam($orderId),
+      array_merge(['json' => $request], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\UpdateOrderResponse::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\UpdateOrderResponse::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -337,20 +367,27 @@ class OrdersClient extends BaseService
     Validator::validateString($orderId, 'order_id', pattern: '^prodorder_[a-z0-9]{26}$');
 
     $resolvedConfig = $this->getResolvedConfig($this->submitConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/productions/orders/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($orderId) .
-          '/submit',
-        method: HttpMethod::POST
-      ),
+
+    $response = $this->sendRequest(
+      'post',
+      '/v1/productions/orders/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($orderId) .
+        '/submit',
+      array_merge([], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\SubmitOrderResponse::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\SubmitOrderResponse::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",

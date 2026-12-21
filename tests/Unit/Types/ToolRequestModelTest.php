@@ -13,13 +13,22 @@ class ToolRequestModelTest extends TestCase
     $json = <<<'JSON'
     {
         "tool_config": {
+            "type": "webhook",
             "name": "test-value",
             "description": "test-value",
             "response_timeout_secs": 5,
             "disable_interruptions": true,
+            "interruption_mode": "allow",
             "force_pre_tool_speech": true,
+            "pre_tool_speech": "auto",
+            "tool_call_sound": "typing",
+            "tool_call_sound_behavior": "auto",
+            "tool_error_handling_mode": "auto",
+            "execution_mode": "immediate",
             "api_schema": {
                 "url": "test-value",
+                "method": "GET",
+                "content_type": "application/json",
                 "auth_resolved_params": [
                     "test-value"
                 ]

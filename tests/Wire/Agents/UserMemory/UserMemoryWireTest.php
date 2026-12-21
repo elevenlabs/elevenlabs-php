@@ -27,7 +27,7 @@ class UserMemoryWireTest extends TestCase
 
     $request = new \ElevenLabs\Agents\UserMemory\Requests\EraseUserMemoryRequestModel([
       'userId' => 'user_id',
-      'optOut' => false
+      'optOut' => true
     ]);
     $sdk->agents->userMemory->erase(
       request: $request,

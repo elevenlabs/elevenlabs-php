@@ -17,7 +17,8 @@ class McpServerRequestModelTest extends TestCase
             "tool_approval_hashes": [
                 {
                     "tool_name": "test-value",
-                    "tool_hash": "test-value"
+                    "tool_hash": "test-value",
+                    "approval_policy": "auto_approved"
                 }
             ],
             "transport": "SSE",
@@ -53,7 +54,11 @@ class McpServerRequestModelTest extends TestCase
                 {
                     "tool_name": "test-value",
                     "force_pre_tool_speech": true,
+                    "pre_tool_speech": "auto",
                     "disable_interruptions": true,
+                    "interruption_mode": "allow",
+                    "tool_call_sound_behavior": "auto",
+                    "execution_mode": "immediate",
                     "response_timeout_secs": 5
                 }
             ],

@@ -55,6 +55,7 @@ class ProjectExternalAudioResponseModelTest extends TestCase
         "error": "test-value",
         "current_snapshot_id": "test-value",
         "source_context": {
+            "source_type": "song",
             "song_id": "test-value",
             "chat_id": "test-value",
             "title": "test-value",

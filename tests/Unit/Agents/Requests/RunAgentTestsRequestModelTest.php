@@ -24,15 +24,23 @@ class RunAgentTestsRequestModelTest extends TestCase
         "agent_config_override": {
             "conversation_config": {
                 "asr": {
+                    "quality": "high",
+                    "provider": "elevenlabs",
+                    "user_input_audio_format": "pcm_8000",
                     "keywords": [
                         "test-value"
                     ]
                 }
             },
             "platform_settings": {
+                "data_collection_scopes": {
+                    "key": "conversation"
+                },
                 "archived": true,
                 "summary_language": "test-value",
-                "auto_translate_transcript_to_app_language": true
+                "auto_translate_transcript_to_app_language": true,
+                "trust_context": "unknown",
+                "analysis_llm": "gpt-4o-mini"
             },
             "workflow": {
                 "prevent_subagent_loops": true

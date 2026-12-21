@@ -125,7 +125,7 @@ class SettingsWireTest extends TestCase
     $livekitStackType = \ElevenLabs\Types\LivekitStackType::Standard->value;
 
     $workspaceUserMemorySettings = new \ElevenLabs\Types\WorkspaceUserMemorySettings([
-      'retentionDays' => 3424
+      'retentionDays' => 197
     ]);
 
     $request = new \ElevenLabs\Agents\Settings\Requests\PatchConvAiSettingsRequest([
@@ -133,7 +133,7 @@ class SettingsWireTest extends TestCase
       'webhooks' => $convAiWebhooks,
       'canUseMcpServers' => true,
       'ragRetentionPeriodDays' => 10,
-      'conversationEmbeddingRetentionDays' => 16,
+      'conversationEmbeddingRetentionDays' => 64,
       'defaultLivekitStack' => $livekitStackType,
       'userMemory' => $workspaceUserMemorySettings
     ]);

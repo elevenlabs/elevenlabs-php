@@ -9,6 +9,8 @@ use ElevenLabs\Core\Json\JsonApiRequest;
 use ElevenLabs\Core\Client\HttpMethod;
 use ElevenLabs\Utils\Serializer;
 
+use ElevenLabs\Exceptions\HttpValidationErrorException;
+
 use ElevenLabs\Studio\Projects\Chapters\Snapshots\SnapshotsClient;
 
 /**
@@ -123,6 +125,7 @@ class ChaptersClient extends BaseService
    *
    * @param string $projectId The ID of the project to be used. You can use the [List projects](/docs/api-reference/studio/get-projects) endpoint to list all the available projects.
    * @param string $chapterId The ID of the chapter to be used. You can use the [List project chapters](/docs/api-reference/studio/get-chapters) endpoint to list all the available chapters.
+   * @param \ElevenLabs\Studio\Projects\Chapters\Requests\ConvertChaptersRequest $request Request parameters
    * @param ?array{
    *   baseUrl?: string,
    *   maxRetries?: int,
@@ -138,26 +141,43 @@ class ChaptersClient extends BaseService
   public function convert(
     string $projectId,
     string $chapterId,
+    \ElevenLabs\Studio\Projects\Chapters\Requests\ConvertChaptersRequest $request = new \ElevenLabs\Studio\Projects\Chapters\Requests\ConvertChaptersRequest(),
     ?array $options = null
   ): ?\ElevenLabs\Types\ConvertChapterResponseModel {
+    $regenerateOutdated = $request->regenerateOutdated;
+
     $resolvedConfig = $this->getResolvedConfig($this->convertConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/studio/projects/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($projectId) .
-          '/chapters/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($chapterId) .
-          '/convert',
-        method: HttpMethod::POST
+
+    $response = $this->sendRequest(
+      'post',
+      '/v1/studio/projects/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($projectId) .
+        '/chapters/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($chapterId) .
+        '/convert',
+      array_merge(
+        [
+          'query' => [
+            'regenerate_outdated' => $regenerateOutdated
+          ]
+        ],
+        ['http_errors' => false]
       ),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
+        $body,
         \ElevenLabs\Types\ConvertChapterResponseModel::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
@@ -190,20 +210,27 @@ class ChaptersClient extends BaseService
     ?array $options = null
   ): ?\ElevenLabs\Types\GetChaptersResponse {
     $resolvedConfig = $this->getResolvedConfig($this->listConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/studio/projects/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($projectId) .
-          '/chapters',
-        method: HttpMethod::GET
-      ),
+
+    $response = $this->sendRequest(
+      'get',
+      '/v1/studio/projects/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($projectId) .
+        '/chapters',
+      array_merge([], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\GetChaptersResponse::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\GetChaptersResponse::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -238,21 +265,27 @@ class ChaptersClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->createConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/studio/projects/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($projectId) .
-          '/chapters',
-        method: HttpMethod::POST,
-        body: $request
-      ),
+
+    $response = $this->sendRequest(
+      'post',
+      '/v1/studio/projects/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($projectId) .
+        '/chapters',
+      array_merge(['json' => $request], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\AddChapterResponseModel::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\AddChapterResponseModel::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -285,22 +318,29 @@ class ChaptersClient extends BaseService
     ?array $options = null
   ): ?\ElevenLabs\Types\ChapterWithContentResponseModel {
     $resolvedConfig = $this->getResolvedConfig($this->getConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/studio/projects/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($projectId) .
-          '/chapters/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($chapterId),
-        method: HttpMethod::GET
-      ),
+
+    $response = $this->sendRequest(
+      'get',
+      '/v1/studio/projects/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($projectId) .
+        '/chapters/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($chapterId),
+      array_merge([], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
+        $body,
         \ElevenLabs\Types\ChapterWithContentResponseModel::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
@@ -339,22 +379,28 @@ class ChaptersClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->updateConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/studio/projects/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($projectId) .
-          '/chapters/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($chapterId),
-        method: HttpMethod::POST,
-        body: $request
-      ),
+
+    $response = $this->sendRequest(
+      'post',
+      '/v1/studio/projects/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($projectId) .
+        '/chapters/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($chapterId),
+      array_merge(['json' => $request], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\EditChapterResponseModel::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\EditChapterResponseModel::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -387,21 +433,28 @@ class ChaptersClient extends BaseService
     ?array $options = null
   ): ?\ElevenLabs\Types\DeleteChapterResponseModel {
     $resolvedConfig = $this->getResolvedConfig($this->deleteConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/studio/projects/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($projectId) .
-          '/chapters/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($chapterId),
-        method: HttpMethod::DELETE
-      ),
+
+    $response = $this->sendRequest(
+      'delete',
+      '/v1/studio/projects/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($projectId) .
+        '/chapters/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($chapterId),
+      array_merge([], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\DeleteChapterResponseModel::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\DeleteChapterResponseModel::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",

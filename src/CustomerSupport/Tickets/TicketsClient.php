@@ -10,6 +10,8 @@ use ElevenLabs\Core\Client\HttpMethod;
 use ElevenLabs\Utils\Serializer;
 use ElevenLabs\Utils\Validator;
 
+use ElevenLabs\Exceptions\HttpValidationErrorException;
+
 /**
  * Service class containing API endpoint methods.
  *
@@ -132,34 +134,45 @@ class TicketsClient extends BaseService
     Validator::validateString($search, 'search', minLength: 1, maxLength: 200);
 
     $resolvedConfig = $this->getResolvedConfig($this->listConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/support/tickets',
-        method: HttpMethod::GET,
-        query: [
-          'page_size' => $pageSize,
-          'cursor' => $cursor,
-          'search' => $search,
-          'status' => $status,
-          'priority' => $priority,
-          'sla_status' => $slaStatus,
-          'deadline_status' => $deadlineStatus,
-          'requester_user_id' => $requesterUserId,
-          'assignee_id' => $assigneeId,
-          'tag_ids' => $tagIds,
-          'unassigned' => $unassigned,
-          'sort_by' => $sortBy,
-          'sort_direction' => $sortDirection
-        ]
+
+    $response = $this->sendRequest(
+      'get',
+      '/v1/support/tickets',
+      array_merge(
+        [
+          'query' => [
+            'page_size' => $pageSize,
+            'cursor' => $cursor,
+            'search' => $search,
+            'status' => $status,
+            'priority' => $priority,
+            'sla_status' => $slaStatus,
+            'deadline_status' => $deadlineStatus,
+            'requester_user_id' => $requesterUserId,
+            'assignee_id' => $assigneeId,
+            'tag_ids' => $tagIds,
+            'unassigned' => $unassigned,
+            'sort_by' => $sortBy,
+            'sort_direction' => $sortDirection
+          ]
+        ],
+        ['http_errors' => false]
       ),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
+        $body,
         \ElevenLabs\Types\PaginatedResultTicketListItemResponse::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
@@ -194,19 +207,25 @@ class TicketsClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->createConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/support/tickets',
-        method: HttpMethod::POST,
-        body: $request
-      ),
+
+    $response = $this->sendRequest(
+      'post',
+      '/v1/support/tickets',
+      array_merge(['json' => $request], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\GetTicketResponse::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\GetTicketResponse::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -241,22 +260,28 @@ class TicketsClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->createMessageConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/support/tickets/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($ticketId) .
-          '/messages',
-        method: HttpMethod::POST,
-        body: $request
-      ),
+
+    $response = $this->sendRequest(
+      'post',
+      '/v1/support/tickets/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($ticketId) .
+        '/messages',
+      array_merge(['json' => $request], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
+        $body,
         \ElevenLabs\Types\CreateTicketMessageResponse::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
@@ -289,19 +314,25 @@ class TicketsClient extends BaseService
     ?array $options = null
   ): ?\ElevenLabs\Types\GetTicketResponse {
     $resolvedConfig = $this->getResolvedConfig($this->getConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/support/tickets/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($ticketId),
-        method: HttpMethod::GET
-      ),
+
+    $response = $this->sendRequest(
+      'get',
+      '/v1/support/tickets/' . \ElevenLabs\Core\Client\RawClient::encodePathParam($ticketId),
+      array_merge([], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\GetTicketResponse::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\GetTicketResponse::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -336,20 +367,25 @@ class TicketsClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->updateConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/support/tickets/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($ticketId),
-        method: HttpMethod::PATCH,
-        body: $request
-      ),
+
+    $response = $this->sendRequest(
+      'patch',
+      '/v1/support/tickets/' . \ElevenLabs\Core\Client\RawClient::encodePathParam($ticketId),
+      array_merge(['json' => $request], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\GetTicketResponse::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\GetTicketResponse::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",

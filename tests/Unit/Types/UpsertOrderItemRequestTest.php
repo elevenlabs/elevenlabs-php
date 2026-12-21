@@ -13,6 +13,7 @@ class UpsertOrderItemRequestTest extends TestCase
     $json = <<<'JSON'
     {
         "item": {
+            "kind": "dub",
             "media_id": "test-value",
             "source_language": "test-value",
             "destination_languages": [

@@ -23,13 +23,12 @@ class ClientSecretResponseTest extends TestCase
             ],
             "audio": {
                 "input": {
-                    "format": {
-                        "rate": 1
-                    }
+                    "pacing": "realtime"
                 }
             },
             "tools": [
                 {
+                    "type": "function",
                     "name": "test-value",
                     "description": "test-value",
                     "parameters": {

@@ -19,6 +19,7 @@ class GetToolDependentAgentsResponseModelTest extends TestCase
                 ],
                 "id": "test-value",
                 "name": "test-value",
+                "type": "available",
                 "created_at_unix_secs": 1,
                 "access_level": "admin"
             }

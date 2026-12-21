@@ -7,6 +7,8 @@ namespace ElevenLabs\SpeechToText;
 use ElevenLabs\Services\BaseService;
 use ElevenLabs\Utils\Serializer;
 
+use ElevenLabs\Exceptions\HttpValidationErrorException;
+
 use ElevenLabs\SpeechToText\Transcripts\TranscriptsClient;
 
 /**
@@ -67,23 +69,35 @@ class SpeechToTextClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->convertConfig, $options);
+
     $response = $this->sendRequest(
       'post',
       '/v1/speech-to-text',
-      [
-        'multipart' => $request->toMultipart(),
-        'query' => [
-          'token' => $token,
-          'enable_logging' => $enableLogging
-        ]
-      ],
+      array_merge(
+        [
+          'multipart' => $request->toMultipart(),
+          'query' => [
+            'token' => $token,
+            'enable_logging' => $enableLogging
+          ]
+        ],
+        ['http_errors' => false]
+      ),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = \ElevenLabs\Core\Json\JsonDeserializer::deserializeUnion(
-        $this->decodeJson($data),
+        $this->decodeJson($body),
         new \ElevenLabs\Core\Types\Union(
           \ElevenLabs\Types\SpeechToTextChunkResponseModel::class,
           \ElevenLabs\Types\MultichannelSpeechToTextResponseModel::class,

@@ -91,10 +91,10 @@ class CrawlJobsWireTest extends TestCase
         'excludePatterns' => [],
         'sitemapUrls' => [],
         'parentFolderId' => 'parent_folder_id',
-        'enableAutoSync' => true,
+        'enableAutoSync' => false,
         'autoRemove' => false,
         'autoDiscover' => false,
-        'minimumFrequencyDays' => 7
+        'minimumFrequencyDays' => 159
       ]
     );
     $sdk->agents->knowledgeBase->crawlJobs->create(request: $request);

@@ -9,6 +9,8 @@ use ElevenLabs\Core\Json\JsonApiRequest;
 use ElevenLabs\Core\Client\HttpMethod;
 use ElevenLabs\Utils\Serializer;
 
+use ElevenLabs\Exceptions\HttpValidationErrorException;
+
 /**
  * Service class containing API endpoint methods.
  *
@@ -71,22 +73,33 @@ class PronunciationRulesClient extends BaseService
     $xiWorkspaceId = $request->xiWorkspaceId;
 
     $resolvedConfig = $this->getResolvedConfig($this->getConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/reception/pronunciation-rules',
-        method: HttpMethod::GET,
-        headers: [
-          'xi-workspace-id' => $xiWorkspaceId
-        ]
+
+    $response = $this->sendRequest(
+      'get',
+      '/v1/reception/pronunciation-rules',
+      array_merge(
+        [
+          'headers' => [
+            'xi-workspace-id' => $xiWorkspaceId
+          ]
+        ],
+        ['http_errors' => false]
       ),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
+        $body,
         \ElevenLabs\Types\ReceptionPronunciationRulesResponse::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
@@ -123,23 +136,34 @@ class PronunciationRulesClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->setConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/reception/pronunciation-rules',
-        method: HttpMethod::PUT,
-        headers: [
-          'xi-workspace-id' => $xiWorkspaceId
+
+    $response = $this->sendRequest(
+      'put',
+      '/v1/reception/pronunciation-rules',
+      array_merge(
+        [
+          'json' => $request,
+          'headers' => [
+            'xi-workspace-id' => $xiWorkspaceId
+          ]
         ],
-        body: $request
+        ['http_errors' => false]
       ),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
+        $body,
         \ElevenLabs\Types\ReceptionPronunciationRulesResponse::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {

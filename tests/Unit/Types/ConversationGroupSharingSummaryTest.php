@@ -6,7 +6,7 @@ namespace ElevenLabs\Tests\Unit\Types;
 
 use PHPUnit\Framework\TestCase;
 
-class RealtimeConversationGroupSharingSummaryTest extends TestCase
+class ConversationGroupSharingSummaryTest extends TestCase
 {
   public function testFullyPopulatedRoundTrip(): void
   {
@@ -18,7 +18,7 @@ class RealtimeConversationGroupSharingSummaryTest extends TestCase
     }
     JSON;
 
-    $instance = \ElevenLabs\Types\RealtimeConversationGroupSharingSummary::fromArray(
+    $instance = \ElevenLabs\Types\ConversationGroupSharingSummary::fromArray(
       json_decode($json, true)
     );
 

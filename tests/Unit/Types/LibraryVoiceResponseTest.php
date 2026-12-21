@@ -51,7 +51,8 @@ class LibraryVoiceResponseTest extends TestCase
         "tiktok_username": "test-value",
         "image_url": "test-value",
         "is_added_by_user": true,
-        "is_bookmarked": true
+        "is_bookmarked": true,
+        "add_blocked_reason": "custom_rates_disabled_by_workspace"
     }
     JSON;
 

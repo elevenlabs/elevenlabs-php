@@ -9,6 +9,8 @@ use ElevenLabs\Core\Json\JsonApiRequest;
 use ElevenLabs\Core\Client\HttpMethod;
 use ElevenLabs\Utils\Serializer;
 
+use ElevenLabs\Exceptions\HttpValidationErrorException;
+
 /**
  * Service class containing API endpoint methods.
  *
@@ -101,23 +103,30 @@ class TranscriptClient extends BaseService
     ?array $options = null
   ): ?\ElevenLabs\Types\DubbingTargetTranscriptResponse {
     $resolvedConfig = $this->getResolvedConfig($this->getConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/dubbing/project/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($projectId) .
-          '/language/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($languageId) .
-          '/transcript',
-        method: HttpMethod::GET
-      ),
+
+    $response = $this->sendRequest(
+      'get',
+      '/v1/dubbing/project/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($projectId) .
+        '/language/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($languageId) .
+        '/transcript',
+      array_merge([], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
+        $body,
         \ElevenLabs\Types\DubbingTargetTranscriptResponse::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
@@ -158,25 +167,31 @@ class TranscriptClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->updateSegmentConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/dubbing/project/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($projectId) .
-          '/language/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($languageId) .
-          '/transcript/segment/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($segmentId),
-        method: HttpMethod::PATCH,
-        body: $request
-      ),
+
+    $response = $this->sendRequest(
+      'patch',
+      '/v1/dubbing/project/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($projectId) .
+        '/language/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($languageId) .
+        '/transcript/segment/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($segmentId),
+      array_merge(['json' => $request], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
+        $body,
         \ElevenLabs\Types\DubbingTargetSegmentUpdateResponse::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
@@ -215,24 +230,30 @@ class TranscriptClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->updateSegmentsConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/dubbing/project/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($projectId) .
-          '/language/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($languageId) .
-          '/transcript/segments',
-        method: HttpMethod::PATCH,
-        body: $request
-      ),
+
+    $response = $this->sendRequest(
+      'patch',
+      '/v1/dubbing/project/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($projectId) .
+        '/language/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($languageId) .
+        '/transcript/segments',
+      array_merge(['json' => $request], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
+        $body,
         \ElevenLabs\Types\DubbingBulkTargetSegmentUpdateResponse::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
@@ -271,23 +292,29 @@ class TranscriptClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->regenerateConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/dubbing/project/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($projectId) .
-          '/language/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($languageId) .
-          '/transcript/regenerate',
-        method: HttpMethod::POST,
-        body: $request
-      ),
+
+    $response = $this->sendRequest(
+      'post',
+      '/v1/dubbing/project/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($projectId) .
+        '/language/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($languageId) .
+        '/transcript/regenerate',
+      array_merge(['json' => $request], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\DubbingRegenerateResponse::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\DubbingRegenerateResponse::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",

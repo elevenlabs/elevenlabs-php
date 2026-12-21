@@ -15447,7 +15447,7 @@ $client->agents->issues->get(
 <dl>
 <dd>
 
-Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.
+Update an agent issue's title, comment, status, priority, labels, and/or assignee. Requires viewer access to the issue's agent.
 </dd>
 </dl>
 </dd>
@@ -15521,6 +15521,14 @@ $client->agents->issues->update(
 <dd>
 
 **$priority:** `?AgentIssuePriority` — If provided, updates how urgently the agent issue needs attention. Pass null to clear it. Omit to leave unchanged.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$labels:** `?array` — If provided, replaces the agent issue's labels with this list. Pass an empty list to remove them all. Omit to leave unchanged. Each label is trimmed and must be 1 to 50 characters; duplicates are dropped.
     
 </dd>
 </dl>
@@ -16464,7 +16472,7 @@ $client->agents->triageTickets->get(
 <dl>
 <dd>
 
-Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.
+Update an agent issue's title, comment, status, priority, labels, and/or assignee. Requires viewer access to the issue's agent.
 </dd>
 </dl>
 </dd>
@@ -16538,6 +16546,14 @@ $client->agents->triageTickets->update(
 <dd>
 
 **$priority:** `?AgentIssuePriority` — If provided, updates how urgently the agent issue needs attention. Pass null to clear it. Omit to leave unchanged.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$labels:** `?array` — If provided, replaces the agent issue's labels with this list. Pass an empty list to remove them all. Omit to leave unchanged. Each label is trimmed and must be 1 to 50 characters; duplicates are dropped.
     
 </dd>
 </dl>
@@ -17709,14 +17725,14 @@ $client->agents->tools->create(
                 'method' => WebhookToolApiSchemaConfigInputMethod::Get->value,
                 'pathParamsSchema' => [
                     'agent_id' => new LiteralJsonSchemaProperty([
-                        'type' => Type11::String->value,
+                        'type' => Type12::String->value,
                     ]),
                 ],
                 'queryParamsSchema' => new QueryParamsJsonSchemaInput([
                     'properties' => [
                         'key' => QueryParamsJsonSchemaInputPropertiesValue::fromMultiple([
                             new LiteralJsonSchemaProperty([
-                                'type' => Type11::Boolean->value,
+                                'type' => Type12::Boolean->value,
                             ]),
                         ]),
                     ],
@@ -17873,14 +17889,14 @@ $client->agents->tools->update(
                 'method' => WebhookToolApiSchemaConfigInputMethod::Get->value,
                 'pathParamsSchema' => [
                     'agent_id' => new LiteralJsonSchemaProperty([
-                        'type' => Type11::String->value,
+                        'type' => Type12::String->value,
                     ]),
                 ],
                 'queryParamsSchema' => new QueryParamsJsonSchemaInput([
                     'properties' => [
                         'key' => QueryParamsJsonSchemaInputPropertiesValue::fromMultiple([
                             new LiteralJsonSchemaProperty([
-                                'type' => Type11::Boolean->value,
+                                'type' => Type12::Boolean->value,
                             ]),
                         ]),
                     ],
@@ -22081,6 +22097,91 @@ $client->agents->branches->rebase(
 </dl>
 </details>
 
+<details><summary><code>$client-&gt;agents-&gt;branches-&gt;revert($agentId, $branchId, $request) -> mixed</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Commit a new version on the branch with the content of an earlier version of the agent. The request fails with 409 if the branch tip is no longer `expected_tip_version_id`.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->agents->branches->revert(
+    'agent_3701k3ttaq12ewp8b7qv5rfyszkz',
+    'agtbrch_8901k4t9z5defmb8vh3e9361y7nj',
+    new BodyRevertABranchToAVersionV1ConvaiAgentsAgentIdBranchesBranchIdRevertPost([
+        'versionId' => 'agtvrsn_0901k4aafjxxfxt93gd841r7tv5t',
+        'expectedTipVersionId' => 'agtvrsn_0901k4aafjxxfxt93gd841r7tv5t',
+    ]),
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$agentId:** `string` — The id of an agent. This is returned on agent creation.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$branchId:** `string` — Unique identifier for the branch.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$versionId:** `string` — Version of the agent whose content the branch goes back to.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$expectedTipVersionId:** `string` — Tip version of the branch the caller last saw. If the branch has a different tip when the revert runs, nothing changes and the request fails with 409 `branch_tip_changed`: load the branch again and retry.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Versions
 <details><summary><code>$client-&gt;agents-&gt;versions-&gt;get($agentId, $versionId) -> ?AgentVersionMetadata</code></summary>
 <dl>
@@ -25805,7 +25906,7 @@ $client->agents->agentsUsers->findByIdentity(
 </details>
 
 ## Realtime
-<details><summary><code>$client-&gt;agents-&gt;realtime-&gt;listConversationGroups($request) -> ?RealtimeConversationGroupsResponseModel</code></summary>
+<details><summary><code>$client-&gt;agents-&gt;realtime-&gt;listConversationGroups($request) -> ?ConversationGroupsResponseModel</code></summary>
 <dl>
 <dd>
 
@@ -25881,7 +25982,7 @@ $client->agents->realtime->listConversationGroups(
 </dl>
 </details>
 
-<details><summary><code>$client-&gt;agents-&gt;realtime-&gt;createConversationGroup($request) -> ?RealtimeConversationGroupResponseModel</code></summary>
+<details><summary><code>$client-&gt;agents-&gt;realtime-&gt;createConversationGroup($request) -> ?ConversationGroupResponseModel</code></summary>
 <dl>
 <dd>
 
@@ -25909,7 +26010,7 @@ Create a realtime conversation group owned by the current user.
 
 ```php
 $client->agents->realtime->createConversationGroup(
-    new CreateRealtimeConversationGroupRequestModel([
+    new CreateConversationGroupRequestModel([
         'title' => 'title',
     ]),
 );
@@ -25947,7 +26048,7 @@ $client->agents->realtime->createConversationGroup(
 </dl>
 </details>
 
-<details><summary><code>$client-&gt;agents-&gt;realtime-&gt;getConversationGroup($conversationGroupId) -> ?RealtimeConversationGroupResponseModel</code></summary>
+<details><summary><code>$client-&gt;agents-&gt;realtime-&gt;getConversationGroup($conversationGroupId) -> ?ConversationGroupResponseModel</code></summary>
 <dl>
 <dd>
 
@@ -26003,7 +26104,7 @@ $client->agents->realtime->getConversationGroup(
 </dl>
 </details>
 
-<details><summary><code>$client-&gt;agents-&gt;realtime-&gt;updateConversationGroup($conversationGroupId, $request) -> ?RealtimeConversationGroupResponseModel</code></summary>
+<details><summary><code>$client-&gt;agents-&gt;realtime-&gt;updateConversationGroup($conversationGroupId, $request) -> ?ConversationGroupResponseModel</code></summary>
 <dl>
 <dd>
 
@@ -26032,7 +26133,7 @@ Rename or re-describe a realtime conversation group.
 ```php
 $client->agents->realtime->updateConversationGroup(
     'conversation_group_id',
-    new UpdateRealtimeConversationGroupRequestModel([]),
+    new UpdateConversationGroupRequestModel([]),
 );
 ```
 </dd>
@@ -30853,7 +30954,7 @@ $client->studio->projects->delete(
 </dl>
 </details>
 
-<details><summary><code>$client-&gt;studio-&gt;projects-&gt;convert($projectId) -> ?ConvertProjectResponseModel</code></summary>
+<details><summary><code>$client-&gt;studio-&gt;projects-&gt;convert($projectId, $request) -> ?ConvertProjectResponseModel</code></summary>
 <dl>
 <dd>
 
@@ -30882,6 +30983,9 @@ Starts conversion of a Studio project and all of its chapters.
 ```php
 $client->studio->projects->convert(
     '21m00Tcm4TlvDq8ikWAM',
+    new ConvertProjectsRequest([
+        'regenerateOutdated' => true,
+    ]),
 );
 ```
 </dd>
@@ -30898,6 +31002,14 @@ $client->studio->projects->convert(
 <dd>
 
 **$projectId:** `string` — The ID of the project to be used. You can use the [List projects](/docs/api-reference/studio/get-projects) endpoint to list all the available projects.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$regenerateOutdated:** `?bool` — Whether to also regenerate the converted paragraphs whose audio no longer matches the current settings.
     
 </dd>
 </dl>
@@ -31141,7 +31253,7 @@ An optional content to initialize the Studio project with. If this is set, 'from
 </details>
 
 ## Chapters
-<details><summary><code>$client-&gt;studio-&gt;projects-&gt;chapters-&gt;convert($projectId, $chapterId) -> ?ConvertChapterResponseModel</code></summary>
+<details><summary><code>$client-&gt;studio-&gt;projects-&gt;chapters-&gt;convert($projectId, $chapterId, $request) -> ?ConvertChapterResponseModel</code></summary>
 <dl>
 <dd>
 
@@ -31171,6 +31283,9 @@ Starts conversion of a specific chapter.
 $client->studio->projects->chapters->convert(
     '21m00Tcm4TlvDq8ikWAM',
     '21m00Tcm4TlvDq8ikWAM',
+    new ConvertChaptersRequest([
+        'regenerateOutdated' => true,
+    ]),
 );
 ```
 </dd>
@@ -31195,6 +31310,14 @@ $client->studio->projects->chapters->convert(
 <dd>
 
 **$chapterId:** `string` — The ID of the chapter to be used. You can use the [List project chapters](/docs/api-reference/studio/get-chapters) endpoint to list all the available chapters.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$regenerateOutdated:** `?bool` — Whether to also regenerate the converted paragraphs whose audio no longer matches the current settings.
     
 </dd>
 </dl>
@@ -33193,9 +33316,9 @@ $client->audioNative->updateContentFromUrl(
 
 Create a lipsync job, which re-renders the speakers' lip movements in a video to match an audio track: the video's own audio, or separately supplied audio (`audio_file` or `audio_url`) that replaces it.
 
-Returns as soon as the job exists, before the media has been fetched. The job starts `processing`; fetch it until it is `completed`, when `outputs.synced_video` holds the lipsynced video, or `failed`.
+Returns as soon as the job exists, before the media has been fetched. The job starts `preparing`, is `queued` until a lipsync worker picks it up, then `processing`; fetch it until it is `completed`, when `outputs.synced_video` holds the lipsynced video, `rejected` if the source can't be lipsynced, or `failed`.
 
-The video can be at most 60 minutes long. The lipsynced video keeps the source's resolution, up to 4K. Videos above 1080p can be at most 15 minutes long. A workspace can have at most 2 jobs processing at once, or 5 on an enterprise plan.
+The video can be at most 60 minutes long. The lipsynced video keeps the source's resolution, up to 4K. Videos above 1080p can be at most 15 minutes long. A workspace can have at most 2 jobs in progress at once, or 5 on an enterprise plan.
 </dd>
 </dl>
 </dd>
@@ -33291,7 +33414,7 @@ $client->lipsync->create(
 <dl>
 <dd>
 
-Get a lipsync job's status. Once it is `completed`, `outputs.synced_video` holds a signed download URL for the lipsynced video; if it `failed`, `error` says why.
+Get a lipsync job's status. Once it is `completed`, `outputs.synced_video` holds a signed download URL for the lipsynced video; if it `failed` or was `rejected`, `error` says why.
 </dd>
 </dl>
 </dd>
@@ -34401,6 +34524,110 @@ $client->reception->receptionists->rules->delete(
 </dl>
 </details>
 
+## Conversations
+<details><summary><code>$client-&gt;reception-&gt;receptionists-&gt;conversations-&gt;list($agentId, $request) -> ?ReceptionConversationsPage</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Page through one receptionist's conversations, newest first.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->reception->receptionists->conversations->list(
+    'agent_4801jx8k3m5n7p9q2r4s6t8v0w2y',
+    new ListConversationsRequest([
+        'cursor' => 'cursor',
+        'pageSize' => 1,
+        'callStartAfterUnix' => 1,
+        'callStartBeforeUnix' => 1,
+        'xiWorkspaceId' => 'xi-workspace-id',
+    ]),
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$agentId:** `string` — ID of the receptionist. List them with `GET /v1/reception/customer-facing-agents`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$xiWorkspaceId:** `string` — The customer workspace a reseller's API key acts on.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$cursor:** `?string` — Pagination cursor from previous response
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$pageSize:** `?int` — Number of conversations per page
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$callStartAfterUnix:** `?int` — Only conversations that started after this Unix time
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$callStartBeforeUnix:** `?int` — Only conversations that started before this Unix time
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Procedures
 <details><summary><code>$client-&gt;reception-&gt;receptionists-&gt;procedures-&gt;list($agentId, $request) -> ?array</code></summary>
 <dl>
@@ -35424,6 +35651,262 @@ $client->reception->team->invites->cancel(
 <dd>
 
 **$email:** `string` — Email address the pending invite was sent to.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Conversations
+<details><summary><code>$client-&gt;reception-&gt;conversations-&gt;list($request) -> ?ReceptionConversationsPage</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Page through the workspace's receptionist conversations, newest first.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->reception->conversations->list(
+    new ListConversationsRequest([
+        'agentId' => 'agent_id',
+        'cursor' => 'cursor',
+        'pageSize' => 1,
+        'callStartAfterUnix' => 1,
+        'callStartBeforeUnix' => 1,
+        'xiWorkspaceId' => 'xi-workspace-id',
+    ]),
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$xiWorkspaceId:** `string` — The customer workspace a reseller's API key acts on.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$agentId:** `?string` — Only this receptionist's conversations
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$cursor:** `?string` — Pagination cursor from previous response
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$pageSize:** `?int` — Number of conversations per page
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$callStartAfterUnix:** `?int` — Only conversations that started after this Unix time
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$callStartBeforeUnix:** `?int` — Only conversations that started before this Unix time
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;reception-&gt;conversations-&gt;get($conversationId, $request) -> ?ReceptionConversationDetail</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Read one conversation with its transcript, and the messages and knowledge gaps it left.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->reception->conversations->get(
+    'conversation_id',
+    new GetConversationsRequest([
+        'xiWorkspaceId' => 'xi-workspace-id',
+    ]),
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$conversationId:** `string` — ID of the conversation.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$xiWorkspaceId:** `string` — The customer workspace a reseller's API key acts on.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;reception-&gt;conversations-&gt;getRecording($conversationId, $request) -> StreamInterface</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Stream the conversation's recording.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 📤 Returns
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+A `Psr\Http\Message\StreamInterface` over the response body, read as it arrives: call `read()` until `eof()`. `getContents()` or `(string) $stream` returns the whole body in one call. Call `close()` if you stop reading early.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$response = $client->reception->conversations->getRecording(
+    'conversation_id',
+    new GetRecordingConversationsRequest([
+        'xiWorkspaceId' => 'xi-workspace-id',
+    ]),
+);
+while (!$response->eof()) {
+    echo $response->read(8192);
+}
+// $response->getContents() returns the whole body in one call.
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$conversationId:** `string` — ID of the conversation.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$xiWorkspaceId:** `string` — The customer workspace a reseller's API key acts on.
     
 </dd>
 </dl>

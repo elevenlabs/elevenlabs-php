@@ -10,6 +10,8 @@ use ElevenLabs\Core\Client\HttpMethod;
 use ElevenLabs\Utils\Serializer;
 use ElevenLabs\Utils\Validator;
 
+use ElevenLabs\Exceptions\HttpValidationErrorException;
+
 /**
  * Service class containing API endpoint methods.
  *
@@ -42,6 +44,9 @@ class BranchesClient extends BaseService
 
   /** @var array|null Method-level configuration for rebase */
   protected ?array $rebaseConfig = null;
+
+  /** @var array|null Method-level configuration for revert */
+  protected ?array $revertConfig = null;
 
   /**
    * Set method-level configuration for list.
@@ -140,6 +145,18 @@ class BranchesClient extends BaseService
   }
 
   /**
+   * Set method-level configuration for revert.
+   *
+   * @param array $config Configuration overrides for this method
+   * @return $this
+   */
+  public function setRevertConfig(array $config): static
+  {
+    $this->revertConfig = $config;
+    return $this;
+  }
+
+  /**
    * Returns a list of branches an agent has
    *
    * @param string $agentId The id of an agent. This is returned on agent creation.
@@ -170,27 +187,38 @@ class BranchesClient extends BaseService
     Validator::validateNumber($page, 'page', min: 1, max: 1000000);
 
     $resolvedConfig = $this->getResolvedConfig($this->listConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/agents/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($agentId) .
-          '/branches',
-        method: HttpMethod::GET,
-        query: [
-          'include_archived' => $includeArchived,
-          'limit' => $limit,
-          'page' => $page,
-          'include_commit_status' => $includeCommitStatus
-        ]
+
+    $response = $this->sendRequest(
+      'get',
+      '/v1/convai/agents/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($agentId) .
+        '/branches',
+      array_merge(
+        [
+          'query' => [
+            'include_archived' => $includeArchived,
+            'limit' => $limit,
+            'page' => $page,
+            'include_commit_status' => $includeCommitStatus
+          ]
+        ],
+        ['http_errors' => false]
       ),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
+        $body,
         \ElevenLabs\Types\ListResponseAgentBranchSummary::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
@@ -227,22 +255,28 @@ class BranchesClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->createConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/agents/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($agentId) .
-          '/branches',
-        method: HttpMethod::POST,
-        body: $request
-      ),
+
+    $response = $this->sendRequest(
+      'post',
+      '/v1/convai/agents/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($agentId) .
+        '/branches',
+      array_merge(['json' => $request], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
+        $body,
         \ElevenLabs\Types\CreateAgentBranchResponseModel::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
@@ -277,21 +311,28 @@ class BranchesClient extends BaseService
     ?array $options = null
   ): ?\ElevenLabs\Types\AgentBranchResponse {
     $resolvedConfig = $this->getResolvedConfig($this->getConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/agents/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($agentId) .
-          '/branches/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($branchId),
-        method: HttpMethod::GET
-      ),
+
+    $response = $this->sendRequest(
+      'get',
+      '/v1/convai/agents/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($agentId) .
+        '/branches/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($branchId),
+      array_merge([], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\AgentBranchResponse::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\AgentBranchResponse::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -328,22 +369,28 @@ class BranchesClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->updateConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/agents/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($agentId) .
-          '/branches/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($branchId),
-        method: HttpMethod::PATCH,
-        body: $request
-      ),
+
+    $response = $this->sendRequest(
+      'patch',
+      '/v1/convai/agents/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($agentId) .
+        '/branches/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($branchId),
+      array_merge(['json' => $request], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\AgentBranchResponse::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\AgentBranchResponse::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -383,27 +430,38 @@ class BranchesClient extends BaseService
       $request->includeProcedureGeneratedWorkflowElements;
 
     $resolvedConfig = $this->getResolvedConfig($this->previewMergeConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/agents/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($agentId) .
-          '/branches/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($sourceBranchId) .
-          '/merge-preview',
-        method: HttpMethod::GET,
-        query: [
-          'target_branch_id' => $targetBranchId,
-          'force' => $force,
-          'include_procedure_generated_workflow_elements' => $includeProcedureGeneratedWorkflowElements
-        ]
+
+    $response = $this->sendRequest(
+      'get',
+      '/v1/convai/agents/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($agentId) .
+        '/branches/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($sourceBranchId) .
+        '/merge-preview',
+      array_merge(
+        [
+          'query' => [
+            'target_branch_id' => $targetBranchId,
+            'force' => $force,
+            'include_procedure_generated_workflow_elements' => $includeProcedureGeneratedWorkflowElements
+          ]
+        ],
+        ['http_errors' => false]
       ),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\MergePreviewResponseModel::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\MergePreviewResponseModel::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -442,26 +500,37 @@ class BranchesClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->mergeConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/agents/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($agentId) .
-          '/branches/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($sourceBranchId) .
-          '/merge',
-        method: HttpMethod::POST,
-        query: [
-          'target_branch_id' => $targetBranchId
+
+    $response = $this->sendRequest(
+      'post',
+      '/v1/convai/agents/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($agentId) .
+        '/branches/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($sourceBranchId) .
+        '/merge',
+      array_merge(
+        [
+          'json' => $request,
+          'query' => [
+            'target_branch_id' => $targetBranchId
+          ]
         ],
-        body: $request
+        ['http_errors' => false]
       ),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = $this->decodeJson($data);
+      $result = $this->decodeJson($body);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -500,26 +569,37 @@ class BranchesClient extends BaseService
       $request->includeProcedureGeneratedWorkflowElements;
 
     $resolvedConfig = $this->getResolvedConfig($this->previewRebaseConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/agents/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($agentId) .
-          '/branches/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($branchId) .
-          '/rebase-preview',
-        method: HttpMethod::GET,
-        query: [
-          'source_branch_id' => $sourceBranchId,
-          'include_procedure_generated_workflow_elements' => $includeProcedureGeneratedWorkflowElements
-        ]
+
+    $response = $this->sendRequest(
+      'get',
+      '/v1/convai/agents/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($agentId) .
+        '/branches/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($branchId) .
+        '/rebase-preview',
+      array_merge(
+        [
+          'query' => [
+            'source_branch_id' => $sourceBranchId,
+            'include_procedure_generated_workflow_elements' => $includeProcedureGeneratedWorkflowElements
+          ]
+        ],
+        ['http_errors' => false]
       ),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\MergePreviewResponseModel::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\MergePreviewResponseModel::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -558,26 +638,96 @@ class BranchesClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->rebaseConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/agents/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($agentId) .
-          '/branches/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($branchId) .
-          '/rebase',
-        method: HttpMethod::POST,
-        query: [
-          'source_branch_id' => $sourceBranchId
+
+    $response = $this->sendRequest(
+      'post',
+      '/v1/convai/agents/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($agentId) .
+        '/branches/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($branchId) .
+        '/rebase',
+      array_merge(
+        [
+          'json' => $request,
+          'query' => [
+            'source_branch_id' => $sourceBranchId
+          ]
         ],
-        body: $request
+        ['http_errors' => false]
       ),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = $this->decodeJson($data);
+      $result = $this->decodeJson($body);
+    } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
+      throw new \ElevenLabs\Exceptions\ElevenlabsException(
+        message: "Failed to deserialize the response: {$e->getMessage()}",
+        previous: $e
+      );
+    }
+    return $result;
+  }
+
+  /**
+   * Commit a new version on the branch with the content of an earlier version of the agent. The request fails with 409 if the branch tip is no longer `expected_tip_version_id`.
+   *
+   * @param string $agentId The id of an agent. This is returned on agent creation.
+   * @param string $branchId Unique identifier for the branch.
+   * @param \ElevenLabs\Agents\Branches\Requests\BodyRevertABranchToAVersionV1ConvaiAgentsAgentIdBranchesBranchIdRevertPost $request Request body
+   * @param ?array{
+   *   baseUrl?: string,
+   *   maxRetries?: int,
+   *   timeout?: float,
+   *   headers?: array<string, string>,
+   *   queryParameters?: array<string, mixed>,
+   *   bodyProperties?: array<string, mixed>,
+   * } $options
+   * @return mixed
+   * @throws \ElevenLabs\Exceptions\ElevenlabsException
+   * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
+   */
+  public function revert(
+    string $agentId,
+    string $branchId,
+    \ElevenLabs\Agents\Branches\Requests\BodyRevertABranchToAVersionV1ConvaiAgentsAgentIdBranchesBranchIdRevertPost $request,
+    ?array $options = null
+  ): mixed {
+    $request->validate();
+
+    $resolvedConfig = $this->getResolvedConfig($this->revertConfig, $options);
+
+    $response = $this->sendRequest(
+      'post',
+      '/v1/convai/agents/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($agentId) .
+        '/branches/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($branchId) .
+        '/revert',
+      array_merge(['json' => $request], ['http_errors' => false]),
+      $resolvedConfig
+    );
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
+
+    try {
+      $result = $this->decodeJson($body);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",

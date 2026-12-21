@@ -16,6 +16,7 @@ class WhatsAppTemplateHeaderComponentParamsTest extends TestCase
         "parameters": [
             {
                 "parameter_name": "test-value",
+                "type": "text",
                 "text": "test-value"
             }
         ]

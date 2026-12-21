@@ -10,6 +10,8 @@ use ElevenLabs\Core\Client\HttpMethod;
 use ElevenLabs\Utils\Serializer;
 use ElevenLabs\Utils\Validator;
 
+use ElevenLabs\Exceptions\HttpValidationErrorException;
+
 /**
  * Service class containing API endpoint methods.
  *
@@ -117,59 +119,70 @@ class MessagesClient extends BaseService
     Validator::validateNumber($pageSize, 'page_size', min: 1, max: 50);
 
     $resolvedConfig = $this->getResolvedConfig($this->textSearchConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/conversations/messages/text-search',
-        method: HttpMethod::GET,
-        query: [
-          'text_query' => $textQuery,
-          'agent_id' => $agentId,
-          'visited_agent_ids' => $visitedAgentIds,
-          'visited_agent_branch_ids' => $visitedAgentBranchIds,
-          'triggered_procedure_ids' => $triggeredProcedureIds,
-          'call_successful' => $callSuccessful,
-          'call_start_before_unix' => $callStartBeforeUnix,
-          'call_start_after_unix' => $callStartAfterUnix,
-          'call_duration_min_secs' => $callDurationMinSecs,
-          'call_duration_max_secs' => $callDurationMaxSecs,
-          'rating_max' => $ratingMax,
-          'rating_min' => $ratingMin,
-          'has_feedback_comment' => $hasFeedbackComment,
-          'user_id' => $userId,
-          'evaluation_params' => $evaluationParams,
-          'data_collection_params' => $dataCollectionParams,
-          'dynamic_variable_params' => $dynamicVariableParams,
-          'tool_names' => $toolNames,
-          'tool_names_successful' => $toolNamesSuccessful,
-          'tool_names_errored' => $toolNamesErrored,
-          'tool_ids' => $toolIds,
-          'tool_ids_successful' => $toolIdsSuccessful,
-          'tool_ids_errored' => $toolIdsErrored,
-          'include_invalid_tool_calls' => $includeInvalidToolCalls,
-          'main_languages' => $mainLanguages,
-          'phone_number_ids' => $phoneNumberIds,
-          'whatsapp_phone_number_ids' => $whatsappPhoneNumberIds,
-          'exclude_statuses' => $excludeStatuses,
-          'termination_reasons' => $terminationReasons,
-          'page_size' => $pageSize,
-          'summary_mode' => $summaryMode,
-          'conversation_initiation_source' => $conversationInitiationSource,
-          'text_only' => $textOnly,
-          'conversation_product_type' => $conversationProductType,
-          'branch_id' => $branchId,
-          'version_id' => $versionId,
-          'topic_ids' => $topicIds,
-          'sort_by' => $sortBy,
-          'cursor' => $cursor
-        ]
+
+    $response = $this->sendRequest(
+      'get',
+      '/v1/convai/conversations/messages/text-search',
+      array_merge(
+        [
+          'query' => [
+            'text_query' => $textQuery,
+            'agent_id' => $agentId,
+            'visited_agent_ids' => $visitedAgentIds,
+            'visited_agent_branch_ids' => $visitedAgentBranchIds,
+            'triggered_procedure_ids' => $triggeredProcedureIds,
+            'call_successful' => $callSuccessful,
+            'call_start_before_unix' => $callStartBeforeUnix,
+            'call_start_after_unix' => $callStartAfterUnix,
+            'call_duration_min_secs' => $callDurationMinSecs,
+            'call_duration_max_secs' => $callDurationMaxSecs,
+            'rating_max' => $ratingMax,
+            'rating_min' => $ratingMin,
+            'has_feedback_comment' => $hasFeedbackComment,
+            'user_id' => $userId,
+            'evaluation_params' => $evaluationParams,
+            'data_collection_params' => $dataCollectionParams,
+            'dynamic_variable_params' => $dynamicVariableParams,
+            'tool_names' => $toolNames,
+            'tool_names_successful' => $toolNamesSuccessful,
+            'tool_names_errored' => $toolNamesErrored,
+            'tool_ids' => $toolIds,
+            'tool_ids_successful' => $toolIdsSuccessful,
+            'tool_ids_errored' => $toolIdsErrored,
+            'include_invalid_tool_calls' => $includeInvalidToolCalls,
+            'main_languages' => $mainLanguages,
+            'phone_number_ids' => $phoneNumberIds,
+            'whatsapp_phone_number_ids' => $whatsappPhoneNumberIds,
+            'exclude_statuses' => $excludeStatuses,
+            'termination_reasons' => $terminationReasons,
+            'page_size' => $pageSize,
+            'summary_mode' => $summaryMode,
+            'conversation_initiation_source' => $conversationInitiationSource,
+            'text_only' => $textOnly,
+            'conversation_product_type' => $conversationProductType,
+            'branch_id' => $branchId,
+            'version_id' => $versionId,
+            'topic_ids' => $topicIds,
+            'sort_by' => $sortBy,
+            'cursor' => $cursor
+          ]
+        ],
+        ['http_errors' => false]
       ),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\MessagesSearchResponse::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\MessagesSearchResponse::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -208,25 +221,36 @@ class MessagesClient extends BaseService
     Validator::validateNumber($pageSize, 'page_size', min: 1, max: 50);
 
     $resolvedConfig = $this->getResolvedConfig($this->searchConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/conversations/messages/smart-search',
-        method: HttpMethod::GET,
-        query: [
-          'text_query' => $textQuery,
-          'agent_id' => $agentId,
-          'branch_id' => $branchId,
-          'page_size' => $pageSize,
-          'cursor' => $cursor
-        ]
+
+    $response = $this->sendRequest(
+      'get',
+      '/v1/convai/conversations/messages/smart-search',
+      array_merge(
+        [
+          'query' => [
+            'text_query' => $textQuery,
+            'agent_id' => $agentId,
+            'branch_id' => $branchId,
+            'page_size' => $pageSize,
+            'cursor' => $cursor
+          ]
+        ],
+        ['http_errors' => false]
       ),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\MessagesSearchResponse::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\MessagesSearchResponse::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",

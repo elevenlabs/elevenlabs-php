@@ -27,7 +27,7 @@ class UpdateAuthConnectionsRequestBody extends JsonSerializableType
   public readonly string $authType;
 
   /**
-   * @var \ElevenLabs\Types\UpdateOAuth2ClientCredsRequest|\ElevenLabs\Types\UpdateBasicAuthRequest|\ElevenLabs\Types\UpdateBearerAuthRequest|\ElevenLabs\Types\UpdateOAuth2JwtRequest|array<string, mixed> The value, exactly one of the variant types
+   * @var \ElevenLabs\Types\UpdateOAuth2ClientCredsRequest|\ElevenLabs\Types\UpdateBasicAuthRequest|\ElevenLabs\Types\UpdateBearerAuthRequest|\ElevenLabs\Types\UpdateOAuth2JwtRequest|\ElevenLabs\Types\UpdateMtlsAuthRequest|array<string, mixed> The value, exactly one of the variant types
    */
   public readonly mixed $value;
 
@@ -72,7 +72,7 @@ class UpdateAuthConnectionsRequestBody extends JsonSerializableType
 
   /**
    * Private constructor - use factory methods to create instances
-   * @param \ElevenLabs\Types\UpdateOAuth2ClientCredsRequest|\ElevenLabs\Types\UpdateBasicAuthRequest|\ElevenLabs\Types\UpdateBearerAuthRequest|\ElevenLabs\Types\UpdateOAuth2JwtRequest|array<string, mixed> $value
+   * @param \ElevenLabs\Types\UpdateOAuth2ClientCredsRequest|\ElevenLabs\Types\UpdateBasicAuthRequest|\ElevenLabs\Types\UpdateBearerAuthRequest|\ElevenLabs\Types\UpdateOAuth2JwtRequest|\ElevenLabs\Types\UpdateMtlsAuthRequest|array<string, mixed> $value
    */
   private function __construct($value, int $typeIndex)
   {
@@ -83,6 +83,7 @@ class UpdateAuthConnectionsRequestBody extends JsonSerializableType
       1 => 'basic_auth',
       2 => 'bearer_auth',
       3 => 'oauth2_jwt',
+      4 => 'mtls',
       self::UNKNOWN => '_unknown',
       default => throw new \UnexpectedValueException("Unknown type index: $typeIndex")
     };
@@ -122,6 +123,14 @@ class UpdateAuthConnectionsRequestBody extends JsonSerializableType
     return new self($oauth2Jwt, 3);
   }
 
+  /**
+   * Create a UpdateAuthConnectionsRequestBody instance containing a \ElevenLabs\Types\UpdateMtlsAuthRequest
+   */
+  public static function mtls(\ElevenLabs\Types\UpdateMtlsAuthRequest $mtls): self
+  {
+    return new self($mtls, 4);
+  }
+
   // Type checking methods
   /**
    * Check if this UpdateAuthConnectionsRequestBody contains a \ElevenLabs\Types\UpdateOAuth2ClientCredsRequest
@@ -153,6 +162,14 @@ class UpdateAuthConnectionsRequestBody extends JsonSerializableType
   public function isOauth2Jwt(): bool
   {
     return $this->typeIndex === 3;
+  }
+
+  /**
+   * Check if this UpdateAuthConnectionsRequestBody contains a \ElevenLabs\Types\UpdateMtlsAuthRequest
+   */
+  public function isMtls(): bool
+  {
+    return $this->typeIndex === 4;
   }
 
   // Throwing getters (fail-fast)
@@ -212,6 +229,20 @@ class UpdateAuthConnectionsRequestBody extends JsonSerializableType
     return $this->value;
   }
 
+  /**
+   * Get the \ElevenLabs\Types\UpdateMtlsAuthRequest value
+   * @throws \RuntimeException if this UpdateAuthConnectionsRequestBody does not contain a \ElevenLabs\Types\UpdateMtlsAuthRequest
+   */
+  public function asMtls(): \ElevenLabs\Types\UpdateMtlsAuthRequest
+  {
+    if (!$this->isMtls()) {
+      throw new \RuntimeException(
+        'UpdateAuthConnectionsRequestBody does not contain \ElevenLabs\Types\UpdateMtlsAuthRequest'
+      );
+    }
+    return $this->value;
+  }
+
   // Safe getters (return null)
   /**
    * Try to get the \ElevenLabs\Types\UpdateOAuth2ClientCredsRequest value
@@ -250,25 +281,37 @@ class UpdateAuthConnectionsRequestBody extends JsonSerializableType
   }
 
   /**
+   * Try to get the \ElevenLabs\Types\UpdateMtlsAuthRequest value
+   * @return \ElevenLabs\Types\UpdateMtlsAuthRequest|null Returns the value if this UpdateAuthConnectionsRequestBody contains a \ElevenLabs\Types\UpdateMtlsAuthRequest, null otherwise
+   */
+  public function tryAsMtls(): ?\ElevenLabs\Types\UpdateMtlsAuthRequest
+  {
+    return $this->isMtls() ? $this->value : null;
+  }
+
+  /**
    * Pattern matching for exhaustive type handling
    * @template T
    * @param callable(\ElevenLabs\Types\UpdateOAuth2ClientCredsRequest): T $onOauth2ClientCredentials
    * @param callable(\ElevenLabs\Types\UpdateBasicAuthRequest): T $onBasicAuth
    * @param callable(\ElevenLabs\Types\UpdateBearerAuthRequest): T $onBearerAuth
    * @param callable(\ElevenLabs\Types\UpdateOAuth2JwtRequest): T $onOauth2Jwt
+   * @param callable(\ElevenLabs\Types\UpdateMtlsAuthRequest): T $onMtls
    * @return T
    */
   public function match(
     callable $onOauth2ClientCredentials,
     callable $onBasicAuth,
     callable $onBearerAuth,
-    callable $onOauth2Jwt
+    callable $onOauth2Jwt,
+    callable $onMtls
   ): mixed {
     return match ($this->typeIndex) {
       0 => $onOauth2ClientCredentials($this->value),
       1 => $onBasicAuth($this->value),
       2 => $onBearerAuth($this->value),
       3 => $onOauth2Jwt($this->value),
+      4 => $onMtls($this->value),
       default => throw new \UnexpectedValueException("Unknown type index: $this->typeIndex")
     };
   }
@@ -302,6 +345,8 @@ class UpdateAuthConnectionsRequestBody extends JsonSerializableType
           return new self(\ElevenLabs\Types\UpdateBearerAuthRequest::fromArray($data), 2);
         case 'oauth2_jwt':
           return new self(\ElevenLabs\Types\UpdateOAuth2JwtRequest::fromArray($data), 3);
+        case 'mtls':
+          return new self(\ElevenLabs\Types\UpdateMtlsAuthRequest::fromArray($data), 4);
         default:
           // A variant the API added after this SDK was generated: kept, not rejected.
           return new self($data, self::UNKNOWN);
@@ -356,6 +401,18 @@ class UpdateAuthConnectionsRequestBody extends JsonSerializableType
       // the shared deserializer raises — a JsonException for a missing required field, not
       // just a TypeError. Narrowing it turns a non-matching variant into a fatal.
       // \ElevenLabs\Types\UpdateOAuth2JwtRequest didn't match, continue to next type
+    }
+
+    try {
+      $candidate = \ElevenLabs\Types\UpdateMtlsAuthRequest::fromArray($data);
+      // Keys the variant actually mapped = input keys minus the ones it could not place.
+      $score = count($data) - count($candidate->getAdditionalProperties());
+      $candidates[] = ['instance' => $candidate, 'idx' => 4, 'score' => $score];
+    } catch (\Throwable $e) {
+      // Throwable, because under fernMode "this variant does not match" arrives as whatever
+      // the shared deserializer raises — a JsonException for a missing required field, not
+      // just a TypeError. Narrowing it turns a non-matching variant into a fatal.
+      // \ElevenLabs\Types\UpdateMtlsAuthRequest didn't match, continue to next type
     }
 
     if (count($candidates) === 0) {

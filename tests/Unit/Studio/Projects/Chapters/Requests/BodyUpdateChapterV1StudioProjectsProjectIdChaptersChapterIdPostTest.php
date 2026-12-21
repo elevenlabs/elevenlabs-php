@@ -16,6 +16,7 @@ class BodyUpdateChapterV1StudioProjectsProjectIdChaptersChapterIdPostTest extend
         "content": {
             "blocks": [
                 {
+                    "sub_type": "p",
                     "nodes": [
                         {
                             "type": "tts_node",

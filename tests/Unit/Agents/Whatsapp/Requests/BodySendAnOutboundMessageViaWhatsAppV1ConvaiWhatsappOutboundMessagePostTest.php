@@ -18,9 +18,11 @@ class BodySendAnOutboundMessageViaWhatsAppV1ConvaiWhatsappOutboundMessagePostTes
         "template_language_code": "test-value",
         "template_params": [
             {
+                "type": "header",
                 "parameters": [
                     {
                         "parameter_name": "test-value",
+                        "type": "text",
                         "text": "test-value"
                     }
                 ]
@@ -40,6 +42,7 @@ class BodySendAnOutboundMessageViaWhatsAppV1ConvaiWhatsappOutboundMessagePostTes
             },
             "user_id": "test-value",
             "source_info": {
+                "source": "unknown",
                 "version": "test-value"
             },
             "branch_id": "test-value",

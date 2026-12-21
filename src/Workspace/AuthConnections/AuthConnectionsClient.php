@@ -9,6 +9,8 @@ use ElevenLabs\Core\Json\JsonApiRequest;
 use ElevenLabs\Core\Client\HttpMethod;
 use ElevenLabs\Utils\Serializer;
 
+use ElevenLabs\Exceptions\HttpValidationErrorException;
+
 /**
  * Service class containing API endpoint methods.
  *
@@ -96,19 +98,26 @@ class AuthConnectionsClient extends BaseService
   public function list(?array $options = null): ?\ElevenLabs\Types\ListAuthConnectionsResponse
   {
     $resolvedConfig = $this->getResolvedConfig($this->listConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/workspace/auth-connections',
-        method: HttpMethod::GET
-      ),
+
+    $response = $this->sendRequest(
+      'get',
+      '/v1/workspace/auth-connections',
+      array_merge([], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
+        $body,
         \ElevenLabs\Types\ListAuthConnectionsResponse::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
@@ -141,20 +150,26 @@ class AuthConnectionsClient extends BaseService
     ?array $options = null
   ): ?\ElevenLabs\Workspace\AuthConnections\Types\CreateAuthConnectionsResponse {
     $resolvedConfig = $this->getResolvedConfig($this->createConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/workspace/auth-connections',
-        method: HttpMethod::POST,
-        body: $request
-      ),
+
+    $response = $this->sendRequest(
+      'post',
+      '/v1/workspace/auth-connections',
+      array_merge(['json' => $request], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = \ElevenLabs\Workspace\AuthConnections\Types\CreateAuthConnectionsResponse::fromArray(
-        $this->decodeJson($data)
+        $this->decodeJson($body)
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
@@ -169,7 +184,7 @@ class AuthConnectionsClient extends BaseService
    * Update an auth connection
    *
    * @param string $authConnectionId
-   * @param \ElevenLabs\Types\UpdateOAuth2ClientCredsRequest|\ElevenLabs\Types\UpdateBasicAuthRequest|\ElevenLabs\Types\UpdateBearerAuthRequest|\ElevenLabs\Types\UpdateOAuth2JwtRequest $request Request body
+   * @param \ElevenLabs\Types\UpdateOAuth2ClientCredsRequest|\ElevenLabs\Types\UpdateBasicAuthRequest|\ElevenLabs\Types\UpdateBearerAuthRequest|\ElevenLabs\Types\UpdateOAuth2JwtRequest|\ElevenLabs\Types\UpdateMtlsAuthRequest $request Request body
    * @param ?array{
    *   baseUrl?: string,
    *   maxRetries?: int,
@@ -184,25 +199,31 @@ class AuthConnectionsClient extends BaseService
    */
   public function update(
     string $authConnectionId,
-    \ElevenLabs\Types\UpdateOAuth2ClientCredsRequest|\ElevenLabs\Types\UpdateBasicAuthRequest|\ElevenLabs\Types\UpdateBearerAuthRequest|\ElevenLabs\Types\UpdateOAuth2JwtRequest $request,
+    \ElevenLabs\Types\UpdateOAuth2ClientCredsRequest|\ElevenLabs\Types\UpdateBasicAuthRequest|\ElevenLabs\Types\UpdateBearerAuthRequest|\ElevenLabs\Types\UpdateOAuth2JwtRequest|\ElevenLabs\Types\UpdateMtlsAuthRequest $request,
     ?array $options = null
   ): ?\ElevenLabs\Workspace\AuthConnections\Types\UpdateAuthConnectionsResponse {
     $resolvedConfig = $this->getResolvedConfig($this->updateConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/workspace/auth-connections/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($authConnectionId),
-        method: HttpMethod::PATCH,
-        body: $request
-      ),
+
+    $response = $this->sendRequest(
+      'patch',
+      '/v1/workspace/auth-connections/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($authConnectionId),
+      array_merge(['json' => $request], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = \ElevenLabs\Workspace\AuthConnections\Types\UpdateAuthConnectionsResponse::fromArray(
-        $this->decodeJson($data)
+        $this->decodeJson($body)
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
@@ -232,19 +253,26 @@ class AuthConnectionsClient extends BaseService
   public function delete(string $authConnectionId, ?array $options = null): mixed
   {
     $resolvedConfig = $this->getResolvedConfig($this->deleteConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/workspace/auth-connections/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($authConnectionId),
-        method: HttpMethod::DELETE
-      ),
+
+    $response = $this->sendRequest(
+      'delete',
+      '/v1/workspace/auth-connections/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($authConnectionId),
+      array_merge([], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = $this->decodeJson($data);
+      $result = $this->decodeJson($body);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",

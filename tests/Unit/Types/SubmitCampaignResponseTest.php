@@ -17,6 +17,7 @@ class SubmitCampaignResponseTest extends TestCase
             "call_name": "test-value",
             "agent_id": "test-value",
             "channel_config": {
+                "channel": "phone",
                 "agent_phone_number_id": "test-value"
             },
             "status": "draft",
@@ -28,6 +29,7 @@ class SubmitCampaignResponseTest extends TestCase
                     "max_total_calls": 1,
                     "max_callbacks": 0,
                     "max_redirects": 0,
+                    "interval_placement": "start",
                     "rotate_step_seconds": 1,
                     "max_consecutive_failures_per_number": 1
                 },

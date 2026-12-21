@@ -217,6 +217,13 @@ class LibraryVoiceResponse extends JsonSerializableType
   public ?bool $isBookmarked;
 
   /**
+   * @var ?value-of<\ElevenLabs\Types\LibraryVoiceResponseAddBlockedReason>
+   * Set when a workspace setting stops the requesting workspace from adding this voice. Null does not guarantee that adding it succeeds. custom_rates_disabled_by_workspace: the voice has a custom rate and the workspace has turned off voices with custom rates.
+   */
+  #[JsonProperty('add_blocked_reason')]
+  public ?string $addBlockedReason;
+
+  /**
    * @param array{
    *   publicOwnerId: string,
    *   voiceId: string,
@@ -250,6 +257,7 @@ class LibraryVoiceResponse extends JsonSerializableType
    *   imageUrl?: ?string,
    *   isAddedByUser?: ?bool,
    *   isBookmarked?: ?bool,
+   *   addBlockedReason?: ?value-of<\ElevenLabs\Types\LibraryVoiceResponseAddBlockedReason>,
    * } $values
    */
   public function __construct(array $values)
@@ -286,6 +294,7 @@ class LibraryVoiceResponse extends JsonSerializableType
     $this->imageUrl = $values['imageUrl'] ?? null;
     $this->isAddedByUser = $values['isAddedByUser'] ?? null;
     $this->isBookmarked = $values['isBookmarked'] ?? null;
+    $this->addBlockedReason = $values['addBlockedReason'] ?? 'custom_rates_disabled_by_workspace';
 
     $this->_dirtyFields = [
       'public_owner_id' => true,
@@ -350,6 +359,9 @@ class LibraryVoiceResponse extends JsonSerializableType
     }
     if (array_key_exists('isBookmarked', $values)) {
       $this->_dirtyFields['is_bookmarked'] = true;
+    }
+    if (array_key_exists('addBlockedReason', $values)) {
+      $this->_dirtyFields['add_blocked_reason'] = true;
     }
   }
 
@@ -544,6 +556,13 @@ class LibraryVoiceResponse extends JsonSerializableType
       $parts[] = [
         'name' => 'is_bookmarked',
         'contents' => $this->isBookmarked ? 'true' : 'false'
+      ];
+    }
+
+    if ($this->addBlockedReason !== null) {
+      $parts[] = [
+        'name' => 'add_blocked_reason',
+        'contents' => $this->addBlockedReason
       ];
     }
 

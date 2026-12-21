@@ -14,11 +14,13 @@ class PhoneNumberTransferTest extends TestCase
     {
         "custom_sip_headers": [
             {
+                "type": "static",
                 "key": "test-value",
                 "value": "test-value"
             }
         ],
         "transfer_destination": {
+            "type": "phone",
             "phone_number": "test-value"
         },
         "transfer_type": "blind",
@@ -29,6 +31,7 @@ class PhoneNumberTransferTest extends TestCase
             "protocol_discriminator_mode": "prefix"
         },
         "post_dial_digits": {
+            "type": "static",
             "value": "test-value"
         },
         "phone_number": "test-value",

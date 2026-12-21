@@ -27,11 +27,14 @@ class RealtimeWireTest extends TestCase
                       "is_creator": true,
                       "creator_name": "test-value",
                       "creator_email": "test-value",
-                      "role": "admin"
+                      "role": "admin",
+                      "anonymous_access_level_override": "admin",
+                      "access_source": "creator"
                   },
                   "sharing": {
                       "people_count": 1,
-                      "shared_with_everyone": true
+                      "shared_with_everyone": true,
+                      "everyone_role": "admin"
                   },
                   "created_at_unix_secs": 1
               }
@@ -87,12 +90,10 @@ class RealtimeWireTest extends TestCase
     );
     $sdk = new ElevenLabs(options: ['client' => $transport]);
 
-    $request = new \ElevenLabs\Agents\Realtime\Requests\CreateRealtimeConversationGroupRequestModel(
-      [
-        'title' => 'title',
-        'description' => 'description'
-      ]
-    );
+    $request = new \ElevenLabs\Agents\Realtime\Requests\CreateConversationGroupRequestModel([
+      'title' => 'title',
+      'description' => 'description'
+    ]);
     $sdk->agents->realtime->createConversationGroup(request: $request);
 
     $this->assertCount(1, $transport->requests);
@@ -172,12 +173,10 @@ class RealtimeWireTest extends TestCase
     );
     $sdk = new ElevenLabs(options: ['client' => $transport]);
 
-    $request = new \ElevenLabs\Agents\Realtime\Requests\UpdateRealtimeConversationGroupRequestModel(
-      [
-        'title' => 'title',
-        'description' => 'description'
-      ]
-    );
+    $request = new \ElevenLabs\Agents\Realtime\Requests\UpdateConversationGroupRequestModel([
+      'title' => 'title',
+      'description' => 'description'
+    ]);
     $sdk->agents->realtime->updateConversationGroup(
       request: $request,
       conversationGroupId: 'conversation_group_id'
@@ -280,13 +279,12 @@ class RealtimeWireTest extends TestCase
               ],
               "audio": {
                   "input": {
-                      "format": {
-                          "rate": 1
-                      }
+                      "pacing": "realtime"
                   }
               },
               "tools": [
                   {
+                      "type": "function",
                       "name": "test-value",
                       "description": "test-value",
                       "parameters": {
@@ -329,9 +327,9 @@ class RealtimeWireTest extends TestCase
       'eagerness' => $eagerness,
       'createResponse' => true,
       'interruptResponse' => true,
-      'threshold' => 0.87,
-      'prefixPaddingMs' => 7,
-      'silenceDurationMs' => 8,
+      'threshold' => 4.69,
+      'prefixPaddingMs' => 6,
+      'silenceDurationMs' => 2,
       'turnTimeout' => -1
     ]);
 
@@ -365,7 +363,7 @@ class RealtimeWireTest extends TestCase
       'name' => 'name',
       'description' => 'description',
       'parameters' => [],
-      'responseTimeoutSecs' => 6
+      'responseTimeoutSecs' => 10
     ]);
     $openAiSessionConfigInputToolsItem = \ElevenLabs\Types\OpenAiSessionConfigInputToolsItem::function(
       $openAiFunctionTool
@@ -391,16 +389,16 @@ class RealtimeWireTest extends TestCase
       'eagerness' => $eagerness,
       'createResponse' => true,
       'interruptResponse' => true,
-      'threshold' => 0.87,
-      'prefixPaddingMs' => 7,
-      'silenceDurationMs' => 8,
+      'threshold' => 4.69,
+      'prefixPaddingMs' => 6,
+      'silenceDurationMs' => 2,
       'turnTimeout' => -1
     ]);
 
     $openAiSessionConfigInputTracing =
       \ElevenLabs\Types\OpenAiSessionConfigInputTracing1::Auto->value;
 
-    $openAiSessionConfigInputTruncation = 'proident quis c';
+    $openAiSessionConfigInputTruncation = 'velit enim';
 
     $openAiSessionConfigInput = new \ElevenLabs\Types\OpenAiSessionConfigInput([
       'type' => $openAiSessionConfigInputType,
@@ -416,7 +414,7 @@ class RealtimeWireTest extends TestCase
       'turnDetection' => $openAiSessionConfigInputTurnDetection,
       'tracing' => $openAiSessionConfigInputTracing,
       'include' => [],
-      'parallelToolCalls' => false,
+      'parallelToolCalls' => true,
       'reasoning' => [],
       'truncation' => $openAiSessionConfigInputTruncation,
       'prompt' => []
@@ -426,7 +424,7 @@ class RealtimeWireTest extends TestCase
 
     $expiresAfter = new \ElevenLabs\Types\ExpiresAfter([
       'anchor' => $expiresAfterAnchor,
-      'seconds' => 5
+      'seconds' => 2
     ]);
 
     $request = new \ElevenLabs\Types\CreateClientSecretRequest([

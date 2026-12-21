@@ -32,7 +32,8 @@ class DefaultSharingGroupResponseModelTest extends TestCase
                 "scim_external_id": "test-value",
                 "display_name": "test-value",
                 "created_at_unix": 1,
-                "updated_at_unix": 1
+                "updated_at_unix": 1,
+                "seat_type": "workspace_admin"
             },
             "scim_frozen": true
         },

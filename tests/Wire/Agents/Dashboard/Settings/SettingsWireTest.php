@@ -20,7 +20,8 @@ class SettingsWireTest extends TestCase
       {
           "charts": [
               {
-                  "name": "test-value"
+                  "name": "test-value",
+                  "type": "call_success"
               }
           ]
       }
@@ -46,7 +47,8 @@ class SettingsWireTest extends TestCase
       {
           "charts": [
               {
-                  "name": "test-value"
+                  "name": "test-value",
+                  "type": "call_success"
               }
           ]
       }

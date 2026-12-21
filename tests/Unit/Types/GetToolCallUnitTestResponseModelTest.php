@@ -34,7 +34,9 @@ class GetToolCallUnitTestResponseModelTest extends TestCase
                     "time_in_call_secs": 1,
                     "interrupted": true,
                     "ignored_as_backchannel": true,
+                    "platform_event": "user_turn_timeout",
                     "original_message": "test-value",
+                    "source_medium": "audio",
                     "source_event_id": 1,
                     "used_static_kb_document_ids": [
                         "test-value"
@@ -69,6 +71,7 @@ class GetToolCallUnitTestResponseModelTest extends TestCase
                 },
                 "tool_calls": [
                     {
+                        "type": "system",
                         "request_id": "test-value",
                         "tool_name": "test-value",
                         "tool_id": "test-value",
@@ -87,7 +90,8 @@ class GetToolCallUnitTestResponseModelTest extends TestCase
                         "tool_has_been_called": true,
                         "tool_latency_secs": 1,
                         "error_type": "test-value",
-                        "raw_error_message": "test-value"
+                        "raw_error_message": "test-value",
+                        "type": "client"
                     }
                 ],
                 "feedback": {
@@ -150,7 +154,8 @@ class GetToolCallUnitTestResponseModelTest extends TestCase
                 "triggered_guardrails": [
                     {
                         "guardrail_type": "custom",
-                        "guardrail_name": "test-value"
+                        "guardrail_name": "test-value",
+                        "execution_mode": "streaming"
                     }
                 ]
             }
@@ -174,6 +179,7 @@ class GetToolCallUnitTestResponseModelTest extends TestCase
             },
             "verify_absence": true,
             "workflow_node_transition": {
+                "type": "node_id",
                 "agent_id": "test-value",
                 "target_node_id": "test-value"
             },

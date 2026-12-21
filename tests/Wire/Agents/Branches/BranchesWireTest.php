@@ -41,7 +41,9 @@ class BranchesWireTest extends TestCase
                       "is_creator": true,
                       "creator_name": "test-value",
                       "creator_email": "test-value",
-                      "role": "admin"
+                      "role": "admin",
+                      "anonymous_access_level_override": "admin",
+                      "access_source": "creator"
                   },
                   "current_live_percentage": 1,
                   "parent_branch_id": "test-value",
@@ -61,10 +63,10 @@ class BranchesWireTest extends TestCase
     $sdk = new ElevenLabs(options: ['client' => $transport]);
     $sdk->agents->branches->list(
       request: new \ElevenLabs\Agents\Branches\Requests\ListBranchesRequest([
-        'includeArchived' => true,
+        'includeArchived' => false,
         'limit' => 100,
         'page' => 1,
-        'includeCommitStatus' => true
+        'includeCommitStatus' => false
       ]),
       agentId: 'agent_3701k3ttaq12ewp8b7qv5rfyszkz'
     );
@@ -106,8 +108,8 @@ class BranchesWireTest extends TestCase
     );
 
     $positionInput = new \ElevenLabs\Types\PositionInput([
-      'x' => 5.95,
-      'y' => 4.88
+      'x' => 6.91,
+      'y' => 3.66
     ]);
 
     $workflowEdgeModelInput = new \ElevenLabs\Types\WorkflowEdgeModelInput([
@@ -145,7 +147,7 @@ class BranchesWireTest extends TestCase
         'conversationConfig' => [],
         'platformSettings' => [],
         'workflow' => $agentWorkflowRequestModel,
-        'includeDraft' => false
+        'includeDraft' => true
       ]
     );
     $sdk->agents->branches->create(
@@ -219,14 +221,18 @@ class BranchesWireTest extends TestCase
                       "is_creator": true,
                       "creator_name": "test-value",
                       "creator_email": "test-value",
-                      "role": "admin"
+                      "role": "admin",
+                      "anonymous_access_level_override": "admin",
+                      "access_source": "creator"
                   },
                   "merged_authors": [
                       {
                           "is_creator": true,
                           "creator_name": "test-value",
                           "creator_email": "test-value",
-                          "role": "admin"
+                          "role": "admin",
+                          "anonymous_access_level_override": "admin",
+                          "access_source": "creator"
                       }
                   ]
               }
@@ -304,14 +310,18 @@ class BranchesWireTest extends TestCase
                       "is_creator": true,
                       "creator_name": "test-value",
                       "creator_email": "test-value",
-                      "role": "admin"
+                      "role": "admin",
+                      "anonymous_access_level_override": "admin",
+                      "access_source": "creator"
                   },
                   "merged_authors": [
                       {
                           "is_creator": true,
                           "creator_name": "test-value",
                           "creator_email": "test-value",
-                          "role": "admin"
+                          "role": "admin",
+                          "anonymous_access_level_override": "admin",
+                          "access_source": "creator"
                       }
                   ]
               }
@@ -326,7 +336,7 @@ class BranchesWireTest extends TestCase
       [
         'name' => 'name',
         'description' => 'description',
-        'isArchived' => false,
+        'isArchived' => true,
         'protectionStatus' => $branchProtectionStatus,
         'autoRebase' => true,
         'syncBranchId' => 'sync_branch_id'
@@ -359,6 +369,9 @@ class BranchesWireTest extends TestCase
           "name": "test-value",
           "conversation_config": {
               "asr": {
+                  "quality": "high",
+                  "provider": "elevenlabs",
+                  "user_input_audio_format": "pcm_8000",
                   "keywords": [
                       "test-value"
                   ]
@@ -367,8 +380,11 @@ class BranchesWireTest extends TestCase
                   "turn_timeout": 1,
                   "initial_wait_time": 1,
                   "silence_end_call_timeout": 1,
+                  "turn_eagerness": "patient",
+                  "spelling_patience": "auto",
                   "speculative_turn": true,
                   "retranscribe_on_turn_timeout": true,
+                  "turn_model": "turn_v2",
                   "interruption_ignore_terms": [
                       "test-value"
                   ],
@@ -381,20 +397,30 @@ class BranchesWireTest extends TestCase
                   "noisy_environment_message": "test-value"
               },
               "tts": {
+                  "model_id": "eleven_turbo_v2",
                   "voice_id": "test-value",
                   "expressive_mode": true,
+                  "agent_output_audio_format": "pcm_8000",
+                  "optimize_streaming_latency": 0,
                   "stability": 0,
                   "speed": 0.7,
                   "similarity_boost": 0,
                   "clone_strength": 0,
                   "gain_db": -12,
+                  "text_normalisation_type": "system_prompt",
                   "enable_phoneme_tags": true
               },
               "conversation": {
                   "text_only": true,
                   "max_duration_seconds": 1,
                   "max_duration_warning_seconds": 1,
+                  "client_events": [
+                      "conversation_initiation_metadata"
+                  ],
                   "monitoring_enabled": true,
+                  "monitoring_events": [
+                      "conversation_initiation_metadata"
+                  ],
                   "source_attribution": true
               },
               "language_presets": {
@@ -427,14 +453,22 @@ class BranchesWireTest extends TestCase
                       {
                           "id": "test-value",
                           "name": "test-value",
+                          "type": "prompt",
                           "conversation_goal_prompt": "test-value",
                           "use_knowledge_base": true,
+                          "scope": "conversation",
+                          "llm": "gpt-4o-mini",
+                          "scoring_mode": "binary",
                           "max_score": 1,
                           "score_instructions": "test-value"
                       }
                   ]
               },
               "widget": {
+                  "variant": "tiny",
+                  "placement": "top-left",
+                  "expandable": "never",
+                  "feedback_mode": "none",
                   "bg_color": "test-value",
                   "text_color": "test-value",
                   "btn_color": "test-value",
@@ -466,13 +500,16 @@ class BranchesWireTest extends TestCase
                   "default_expanded": true,
                   "always_expanded": true,
                   "dismissible": true,
+                  "start_collapsed": "never",
                   "show_agent_status": true,
                   "show_conversation_id": true,
                   "strip_audio_tags": true,
+                  "syntax_highlight_theme": "light",
                   "show_resize_button": true,
                   "end_confirmation_enabled": true,
                   "mobile_fullscreen": true,
                   "transcript_speech_sync_enabled": true,
+                  "layout": "default",
                   "language_selector": true,
                   "supports_text_only": true,
                   "custom_avatar_path": "test-value"
@@ -488,7 +525,8 @@ class BranchesWireTest extends TestCase
                       "dynamic_variable": "test-value",
                       "allowed_values_dynamic_variable": "test-value",
                       "is_omitted": true,
-                      "name": "test-value"
+                      "name": "test-value",
+                      "llm": "gpt-4o-mini"
                   }
               },
               "data_collection_scopes": {
@@ -503,6 +541,7 @@ class BranchesWireTest extends TestCase
                           "additional_version_ids": [
                               "test-value"
                           ],
+                          "scope": "conversation",
                           "weight": 1
                       }
                   ]
@@ -577,7 +616,8 @@ class BranchesWireTest extends TestCase
                   "label": "test-value",
                   "supports_inbound": true,
                   "supports_outbound": true,
-                  "phone_number_id": "test-value"
+                  "phone_number_id": "test-value",
+                  "provider": "twilio"
               }
           ],
           "whatsapp_accounts": [
@@ -777,6 +817,9 @@ class BranchesWireTest extends TestCase
           "name": "test-value",
           "conversation_config": {
               "asr": {
+                  "quality": "high",
+                  "provider": "elevenlabs",
+                  "user_input_audio_format": "pcm_8000",
                   "keywords": [
                       "test-value"
                   ]
@@ -785,8 +828,11 @@ class BranchesWireTest extends TestCase
                   "turn_timeout": 1,
                   "initial_wait_time": 1,
                   "silence_end_call_timeout": 1,
+                  "turn_eagerness": "patient",
+                  "spelling_patience": "auto",
                   "speculative_turn": true,
                   "retranscribe_on_turn_timeout": true,
+                  "turn_model": "turn_v2",
                   "interruption_ignore_terms": [
                       "test-value"
                   ],
@@ -799,20 +845,30 @@ class BranchesWireTest extends TestCase
                   "noisy_environment_message": "test-value"
               },
               "tts": {
+                  "model_id": "eleven_turbo_v2",
                   "voice_id": "test-value",
                   "expressive_mode": true,
+                  "agent_output_audio_format": "pcm_8000",
+                  "optimize_streaming_latency": 0,
                   "stability": 0,
                   "speed": 0.7,
                   "similarity_boost": 0,
                   "clone_strength": 0,
                   "gain_db": -12,
+                  "text_normalisation_type": "system_prompt",
                   "enable_phoneme_tags": true
               },
               "conversation": {
                   "text_only": true,
                   "max_duration_seconds": 1,
                   "max_duration_warning_seconds": 1,
+                  "client_events": [
+                      "conversation_initiation_metadata"
+                  ],
                   "monitoring_enabled": true,
+                  "monitoring_events": [
+                      "conversation_initiation_metadata"
+                  ],
                   "source_attribution": true
               },
               "language_presets": {
@@ -845,14 +901,22 @@ class BranchesWireTest extends TestCase
                       {
                           "id": "test-value",
                           "name": "test-value",
+                          "type": "prompt",
                           "conversation_goal_prompt": "test-value",
                           "use_knowledge_base": true,
+                          "scope": "conversation",
+                          "llm": "gpt-4o-mini",
+                          "scoring_mode": "binary",
                           "max_score": 1,
                           "score_instructions": "test-value"
                       }
                   ]
               },
               "widget": {
+                  "variant": "tiny",
+                  "placement": "top-left",
+                  "expandable": "never",
+                  "feedback_mode": "none",
                   "bg_color": "test-value",
                   "text_color": "test-value",
                   "btn_color": "test-value",
@@ -884,13 +948,16 @@ class BranchesWireTest extends TestCase
                   "default_expanded": true,
                   "always_expanded": true,
                   "dismissible": true,
+                  "start_collapsed": "never",
                   "show_agent_status": true,
                   "show_conversation_id": true,
                   "strip_audio_tags": true,
+                  "syntax_highlight_theme": "light",
                   "show_resize_button": true,
                   "end_confirmation_enabled": true,
                   "mobile_fullscreen": true,
                   "transcript_speech_sync_enabled": true,
+                  "layout": "default",
                   "language_selector": true,
                   "supports_text_only": true,
                   "custom_avatar_path": "test-value"
@@ -906,7 +973,8 @@ class BranchesWireTest extends TestCase
                       "dynamic_variable": "test-value",
                       "allowed_values_dynamic_variable": "test-value",
                       "is_omitted": true,
-                      "name": "test-value"
+                      "name": "test-value",
+                      "llm": "gpt-4o-mini"
                   }
               },
               "data_collection_scopes": {
@@ -921,6 +989,7 @@ class BranchesWireTest extends TestCase
                           "additional_version_ids": [
                               "test-value"
                           ],
+                          "scope": "conversation",
                           "weight": 1
                       }
                   ]
@@ -995,7 +1064,8 @@ class BranchesWireTest extends TestCase
                   "label": "test-value",
                   "supports_inbound": true,
                   "supports_outbound": true,
-                  "phone_number_id": "test-value"
+                  "phone_number_id": "test-value",
+                  "provider": "twilio"
               }
           ],
           "whatsapp_accounts": [
@@ -1172,6 +1242,39 @@ class BranchesWireTest extends TestCase
     $this->assertSame('POST', $sent->getMethod());
     $this->assertMatchesRegularExpression(
       '#/v1/convai/agents/[^/]+/branches/[^/]+/rebase$#',
+      rawurldecode($sent->getUri()->getPath())
+    );
+    $this->assertStringStartsWith('application/json', $sent->getHeaderLine('Content-Type'));
+    $this->assertNotNull(json_decode((string) $sent->getBody(), true));
+  }
+
+  public function testRevertSendsWireRequest(): void
+  {
+    $transport = $this->transport(
+      200,
+      <<<'JSON'
+      "test-value"
+      JSON
+    );
+    $sdk = new ElevenLabs(options: ['client' => $transport]);
+
+    $request = new \ElevenLabs\Agents\Branches\Requests\BodyRevertABranchToAVersionV1ConvaiAgentsAgentIdBranchesBranchIdRevertPost(
+      [
+        'versionId' => 'agtvrsn_0901k4aafjxxfxt93gd841r7tv5t',
+        'expectedTipVersionId' => 'agtvrsn_0901k4aafjxxfxt93gd841r7tv5t'
+      ]
+    );
+    $sdk->agents->branches->revert(
+      request: $request,
+      agentId: 'agent_3701k3ttaq12ewp8b7qv5rfyszkz',
+      branchId: 'agtbrch_8901k4t9z5defmb8vh3e9361y7nj'
+    );
+
+    $this->assertCount(1, $transport->requests);
+    $sent = $transport->requests[0];
+    $this->assertSame('POST', $sent->getMethod());
+    $this->assertMatchesRegularExpression(
+      '#/v1/convai/agents/[^/]+/branches/[^/]+/revert$#',
       rawurldecode($sent->getUri()->getPath())
     );
     $this->assertStringStartsWith('application/json', $sent->getHeaderLine('Content-Type'));

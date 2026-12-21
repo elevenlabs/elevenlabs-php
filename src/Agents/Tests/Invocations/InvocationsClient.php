@@ -10,6 +10,8 @@ use ElevenLabs\Core\Client\HttpMethod;
 use ElevenLabs\Utils\Serializer;
 use ElevenLabs\Utils\Validator;
 
+use ElevenLabs\Exceptions\HttpValidationErrorException;
+
 /**
  * Service class containing API endpoint methods.
  *
@@ -128,31 +130,42 @@ class InvocationsClient extends BaseService
     Validator::validateNumber($pageSize, 'page_size', min: 1, max: 100);
 
     $resolvedConfig = $this->getResolvedConfig($this->listConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/test-invocations',
-        method: HttpMethod::GET,
-        query: [
-          'agent_id' => $agentId,
-          'branch_id' => $branchId,
-          'created_by_user_id' => $createdByUserId,
-          'test_id' => $testId,
-          'start_time' => $startTime,
-          'end_time' => $endTime,
-          'version_id' => $versionId,
-          'page_size' => $pageSize,
-          'search' => $search,
-          'cursor' => $cursor
-        ]
+
+    $response = $this->sendRequest(
+      'get',
+      '/v1/convai/test-invocations',
+      array_merge(
+        [
+          'query' => [
+            'agent_id' => $agentId,
+            'branch_id' => $branchId,
+            'created_by_user_id' => $createdByUserId,
+            'test_id' => $testId,
+            'start_time' => $startTime,
+            'end_time' => $endTime,
+            'version_id' => $versionId,
+            'page_size' => $pageSize,
+            'search' => $search,
+            'cursor' => $cursor
+          ]
+        ],
+        ['http_errors' => false]
       ),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
+        $body,
         \ElevenLabs\Types\GetTestInvocationsPageResponseModel::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
@@ -185,20 +198,27 @@ class InvocationsClient extends BaseService
     ?array $options = null
   ): ?\ElevenLabs\Types\GetTestSuiteInvocationResponseModel {
     $resolvedConfig = $this->getResolvedConfig($this->getConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/test-invocations/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($testInvocationId),
-        method: HttpMethod::GET
-      ),
+
+    $response = $this->sendRequest(
+      'get',
+      '/v1/convai/test-invocations/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($testInvocationId),
+      array_merge([], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
+        $body,
         \ElevenLabs\Types\GetTestSuiteInvocationResponseModel::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
@@ -235,21 +255,27 @@ class InvocationsClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->updateConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/test-invocations/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($testInvocationId),
-        method: HttpMethod::PATCH,
-        body: $request
-      ),
+
+    $response = $this->sendRequest(
+      'patch',
+      '/v1/convai/test-invocations/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($testInvocationId),
+      array_merge(['json' => $request], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
+        $body,
         \ElevenLabs\Types\GetTestSuiteInvocationResponseModel::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
@@ -280,16 +306,24 @@ class InvocationsClient extends BaseService
   public function cancel(string $testInvocationId, ?array $options = null): void
   {
     $resolvedConfig = $this->getResolvedConfig($this->cancelConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/test-invocations/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($testInvocationId) .
-          '/cancel',
-        method: HttpMethod::POST
-      ),
+
+    $response = $this->sendRequest(
+      'post',
+      '/v1/convai/test-invocations/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($testInvocationId) .
+        '/cancel',
+      array_merge([], ['http_errors' => false]),
       $resolvedConfig
     );
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
   }
 
   /**
@@ -317,21 +351,27 @@ class InvocationsClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->resubmitConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/test-invocations/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($testInvocationId) .
-          '/resubmit',
-        method: HttpMethod::POST,
-        body: $request
-      ),
+
+    $response = $this->sendRequest(
+      'post',
+      '/v1/convai/test-invocations/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($testInvocationId) .
+        '/resubmit',
+      array_merge(['json' => $request], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = $this->decodeJson($data);
+      $result = $this->decodeJson($body);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",

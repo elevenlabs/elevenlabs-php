@@ -13,6 +13,7 @@ class ConversationHistoryEvaluationCriteriaResultCommonModelTest extends TestCas
     $json = <<<'JSON'
     {
         "criteria_id": "test-value",
+        "name": "test-value",
         "result": "success",
         "rationale": "test-value",
         "scoring_mode": "binary",

@@ -13,7 +13,8 @@ class ExotelColdBlindTransferConfigInputTest extends TestCase
     $json = <<<'JSON'
     {
         "transfer_destination": {
-            "destination": "test-value"
+            "destination": "test-value",
+            "type": "phone"
         },
         "type": "exotel_cold_blind_transfer"
     }

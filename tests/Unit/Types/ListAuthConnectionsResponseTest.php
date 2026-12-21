@@ -15,6 +15,7 @@ class ListAuthConnectionsResponseTest extends TestCase
         "auth_connections": [
             {
                 "name": "test-value",
+                "auth_type": "oauth2_client_credentials",
                 "provider": "test-value",
                 "client_id": "test-value",
                 "token_url": "test-value",
@@ -26,6 +27,7 @@ class ListAuthConnectionsResponseTest extends TestCase
                 },
                 "basic_auth_in_header": true,
                 "id": "test-value",
+                "status": "active",
                 "status_detail": "test-value",
                 "status_updated_at": "test-value",
                 "custom_headers": {

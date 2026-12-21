@@ -67,6 +67,7 @@ class McpServerConfigOutputTest extends TestCase
                 "response_timeout_secs": 5,
                 "assignments": [
                     {
+                        "source": "response",
                         "dynamic_variable": "test-value",
                         "value_path": "test-value",
                         "sanitize": true,
@@ -75,6 +76,7 @@ class McpServerConfigOutputTest extends TestCase
                 ],
                 "input_overrides": {
                     "key": {
+                        "source": "constant",
                         "constant_value": "test-value"
                     }
                 },

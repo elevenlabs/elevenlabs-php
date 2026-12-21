@@ -35,7 +35,8 @@ class MergeProposalsWireTest extends TestCase
                           "user_id": "test-value",
                           "state": "approved",
                           "submitted_at": 1,
-                          "comment": "test-value"
+                          "comment": "test-value",
+                          "reviewer_role": "admin"
                       }
                   ],
                   "comments": [
@@ -56,7 +57,9 @@ class MergeProposalsWireTest extends TestCase
                       "is_creator": true,
                       "creator_name": "test-value",
                       "creator_email": "test-value",
-                      "role": "admin"
+                      "role": "admin",
+                      "anonymous_access_level_override": "admin",
+                      "access_source": "creator"
                   }
               }
           ],
@@ -249,7 +252,7 @@ class MergeProposalsWireTest extends TestCase
         'title' => 'title',
         'description' => 'description',
         'requestedReviewerUserIds' => [],
-        'close' => false
+        'close' => true
       ]
     );
     $sdk->agents->mergeProposals->update(
@@ -474,7 +477,7 @@ class MergeProposalsWireTest extends TestCase
     $request = new \ElevenLabs\Agents\MergeProposals\Requests\BodyMergeAMergeProposalV1ConvaiAgentsAgentIdMergeProposalsMergeProposalIdMergePost(
       [
         'archiveSourceBranch' => true,
-        'force' => false
+        'force' => true
       ]
     );
     $sdk->agents->mergeProposals->merge(

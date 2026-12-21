@@ -21,13 +21,12 @@ class CreateClientSecretRequestTest extends TestCase
             ],
             "audio": {
                 "input": {
-                    "format": {
-                        "rate": 1
-                    }
+                    "pacing": "realtime"
                 }
             },
             "tools": [
                 {
+                    "type": "function",
                     "name": "test-value",
                     "description": "test-value",
                     "parameters": {
@@ -41,6 +40,8 @@ class CreateClientSecretRequestTest extends TestCase
             "max_response_output_tokens": 1,
             "max_duration_seconds": 60,
             "turn_detection": {
+                "type": "semantic_vad",
+                "eagerness": "low",
                 "create_response": true,
                 "interrupt_response": true,
                 "threshold": 1,

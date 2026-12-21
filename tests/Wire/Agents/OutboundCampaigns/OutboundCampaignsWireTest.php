@@ -24,6 +24,7 @@ class OutboundCampaignsWireTest extends TestCase
                   "call_name": "test-value",
                   "agent_id": "test-value",
                   "channel_config": {
+                      "channel": "phone",
                       "agent_phone_number_id": "test-value"
                   },
                   "status": "draft",
@@ -35,6 +36,7 @@ class OutboundCampaignsWireTest extends TestCase
                           "max_total_calls": 1,
                           "max_callbacks": 0,
                           "max_redirects": 0,
+                          "interval_placement": "start",
                           "rotate_step_seconds": 1,
                           "max_consecutive_failures_per_number": 1
                       },
@@ -175,6 +177,7 @@ class OutboundCampaignsWireTest extends TestCase
               "call_name": "test-value",
               "agent_id": "test-value",
               "channel_config": {
+                  "channel": "phone",
                   "agent_phone_number_id": "test-value"
               },
               "status": "draft",
@@ -186,6 +189,7 @@ class OutboundCampaignsWireTest extends TestCase
                       "max_total_calls": 1,
                       "max_callbacks": 0,
                       "max_redirects": 0,
+                      "interval_placement": "start",
                       "rotate_step_seconds": 1,
                       "max_consecutive_failures_per_number": 1
                   },
@@ -268,11 +272,11 @@ class OutboundCampaignsWireTest extends TestCase
       'language' => 'language',
       'modelFamily' => $ttsModelFamily,
       'optimizeStreamingLatency' => $ttsOptimizeStreamingLatency,
-      'stability' => 0.56,
-      'speed' => 0.83,
-      'similarityBoost' => 0.04,
-      'cloneStrength' => 0.3,
-      'gainDb' => -0.03
+      'stability' => 0.5,
+      'speed' => 1.1,
+      'similarityBoost' => 0.58,
+      'cloneStrength' => 0.67,
+      'gainDb' => -10.37
     ]);
 
     $pydanticPronunciationDictionaryVersionLocator = new \ElevenLabs\Types\PydanticPronunciationDictionaryVersionLocator(
@@ -286,17 +290,17 @@ class OutboundCampaignsWireTest extends TestCase
       'modelId' => $ttsConversationalModel,
       'voiceId' => 'voice_id',
       'supportedVoices' => [],
-      'stability' => 7.29,
-      'speed' => 5.75,
-      'similarityBoost' => 5.08,
-      'cloneStrength' => 6.94,
-      'gainDb' => 8.83,
+      'stability' => 4.59,
+      'speed' => 6.04,
+      'similarityBoost' => 4.81,
+      'cloneStrength' => 2.65,
+      'gainDb' => 2.71,
       'pronunciationDictionaryLocators' => []
     ]);
 
     $conversationConfigOverride = new \ElevenLabs\Types\ConversationConfigOverride([
       'textOnly' => true,
-      'maxDurationSeconds' => 2
+      'maxDurationSeconds' => 7
     ]);
 
     $llm = \ElevenLabs\Types\Llm::Gpt4OMini->value;
@@ -382,16 +386,16 @@ class OutboundCampaignsWireTest extends TestCase
       'maxRedirects' => 2,
       'intervalPlacement' => $intervalPlacement,
       'rotateStepSeconds' => 900,
-      'maxConsecutiveFailuresPerNumber' => 11
+      'maxConsecutiveFailuresPerNumber' => 12
     ]);
 
     $callingIntervalPolicy = new \ElevenLabs\Types\CallingIntervalPolicy([
-      'start' => '22:52',
-      'end' => '20:25'
+      'start' => '10:25',
+      'end' => '24:00'
     ]);
 
     $callingPeriod = new \ElevenLabs\Types\CallingPeriod([
-      'weekdays' => [1],
+      'weekdays' => [5],
       'intervals' => [$callingIntervalPolicy]
     ]);
 
@@ -468,11 +472,11 @@ class OutboundCampaignsWireTest extends TestCase
       'callName' => 'call_name',
       'agentId' => 'agent_id',
       'recipients' => [$submitCampaignRecipient],
-      'scheduledTimeUnix' => 1,
+      'scheduledTimeUnix' => 2,
       'timezone' => 'timezone',
       'branchId' => 'branch_id',
       'environment' => 'environment',
-      'targetConcurrencyLimit' => 9,
+      'targetConcurrencyLimit' => 3,
       'idempotencyKey' => 'idempotency_key',
       'policy' => $policyConfigInput,
       'variant' => $campaignVariant,
@@ -501,6 +505,7 @@ class OutboundCampaignsWireTest extends TestCase
           "call_name": "test-value",
           "agent_id": "test-value",
           "channel_config": {
+              "channel": "phone",
               "agent_phone_number_id": "test-value"
           },
           "status": "draft",
@@ -512,6 +517,7 @@ class OutboundCampaignsWireTest extends TestCase
                   "max_total_calls": 1,
                   "max_callbacks": 0,
                   "max_redirects": 0,
+                  "interval_placement": "start",
                   "rotate_step_seconds": 1,
                   "max_consecutive_failures_per_number": 1
               },
@@ -674,6 +680,7 @@ class OutboundCampaignsWireTest extends TestCase
           "call_name": "test-value",
           "agent_id": "test-value",
           "channel_config": {
+              "channel": "phone",
               "agent_phone_number_id": "test-value"
           },
           "status": "draft",
@@ -685,6 +692,7 @@ class OutboundCampaignsWireTest extends TestCase
                   "max_total_calls": 1,
                   "max_callbacks": 0,
                   "max_redirects": 0,
+                  "interval_placement": "start",
                   "rotate_step_seconds": 1,
                   "max_consecutive_failures_per_number": 1
               },
@@ -771,6 +779,7 @@ class OutboundCampaignsWireTest extends TestCase
           "call_name": "test-value",
           "agent_id": "test-value",
           "channel_config": {
+              "channel": "phone",
               "agent_phone_number_id": "test-value"
           },
           "status": "draft",
@@ -782,6 +791,7 @@ class OutboundCampaignsWireTest extends TestCase
                   "max_total_calls": 1,
                   "max_callbacks": 0,
                   "max_redirects": 0,
+                  "interval_placement": "start",
                   "rotate_step_seconds": 1,
                   "max_consecutive_failures_per_number": 1
               },
@@ -868,6 +878,7 @@ class OutboundCampaignsWireTest extends TestCase
           "call_name": "test-value",
           "agent_id": "test-value",
           "channel_config": {
+              "channel": "phone",
               "agent_phone_number_id": "test-value"
           },
           "status": "draft",
@@ -879,6 +890,7 @@ class OutboundCampaignsWireTest extends TestCase
                   "max_total_calls": 1,
                   "max_callbacks": 0,
                   "max_redirects": 0,
+                  "interval_placement": "start",
                   "rotate_step_seconds": 1,
                   "max_consecutive_failures_per_number": 1
               },

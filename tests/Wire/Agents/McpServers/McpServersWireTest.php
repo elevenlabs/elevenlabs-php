@@ -22,11 +22,18 @@ class McpServersWireTest extends TestCase
               {
                   "id": "test-value",
                   "config": {
+                      "approval_policy": "auto_approve_all",
+                      "transport": "SSE",
                       "url": "test-value",
                       "name": "test-value",
                       "description": "test-value",
                       "force_pre_tool_speech": true,
+                      "pre_tool_speech": "auto",
                       "disable_interruptions": true,
+                      "interruption_mode": "allow",
+                      "tool_call_sound": "typing",
+                      "tool_call_sound_behavior": "auto",
+                      "execution_mode": "immediate",
                       "response_timeout_secs": 5,
                       "disable_compression": true
                   },
@@ -34,7 +41,9 @@ class McpServersWireTest extends TestCase
                       "is_creator": true,
                       "creator_name": "test-value",
                       "creator_email": "test-value",
-                      "role": "admin"
+                      "role": "admin",
+                      "anonymous_access_level_override": "admin",
+                      "access_source": "creator"
                   },
                   "dependent_agents": [
                       {
@@ -43,6 +52,7 @@ class McpServersWireTest extends TestCase
                           ],
                           "id": "test-value",
                           "name": "test-value",
+                          "type": "available",
                           "created_at_unix_secs": 1,
                           "access_level": "admin"
                       }
@@ -80,7 +90,8 @@ class McpServersWireTest extends TestCase
               "tool_approval_hashes": [
                   {
                       "tool_name": "test-value",
-                      "tool_hash": "test-value"
+                      "tool_hash": "test-value",
+                      "approval_policy": "auto_approved"
                   }
               ],
               "transport": "SSE",
@@ -116,7 +127,11 @@ class McpServersWireTest extends TestCase
                   {
                       "tool_name": "test-value",
                       "force_pre_tool_speech": true,
+                      "pre_tool_speech": "auto",
                       "disable_interruptions": true,
+                      "interruption_mode": "allow",
+                      "tool_call_sound_behavior": "auto",
+                      "execution_mode": "immediate",
                       "response_timeout_secs": 5
                   }
               ],
@@ -137,6 +152,7 @@ class McpServersWireTest extends TestCase
                   ],
                   "id": "test-value",
                   "name": "test-value",
+                  "type": "available",
                   "created_at_unix_secs": 1,
                   "access_level": "admin"
               }
@@ -193,8 +209,8 @@ class McpServersWireTest extends TestCase
 
     $largeResultHandling = new \ElevenLabs\Types\LargeResultHandling([
       'enabled' => false,
-      'maxTextResultLength' => 194144,
-      'maxVoiceResultLength' => 70199
+      'maxTextResultLength' => 244537,
+      'maxVoiceResultLength' => 244626
     ]);
 
     $mcpToolConfigOverrideInputToolCallSound = \ElevenLabs\Types\ToolCallSoundType::Typing->value;
@@ -207,12 +223,12 @@ class McpServersWireTest extends TestCase
       'dynamicVariable' => 'dynamic_variable',
       'valuePath' => 'value_path',
       'sanitize' => true,
-      'preserveNativeType' => true
+      'preserveNativeType' => false
     ]);
 
     $constantSchemaOverrideSource = \ElevenLabs\Types\ConstantSchemaOverrideSource::Constant->value;
 
-    $constantSchemaOverrideConstantValue = 'amet lab';
+    $constantSchemaOverrideConstantValue = 'ipsum laboris';
 
     $constantSchemaOverride = new \ElevenLabs\Types\ConstantSchemaOverride([
       'source' => $constantSchemaOverrideSource,
@@ -246,15 +262,15 @@ class McpServersWireTest extends TestCase
 
     $mcpToolConfigOverrideInput = new \ElevenLabs\Types\McpToolConfigOverrideInput([
       'toolName' => 'tool_name',
-      'forcePreToolSpeech' => false,
+      'forcePreToolSpeech' => true,
       'preToolSpeech' => $preToolSpeechMode,
-      'disableInterruptions' => false,
+      'disableInterruptions' => true,
       'interruptionMode' => $toolInterruptionMode,
       'toolCallSound' => $mcpToolConfigOverrideInputToolCallSound,
       'toolCallSoundBehavior' => $toolCallSoundBehavior,
       'executionMode' => $toolExecutionMode,
       'largeResultHandling' => $largeResultHandling,
-      'responseTimeoutSecs' => 211,
+      'responseTimeoutSecs' => 37,
       'assignments' => [],
       'inputOverrides' => [],
       'responseMocks' => []
@@ -271,7 +287,7 @@ class McpServersWireTest extends TestCase
       'authConnection' => $mcpServerConfigInputAuthConnection,
       'name' => 'name',
       'description' => 'description',
-      'forcePreToolSpeech' => true,
+      'forcePreToolSpeech' => false,
       'preToolSpeech' => $preToolSpeechMode,
       'disableInterruptions' => true,
       'interruptionMode' => $toolInterruptionMode,
@@ -312,7 +328,8 @@ class McpServersWireTest extends TestCase
               "tool_approval_hashes": [
                   {
                       "tool_name": "test-value",
-                      "tool_hash": "test-value"
+                      "tool_hash": "test-value",
+                      "approval_policy": "auto_approved"
                   }
               ],
               "transport": "SSE",
@@ -348,7 +365,11 @@ class McpServersWireTest extends TestCase
                   {
                       "tool_name": "test-value",
                       "force_pre_tool_speech": true,
+                      "pre_tool_speech": "auto",
                       "disable_interruptions": true,
+                      "interruption_mode": "allow",
+                      "tool_call_sound_behavior": "auto",
+                      "execution_mode": "immediate",
                       "response_timeout_secs": 5
                   }
               ],
@@ -369,6 +390,7 @@ class McpServersWireTest extends TestCase
                   ],
                   "id": "test-value",
                   "name": "test-value",
+                  "type": "available",
                   "created_at_unix_secs": 1,
                   "access_level": "admin"
               }
@@ -404,7 +426,8 @@ class McpServersWireTest extends TestCase
               "tool_approval_hashes": [
                   {
                       "tool_name": "test-value",
-                      "tool_hash": "test-value"
+                      "tool_hash": "test-value",
+                      "approval_policy": "auto_approved"
                   }
               ],
               "transport": "SSE",
@@ -440,7 +463,11 @@ class McpServersWireTest extends TestCase
                   {
                       "tool_name": "test-value",
                       "force_pre_tool_speech": true,
+                      "pre_tool_speech": "auto",
                       "disable_interruptions": true,
+                      "interruption_mode": "allow",
+                      "tool_call_sound_behavior": "auto",
+                      "execution_mode": "immediate",
                       "response_timeout_secs": 5
                   }
               ],
@@ -461,6 +488,7 @@ class McpServersWireTest extends TestCase
                   ],
                   "id": "test-value",
                   "name": "test-value",
+                  "type": "available",
                   "created_at_unix_secs": 1,
                   "access_level": "admin"
               }
@@ -487,8 +515,8 @@ class McpServersWireTest extends TestCase
 
     $largeResultHandling = new \ElevenLabs\Types\LargeResultHandling([
       'enabled' => false,
-      'maxTextResultLength' => 194144,
-      'maxVoiceResultLength' => 70199
+      'maxTextResultLength' => 244537,
+      'maxVoiceResultLength' => 244626
     ]);
 
     $mcpServerConfigUpdateRequestModelRequestHeadersValue = new \ElevenLabs\Types\ConvAiSecretLocator(
@@ -513,16 +541,16 @@ class McpServersWireTest extends TestCase
       'approvalPolicy' => $mcpApprovalPolicy,
       'forcePreToolSpeech' => true,
       'preToolSpeech' => $preToolSpeechMode,
-      'disableInterruptions' => false,
+      'disableInterruptions' => true,
       'interruptionMode' => $toolInterruptionMode,
       'toolCallSound' => $toolCallSoundType,
       'toolCallSoundBehavior' => $toolCallSoundBehavior,
       'executionMode' => $toolExecutionMode,
       'largeResultHandling' => $largeResultHandling,
-      'responseTimeoutSecs' => 148,
+      'responseTimeoutSecs' => 6,
       'requestHeaders' => [],
       'requestMeta' => [],
-      'disableCompression' => false,
+      'disableCompression' => true,
       'secretToken' => $convAiSecretLocator,
       'authConnection' => $mcpServerConfigUpdateRequestModelAuthConnection
     ]);

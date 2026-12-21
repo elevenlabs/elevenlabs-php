@@ -23,6 +23,9 @@ class WorkflowSayNodeModelInputTest extends TestCase
         ],
         "conversation_config": {
             "asr": {
+                "quality": "high",
+                "provider": "elevenlabs",
+                "user_input_audio_format": "pcm_8000",
                 "keywords": [
                     "test-value"
                 ]
@@ -31,8 +34,11 @@ class WorkflowSayNodeModelInputTest extends TestCase
                 "turn_timeout": 1,
                 "initial_wait_time": 1,
                 "silence_end_call_timeout": 1,
+                "turn_eagerness": "patient",
+                "spelling_patience": "auto",
                 "speculative_turn": true,
                 "retranscribe_on_turn_timeout": true,
+                "turn_model": "turn_v2",
                 "interruption_ignore_terms": [
                     "test-value"
                 ],
@@ -44,19 +50,29 @@ class WorkflowSayNodeModelInputTest extends TestCase
                 "noisy_environment_message": "test-value"
             },
             "tts": {
+                "model_id": "eleven_turbo_v2",
                 "voice_id": "test-value",
                 "expressive_mode": true,
+                "agent_output_audio_format": "pcm_8000",
+                "optimize_streaming_latency": 0,
                 "stability": 1,
                 "speed": 1,
                 "similarity_boost": 1,
                 "clone_strength": 1,
                 "gain_db": 1,
+                "text_normalisation_type": "system_prompt",
                 "enable_phoneme_tags": true
             },
             "conversation": {
                 "text_only": true,
                 "max_duration_seconds": 1,
+                "client_events": [
+                    "conversation_initiation_metadata"
+                ],
                 "monitoring_enabled": true,
+                "monitoring_events": [
+                    "conversation_initiation_metadata"
+                ],
                 "source_attribution": true
             },
             "language_presets": {
@@ -91,6 +107,7 @@ class WorkflowSayNodeModelInputTest extends TestCase
             "test-value"
         ],
         "message": {
+            "type": "literal",
             "text": "test-value"
         },
         "wait_for_speech_completion": true,

@@ -30,6 +30,7 @@ class AlertingSettingsResponseTest extends TestCase
         ],
         "notifiers": [
             {
+                "type": "webhook",
                 "webhook_id": "test-value"
             }
         ]

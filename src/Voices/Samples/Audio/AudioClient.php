@@ -9,6 +9,8 @@ use ElevenLabs\Core\Json\JsonApiRequest;
 use ElevenLabs\Core\Client\HttpMethod;
 use ElevenLabs\Utils\Serializer;
 
+use ElevenLabs\Exceptions\HttpValidationErrorException;
+
 /**
  * Service class containing API endpoint methods.
  *
@@ -56,20 +58,29 @@ class AudioClient extends BaseService
     ?array $options = null
   ): \Psr\Http\Message\StreamInterface {
     $resolvedConfig = $this->getResolvedConfig($this->getConfig, $options);
-    $response = $this->sendBinaryStreamJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/voices/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($voiceId) .
-          '/samples/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($sampleId) .
-          '/audio',
-        method: HttpMethod::GET
-      ),
+
+    $response = $this->sendBinaryStreamRequest(
+      'get',
+      '/v1/voices/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($voiceId) .
+        '/samples/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($sampleId) .
+        '/audio',
+      array_merge([], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody();
 
-    return $data;
+    $body = $response->getBody();
+
+    if ($response->getStatusCode() >= 300) {
+      $this->handleErrorResponse($response, $body->getContents(), [
+        422 => [
+          'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+          'exceptionClass' => HttpValidationErrorException::class
+        ]
+      ]);
+    }
+
+    return $body;
   }
 }

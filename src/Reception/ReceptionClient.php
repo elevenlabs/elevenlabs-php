@@ -6,6 +6,7 @@ namespace ElevenLabs\Reception;
 
 use ElevenLabs\Reception\Receptionists\ReceptionistsClient;
 use ElevenLabs\Reception\Team\TeamClient;
+use ElevenLabs\Reception\Conversations\ConversationsClient;
 use ElevenLabs\Reception\PhoneNumbers\PhoneNumbersClient;
 use ElevenLabs\Reception\Assets\AssetsClient;
 use ElevenLabs\Reception\Workspaces\WorkspacesClient;
@@ -34,6 +35,7 @@ class ReceptionClient
 {
   public ReceptionistsClient $receptionists;
   public TeamClient $team;
+  public ConversationsClient $conversations;
   public PhoneNumbersClient $phoneNumbers;
   public AssetsClient $assets;
   public WorkspacesClient $workspaces;
@@ -56,6 +58,7 @@ class ReceptionClient
   {
     $this->receptionists = new ReceptionistsClient($client, $options);
     $this->team = new TeamClient($client, $options);
+    $this->conversations = new ConversationsClient($client, $options);
     $this->phoneNumbers = new PhoneNumbersClient($client, $options);
     $this->assets = new AssetsClient($client, $options);
     $this->workspaces = new WorkspacesClient($client, $options);

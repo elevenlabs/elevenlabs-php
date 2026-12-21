@@ -21,21 +21,19 @@ class ConversationSimulationSpecificationTest extends TestCase
             "max_conversation_duration_message": "test-value",
             "text_behavior_overrides": {
                 "key": {
-                    "verbosity": "auto"
+                    "verbosity": "auto",
+                    "output_format": "mp3_22050_32",
+                    "interaction_budget": "realtime"
                 }
             },
             "subagent_config": {
-                "agents": [
-                    {
-                        "timeout_secs": 10,
-                        "agent_id": "test-value",
-                        "branch_id": "test-value",
-                        "description": "test-value"
-                    }
-                ]
+                "pre_tool_speech": "force"
             },
             "prompt": {
                 "prompt": "test-value",
+                "llm": "gpt-4o-mini",
+                "reasoning_effort": "none",
+                "service_tier": "standard",
                 "thinking_budget": 1,
                 "enable_reasoning_summary": true,
                 "temperature": 1,
@@ -83,6 +81,7 @@ class ConversationSimulationSpecificationTest extends TestCase
                 },
                 "tool_calls": [
                     {
+                        "type": "system",
                         "request_id": "test-value",
                         "tool_name": "test-value",
                         "tool_id": "test-value",
@@ -101,7 +100,8 @@ class ConversationSimulationSpecificationTest extends TestCase
                         "tool_has_been_called": true,
                         "tool_latency_secs": 1,
                         "error_type": "test-value",
-                        "raw_error_message": "test-value"
+                        "raw_error_message": "test-value",
+                        "type": "client"
                     }
                 ],
                 "feedback": {
@@ -164,7 +164,8 @@ class ConversationSimulationSpecificationTest extends TestCase
                 "triggered_guardrails": [
                     {
                         "guardrail_type": "custom",
-                        "guardrail_name": "test-value"
+                        "guardrail_name": "test-value",
+                        "execution_mode": "streaming"
                     }
                 ]
             }

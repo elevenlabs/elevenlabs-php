@@ -10,6 +10,8 @@ use ElevenLabs\Core\Client\HttpMethod;
 use ElevenLabs\Utils\Serializer;
 use ElevenLabs\Utils\Validator;
 
+use ElevenLabs\Exceptions\HttpValidationErrorException;
+
 use ElevenLabs\Flows\Templates\Runs\RunsClient;
 
 /**
@@ -89,24 +91,35 @@ class TemplatesClient extends BaseService
     Validator::validateString($search, 'search', maxLength: 100);
 
     $resolvedConfig = $this->getResolvedConfig($this->listConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/flows/templates',
-        method: HttpMethod::GET,
-        query: [
-          'cursor' => $cursor,
-          'page_size' => $pageSize,
-          'versions_per_template' => $versionsPerTemplate,
-          'search' => $search
-        ]
+
+    $response = $this->sendRequest(
+      'get',
+      '/v1/flows/templates',
+      array_merge(
+        [
+          'query' => [
+            'cursor' => $cursor,
+            'page_size' => $pageSize,
+            'versions_per_template' => $versionsPerTemplate,
+            'search' => $search
+          ]
+        ],
+        ['http_errors' => false]
       ),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\TemplateListResponse::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\TemplateListResponse::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -143,22 +156,32 @@ class TemplatesClient extends BaseService
     Validator::validateNumber($versionsPerTemplate, 'versions_per_template', min: 1, max: 10);
 
     $resolvedConfig = $this->getResolvedConfig($this->getConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/flows/templates/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($templateId),
-        method: HttpMethod::GET,
-        query: [
-          'versions_per_template' => $versionsPerTemplate
-        ]
+
+    $response = $this->sendRequest(
+      'get',
+      '/v1/flows/templates/' . \ElevenLabs\Core\Client\RawClient::encodePathParam($templateId),
+      array_merge(
+        [
+          'query' => [
+            'versions_per_template' => $versionsPerTemplate
+          ]
+        ],
+        ['http_errors' => false]
       ),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\TemplateSummary::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\TemplateSummary::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",

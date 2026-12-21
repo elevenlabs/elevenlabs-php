@@ -246,7 +246,8 @@ class PhoneNumbersWireTest extends TestCase
                   "label": "test-value",
                   "supports_inbound": true,
                   "supports_outbound": true,
-                  "phone_number_id": "test-value"
+                  "phone_number_id": "test-value",
+                  "provider": "twilio"
               }
           ],
           "next_cursor": "test-value",

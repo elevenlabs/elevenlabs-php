@@ -24,7 +24,8 @@ class ToolConfigsWireTest extends TestCase
               "tool_approval_hashes": [
                   {
                       "tool_name": "test-value",
-                      "tool_hash": "test-value"
+                      "tool_hash": "test-value",
+                      "approval_policy": "auto_approved"
                   }
               ],
               "transport": "SSE",
@@ -60,7 +61,11 @@ class ToolConfigsWireTest extends TestCase
                   {
                       "tool_name": "test-value",
                       "force_pre_tool_speech": true,
+                      "pre_tool_speech": "auto",
                       "disable_interruptions": true,
+                      "interruption_mode": "allow",
+                      "tool_call_sound_behavior": "auto",
+                      "execution_mode": "immediate",
                       "response_timeout_secs": 5
                   }
               ],
@@ -81,6 +86,7 @@ class ToolConfigsWireTest extends TestCase
                   ],
                   "id": "test-value",
                   "name": "test-value",
+                  "type": "available",
                   "created_at_unix_secs": 1,
                   "access_level": "admin"
               }
@@ -106,8 +112,8 @@ class ToolConfigsWireTest extends TestCase
 
     $largeResultHandling = new \ElevenLabs\Types\LargeResultHandling([
       'enabled' => false,
-      'maxTextResultLength' => 194144,
-      'maxVoiceResultLength' => 70199
+      'maxTextResultLength' => 244537,
+      'maxVoiceResultLength' => 244626
     ]);
 
     $dynamicVariableAssignmentSource =
@@ -118,12 +124,12 @@ class ToolConfigsWireTest extends TestCase
       'dynamicVariable' => 'dynamic_variable',
       'valuePath' => 'value_path',
       'sanitize' => true,
-      'preserveNativeType' => true
+      'preserveNativeType' => false
     ]);
 
     $constantSchemaOverrideSource = \ElevenLabs\Types\ConstantSchemaOverrideSource::Constant->value;
 
-    $constantSchemaOverrideConstantValue = 'amet lab';
+    $constantSchemaOverrideConstantValue = 'ipsum laboris';
 
     $constantSchemaOverride = new \ElevenLabs\Types\ConstantSchemaOverride([
       'source' => $constantSchemaOverrideSource,
@@ -158,15 +164,15 @@ class ToolConfigsWireTest extends TestCase
     $request = new \ElevenLabs\Agents\McpServers\ToolConfigs\Requests\McpToolConfigOverrideCreateRequestModel(
       [
         'environment' => 'production',
-        'forcePreToolSpeech' => true,
+        'forcePreToolSpeech' => false,
         'preToolSpeech' => $preToolSpeechMode,
-        'disableInterruptions' => true,
+        'disableInterruptions' => false,
         'interruptionMode' => $toolInterruptionMode,
         'toolCallSound' => $mcpToolConfigOverrideCreateRequestModelToolCallSound,
         'toolCallSoundBehavior' => $toolCallSoundBehavior,
         'executionMode' => $toolExecutionMode,
         'largeResultHandling' => $largeResultHandling,
-        'responseTimeoutSecs' => 85,
+        'responseTimeoutSecs' => 151,
         'assignments' => [],
         'inputOverrides' => [],
         'responseMocks' => [],
@@ -217,6 +223,7 @@ class ToolConfigsWireTest extends TestCase
           ],
           "input_overrides": {
               "key": {
+                  "source": "constant",
                   "constant_value": "test-value"
               }
           },
@@ -262,7 +269,8 @@ class ToolConfigsWireTest extends TestCase
               "tool_approval_hashes": [
                   {
                       "tool_name": "test-value",
-                      "tool_hash": "test-value"
+                      "tool_hash": "test-value",
+                      "approval_policy": "auto_approved"
                   }
               ],
               "transport": "SSE",
@@ -298,7 +306,11 @@ class ToolConfigsWireTest extends TestCase
                   {
                       "tool_name": "test-value",
                       "force_pre_tool_speech": true,
+                      "pre_tool_speech": "auto",
                       "disable_interruptions": true,
+                      "interruption_mode": "allow",
+                      "tool_call_sound_behavior": "auto",
+                      "execution_mode": "immediate",
                       "response_timeout_secs": 5
                   }
               ],
@@ -319,6 +331,7 @@ class ToolConfigsWireTest extends TestCase
                   ],
                   "id": "test-value",
                   "name": "test-value",
+                  "type": "available",
                   "created_at_unix_secs": 1,
                   "access_level": "admin"
               }
@@ -344,8 +357,8 @@ class ToolConfigsWireTest extends TestCase
 
     $largeResultHandling = new \ElevenLabs\Types\LargeResultHandling([
       'enabled' => false,
-      'maxTextResultLength' => 194144,
-      'maxVoiceResultLength' => 70199
+      'maxTextResultLength' => 244537,
+      'maxVoiceResultLength' => 244626
     ]);
 
     $dynamicVariableAssignmentSource =
@@ -356,12 +369,12 @@ class ToolConfigsWireTest extends TestCase
       'dynamicVariable' => 'dynamic_variable',
       'valuePath' => 'value_path',
       'sanitize' => true,
-      'preserveNativeType' => true
+      'preserveNativeType' => false
     ]);
 
     $constantSchemaOverrideSource = \ElevenLabs\Types\ConstantSchemaOverrideSource::Constant->value;
 
-    $constantSchemaOverrideConstantValue = 'amet lab';
+    $constantSchemaOverrideConstantValue = 'ipsum laboris';
 
     $constantSchemaOverride = new \ElevenLabs\Types\ConstantSchemaOverride([
       'source' => $constantSchemaOverrideSource,
@@ -404,7 +417,7 @@ class ToolConfigsWireTest extends TestCase
         'toolCallSoundBehavior' => $toolCallSoundBehavior,
         'executionMode' => $toolExecutionMode,
         'largeResultHandling' => $largeResultHandling,
-        'responseTimeoutSecs' => 159,
+        'responseTimeoutSecs' => 249,
         'assignments' => [],
         'inputOverrides' => [],
         'responseMocks' => []
@@ -439,7 +452,8 @@ class ToolConfigsWireTest extends TestCase
               "tool_approval_hashes": [
                   {
                       "tool_name": "test-value",
-                      "tool_hash": "test-value"
+                      "tool_hash": "test-value",
+                      "approval_policy": "auto_approved"
                   }
               ],
               "transport": "SSE",
@@ -475,7 +489,11 @@ class ToolConfigsWireTest extends TestCase
                   {
                       "tool_name": "test-value",
                       "force_pre_tool_speech": true,
+                      "pre_tool_speech": "auto",
                       "disable_interruptions": true,
+                      "interruption_mode": "allow",
+                      "tool_call_sound_behavior": "auto",
+                      "execution_mode": "immediate",
                       "response_timeout_secs": 5
                   }
               ],
@@ -496,6 +514,7 @@ class ToolConfigsWireTest extends TestCase
                   ],
                   "id": "test-value",
                   "name": "test-value",
+                  "type": "available",
                   "created_at_unix_secs": 1,
                   "access_level": "admin"
               }

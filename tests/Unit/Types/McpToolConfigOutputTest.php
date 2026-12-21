@@ -94,6 +94,7 @@ class McpToolConfigOutputTest extends TestCase
         "execution_mode": "immediate",
         "input_overrides": {
             "key": {
+                "source": "constant",
                 "constant_value": "test-value"
             }
         }

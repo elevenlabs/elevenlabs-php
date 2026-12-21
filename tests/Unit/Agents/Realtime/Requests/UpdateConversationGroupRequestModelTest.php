@@ -6,7 +6,7 @@ namespace ElevenLabs\Tests\Unit\Agents\Realtime\Requests;
 
 use PHPUnit\Framework\TestCase;
 
-class UpdateRealtimeConversationGroupRequestModelTest extends TestCase
+class UpdateConversationGroupRequestModelTest extends TestCase
 {
   public function testFullyPopulatedRoundTrip(): void
   {
@@ -17,7 +17,7 @@ class UpdateRealtimeConversationGroupRequestModelTest extends TestCase
     }
     JSON;
 
-    $instance = \ElevenLabs\Agents\Realtime\Requests\UpdateRealtimeConversationGroupRequestModel::fromArray(
+    $instance = \ElevenLabs\Agents\Realtime\Requests\UpdateConversationGroupRequestModel::fromArray(
       json_decode($json, true)
     );
 

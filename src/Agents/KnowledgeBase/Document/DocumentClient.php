@@ -9,6 +9,8 @@ use ElevenLabs\Core\Json\JsonApiRequest;
 use ElevenLabs\Core\Client\HttpMethod;
 use ElevenLabs\Utils\Serializer;
 
+use ElevenLabs\Exceptions\HttpValidationErrorException;
+
 /**
  * Service class containing API endpoint methods.
  *
@@ -88,19 +90,28 @@ class DocumentClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->updateFileConfig, $options);
+
     $response = $this->sendRequest(
       'patch',
       '/v1/convai/knowledge-base/' .
         \ElevenLabs\Core\Client\RawClient::encodePathParam($documentationId) .
         '/update-file',
-      ['multipart' => $request->toMultipart()],
+      array_merge(['multipart' => $request->toMultipart()], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = \ElevenLabs\Agents\KnowledgeBase\Document\Types\UpdateFileDocumentResponse::fromArray(
-        $this->decodeJson($data)
+        $this->decodeJson($body)
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
@@ -132,21 +143,28 @@ class DocumentClient extends BaseService
     ?array $options = null
   ): ?\ElevenLabs\Agents\KnowledgeBase\Document\Types\RefreshDocumentResponse {
     $resolvedConfig = $this->getResolvedConfig($this->refreshConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/knowledge-base/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($documentationId) .
-          '/refresh',
-        method: HttpMethod::POST
-      ),
+
+    $response = $this->sendRequest(
+      'post',
+      '/v1/convai/knowledge-base/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($documentationId) .
+        '/refresh',
+      array_merge([], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = \ElevenLabs\Agents\KnowledgeBase\Document\Types\RefreshDocumentResponse::fromArray(
-        $this->decodeJson($data)
+        $this->decodeJson($body)
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
@@ -182,22 +200,28 @@ class DocumentClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->computeRagIndexConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/knowledge-base/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($documentationId) .
-          '/rag-index',
-        method: HttpMethod::POST,
-        body: $request
-      ),
+
+    $response = $this->sendRequest(
+      'post',
+      '/v1/convai/knowledge-base/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($documentationId) .
+        '/rag-index',
+      array_merge(['json' => $request], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
+        $body,
         \ElevenLabs\Types\RagDocumentIndexResponseModel::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {

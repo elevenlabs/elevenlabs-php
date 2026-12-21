@@ -21,6 +21,9 @@ class ConversationHistoryEvaluationCriteriaResultCommonModel extends JsonSeriali
   #[JsonProperty('criteria_id', required: true)]
   public string $criteriaId;
 
+  #[JsonProperty('name')]
+  public ?string $name;
+
   /**
    * @var value-of<\ElevenLabs\Types\EvaluationSuccessResult>
    */
@@ -47,6 +50,7 @@ class ConversationHistoryEvaluationCriteriaResultCommonModel extends JsonSeriali
    *   criteriaId: string,
    *   result: value-of<\ElevenLabs\Types\EvaluationSuccessResult>,
    *   rationale: string,
+   *   name?: ?string,
    *   scoringMode?: ?value-of<\ElevenLabs\Types\CriteriaScoringMode>,
    *   score?: ?int,
    *   maxScore?: ?int,
@@ -55,6 +59,7 @@ class ConversationHistoryEvaluationCriteriaResultCommonModel extends JsonSeriali
   public function __construct(array $values)
   {
     $this->criteriaId = $values['criteriaId'];
+    $this->name = $values['name'] ?? null;
     $this->result = $values['result'];
     $this->rationale = $values['rationale'];
     $this->scoringMode = $values['scoringMode'] ?? null;
@@ -66,6 +71,9 @@ class ConversationHistoryEvaluationCriteriaResultCommonModel extends JsonSeriali
       'result' => true,
       'rationale' => true
     ];
+    if (array_key_exists('name', $values)) {
+      $this->_dirtyFields['name'] = true;
+    }
     if (array_key_exists('scoringMode', $values)) {
       $this->_dirtyFields['scoring_mode'] = true;
     }
@@ -84,6 +92,13 @@ class ConversationHistoryEvaluationCriteriaResultCommonModel extends JsonSeriali
       'name' => 'criteria_id',
       'contents' => $this->criteriaId
     ];
+
+    if ($this->name !== null) {
+      $parts[] = [
+        'name' => 'name',
+        'contents' => $this->name
+      ];
+    }
 
     $parts[] = [
       'name' => 'result',
