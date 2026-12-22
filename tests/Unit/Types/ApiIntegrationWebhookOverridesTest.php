@@ -14,6 +14,7 @@ class ApiIntegrationWebhookOverridesTest extends TestCase
     {
         "schema_overrides": {
             "key": {
+                "source": "constant",
                 "constant_value": "test-value"
             }
         },

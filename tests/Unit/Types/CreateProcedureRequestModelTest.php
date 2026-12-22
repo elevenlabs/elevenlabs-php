@@ -19,6 +19,7 @@ class CreateProcedureRequestModelTest extends TestCase
         "folder_parent_id": "test-value",
         "visibility": {
             "expression": {
+                "type": "string_literal",
                 "value": "test-value"
             }
         }

@@ -53,11 +53,11 @@ class WhatsappWireTest extends TestCase
       'language' => 'language',
       'modelFamily' => $ttsModelFamily,
       'optimizeStreamingLatency' => $ttsOptimizeStreamingLatency,
-      'stability' => 0.56,
-      'speed' => 0.83,
-      'similarityBoost' => 0.04,
-      'cloneStrength' => 0.3,
-      'gainDb' => -0.03
+      'stability' => 0.5,
+      'speed' => 1.1,
+      'similarityBoost' => 0.58,
+      'cloneStrength' => 0.67,
+      'gainDb' => -10.37
     ]);
 
     $pydanticPronunciationDictionaryVersionLocator = new \ElevenLabs\Types\PydanticPronunciationDictionaryVersionLocator(
@@ -71,17 +71,17 @@ class WhatsappWireTest extends TestCase
       'modelId' => $ttsConversationalModel,
       'voiceId' => 'voice_id',
       'supportedVoices' => [],
-      'stability' => 7.29,
-      'speed' => 5.75,
-      'similarityBoost' => 5.08,
-      'cloneStrength' => 6.94,
-      'gainDb' => 8.83,
+      'stability' => 4.59,
+      'speed' => 6.04,
+      'similarityBoost' => 4.81,
+      'cloneStrength' => 2.65,
+      'gainDb' => 2.71,
       'pronunciationDictionaryLocators' => []
     ]);
 
     $conversationConfigOverride = new \ElevenLabs\Types\ConversationConfigOverride([
       'textOnly' => true,
-      'maxDurationSeconds' => 2
+      'maxDurationSeconds' => 7
     ]);
 
     $llm = \ElevenLabs\Types\Llm::Gpt4OMini->value;
@@ -235,11 +235,11 @@ class WhatsappWireTest extends TestCase
       'language' => 'language',
       'modelFamily' => $ttsModelFamily,
       'optimizeStreamingLatency' => $ttsOptimizeStreamingLatency,
-      'stability' => 0.56,
-      'speed' => 0.83,
-      'similarityBoost' => 0.04,
-      'cloneStrength' => 0.3,
-      'gainDb' => -0.03
+      'stability' => 0.5,
+      'speed' => 1.1,
+      'similarityBoost' => 0.58,
+      'cloneStrength' => 0.67,
+      'gainDb' => -10.37
     ]);
 
     $pydanticPronunciationDictionaryVersionLocator = new \ElevenLabs\Types\PydanticPronunciationDictionaryVersionLocator(
@@ -253,17 +253,17 @@ class WhatsappWireTest extends TestCase
       'modelId' => $ttsConversationalModel,
       'voiceId' => 'voice_id',
       'supportedVoices' => [],
-      'stability' => 7.29,
-      'speed' => 5.75,
-      'similarityBoost' => 5.08,
-      'cloneStrength' => 6.94,
-      'gainDb' => 8.83,
+      'stability' => 4.59,
+      'speed' => 6.04,
+      'similarityBoost' => 4.81,
+      'cloneStrength' => 2.65,
+      'gainDb' => 2.71,
       'pronunciationDictionaryLocators' => []
     ]);
 
     $conversationConfigOverride = new \ElevenLabs\Types\ConversationConfigOverride([
       'textOnly' => true,
-      'maxDurationSeconds' => 2
+      'maxDurationSeconds' => 7
     ]);
 
     $llm = \ElevenLabs\Types\Llm::Gpt4OMini->value;

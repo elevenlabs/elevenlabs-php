@@ -562,7 +562,7 @@ class TriageTicketsWireTest extends TestCase
     $sdk = new ElevenLabs(options: ['client' => $transport]);
 
     $turnCommentRequestModel = new \ElevenLabs\Types\TurnCommentRequestModel([
-      'turnIndex' => 3,
+      'turnIndex' => 9,
       'comment' => 'comment'
     ]);
 
@@ -792,7 +792,8 @@ class TriageTicketsWireTest extends TestCase
       'qaComment' => 'qa_comment',
       'status' => $agentIssueStatus,
       'assigneeUserId' => 'assignee_user_id',
-      'priority' => $agentIssuePriority
+      'priority' => $agentIssuePriority,
+      'labels' => []
     ]);
     $sdk->agents->triageTickets->update(request: $request, agentqaTicketId: 'agentqa_ticket_id');
 
@@ -1096,7 +1097,7 @@ class TriageTicketsWireTest extends TestCase
     $sdk = new ElevenLabs(options: ['client' => $transport]);
 
     $request = new \ElevenLabs\Types\AddTurnCommentRequestModel([
-      'turnIndex' => 8,
+      'turnIndex' => 5,
       'comment' => 'comment'
     ]);
     $sdk->agents->triageTickets->addTurnComment(

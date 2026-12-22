@@ -10,6 +10,8 @@ use ElevenLabs\Core\Client\HttpMethod;
 use ElevenLabs\Utils\Serializer;
 use ElevenLabs\Utils\Validator;
 
+use ElevenLabs\Exceptions\HttpValidationErrorException;
+
 /**
  * Service class containing API endpoint methods.
  *
@@ -151,14 +153,14 @@ class RealtimeClient extends BaseService
    *   queryParameters?: array<string, mixed>,
    *   bodyProperties?: array<string, mixed>,
    * } $options
-   * @return ?\ElevenLabs\Types\RealtimeConversationGroupsResponseModel
+   * @return ?\ElevenLabs\Types\ConversationGroupsResponseModel
    * @throws \ElevenLabs\Exceptions\ElevenlabsException
    * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
    */
   public function listConversationGroups(
     \ElevenLabs\Agents\Realtime\Requests\ListConversationGroupsRealtimeRequest $request = new \ElevenLabs\Agents\Realtime\Requests\ListConversationGroupsRealtimeRequest(),
     ?array $options = null
-  ): ?\ElevenLabs\Types\RealtimeConversationGroupsResponseModel {
+  ): ?\ElevenLabs\Types\ConversationGroupsResponseModel {
     $pageSize = $request->pageSize;
     $search = $request->search;
     $cursor = $request->cursor;
@@ -167,25 +169,36 @@ class RealtimeClient extends BaseService
     Validator::validateString($search, 'search', maxLength: 64);
 
     $resolvedConfig = $this->getResolvedConfig($this->listConversationGroupsConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/realtime/conversation-groups',
-        method: HttpMethod::GET,
-        query: [
-          'page_size' => $pageSize,
-          'search' => $search,
-          'cursor' => $cursor
-        ]
+
+    $response = $this->sendRequest(
+      'get',
+      '/v1/convai/realtime/conversation-groups',
+      array_merge(
+        [
+          'query' => [
+            'page_size' => $pageSize,
+            'search' => $search,
+            'cursor' => $cursor
+          ]
+        ],
+        ['http_errors' => false]
       ),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
-        \ElevenLabs\Types\RealtimeConversationGroupsResponseModel::class
+        $body,
+        \ElevenLabs\Types\ConversationGroupsResponseModel::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
@@ -199,7 +212,7 @@ class RealtimeClient extends BaseService
   /**
    * Create a realtime conversation group owned by the current user.
    *
-   * @param \ElevenLabs\Agents\Realtime\Requests\CreateRealtimeConversationGroupRequestModel $request Request body
+   * @param \ElevenLabs\Agents\Realtime\Requests\CreateConversationGroupRequestModel $request Request body
    * @param ?array{
    *   baseUrl?: string,
    *   maxRetries?: int,
@@ -208,32 +221,38 @@ class RealtimeClient extends BaseService
    *   queryParameters?: array<string, mixed>,
    *   bodyProperties?: array<string, mixed>,
    * } $options
-   * @return ?\ElevenLabs\Types\RealtimeConversationGroupResponseModel
+   * @return ?\ElevenLabs\Types\ConversationGroupResponseModel
    * @throws \ElevenLabs\Exceptions\ElevenlabsException
    * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
    */
   public function createConversationGroup(
-    \ElevenLabs\Agents\Realtime\Requests\CreateRealtimeConversationGroupRequestModel $request,
+    \ElevenLabs\Agents\Realtime\Requests\CreateConversationGroupRequestModel $request,
     ?array $options = null
-  ): ?\ElevenLabs\Types\RealtimeConversationGroupResponseModel {
+  ): ?\ElevenLabs\Types\ConversationGroupResponseModel {
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->createConversationGroupConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/realtime/conversation-groups',
-        method: HttpMethod::POST,
-        body: $request
-      ),
+
+    $response = $this->sendRequest(
+      'post',
+      '/v1/convai/realtime/conversation-groups',
+      array_merge(['json' => $request], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
-        \ElevenLabs\Types\RealtimeConversationGroupResponseModel::class
+        $body,
+        \ElevenLabs\Types\ConversationGroupResponseModel::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
@@ -256,30 +275,37 @@ class RealtimeClient extends BaseService
    *   queryParameters?: array<string, mixed>,
    *   bodyProperties?: array<string, mixed>,
    * } $options
-   * @return ?\ElevenLabs\Types\RealtimeConversationGroupResponseModel
+   * @return ?\ElevenLabs\Types\ConversationGroupResponseModel
    * @throws \ElevenLabs\Exceptions\ElevenlabsException
    * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
    */
   public function getConversationGroup(
     string $conversationGroupId,
     ?array $options = null
-  ): ?\ElevenLabs\Types\RealtimeConversationGroupResponseModel {
+  ): ?\ElevenLabs\Types\ConversationGroupResponseModel {
     $resolvedConfig = $this->getResolvedConfig($this->getConversationGroupConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/realtime/conversation-groups/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($conversationGroupId),
-        method: HttpMethod::GET
-      ),
+
+    $response = $this->sendRequest(
+      'get',
+      '/v1/convai/realtime/conversation-groups/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($conversationGroupId),
+      array_merge([], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
-        \ElevenLabs\Types\RealtimeConversationGroupResponseModel::class
+        $body,
+        \ElevenLabs\Types\ConversationGroupResponseModel::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
@@ -294,7 +320,7 @@ class RealtimeClient extends BaseService
    * Rename or re-describe a realtime conversation group.
    *
    * @param string $conversationGroupId The id of a realtime conversation group.
-   * @param \ElevenLabs\Agents\Realtime\Requests\UpdateRealtimeConversationGroupRequestModel $request Request body
+   * @param \ElevenLabs\Agents\Realtime\Requests\UpdateConversationGroupRequestModel $request Request body
    * @param ?array{
    *   baseUrl?: string,
    *   maxRetries?: int,
@@ -303,34 +329,40 @@ class RealtimeClient extends BaseService
    *   queryParameters?: array<string, mixed>,
    *   bodyProperties?: array<string, mixed>,
    * } $options
-   * @return ?\ElevenLabs\Types\RealtimeConversationGroupResponseModel
+   * @return ?\ElevenLabs\Types\ConversationGroupResponseModel
    * @throws \ElevenLabs\Exceptions\ElevenlabsException
    * @throws \ElevenLabs\Exceptions\ElevenlabsApiException
    */
   public function updateConversationGroup(
     string $conversationGroupId,
-    \ElevenLabs\Agents\Realtime\Requests\UpdateRealtimeConversationGroupRequestModel $request = new \ElevenLabs\Agents\Realtime\Requests\UpdateRealtimeConversationGroupRequestModel(),
+    \ElevenLabs\Agents\Realtime\Requests\UpdateConversationGroupRequestModel $request = new \ElevenLabs\Agents\Realtime\Requests\UpdateConversationGroupRequestModel(),
     ?array $options = null
-  ): ?\ElevenLabs\Types\RealtimeConversationGroupResponseModel {
+  ): ?\ElevenLabs\Types\ConversationGroupResponseModel {
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->updateConversationGroupConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/realtime/conversation-groups/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($conversationGroupId),
-        method: HttpMethod::PATCH,
-        body: $request
-      ),
+
+    $response = $this->sendRequest(
+      'patch',
+      '/v1/convai/realtime/conversation-groups/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($conversationGroupId),
+      array_merge(['json' => $request], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
-        \ElevenLabs\Types\RealtimeConversationGroupResponseModel::class
+        $body,
+        \ElevenLabs\Types\ConversationGroupResponseModel::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
@@ -362,19 +394,26 @@ class RealtimeClient extends BaseService
     ?array $options = null
   ): mixed {
     $resolvedConfig = $this->getResolvedConfig($this->deleteConversationGroupConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/realtime/conversation-groups/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($conversationGroupId),
-        method: HttpMethod::DELETE
-      ),
+
+    $response = $this->sendRequest(
+      'delete',
+      '/v1/convai/realtime/conversation-groups/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($conversationGroupId),
+      array_merge([], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = $this->decodeJson($data);
+      $result = $this->decodeJson($body);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -409,21 +448,27 @@ class RealtimeClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->setConversationGroupConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/realtime/conversations/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($conversationId) .
-          '/conversation-group',
-        method: HttpMethod::PUT,
-        body: $request
-      ),
+
+    $response = $this->sendRequest(
+      'put',
+      '/v1/convai/realtime/conversations/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($conversationId) .
+        '/conversation-group',
+      array_merge(['json' => $request], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = $this->decodeJson($data);
+      $result = $this->decodeJson($body);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -452,20 +497,27 @@ class RealtimeClient extends BaseService
   public function clearConversationGroup(string $conversationId, ?array $options = null): mixed
   {
     $resolvedConfig = $this->getResolvedConfig($this->clearConversationGroupConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/realtime/conversations/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($conversationId) .
-          '/conversation-group',
-        method: HttpMethod::DELETE
-      ),
+
+    $response = $this->sendRequest(
+      'delete',
+      '/v1/convai/realtime/conversations/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($conversationId) .
+        '/conversation-group',
+      array_merge([], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = $this->decodeJson($data);
+      $result = $this->decodeJson($body);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -498,19 +550,25 @@ class RealtimeClient extends BaseService
     $request?->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->createClientSecretConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/realtime/client_secrets',
-        method: HttpMethod::POST,
-        body: $request
-      ),
+
+    $response = $this->sendRequest(
+      'post',
+      '/v1/convai/realtime/client_secrets',
+      array_merge(['json' => $request], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\ClientSecretResponse::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\ClientSecretResponse::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",

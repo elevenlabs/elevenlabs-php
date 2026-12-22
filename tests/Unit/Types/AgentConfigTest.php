@@ -28,6 +28,7 @@ class AgentConfigTest extends TestCase
         "subagent_config": {
             "agents": [
                 {
+                    "execution_mode": "immediate",
                     "timeout_secs": 10,
                     "agent_id": "test-value",
                     "branch_id": "test-value",
@@ -35,6 +36,7 @@ class AgentConfigTest extends TestCase
                 }
             ],
             "self_subagent": {
+                "execution_mode": "immediate",
                 "timeout_secs": 10,
                 "description": "test-value"
             },
@@ -55,11 +57,17 @@ class AgentConfigTest extends TestCase
             "tool_ids_strict": true,
             "built_in_tools": {
                 "transfer_to_agent": {
+                    "type": "system",
                     "name": "test-value",
                     "description": "test-value",
                     "response_timeout_secs": 1,
                     "disable_interruptions": true,
+                    "interruption_mode": "allow",
                     "force_pre_tool_speech": true,
+                    "pre_tool_speech": "auto",
+                    "tool_call_sound": "typing",
+                    "tool_call_sound_behavior": "auto",
+                    "tool_error_handling_mode": "auto",
                     "params": {
                         "system_tool_type": "end_call"
                     }
@@ -76,17 +84,20 @@ class AgentConfigTest extends TestCase
                 {
                     "type": "file",
                     "name": "test-value",
-                    "id": "test-value"
+                    "id": "test-value",
+                    "usage_mode": "prompt"
                 }
             ],
             "custom_llm": {
                 "url": "test-value",
                 "model_id": "test-value",
-                "api_version": "test-value"
+                "api_version": "test-value",
+                "api_type": "chat_completions"
             },
             "ignore_default_personality": true,
             "rag": {
                 "enabled": true,
+                "embedding_model": "e5_mistral_7b_instruct",
                 "max_vector_distance": 1,
                 "max_documents_length": 1,
                 "max_retrieved_rag_chunks_count": 20,
@@ -101,13 +112,22 @@ class AgentConfigTest extends TestCase
             "cascade_timeout_seconds": 2,
             "tools": [
                 {
+                    "type": "webhook",
                     "name": "test-value",
                     "description": "test-value",
                     "response_timeout_secs": 5,
                     "disable_interruptions": true,
+                    "interruption_mode": "allow",
                     "force_pre_tool_speech": true,
+                    "pre_tool_speech": "auto",
+                    "tool_call_sound": "typing",
+                    "tool_call_sound_behavior": "auto",
+                    "tool_error_handling_mode": "auto",
+                    "execution_mode": "immediate",
                     "api_schema": {
                         "url": "test-value",
+                        "method": "GET",
+                        "content_type": "application/json",
                         "auth_resolved_params": [
                             "test-value"
                         ]

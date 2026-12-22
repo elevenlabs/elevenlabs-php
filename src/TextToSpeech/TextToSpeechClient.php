@@ -11,6 +11,8 @@ use ElevenLabs\Utils\Serializer;
 
 use ElevenLabs\Core\Client\JsonStream;
 
+use ElevenLabs\Exceptions\HttpValidationErrorException;
+
 /**
  * Service class containing API endpoint methods.
  *
@@ -109,23 +111,36 @@ class TextToSpeechClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->convertConfig, $options);
-    $response = $this->sendBinaryStreamJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/text-to-speech/' . \ElevenLabs\Core\Client\RawClient::encodePathParam($voiceId),
-        method: HttpMethod::POST,
-        query: [
-          'enable_logging' => $enableLogging,
-          'optimize_streaming_latency' => $optimizeStreamingLatency,
-          'output_format' => $outputFormat
+
+    $response = $this->sendBinaryStreamRequest(
+      'post',
+      '/v1/text-to-speech/' . \ElevenLabs\Core\Client\RawClient::encodePathParam($voiceId),
+      array_merge(
+        [
+          'json' => $request,
+          'query' => [
+            'enable_logging' => $enableLogging,
+            'optimize_streaming_latency' => $optimizeStreamingLatency,
+            'output_format' => $outputFormat
+          ]
         ],
-        body: $request
+        ['http_errors' => false]
       ),
       $resolvedConfig
     );
-    $data = $response->getBody();
 
-    return $data;
+    $body = $response->getBody();
+
+    if ($response->getStatusCode() >= 300) {
+      $this->handleErrorResponse($response, $body->getContents(), [
+        422 => [
+          'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+          'exceptionClass' => HttpValidationErrorException::class
+        ]
+      ]);
+    }
+
+    return $body;
   }
 
   /**
@@ -157,27 +172,38 @@ class TextToSpeechClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->convertWithTimestampsConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/text-to-speech/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($voiceId) .
-          '/with-timestamps',
-        method: HttpMethod::POST,
-        query: [
-          'enable_logging' => $enableLogging,
-          'optimize_streaming_latency' => $optimizeStreamingLatency,
-          'output_format' => $outputFormat
+
+    $response = $this->sendRequest(
+      'post',
+      '/v1/text-to-speech/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($voiceId) .
+        '/with-timestamps',
+      array_merge(
+        [
+          'json' => $request,
+          'query' => [
+            'enable_logging' => $enableLogging,
+            'optimize_streaming_latency' => $optimizeStreamingLatency,
+            'output_format' => $outputFormat
+          ]
         ],
-        body: $request
+        ['http_errors' => false]
       ),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
+        $body,
         \ElevenLabs\Types\AudioWithTimestampsResponse::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
@@ -218,25 +244,38 @@ class TextToSpeechClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->streamConfig, $options);
-    $response = $this->sendBinaryStreamJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/text-to-speech/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($voiceId) .
-          '/stream',
-        method: HttpMethod::POST,
-        query: [
-          'enable_logging' => $enableLogging,
-          'optimize_streaming_latency' => $optimizeStreamingLatency,
-          'output_format' => $outputFormat
+
+    $response = $this->sendBinaryStreamRequest(
+      'post',
+      '/v1/text-to-speech/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($voiceId) .
+        '/stream',
+      array_merge(
+        [
+          'json' => $request,
+          'query' => [
+            'enable_logging' => $enableLogging,
+            'optimize_streaming_latency' => $optimizeStreamingLatency,
+            'output_format' => $outputFormat
+          ]
         ],
-        body: $request
+        ['http_errors' => false]
       ),
       $resolvedConfig
     );
-    $data = $response->getBody();
 
-    return $data;
+    $body = $response->getBody();
+
+    if ($response->getStatusCode() >= 300) {
+      $this->handleErrorResponse($response, $body->getContents(), [
+        422 => [
+          'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+          'exceptionClass' => HttpValidationErrorException::class
+        ]
+      ]);
+    }
+
+    return $body;
   }
 
   /**

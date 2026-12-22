@@ -14,11 +14,13 @@ class WorkflowPhoneNumberNodeModelInputTest extends TestCase
     {
         "custom_sip_headers": [
             {
+                "type": "static",
                 "key": "test-value",
                 "value": "test-value"
             }
         ],
         "transfer_destination": {
+            "type": "phone",
             "phone_number": "test-value"
         },
         "transfer_type": "blind",
@@ -29,6 +31,7 @@ class WorkflowPhoneNumberNodeModelInputTest extends TestCase
             "protocol_discriminator_mode": "prefix"
         },
         "post_dial_digits": {
+            "type": "static",
             "value": "test-value"
         },
         "type": "phone_number",
@@ -42,10 +45,13 @@ class WorkflowPhoneNumberNodeModelInputTest extends TestCase
         ],
         "provider_configs": [
             {
+                "type": "twilio",
                 "config": {
                     "transfer_destination": {
-                        "destination": "test-value"
-                    }
+                        "destination": "test-value",
+                        "type": "phone"
+                    },
+                    "type": "twilio_warm_conference_transfer"
                 }
             }
         ]

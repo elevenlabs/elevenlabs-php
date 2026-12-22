@@ -33,7 +33,8 @@ class ListMcpToolsResponseModelTest extends TestCase
                         "mimeType": "test-value",
                         "sizes": [
                             "test-value"
-                        ]
+                        ],
+                        "theme": "light"
                     }
                 ],
                 "annotations": {

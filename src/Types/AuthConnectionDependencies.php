@@ -49,10 +49,20 @@ class AuthConnectionDependencies extends JsonSerializableType
   public ?array $integrationConnections;
 
   /**
+   * @var \ElevenLabs\Types\DependentEnvironmentVariableIdentifier[]|null
+   */
+  #[
+    JsonProperty('environment_variables'),
+    ArrayType([\ElevenLabs\Types\DependentEnvironmentVariableIdentifier::class])
+  ]
+  public ?array $environmentVariables;
+
+  /**
    * @param array{
    *   tools?: \ElevenLabs\Types\AuthConnectionDependenciesToolsItem[]|null,
    *   mcpServers?: \ElevenLabs\Types\AuthConnectionDependenciesMcpServersItem[]|null,
    *   integrationConnections?: \ElevenLabs\Types\DependentIntegrationConnectionIdentifier[]|null,
+   *   environmentVariables?: \ElevenLabs\Types\DependentEnvironmentVariableIdentifier[]|null,
    * } $values
    */
   public function __construct(array $values = [])
@@ -60,6 +70,7 @@ class AuthConnectionDependencies extends JsonSerializableType
     $this->tools = $values['tools'] ?? null;
     $this->mcpServers = $values['mcpServers'] ?? null;
     $this->integrationConnections = $values['integrationConnections'] ?? null;
+    $this->environmentVariables = $values['environmentVariables'] ?? null;
 
     if (array_key_exists('tools', $values)) {
       $this->_dirtyFields['tools'] = true;
@@ -69,6 +80,9 @@ class AuthConnectionDependencies extends JsonSerializableType
     }
     if (array_key_exists('integrationConnections', $values)) {
       $this->_dirtyFields['integration_connections'] = true;
+    }
+    if (array_key_exists('environmentVariables', $values)) {
+      $this->_dirtyFields['environment_variables'] = true;
     }
   }
 
@@ -99,12 +113,23 @@ class AuthConnectionDependencies extends JsonSerializableType
       ];
     }
 
+    if ($this->environmentVariables !== null) {
+      $parts[] = [
+        'name' => 'environment_variables',
+        'contents' => json_encode($this->environmentVariables),
+        'headers' => ['Content-Type' => 'application/json']
+      ];
+    }
+
     return $parts;
   }
 
   public function validate(): void
   {
     foreach ($this->integrationConnections ?? [] as $item) {
+      $item->validate();
+    }
+    foreach ($this->environmentVariables ?? [] as $item) {
       $item->validate();
     }
   }

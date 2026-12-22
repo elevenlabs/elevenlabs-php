@@ -9,6 +9,8 @@ use ElevenLabs\Core\Json\JsonApiRequest;
 use ElevenLabs\Core\Client\HttpMethod;
 use ElevenLabs\Utils\Serializer;
 
+use ElevenLabs\Exceptions\HttpValidationErrorException;
+
 /**
  * Service class containing API endpoint methods.
  *
@@ -67,19 +69,26 @@ class SettingsClient extends BaseService
     ?array $options = null
   ): ?\ElevenLabs\Types\GetConvAiDashboardSettingsResponseModel {
     $resolvedConfig = $this->getResolvedConfig($this->getConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/settings/dashboard',
-        method: HttpMethod::GET
-      ),
+
+    $response = $this->sendRequest(
+      'get',
+      '/v1/convai/settings/dashboard',
+      array_merge([], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
+        $body,
         \ElevenLabs\Types\GetConvAiDashboardSettingsResponseModel::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
@@ -114,20 +123,26 @@ class SettingsClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->updateConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/settings/dashboard',
-        method: HttpMethod::PATCH,
-        body: $request
-      ),
+
+    $response = $this->sendRequest(
+      'patch',
+      '/v1/convai/settings/dashboard',
+      array_merge(['json' => $request], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
+        $body,
         \ElevenLabs\Types\GetConvAiDashboardSettingsResponseModel::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {

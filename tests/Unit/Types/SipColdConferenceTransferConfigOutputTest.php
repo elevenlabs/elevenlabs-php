@@ -14,6 +14,7 @@ class SipColdConferenceTransferConfigOutputTest extends TestCase
     {
         "custom_sip_headers": [
             {
+                "type": "static",
                 "key": "test-value",
                 "value": "test-value"
             }

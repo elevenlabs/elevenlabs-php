@@ -34,8 +34,8 @@ class BaseService
       [
         'X-Fern-Language' => 'PHP',
         'X-Fern-SDK-Name' => 'ElevenLabs',
-        'X-Fern-SDK-Version' => '1.5.0',
-        'User-Agent' => 'elevenlabs/elevenlabs-php/1.5.0'
+        'X-Fern-SDK-Version' => '1.6.0',
+        'User-Agent' => 'elevenlabs/elevenlabs-php/1.6.0'
       ],
       $this->options['headers'] ?? []
     );
@@ -67,9 +67,10 @@ class BaseService
     array $resolvedConfig = []
   ): \Psr\Http\Message\ResponseInterface {
     $baseUrl = $this->getBaseUrl($resolvedConfig);
+    $allowHttpErrors = ($options['http_errors'] ?? null) === false;
     $rawRequest = $this->toRawRequest($method, $baseUrl, $uri, $options);
     if ($rawRequest !== null) {
-      return $this->dispatchRaw($rawRequest, $resolvedConfig);
+      return $this->dispatchRaw($rawRequest, $resolvedConfig, allowHttpErrors: $allowHttpErrors);
     }
     // `toRawRequest` above allowlists every option shape this SDK's own service methods emit,
     // so reaching here means an option combination it cannot translate — there is no Guzzle
@@ -118,7 +119,8 @@ class BaseService
   private function dispatchRaw(
     \ElevenLabs\Core\Client\BaseApiRequest $request,
     array $resolvedConfig = [],
-    bool $stream = false
+    bool $stream = false,
+    bool $allowHttpErrors = false
   ): \Psr\Http\Message\ResponseInterface {
     if ($this->rawClient === null) {
       throw new ElevenlabsApiException(
@@ -145,7 +147,7 @@ class BaseService
     }
 
     $statusCode = $response->getStatusCode();
-    if ($statusCode >= 300) {
+    if ($statusCode >= 300 && !$allowHttpErrors) {
       $errorBody = $response->getBody();
       try {
         $responseBody = (string) $errorBody;
@@ -202,10 +204,16 @@ class BaseService
     array $resolvedConfig = []
   ): \Psr\Http\Message\ResponseInterface {
     $baseUrl = $this->getBaseUrl($resolvedConfig);
+    $allowHttpErrors = ($options['http_errors'] ?? null) === false;
     $rawRequest = $this->toRawRequest($method, $baseUrl, $uri, $options);
     if ($rawRequest !== null) {
       return $this->guardBinaryBody(
-        $this->dispatchRaw($rawRequest, $resolvedConfig, stream: true),
+        $this->dispatchRaw(
+          $rawRequest,
+          $resolvedConfig,
+          stream: true,
+          allowHttpErrors: $allowHttpErrors
+        ),
         $method
       );
     }
@@ -308,7 +316,8 @@ class BaseService
         'json',
         'form_params',
         'multipart',
-        'body'
+        'body',
+        'http_errors'
       ]) !== []
     ) {
       return null;
@@ -1029,6 +1038,54 @@ class BaseService
       // back to their default field values.
       return [];
     }
+  }
+
+  /**
+   * Handle error responses by dispatching to typed exception classes based on status code.
+   *
+   * @param \Psr\Http\Message\ResponseInterface $response The HTTP response
+   * @param string $body The response body (already consumed from stream)
+   * @param array $errorMappings Status code to ['modelClass' => ..., 'exceptionClass' => ...] map
+   * @throws ElevenlabsApiException Always thrown for status codes >= 400
+   */
+  protected function handleErrorResponse(
+    \Psr\Http\Message\ResponseInterface $response,
+    string $body,
+    array $errorMappings = []
+  ): void {
+    $statusCode = $response->getStatusCode();
+    if ($statusCode < 300) {
+      return;
+    }
+    $headers = $response->getHeaders();
+    if (isset($errorMappings[$statusCode])) {
+      $mapping = $errorMappings[$statusCode];
+      try {
+        $decoded = json_decode($body, true, 512, JSON_THROW_ON_ERROR);
+        $error = $mapping['modelClass']::fromArray($decoded);
+        throw \ElevenLabs\Core\Client\ErrorResponseHeaders::attach(
+          new ($mapping['exceptionClass'])(
+            error: $error,
+            message: "API error: {$statusCode}",
+            statusCode: $statusCode,
+            body: $body
+          ),
+          $headers
+        );
+      } catch (ElevenlabsApiException $e) {
+        throw $e;
+      } catch (\Throwable $_) {
+        // Fall through to generic ElevenlabsApiException
+      }
+    }
+    throw \ElevenLabs\Core\Client\ErrorResponseHeaders::attach(
+      new ElevenlabsApiException(
+        message: "API error: {$statusCode}",
+        statusCode: $statusCode,
+        body: $body
+      ),
+      $headers
+    );
   }
 
   /**

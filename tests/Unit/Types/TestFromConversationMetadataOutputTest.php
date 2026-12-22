@@ -37,6 +37,7 @@ class TestFromConversationMetadataOutputTest extends TestCase
                 },
                 "tool_calls": [
                     {
+                        "type": "system",
                         "request_id": "test-value",
                         "tool_name": "test-value",
                         "tool_id": "test-value",
@@ -55,7 +56,8 @@ class TestFromConversationMetadataOutputTest extends TestCase
                         "tool_has_been_called": true,
                         "tool_latency_secs": 1,
                         "error_type": "test-value",
-                        "raw_error_message": "test-value"
+                        "raw_error_message": "test-value",
+                        "type": "client"
                     }
                 ],
                 "feedback": {
@@ -118,7 +120,8 @@ class TestFromConversationMetadataOutputTest extends TestCase
                 "triggered_guardrails": [
                     {
                         "guardrail_type": "custom",
-                        "guardrail_name": "test-value"
+                        "guardrail_name": "test-value",
+                        "execution_mode": "streaming"
                     }
                 ]
             }

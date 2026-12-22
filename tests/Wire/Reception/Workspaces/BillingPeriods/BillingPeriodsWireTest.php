@@ -70,7 +70,7 @@ class BillingPeriodsWireTest extends TestCase
     $sdk->reception->workspaces->billingPeriods->list(
       request: new \ElevenLabs\Reception\Workspaces\BillingPeriods\Requests\ListBillingPeriodsRequest(
         [
-          'periods' => 5,
+          'periods' => 8,
           'endedAfterUnix' => 9,
           'cursor' => 'cursor',
           'pageSize' => 50
@@ -139,7 +139,7 @@ class BillingPeriodsWireTest extends TestCase
     $sdk->reception->workspaces->billingPeriods->get(
       request: new \ElevenLabs\Reception\Workspaces\BillingPeriods\Requests\GetBillingPeriodsRequest(
         [
-          'periods' => 5,
+          'periods' => 9,
           'endedAfterUnix' => 3
         ]
       ),

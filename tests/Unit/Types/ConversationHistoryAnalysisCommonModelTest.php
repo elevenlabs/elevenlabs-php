@@ -15,6 +15,7 @@ class ConversationHistoryAnalysisCommonModelTest extends TestCase
         "evaluation_criteria_results": {
             "key": {
                 "criteria_id": "test-value",
+                "name": "test-value",
                 "result": "success",
                 "rationale": "test-value",
                 "scoring_mode": "binary",
@@ -44,6 +45,7 @@ class ConversationHistoryAnalysisCommonModelTest extends TestCase
         "evaluation_criteria_results_list": [
             {
                 "criteria_id": "test-value",
+                "name": "test-value",
                 "result": "success",
                 "rationale": "test-value",
                 "scoring_mode": "binary",
@@ -82,8 +84,10 @@ class ConversationHistoryAnalysisCommonModelTest extends TestCase
                 "evaluation_criteria_results": {
                     "key": {
                         "criteria_id": "test-value",
+                        "name": "test-value",
                         "result": "success",
                         "rationale": "test-value",
+                        "scoring_mode": "binary",
                         "score": 1,
                         "max_score": 1
                     }

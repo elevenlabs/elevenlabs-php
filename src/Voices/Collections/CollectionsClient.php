@@ -9,6 +9,8 @@ use ElevenLabs\Core\Json\JsonApiRequest;
 use ElevenLabs\Core\Client\HttpMethod;
 use ElevenLabs\Utils\Serializer;
 
+use ElevenLabs\Exceptions\HttpValidationErrorException;
+
 /**
  * Service class containing API endpoint methods.
  *
@@ -142,19 +144,26 @@ class CollectionsClient extends BaseService
     ?array $options = null
   ): ?\ElevenLabs\Types\GetUserVoiceCollectionsResponseModel {
     $resolvedConfig = $this->getResolvedConfig($this->listConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/voices/collections',
-        method: HttpMethod::GET
-      ),
+
+    $response = $this->sendRequest(
+      'get',
+      '/v1/voices/collections',
+      array_merge([], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
+        $body,
         \ElevenLabs\Types\GetUserVoiceCollectionsResponseModel::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
@@ -189,20 +198,26 @@ class CollectionsClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->createConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/voices/collections',
-        method: HttpMethod::POST,
-        body: $request
-      ),
+
+    $response = $this->sendRequest(
+      'post',
+      '/v1/voices/collections',
+      array_merge(['json' => $request], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
+        $body,
         \ElevenLabs\Types\UserVoiceCollectionResponseModel::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
@@ -235,20 +250,26 @@ class CollectionsClient extends BaseService
     ?array $options = null
   ): ?\ElevenLabs\Types\UserVoiceCollectionResponseModel {
     $resolvedConfig = $this->getResolvedConfig($this->getConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/voices/collections/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($collectionId),
-        method: HttpMethod::GET
-      ),
+
+    $response = $this->sendRequest(
+      'get',
+      '/v1/voices/collections/' . \ElevenLabs\Core\Client\RawClient::encodePathParam($collectionId),
+      array_merge([], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
+        $body,
         \ElevenLabs\Types\UserVoiceCollectionResponseModel::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
@@ -285,21 +306,26 @@ class CollectionsClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->updateConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/voices/collections/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($collectionId),
-        method: HttpMethod::PATCH,
-        body: $request
-      ),
+
+    $response = $this->sendRequest(
+      'patch',
+      '/v1/voices/collections/' . \ElevenLabs\Core\Client\RawClient::encodePathParam($collectionId),
+      array_merge(['json' => $request], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
+        $body,
         \ElevenLabs\Types\UserVoiceCollectionResponseModel::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
@@ -332,20 +358,26 @@ class CollectionsClient extends BaseService
     ?array $options = null
   ): ?\ElevenLabs\Types\DeleteUserVoiceCollectionResponseModel {
     $resolvedConfig = $this->getResolvedConfig($this->deleteConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/voices/collections/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($collectionId),
-        method: HttpMethod::DELETE
-      ),
+
+    $response = $this->sendRequest(
+      'delete',
+      '/v1/voices/collections/' . \ElevenLabs\Core\Client\RawClient::encodePathParam($collectionId),
+      array_merge([], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
+        $body,
         \ElevenLabs\Types\DeleteUserVoiceCollectionResponseModel::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
@@ -380,22 +412,29 @@ class CollectionsClient extends BaseService
     ?array $options = null
   ): ?\ElevenLabs\Types\AddVoiceToUserVoiceCollectionResponseModel {
     $resolvedConfig = $this->getResolvedConfig($this->addVoiceConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/voices/collections/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($collectionId) .
-          '/voice/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($voiceId),
-        method: HttpMethod::POST
-      ),
+
+    $response = $this->sendRequest(
+      'post',
+      '/v1/voices/collections/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($collectionId) .
+        '/voice/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($voiceId),
+      array_merge([], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
+        $body,
         \ElevenLabs\Types\AddVoiceToUserVoiceCollectionResponseModel::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
@@ -430,22 +469,29 @@ class CollectionsClient extends BaseService
     ?array $options = null
   ): ?\ElevenLabs\Types\RemoveVoiceFromUserVoiceCollectionResponseModel {
     $resolvedConfig = $this->getResolvedConfig($this->removeVoiceConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/voices/collections/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($collectionId) .
-          '/voice/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($voiceId),
-        method: HttpMethod::DELETE
-      ),
+
+    $response = $this->sendRequest(
+      'delete',
+      '/v1/voices/collections/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($collectionId) .
+        '/voice/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($voiceId),
+      array_merge([], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
+        $body,
         \ElevenLabs\Types\RemoveVoiceFromUserVoiceCollectionResponseModel::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {

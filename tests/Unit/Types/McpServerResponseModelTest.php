@@ -18,7 +18,8 @@ class McpServerResponseModelTest extends TestCase
             "tool_approval_hashes": [
                 {
                     "tool_name": "test-value",
-                    "tool_hash": "test-value"
+                    "tool_hash": "test-value",
+                    "approval_policy": "auto_approved"
                 }
             ],
             "transport": "SSE",
@@ -54,7 +55,11 @@ class McpServerResponseModelTest extends TestCase
                 {
                     "tool_name": "test-value",
                     "force_pre_tool_speech": true,
+                    "pre_tool_speech": "auto",
                     "disable_interruptions": true,
+                    "interruption_mode": "allow",
+                    "tool_call_sound_behavior": "auto",
+                    "execution_mode": "immediate",
                     "response_timeout_secs": 5
                 }
             ],
@@ -75,6 +80,7 @@ class McpServerResponseModelTest extends TestCase
                 ],
                 "id": "test-value",
                 "name": "test-value",
+                "type": "available",
                 "created_at_unix_secs": 1,
                 "access_level": "admin"
             }

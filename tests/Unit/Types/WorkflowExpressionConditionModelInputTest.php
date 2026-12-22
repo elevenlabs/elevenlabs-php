@@ -15,6 +15,7 @@ class WorkflowExpressionConditionModelInputTest extends TestCase
         "label": "test-value",
         "type": "expression",
         "expression": {
+            "type": "string_literal",
             "value": "test-value"
         }
     }

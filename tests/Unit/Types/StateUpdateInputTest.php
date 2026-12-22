@@ -15,6 +15,7 @@ class StateUpdateInputTest extends TestCase
         "type": "dynamic_variable",
         "variable_name": "test-value",
         "expression": {
+            "type": "string_literal",
             "value": "test-value"
         },
         "required": true

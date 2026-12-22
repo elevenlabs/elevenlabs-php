@@ -10,6 +10,8 @@ use ElevenLabs\Core\Client\HttpMethod;
 use ElevenLabs\Utils\Serializer;
 use ElevenLabs\Utils\Validator;
 
+use ElevenLabs\Exceptions\HttpValidationErrorException;
+
 /**
  * Service class containing API endpoint methods.
  *
@@ -62,25 +64,36 @@ class DependentAgentsClient extends BaseService
     Validator::validateNumber($pageSize, 'page_size', min: 1, max: 100);
 
     $resolvedConfig = $this->getResolvedConfig($this->getConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/analysis-items/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($analysisItemId) .
-          '/dependent-agents',
-        method: HttpMethod::GET,
-        query: [
-          'page_size' => $pageSize,
-          'cursor' => $cursor
-        ]
+
+    $response = $this->sendRequest(
+      'get',
+      '/v1/convai/analysis-items/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($analysisItemId) .
+        '/dependent-agents',
+      array_merge(
+        [
+          'query' => [
+            'page_size' => $pageSize,
+            'cursor' => $cursor
+          ]
+        ],
+        ['http_errors' => false]
       ),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
+        $body,
         \ElevenLabs\Types\GetAnalysisItemDependentAgentsResponseModel::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {

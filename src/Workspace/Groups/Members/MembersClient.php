@@ -9,6 +9,8 @@ use ElevenLabs\Core\Json\JsonApiRequest;
 use ElevenLabs\Core\Client\HttpMethod;
 use ElevenLabs\Utils\Serializer;
 
+use ElevenLabs\Exceptions\HttpValidationErrorException;
+
 /**
  * Service class containing API endpoint methods.
  *
@@ -73,22 +75,28 @@ class MembersClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->removeConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/workspace/groups/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($groupId) .
-          '/members/remove',
-        method: HttpMethod::POST,
-        body: $request
-      ),
+
+    $response = $this->sendRequest(
+      'post',
+      '/v1/workspace/groups/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($groupId) .
+        '/members/remove',
+      array_merge(['json' => $request], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
+        $body,
         \ElevenLabs\Types\DeleteWorkspaceGroupMemberResponseModel::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
@@ -125,22 +133,28 @@ class MembersClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->addConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/workspace/groups/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($groupId) .
-          '/members',
-        method: HttpMethod::POST,
-        body: $request
-      ),
+
+    $response = $this->sendRequest(
+      'post',
+      '/v1/workspace/groups/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($groupId) .
+        '/members',
+      array_merge(['json' => $request], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
+        $body,
         \ElevenLabs\Types\AddWorkspaceGroupMemberResponseModel::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {

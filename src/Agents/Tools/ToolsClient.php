@@ -10,6 +10,8 @@ use ElevenLabs\Core\Client\HttpMethod;
 use ElevenLabs\Utils\Serializer;
 use ElevenLabs\Utils\Validator;
 
+use ElevenLabs\Exceptions\HttpValidationErrorException;
+
 use ElevenLabs\Agents\Tools\Executions\ExecutionsClient;
 
 /**
@@ -152,29 +154,40 @@ class ToolsClient extends BaseService
     Validator::validateNumber($pageSize, 'page_size', min: 1, max: 100);
 
     $resolvedConfig = $this->getResolvedConfig($this->listConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/tools',
-        method: HttpMethod::GET,
-        query: [
-          'search' => $search,
-          'page_size' => $pageSize,
-          'show_only_owned_documents' => $showOnlyOwnedDocuments,
-          'created_by_user_id' => $createdByUserId,
-          'types' => $types,
-          'sort_direction' => $sortDirection,
-          'sort_by' => $sortBy,
-          'used_by_agent_id' => $usedByAgentId,
-          'cursor' => $cursor
-        ]
+
+    $response = $this->sendRequest(
+      'get',
+      '/v1/convai/tools',
+      array_merge(
+        [
+          'query' => [
+            'search' => $search,
+            'page_size' => $pageSize,
+            'show_only_owned_documents' => $showOnlyOwnedDocuments,
+            'created_by_user_id' => $createdByUserId,
+            'types' => $types,
+            'sort_direction' => $sortDirection,
+            'sort_by' => $sortBy,
+            'used_by_agent_id' => $usedByAgentId,
+            'cursor' => $cursor
+          ]
+        ],
+        ['http_errors' => false]
       ),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\ToolsResponseModel::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\ToolsResponseModel::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -207,19 +220,25 @@ class ToolsClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->createConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/tools',
-        method: HttpMethod::POST,
-        body: $request
-      ),
+
+    $response = $this->sendRequest(
+      'post',
+      '/v1/convai/tools',
+      array_merge(['json' => $request], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\ToolResponseModel::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\ToolResponseModel::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -254,21 +273,32 @@ class ToolsClient extends BaseService
     $environment = $request->environment;
 
     $resolvedConfig = $this->getResolvedConfig($this->getConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/tools/' . \ElevenLabs\Core\Client\RawClient::encodePathParam($toolId),
-        method: HttpMethod::GET,
-        query: [
-          'environment' => $environment
-        ]
+
+    $response = $this->sendRequest(
+      'get',
+      '/v1/convai/tools/' . \ElevenLabs\Core\Client\RawClient::encodePathParam($toolId),
+      array_merge(
+        [
+          'query' => [
+            'environment' => $environment
+          ]
+        ],
+        ['http_errors' => false]
       ),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\ToolResponseModel::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\ToolResponseModel::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -303,19 +333,25 @@ class ToolsClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->updateConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/tools/' . \ElevenLabs\Core\Client\RawClient::encodePathParam($toolId),
-        method: HttpMethod::PATCH,
-        body: $request
-      ),
+
+    $response = $this->sendRequest(
+      'patch',
+      '/v1/convai/tools/' . \ElevenLabs\Core\Client\RawClient::encodePathParam($toolId),
+      array_merge(['json' => $request], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\ToolResponseModel::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\ToolResponseModel::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -350,21 +386,32 @@ class ToolsClient extends BaseService
     $force = $request->force;
 
     $resolvedConfig = $this->getResolvedConfig($this->deleteConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/tools/' . \ElevenLabs\Core\Client\RawClient::encodePathParam($toolId),
-        method: HttpMethod::DELETE,
-        query: [
-          'force' => $force
-        ]
+
+    $response = $this->sendRequest(
+      'delete',
+      '/v1/convai/tools/' . \ElevenLabs\Core\Client\RawClient::encodePathParam($toolId),
+      array_merge(
+        [
+          'query' => [
+            'force' => $force
+          ]
+        ],
+        ['http_errors' => false]
       ),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = $this->decodeJson($data);
+      $result = $this->decodeJson($body);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -403,26 +450,37 @@ class ToolsClient extends BaseService
     Validator::validateNumber($pageSize, 'page_size', min: 1, max: 100);
 
     $resolvedConfig = $this->getResolvedConfig($this->getDependentAgentsConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/tools/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($toolId) .
-          '/dependent-agents',
-        method: HttpMethod::GET,
-        query: [
-          'cursor' => $cursor,
-          'page_size' => $pageSize,
-          'include_branches' => $includeBranches
-        ]
+
+    $response = $this->sendRequest(
+      'get',
+      '/v1/convai/tools/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($toolId) .
+        '/dependent-agents',
+      array_merge(
+        [
+          'query' => [
+            'cursor' => $cursor,
+            'page_size' => $pageSize,
+            'include_branches' => $includeBranches
+          ]
+        ],
+        ['http_errors' => false]
       ),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
+        $body,
         \ElevenLabs\Types\GetToolDependentAgentsResponseModel::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {

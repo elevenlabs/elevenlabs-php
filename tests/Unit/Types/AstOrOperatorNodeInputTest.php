@@ -15,9 +15,11 @@ class AstOrOperatorNodeInputTest extends TestCase
         "type": "or_operator",
         "children": [
             {
+                "type": "string_literal",
                 "value": "test-value"
             },
             {
+                "type": "string_literal",
                 "value": "test-value"
             }
         ]

@@ -35,6 +35,8 @@ class ConversationConfigClientOverrideInputTest extends TestCase
                     "voice_id": "test-value",
                     "description": "test-value",
                     "language": "test-value",
+                    "model_family": "turbo",
+                    "optimize_streaming_latency": 0,
                     "stability": 0,
                     "speed": 0.7,
                     "similarity_boost": 0,
@@ -64,6 +66,8 @@ class ConversationConfigClientOverrideInputTest extends TestCase
             "max_conversation_duration_message": "test-value",
             "prompt": {
                 "prompt": "test-value",
+                "llm": "gpt-4o-mini",
+                "reasoning_effort": "none",
                 "tool_ids": [
                     "test-value"
                 ],

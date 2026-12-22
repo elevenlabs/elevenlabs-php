@@ -134,10 +134,10 @@ class WorkspacesWireTest extends TestCase
       [
         'businessName' => 'business_name',
         'vertical' => $receptionVertical,
-        'businessCountry' => 'sunt enim la',
-        'language' => 'Lorem sunt eu v',
+        'businessCountry' => 'tempor c',
+        'language' => 'ipsum',
         'templateId' => 'template_id',
-        'chargeCustomer' => true,
+        'chargeCustomer' => false,
         'subscription' => $provisionResellerWorkspaceSubscription,
         'phoneNumber' => 'phone_number',
         'members' => [],

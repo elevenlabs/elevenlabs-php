@@ -106,6 +106,7 @@ class ConversationHistoryMetadataCommonModelTest extends TestCase
             "phone_number_id": "test-value",
             "agent_number": "test-value",
             "external_number": "test-value",
+            "call_result": "answered",
             "type": "twilio",
             "stream_sid": "test-value",
             "call_sid": "test-value"
@@ -116,7 +117,8 @@ class ConversationHistoryMetadataCommonModelTest extends TestCase
             "campaign": {
                 "campaign_id": "test-value",
                 "campaign_lead_id": "test-value",
-                "cold_attempt": 1
+                "cold_attempt": 1,
+                "conversation_type": "initial"
             }
         },
         "campaign": {
@@ -223,6 +225,7 @@ class ConversationHistoryMetadataCommonModelTest extends TestCase
             "last_processed_external_message_id": "test-value",
             "integration_trigger_id": "test-value",
             "platform_metadata": {
+                "conversation_initiation_source": "plain_integration",
                 "thread_id": "test-value",
                 "workspace_id": "test-value"
             }

@@ -9,6 +9,8 @@ use ElevenLabs\Core\Json\JsonApiRequest;
 use ElevenLabs\Core\Client\HttpMethod;
 use ElevenLabs\Utils\Serializer;
 
+use ElevenLabs\Exceptions\HttpValidationErrorException;
+
 /**
  * Service class containing API endpoint methods.
  *
@@ -56,21 +58,28 @@ class SamplesClient extends BaseService
     ?array $options = null
   ): ?\ElevenLabs\Types\DeleteSampleResponse {
     $resolvedConfig = $this->getResolvedConfig($this->deleteConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/voices/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($voiceId) .
-          '/samples/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($sampleId),
-        method: HttpMethod::DELETE
-      ),
+
+    $response = $this->sendRequest(
+      'delete',
+      '/v1/voices/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($voiceId) .
+        '/samples/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($sampleId),
+      array_merge([], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\DeleteSampleResponse::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\DeleteSampleResponse::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",

@@ -37,6 +37,7 @@ class ConversationHistoryTranscriptWorkflowToolsResultCommonModelOutputTest exte
             "steps": [
                 {
                     "step_latency_secs": 1,
+                    "type": "edge",
                     "edge_id": "test-value",
                     "target_node_id": "test-value"
                 }

@@ -13,6 +13,7 @@ class ProcedureVisibilityInputTest extends TestCase
     $json = <<<'JSON'
     {
         "expression": {
+            "type": "string_literal",
             "value": "test-value"
         }
     }

@@ -20,12 +20,14 @@ class SubagentConfigInputTest extends TestCase
                 "branch_id": "test-value",
                 "description": "test-value",
                 "parameters": {
+                    "property_kind": "array",
                     "description": "test-value",
                     "dynamic_variable": "test-value",
                     "constant_value": {
                         "key": "test-value"
                     },
                     "is_omitted": true,
+                    "type": "object",
                     "required": [
                         "test-value"
                     ]

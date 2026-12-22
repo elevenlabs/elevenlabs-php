@@ -34,6 +34,7 @@ class ExecutionsWireTest extends TestCase
                   "error_type": "test-value",
                   "id": "test-value",
                   "tool_call_details": {
+                      "type": "webhook",
                       "method": "test-value",
                       "url": "test-value",
                       "headers": {
@@ -59,11 +60,11 @@ class ExecutionsWireTest extends TestCase
       request: new \ElevenLabs\Agents\Tools\Executions\Requests\GetExecutionsRequest([
         'cursor' => 'cursor',
         'pageSize' => 30,
-        'isError' => true,
+        'isError' => false,
         'agentId' => 'agent_id',
         'branchId' => 'branch_id',
-        'startTime' => 6.87,
-        'endTime' => 9.37
+        'startTime' => 9.96,
+        'endTime' => 9.97
       ]),
       toolId: 'tool_id'
     );

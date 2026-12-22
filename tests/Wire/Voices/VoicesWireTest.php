@@ -283,6 +283,9 @@ class VoicesWireTest extends TestCase
                   "category": "generated",
                   "fine_tuning": {
                       "is_allowed_to_fine_tune": true,
+                      "state": {
+                          "key": "not_started"
+                      },
                       "verification_failures": [
                           "test-value"
                       ],
@@ -320,6 +323,7 @@ class VoicesWireTest extends TestCase
                       "clone_strength": 0
                   },
                   "sharing": {
+                      "status": "enabled",
                       "history_item_sample_id": "test-value",
                       "date_unix": 1,
                       "whitelisted_emails": [
@@ -336,6 +340,7 @@ class VoicesWireTest extends TestCase
                       "disable_at_unix": 1,
                       "voice_mixing_allowed": true,
                       "featured": true,
+                      "category": "generated",
                       "reader_app_enabled": true,
                       "image_url": "test-value",
                       "ban_reason": "test-value",
@@ -346,6 +351,7 @@ class VoicesWireTest extends TestCase
                       "labels": {
                           "key": "test-value"
                       },
+                      "review_status": "not_requested",
                       "review_message": "test-value",
                       "enabled_in_library": true,
                       "instagram_username": "test-value",
@@ -545,7 +551,8 @@ class VoicesWireTest extends TestCase
                   "tiktok_username": "test-value",
                   "image_url": "test-value",
                   "is_added_by_user": true,
-                  "is_bookmarked": true
+                  "is_bookmarked": true,
+                  "add_blocked_reason": "custom_rates_disabled_by_workspace"
               }
           ],
           "has_more": true,
@@ -570,13 +577,13 @@ class VoicesWireTest extends TestCase
         'useCases' => [],
         'descriptives' => [],
         'featured' => true,
-        'minNoticePeriodDays' => 8,
-        'includeCustomRates' => false,
-        'includeLiveModerated' => true,
+        'minNoticePeriodDays' => 0,
+        'includeCustomRates' => true,
+        'includeLiveModerated' => false,
         'readerAppEnabled' => true,
         'ownerId' => 'owner_id',
         'sort' => $sort->value,
-        'page' => 1
+        'page' => 2
       ])
     );
 

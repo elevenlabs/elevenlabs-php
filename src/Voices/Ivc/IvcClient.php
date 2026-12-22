@@ -7,6 +7,8 @@ namespace ElevenLabs\Voices\Ivc;
 use ElevenLabs\Services\BaseService;
 use ElevenLabs\Utils\Serializer;
 
+use ElevenLabs\Exceptions\HttpValidationErrorException;
+
 /**
  * Service class containing API endpoint methods.
  *
@@ -54,16 +56,25 @@ class IvcClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->createConfig, $options);
+
     $response = $this->sendRequest(
       'post',
       '/v1/voices/add',
-      ['multipart' => $request->toMultipart()],
+      array_merge(['multipart' => $request->toMultipart()], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\AddVoiceIvcResponseModel::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\AddVoiceIvcResponseModel::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",

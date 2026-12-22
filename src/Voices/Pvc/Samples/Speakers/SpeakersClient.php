@@ -9,6 +9,8 @@ use ElevenLabs\Core\Json\JsonApiRequest;
 use ElevenLabs\Core\Client\HttpMethod;
 use ElevenLabs\Utils\Serializer;
 
+use ElevenLabs\Exceptions\HttpValidationErrorException;
+
 use ElevenLabs\Voices\Pvc\Samples\Speakers\Audio\AudioClient;
 
 /**
@@ -81,23 +83,30 @@ class SpeakersClient extends BaseService
     ?array $options = null
   ): ?\ElevenLabs\Types\SpeakerSeparationResponseModel {
     $resolvedConfig = $this->getResolvedConfig($this->getConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/voices/pvc/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($voiceId) .
-          '/samples/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($sampleId) .
-          '/speakers',
-        method: HttpMethod::GET
-      ),
+
+    $response = $this->sendRequest(
+      'get',
+      '/v1/voices/pvc/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($voiceId) .
+        '/samples/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($sampleId) .
+        '/speakers',
+      array_merge([], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
+        $body,
         \ElevenLabs\Types\SpeakerSeparationResponseModel::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
@@ -132,23 +141,30 @@ class SpeakersClient extends BaseService
     ?array $options = null
   ): ?\ElevenLabs\Types\StartSpeakerSeparationResponseModel {
     $resolvedConfig = $this->getResolvedConfig($this->separateConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/voices/pvc/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($voiceId) .
-          '/samples/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($sampleId) .
-          '/separate-speakers',
-        method: HttpMethod::POST
-      ),
+
+    $response = $this->sendRequest(
+      'post',
+      '/v1/voices/pvc/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($voiceId) .
+        '/samples/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($sampleId) .
+        '/separate-speakers',
+      array_merge([], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
+        $body,
         \ElevenLabs\Types\StartSpeakerSeparationResponseModel::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {

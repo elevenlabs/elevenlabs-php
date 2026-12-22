@@ -61,6 +61,8 @@ class ConversationalConfigApiModelWorkflowOverrideInputTest extends TestCase
                     "voice_id": "test-value",
                     "description": "test-value",
                     "language": "test-value",
+                    "model_family": "turbo",
+                    "optimize_streaming_latency": 0,
                     "stability": 0,
                     "speed": 0.7,
                     "similarity_boost": 0,
@@ -120,6 +122,8 @@ class ConversationalConfigApiModelWorkflowOverrideInputTest extends TestCase
                 "redact_input": true
             },
             "background_sound": {
+                "source_type": "preset",
+                "source_id": "office2",
                 "volume": 1,
                 "crossfade_loop": true
             },
@@ -161,11 +165,16 @@ class ConversationalConfigApiModelWorkflowOverrideInputTest extends TestCase
             "max_conversation_duration_message": "test-value",
             "text_behavior_overrides": {
                 "key": {
-                    "verbosity": "auto"
+                    "verbosity": "auto",
+                    "output_format": "mp3_22050_32",
+                    "interaction_budget": "realtime"
                 }
             },
             "prompt": {
                 "prompt": "test-value",
+                "llm": "gpt-4o-mini",
+                "reasoning_effort": "none",
+                "service_tier": "standard",
                 "thinking_budget": 1,
                 "enable_reasoning_summary": true,
                 "temperature": 1,

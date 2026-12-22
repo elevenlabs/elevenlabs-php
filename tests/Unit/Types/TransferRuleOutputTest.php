@@ -21,6 +21,7 @@ class TransferRuleOutputTest extends TestCase
                         "type": "phone"
                     },
                     "post_dial_digits": {
+                        "type": "static",
                         "value": "test-value"
                     },
                     "type": "twilio_warm_conference_transfer"

@@ -11,6 +11,8 @@ use ElevenLabs\Utils\Serializer;
 use ElevenLabs\Utils\Validator;
 
 
+use ElevenLabs\Exceptions\HttpValidationErrorException;
+
 
 /**
  * Service class containing API endpoint methods.
@@ -161,12 +163,23 @@ class TagsClient extends BaseService
 
         
         $resolvedConfig = $this->getResolvedConfig($this->assignConfig, $options);
-        $response = $this->sendJsonRequest(new JsonApiRequest(
-                baseUrl: $this->getBaseUrl($resolvedConfig),
-                path: "/v1/convai/conversations/" . \ElevenLabs\Core\Client\RawClient::encodePathParam($conversationId) . "/tags",
-                method: HttpMethod::POST,
-                body: $request
-        ), $resolvedConfig);
+        
+        $response = $this->sendRequest('post', "/v1/convai/conversations/" . \ElevenLabs\Core\Client\RawClient::encodePathParam($conversationId) . "/tags", array_merge(['json' => $request], ['http_errors' => false]), $resolvedConfig);
+        
+        
+        $body = $response->getBody()->getContents();
+        
+        
+        
+        $this->handleErrorResponse($response, $body, [
+            
+            422 => ['modelClass' => \ElevenLabs\Types\HttpValidationError::class, 'exceptionClass' => HttpValidationErrorException::class],
+            
+        ]);
+        
+        
+        
+        
         
     }
     
@@ -192,11 +205,23 @@ class TagsClient extends BaseService
         
         
         $resolvedConfig = $this->getResolvedConfig($this->unassignConfig, $options);
-        $response = $this->sendJsonRequest(new JsonApiRequest(
-                baseUrl: $this->getBaseUrl($resolvedConfig),
-                path: "/v1/convai/conversations/" . \ElevenLabs\Core\Client\RawClient::encodePathParam($conversationId) . "/tags/" . \ElevenLabs\Core\Client\RawClient::encodePathParam($tagId),
-                method: HttpMethod::DELETE
-        ), $resolvedConfig);
+        
+        $response = $this->sendRequest('delete', "/v1/convai/conversations/" . \ElevenLabs\Core\Client\RawClient::encodePathParam($conversationId) . "/tags/" . \ElevenLabs\Core\Client\RawClient::encodePathParam($tagId), array_merge([], ['http_errors' => false]), $resolvedConfig);
+        
+        
+        $body = $response->getBody()->getContents();
+        
+        
+        
+        $this->handleErrorResponse($response, $body, [
+            
+            422 => ['modelClass' => \ElevenLabs\Types\HttpValidationError::class, 'exceptionClass' => HttpValidationErrorException::class],
+            
+        ]);
+        
+        
+        
+        
         
     }
     
@@ -226,20 +251,29 @@ class TagsClient extends BaseService
 
         
         $resolvedConfig = $this->getResolvedConfig($this->listConfig, $options);
-        $response = $this->sendJsonRequest(new JsonApiRequest(
-                baseUrl: $this->getBaseUrl($resolvedConfig),
-                path: "/v1/convai/tags",
-                method: HttpMethod::GET,
-                query: [
+        
+        $response = $this->sendRequest('get', "/v1/convai/tags", array_merge(['query' => [
 				'page_size' => $pageSize,
 				'cursor' => $cursor
-			]
-        ), $resolvedConfig);
-        $data = $response->getBody()->getContents();
+			]], ['http_errors' => false]), $resolvedConfig);
+        
+        
+        $body = $response->getBody()->getContents();
+        
+        
+        
+        $this->handleErrorResponse($response, $body, [
+            
+            422 => ['modelClass' => \ElevenLabs\Types\HttpValidationError::class, 'exceptionClass' => HttpValidationErrorException::class],
+            
+        ]);
+        
+        
+        
         
         try {
         
-        $result = Serializer::deserialize($data, \ElevenLabs\Types\GetConversationTagsPageResponseModel::class);
+        $result = Serializer::deserialize($body, \ElevenLabs\Types\GetConversationTagsPageResponseModel::class);
         
         } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
             throw new \ElevenLabs\Exceptions\ElevenlabsException(
@@ -248,6 +282,7 @@ class TagsClient extends BaseService
             );
         }
         return $result;
+        
         
         
     }
@@ -275,17 +310,26 @@ class TagsClient extends BaseService
 
         
         $resolvedConfig = $this->getResolvedConfig($this->createConfig, $options);
-        $response = $this->sendJsonRequest(new JsonApiRequest(
-                baseUrl: $this->getBaseUrl($resolvedConfig),
-                path: "/v1/convai/tags",
-                method: HttpMethod::POST,
-                body: $request
-        ), $resolvedConfig);
-        $data = $response->getBody()->getContents();
+        
+        $response = $this->sendRequest('post', "/v1/convai/tags", array_merge(['json' => $request], ['http_errors' => false]), $resolvedConfig);
+        
+        
+        $body = $response->getBody()->getContents();
+        
+        
+        
+        $this->handleErrorResponse($response, $body, [
+            
+            422 => ['modelClass' => \ElevenLabs\Types\HttpValidationError::class, 'exceptionClass' => HttpValidationErrorException::class],
+            
+        ]);
+        
+        
+        
         
         try {
         
-        $result = Serializer::deserialize($data, \ElevenLabs\Types\ConversationTagResponseModel::class);
+        $result = Serializer::deserialize($body, \ElevenLabs\Types\ConversationTagResponseModel::class);
         
         } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
             throw new \ElevenLabs\Exceptions\ElevenlabsException(
@@ -294,6 +338,7 @@ class TagsClient extends BaseService
             );
         }
         return $result;
+        
         
         
     }
@@ -319,16 +364,26 @@ class TagsClient extends BaseService
         
         
         $resolvedConfig = $this->getResolvedConfig($this->getConfig, $options);
-        $response = $this->sendJsonRequest(new JsonApiRequest(
-                baseUrl: $this->getBaseUrl($resolvedConfig),
-                path: "/v1/convai/tags/" . \ElevenLabs\Core\Client\RawClient::encodePathParam($tagId),
-                method: HttpMethod::GET
-        ), $resolvedConfig);
-        $data = $response->getBody()->getContents();
+        
+        $response = $this->sendRequest('get', "/v1/convai/tags/" . \ElevenLabs\Core\Client\RawClient::encodePathParam($tagId), array_merge([], ['http_errors' => false]), $resolvedConfig);
+        
+        
+        $body = $response->getBody()->getContents();
+        
+        
+        
+        $this->handleErrorResponse($response, $body, [
+            
+            422 => ['modelClass' => \ElevenLabs\Types\HttpValidationError::class, 'exceptionClass' => HttpValidationErrorException::class],
+            
+        ]);
+        
+        
+        
         
         try {
         
-        $result = Serializer::deserialize($data, \ElevenLabs\Types\ConversationTagResponseModel::class);
+        $result = Serializer::deserialize($body, \ElevenLabs\Types\ConversationTagResponseModel::class);
         
         } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
             throw new \ElevenLabs\Exceptions\ElevenlabsException(
@@ -337,6 +392,7 @@ class TagsClient extends BaseService
             );
         }
         return $result;
+        
         
         
     }
@@ -365,17 +421,26 @@ class TagsClient extends BaseService
 
         
         $resolvedConfig = $this->getResolvedConfig($this->updateConfig, $options);
-        $response = $this->sendJsonRequest(new JsonApiRequest(
-                baseUrl: $this->getBaseUrl($resolvedConfig),
-                path: "/v1/convai/tags/" . \ElevenLabs\Core\Client\RawClient::encodePathParam($tagId),
-                method: HttpMethod::PATCH,
-                body: $request
-        ), $resolvedConfig);
-        $data = $response->getBody()->getContents();
+        
+        $response = $this->sendRequest('patch', "/v1/convai/tags/" . \ElevenLabs\Core\Client\RawClient::encodePathParam($tagId), array_merge(['json' => $request], ['http_errors' => false]), $resolvedConfig);
+        
+        
+        $body = $response->getBody()->getContents();
+        
+        
+        
+        $this->handleErrorResponse($response, $body, [
+            
+            422 => ['modelClass' => \ElevenLabs\Types\HttpValidationError::class, 'exceptionClass' => HttpValidationErrorException::class],
+            
+        ]);
+        
+        
+        
         
         try {
         
-        $result = Serializer::deserialize($data, \ElevenLabs\Types\ConversationTagResponseModel::class);
+        $result = Serializer::deserialize($body, \ElevenLabs\Types\ConversationTagResponseModel::class);
         
         } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
             throw new \ElevenLabs\Exceptions\ElevenlabsException(
@@ -384,6 +449,7 @@ class TagsClient extends BaseService
             );
         }
         return $result;
+        
         
         
     }
@@ -409,11 +475,23 @@ class TagsClient extends BaseService
         
         
         $resolvedConfig = $this->getResolvedConfig($this->deleteConfig, $options);
-        $response = $this->sendJsonRequest(new JsonApiRequest(
-                baseUrl: $this->getBaseUrl($resolvedConfig),
-                path: "/v1/convai/tags/" . \ElevenLabs\Core\Client\RawClient::encodePathParam($tagId),
-                method: HttpMethod::DELETE
-        ), $resolvedConfig);
+        
+        $response = $this->sendRequest('delete', "/v1/convai/tags/" . \ElevenLabs\Core\Client\RawClient::encodePathParam($tagId), array_merge([], ['http_errors' => false]), $resolvedConfig);
+        
+        
+        $body = $response->getBody()->getContents();
+        
+        
+        
+        $this->handleErrorResponse($response, $body, [
+            
+            422 => ['modelClass' => \ElevenLabs\Types\HttpValidationError::class, 'exceptionClass' => HttpValidationErrorException::class],
+            
+        ]);
+        
+        
+        
+        
         
     }
     

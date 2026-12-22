@@ -87,6 +87,7 @@ class WebhookToolConfigOutputTest extends TestCase
                     "key": "test-value"
                 },
                 "is_omitted": true,
+                "type": "object",
                 "required": [
                     "test-value"
                 ]
@@ -98,14 +99,17 @@ class WebhookToolConfigOutputTest extends TestCase
                     "key": "test-value"
                 },
                 "is_omitted": true,
+                "type": "object",
                 "required": [
                     "test-value"
                 ]
             },
             "response_filter": {
+                "mode": "all",
                 "filters": [
                     "test-value"
-                ]
+                ],
+                "content_type": "application/json"
             },
             "content_type": "application/json",
             "auth_resolved_params": [

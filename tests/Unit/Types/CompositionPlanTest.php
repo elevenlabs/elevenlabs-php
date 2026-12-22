@@ -21,7 +21,9 @@ class CompositionPlanTest extends TestCase
                 ],
                 "negative_styles": [
                     "test-value"
-                ]
+                ],
+                "context_adherence": "low",
+                "condition_strength": "low"
             }
         ]
     }

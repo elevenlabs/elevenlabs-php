@@ -17,7 +17,9 @@ class UnitTestRunResponseModelTest extends TestCase
             "dynamic_variables": {
                 "key": "test-value"
             },
+            "conversation_initiation_source": "unknown",
             "environment": "test-value",
+            "type": "llm",
             "success_condition": "test-value"
         },
         "test_invocation_id": "test-value",
@@ -48,6 +50,7 @@ class UnitTestRunResponseModelTest extends TestCase
                 },
                 "tool_calls": [
                     {
+                        "type": "system",
                         "request_id": "test-value",
                         "tool_name": "test-value",
                         "tool_id": "test-value",
@@ -66,7 +69,8 @@ class UnitTestRunResponseModelTest extends TestCase
                         "tool_has_been_called": true,
                         "tool_latency_secs": 1,
                         "error_type": "test-value",
-                        "raw_error_message": "test-value"
+                        "raw_error_message": "test-value",
+                        "type": "client"
                     }
                 ],
                 "feedback": {
@@ -129,7 +133,8 @@ class UnitTestRunResponseModelTest extends TestCase
                 "triggered_guardrails": [
                     {
                         "guardrail_type": "custom",
-                        "guardrail_name": "test-value"
+                        "guardrail_name": "test-value",
+                        "execution_mode": "streaming"
                     }
                 ]
             }
@@ -140,6 +145,7 @@ class UnitTestRunResponseModelTest extends TestCase
                 "guardrail_name": "test-value",
                 "execution_mode": "streaming",
                 "guardrail_details": {
+                    "type": "llm",
                     "rationale": "test-value"
                 }
             }

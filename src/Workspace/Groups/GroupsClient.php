@@ -9,6 +9,8 @@ use ElevenLabs\Core\Json\JsonApiRequest;
 use ElevenLabs\Core\Client\HttpMethod;
 use ElevenLabs\Utils\Serializer;
 
+use ElevenLabs\Exceptions\HttpValidationErrorException;
+
 use ElevenLabs\Workspace\Groups\Members\MembersClient;
 
 /**
@@ -91,18 +93,25 @@ class GroupsClient extends BaseService
   public function list(?array $options = null): ?array
   {
     $resolvedConfig = $this->getResolvedConfig($this->listConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/workspace/groups',
-        method: HttpMethod::GET
-      ),
+
+    $response = $this->sendRequest(
+      'get',
+      '/v1/workspace/groups',
+      array_merge([], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = $this->decodeJson($data);
+      $result = $this->decodeJson($body);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -135,22 +144,33 @@ class GroupsClient extends BaseService
     $name = $request->name;
 
     $resolvedConfig = $this->getResolvedConfig($this->searchConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/workspace/groups/search',
-        method: HttpMethod::GET,
-        query: [
-          'name' => $name
-        ]
+
+    $response = $this->sendRequest(
+      'get',
+      '/v1/workspace/groups/search',
+      array_merge(
+        [
+          'query' => [
+            'name' => $name
+          ]
+        ],
+        ['http_errors' => false]
       ),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
+        $body,
         \ElevenLabs\Types\WorkspaceGroupByNameResponseModel::class . '[]'
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
@@ -187,22 +207,28 @@ class GroupsClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->updateUsageLimitConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/workspace/groups/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($groupId) .
-          '/usage-limit',
-        method: HttpMethod::PUT,
-        body: $request
-      ),
+
+    $response = $this->sendRequest(
+      'put',
+      '/v1/workspace/groups/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($groupId) .
+        '/usage-limit',
+      array_merge(['json' => $request], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
+        $body,
         \ElevenLabs\Types\UpdateWorkspaceGroupUsageLimitResponseModel::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {

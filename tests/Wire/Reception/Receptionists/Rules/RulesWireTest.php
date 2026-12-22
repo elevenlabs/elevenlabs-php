@@ -33,8 +33,8 @@ class RulesWireTest extends TestCase
     $request = new \ElevenLabs\Reception\Receptionists\Rules\Requests\ReceptionCreateAgentRuleRequest(
       [
         'xiWorkspaceId' => 'xi-workspace-id',
-        'title' => 'do nulla quis ',
-        'description' => 'velit cil',
+        'title' => 'adipisicing',
+        'description' => 'enim nis',
         'priority' => $rulePriority
       ]
     );
@@ -75,8 +75,8 @@ class RulesWireTest extends TestCase
     $request = new \ElevenLabs\Reception\Receptionists\Rules\Requests\ReceptionUpdateAgentRuleRequest(
       [
         'xiWorkspaceId' => 'xi-workspace-id',
-        'title' => 'sit tempor',
-        'description' => 'dolor ea si',
+        'title' => 'euproident ',
+        'description' => 'ut dolore Duis ',
         'priority' => $rulePriority
       ]
     );

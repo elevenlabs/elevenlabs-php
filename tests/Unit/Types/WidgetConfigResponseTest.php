@@ -16,6 +16,7 @@ class WidgetConfigResponseTest extends TestCase
         "placement": "top-left",
         "expandable": "never",
         "avatar": {
+            "type": "orb",
             "color_1": "test-value",
             "color_2": "test-value"
         },

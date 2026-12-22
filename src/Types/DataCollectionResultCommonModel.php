@@ -28,7 +28,7 @@ class DataCollectionResultCommonModel extends JsonSerializableType
   public mixed $value;
 
   #[JsonProperty('json_schema')]
-  public ?\ElevenLabs\Types\LiteralJsonSchemaProperty $jsonSchema;
+  public ?\ElevenLabs\Types\DataCollectionJsonSchemaProperty $jsonSchema;
 
   #[JsonProperty('rationale', required: true)]
   public string $rationale;
@@ -39,7 +39,7 @@ class DataCollectionResultCommonModel extends JsonSerializableType
    *   rationale: string,
    *   name?: ?string,
    *   value?: mixed,
-   *   jsonSchema?: ?\ElevenLabs\Types\LiteralJsonSchemaProperty,
+   *   jsonSchema?: ?\ElevenLabs\Types\DataCollectionJsonSchemaProperty,
    * } $values
    */
   public function __construct(array $values)

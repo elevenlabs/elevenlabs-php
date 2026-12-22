@@ -9,6 +9,8 @@ use ElevenLabs\Core\Json\JsonApiRequest;
 use ElevenLabs\Core\Client\HttpMethod;
 use ElevenLabs\Utils\Serializer;
 
+use ElevenLabs\Exceptions\HttpValidationErrorException;
+
 /**
  * Service class containing API endpoint methods.
  *
@@ -86,22 +88,33 @@ class InvitesClient extends BaseService
     $xiWorkspaceId = $request->xiWorkspaceId;
 
     $resolvedConfig = $this->getResolvedConfig($this->listConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/reception/team/invites',
-        method: HttpMethod::GET,
-        headers: [
-          'xi-workspace-id' => $xiWorkspaceId
-        ]
+
+    $response = $this->sendRequest(
+      'get',
+      '/v1/reception/team/invites',
+      array_merge(
+        [
+          'headers' => [
+            'xi-workspace-id' => $xiWorkspaceId
+          ]
+        ],
+        ['http_errors' => false]
       ),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
+        $body,
         \ElevenLabs\Types\ReceptionTeamInviteResponse::class . '[]'
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
@@ -138,22 +151,33 @@ class InvitesClient extends BaseService
     $request->body->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->createConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/reception/team/invites',
-        method: HttpMethod::POST,
-        headers: [
-          'xi-workspace-id' => $xiWorkspaceId
+
+    $response = $this->sendRequest(
+      'post',
+      '/v1/reception/team/invites',
+      array_merge(
+        [
+          'json' => $request->body,
+          'headers' => [
+            'xi-workspace-id' => $xiWorkspaceId
+          ]
         ],
-        body: $request->body
+        ['http_errors' => false]
       ),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = $this->decodeJson($data);
+      $result = $this->decodeJson($body);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -188,22 +212,33 @@ class InvitesClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->cancelConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/reception/team/invites',
-        method: HttpMethod::DELETE,
-        headers: [
-          'xi-workspace-id' => $xiWorkspaceId
+
+    $response = $this->sendRequest(
+      'delete',
+      '/v1/reception/team/invites',
+      array_merge(
+        [
+          'json' => $request,
+          'headers' => [
+            'xi-workspace-id' => $xiWorkspaceId
+          ]
         ],
-        body: $request
+        ['http_errors' => false]
       ),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = $this->decodeJson($data);
+      $result = $this->decodeJson($body);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",

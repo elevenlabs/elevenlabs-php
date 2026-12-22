@@ -22,6 +22,7 @@ class ConversationInitiationClientDataInternalTest extends TestCase
                 "noisy_environment_message": "test-value"
             },
             "tts": {
+                "model_id": "eleven_turbo_v2",
                 "voice_id": "test-value",
                 "stability": 1,
                 "speed": 1,

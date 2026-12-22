@@ -13,9 +13,11 @@ class TwilioColdBlindTransferConfigInputTest extends TestCase
     $json = <<<'JSON'
     {
         "transfer_destination": {
-            "destination": "test-value"
+            "destination": "test-value",
+            "type": "phone"
         },
         "post_dial_digits": {
+            "type": "static",
             "value": "test-value"
         },
         "type": "twilio_cold_blind_transfer"

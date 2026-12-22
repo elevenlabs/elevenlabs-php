@@ -83,7 +83,7 @@ class TicketsWireTest extends TestCase
         'requesterUserId' => [],
         'assigneeId' => [],
         'tagIds' => [],
-        'unassigned' => false,
+        'unassigned' => true,
         'sortBy' => $sortBy->value,
         'sortDirection' => $sortDirection->value
       ])
@@ -218,7 +218,7 @@ class TicketsWireTest extends TestCase
       'subject' => 'subject',
       'description' => 'description',
       'priority' => $ticketPriority,
-      'deadlineAtUnixSecs' => 9,
+      'deadlineAtUnixSecs' => 1,
       'tagIds' => [],
       'assignee' => $createTicketRequestAssignee,
       'secondaryAssignee' => $createTicketRequestSecondaryAssignee,
@@ -478,7 +478,7 @@ class TicketsWireTest extends TestCase
       'subject' => 'subject',
       'status' => $ticketStatus,
       'priority' => $ticketPriority,
-      'deadlineAtUnixSecs' => 2,
+      'deadlineAtUnixSecs' => 1,
       'tagIds' => [],
       'assignee' => $updateTicketRequestAssignee,
       'secondaryAssignee' => $updateTicketRequestSecondaryAssignee,

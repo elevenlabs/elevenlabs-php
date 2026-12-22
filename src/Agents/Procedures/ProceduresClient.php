@@ -9,6 +9,10 @@ use ElevenLabs\Core\Json\JsonApiRequest;
 use ElevenLabs\Core\Client\HttpMethod;
 use ElevenLabs\Utils\Serializer;
 
+use ElevenLabs\Exceptions\HttpValidationErrorException;
+
+use ElevenLabs\Exceptions\CompileProceduresValidationErrorResponseModelException;
+
 use ElevenLabs\Agents\Procedures\Drafts\DraftsClient;
 
 /**
@@ -145,26 +149,37 @@ class ProceduresClient extends BaseService
     $agentVersionId = $request->agentVersionId;
 
     $resolvedConfig = $this->getResolvedConfig($this->listConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/agents/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($agentId) .
-          '/branches/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($branchId) .
-          '/procedures',
-        method: HttpMethod::GET,
-        query: [
-          'agent_version_id' => $agentVersionId
-        ]
+
+    $response = $this->sendRequest(
+      'get',
+      '/v1/convai/agents/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($agentId) .
+        '/branches/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($branchId) .
+        '/procedures',
+      array_merge(
+        [
+          'query' => [
+            'agent_version_id' => $agentVersionId
+          ]
+        ],
+        ['http_errors' => false]
       ),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
+        $body,
         \ElevenLabs\Types\ListProceduresResponseModel::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
@@ -203,24 +218,30 @@ class ProceduresClient extends BaseService
     $request?->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->createConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/agents/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($agentId) .
-          '/branches/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($branchId) .
-          '/procedures',
-        method: HttpMethod::POST,
-        body: $request
-      ),
+
+    $response = $this->sendRequest(
+      'post',
+      '/v1/convai/agents/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($agentId) .
+        '/branches/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($branchId) .
+        '/procedures',
+      array_merge(['json' => $request], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
+        $body,
         \ElevenLabs\Types\CreateProcedureResponseModel::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
@@ -255,23 +276,35 @@ class ProceduresClient extends BaseService
     ?array $options = null
   ): ?\ElevenLabs\Types\CompileProceduresResponseModel {
     $resolvedConfig = $this->getResolvedConfig($this->compileConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/agents/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($agentId) .
-          '/branches/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($branchId) .
-          '/procedures/compile',
-        method: HttpMethod::POST
-      ),
+
+    $response = $this->sendRequest(
+      'post',
+      '/v1/convai/agents/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($agentId) .
+        '/branches/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($branchId) .
+        '/procedures/compile',
+      array_merge([], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      400 => [
+        'modelClass' => \ElevenLabs\Types\CompileProceduresValidationErrorResponseModel::class,
+        'exceptionClass' => CompileProceduresValidationErrorResponseModelException::class
+      ],
+
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
+        $body,
         \ElevenLabs\Types\CompileProceduresResponseModel::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
@@ -313,28 +346,39 @@ class ProceduresClient extends BaseService
     $agentVersionId = $request->agentVersionId;
 
     $resolvedConfig = $this->getResolvedConfig($this->getConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/agents/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($agentId) .
-          '/branches/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($branchId) .
-          '/procedures/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($procedureId),
-        method: HttpMethod::GET,
-        query: [
-          'version_id' => $versionId,
-          'agent_version_id' => $agentVersionId
-        ]
+
+    $response = $this->sendRequest(
+      'get',
+      '/v1/convai/agents/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($agentId) .
+        '/branches/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($branchId) .
+        '/procedures/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($procedureId),
+      array_merge(
+        [
+          'query' => [
+            'version_id' => $versionId,
+            'agent_version_id' => $agentVersionId
+          ]
+        ],
+        ['http_errors' => false]
       ),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
+        $body,
         \ElevenLabs\Types\ProcedureAtVersionResponseModel::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
@@ -371,23 +415,30 @@ class ProceduresClient extends BaseService
     ?array $options = null
   ): mixed {
     $resolvedConfig = $this->getResolvedConfig($this->removeConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/agents/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($agentId) .
-          '/branches/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($branchId) .
-          '/procedures/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($procedureId),
-        method: HttpMethod::DELETE
-      ),
+
+    $response = $this->sendRequest(
+      'delete',
+      '/v1/convai/agents/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($agentId) .
+        '/branches/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($branchId) .
+        '/procedures/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($procedureId),
+      array_merge([], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = $this->decodeJson($data);
+      $result = $this->decodeJson($body);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -426,26 +477,32 @@ class ProceduresClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->updateVisibilityConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/agents/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($agentId) .
-          '/branches/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($branchId) .
-          '/procedures/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($procedureId) .
-          '/visibility',
-        method: HttpMethod::PATCH,
-        body: $request
-      ),
+
+    $response = $this->sendRequest(
+      'patch',
+      '/v1/convai/agents/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($agentId) .
+        '/branches/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($branchId) .
+        '/procedures/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($procedureId) .
+        '/visibility',
+      array_merge(['json' => $request], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
+        $body,
         \ElevenLabs\Types\ProcedureDraftResponseModel::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {

@@ -14,7 +14,7 @@ use ElevenLabs\Core\Json\JsonProperty;
  *
  * @phpstan-consistent-constructor
  */
-class RealtimeConversationGroupResponseModel extends JsonSerializableType
+class ConversationGroupResponseModel extends JsonSerializableType
 {
   use ReflectiveSerialization;
 
@@ -34,7 +34,7 @@ class RealtimeConversationGroupResponseModel extends JsonSerializableType
    * How widely a group is shared, besides its owner and workspace admins (who always have access).
    */
   #[JsonProperty('sharing', required: true)]
-  public \ElevenLabs\Types\RealtimeConversationGroupSharingSummary $sharing;
+  public \ElevenLabs\Types\ConversationGroupSharingSummary $sharing;
 
   #[JsonProperty('created_at_unix_secs', required: true)]
   public int $createdAtUnixSecs;
@@ -45,7 +45,7 @@ class RealtimeConversationGroupResponseModel extends JsonSerializableType
    *   title: string,
    *   description: ?string,
    *   accessInfo: \ElevenLabs\Types\ResourceAccessInfo,
-   *   sharing: \ElevenLabs\Types\RealtimeConversationGroupSharingSummary,
+   *   sharing: \ElevenLabs\Types\ConversationGroupSharingSummary,
    *   createdAtUnixSecs: int,
    * } $values
    */

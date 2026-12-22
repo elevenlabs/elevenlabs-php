@@ -7,6 +7,7 @@ namespace ElevenLabs\Types;
 use ElevenLabs\Core\Json\JsonSerializableType;
 use ElevenLabs\Core\Json\ReflectiveSerialization;
 use ElevenLabs\Core\Json\JsonProperty;
+use ElevenLabs\Core\Types\ArrayType;
 use ElevenLabs\Utils\Validator;
 
 /**
@@ -52,12 +53,20 @@ class PatchAgentIssueRequestModel extends JsonSerializableType
   public ?string $priority;
 
   /**
+   * @var string[]|null
+   * If provided, replaces the agent issue's labels with this list. Pass an empty list to remove them all. Omit to leave unchanged. Each label is trimmed and must be 1 to 50 characters; duplicates are dropped.
+   */
+  #[JsonProperty('labels'), ArrayType(['string'])]
+  public ?array $labels;
+
+  /**
    * @param array{
    *   title?: ?string,
    *   qaComment?: ?string,
    *   status?: ?value-of<\ElevenLabs\Types\AgentIssueStatus>,
    *   assigneeUserId?: ?string,
    *   priority?: ?value-of<\ElevenLabs\Types\AgentIssuePriority>,
+   *   labels?: string[]|null,
    * } $values
    */
   public function __construct(array $values = [])
@@ -67,6 +76,7 @@ class PatchAgentIssueRequestModel extends JsonSerializableType
     $this->status = $values['status'] ?? null;
     $this->assigneeUserId = $values['assigneeUserId'] ?? null;
     $this->priority = $values['priority'] ?? null;
+    $this->labels = $values['labels'] ?? null;
 
     if (array_key_exists('title', $values)) {
       $this->_dirtyFields['title'] = true;
@@ -82,6 +92,9 @@ class PatchAgentIssueRequestModel extends JsonSerializableType
     }
     if (array_key_exists('priority', $values)) {
       $this->_dirtyFields['priority'] = true;
+    }
+    if (array_key_exists('labels', $values)) {
+      $this->_dirtyFields['labels'] = true;
     }
   }
 
@@ -123,6 +136,15 @@ class PatchAgentIssueRequestModel extends JsonSerializableType
       ];
     }
 
+    if ($this->labels !== null) {
+      foreach ($this->labels ?? [] as $item) {
+        $parts[] = [
+          'name' => 'labels',
+          'contents' => $item
+        ];
+      }
+    }
+
     return $parts;
   }
 
@@ -130,5 +152,6 @@ class PatchAgentIssueRequestModel extends JsonSerializableType
   {
     Validator::validateString($this->title, 'title', minLength: 1, maxLength: 120);
     Validator::validateString($this->qaComment, 'qa_comment', minLength: 1, maxLength: 10000);
+    Validator::validateArray($this->labels, 'labels', maxItems: 20);
   }
 }

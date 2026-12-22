@@ -33,7 +33,8 @@ class LlmListResponseModelTest extends TestCase
                     "is_in_warning_period": true,
                     "is_in_fallback_period": true,
                     "fallback_percentage": 1,
-                    "provider_deprecation_date": "2023-01-01T12:34:56Z"
+                    "provider_deprecation_date": "2023-01-01T12:34:56Z",
+                    "replacement_model": "gpt-4o-mini"
                 },
                 "regional_processing_surcharge": {
                     "multiplier": 1

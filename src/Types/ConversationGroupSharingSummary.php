@@ -16,7 +16,7 @@ use ElevenLabs\Core\Json\JsonProperty;
  *
  * @phpstan-consistent-constructor
  */
-class RealtimeConversationGroupSharingSummary extends JsonSerializableType
+class ConversationGroupSharingSummary extends JsonSerializableType
 {
   use ReflectiveSerialization;
 
@@ -33,7 +33,7 @@ class RealtimeConversationGroupSharingSummary extends JsonSerializableType
   public ?bool $sharedWithEveryone;
 
   /**
-   * @var ?value-of<\ElevenLabs\Types\RealtimeConversationGroupSharingSummaryEveryoneRole>
+   * @var ?value-of<\ElevenLabs\Types\ConversationGroupSharingSummaryEveryoneRole>
    * The preset role every workspace member has, when shared with everyone. None for a workspace custom role.
    */
   #[JsonProperty('everyone_role')]
@@ -43,7 +43,7 @@ class RealtimeConversationGroupSharingSummary extends JsonSerializableType
    * @param array{
    *   peopleCount: int,
    *   sharedWithEveryone?: ?bool,
-   *   everyoneRole?: ?value-of<\ElevenLabs\Types\RealtimeConversationGroupSharingSummaryEveryoneRole>,
+   *   everyoneRole?: ?value-of<\ElevenLabs\Types\ConversationGroupSharingSummaryEveryoneRole>,
    * } $values
    */
   public function __construct(array $values)

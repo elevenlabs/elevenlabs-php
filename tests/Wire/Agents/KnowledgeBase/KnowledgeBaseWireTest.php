@@ -56,7 +56,9 @@ class KnowledgeBaseWireTest extends TestCase
                       "is_creator": true,
                       "creator_name": "test-value",
                       "creator_email": "test-value",
-                      "role": "admin"
+                      "role": "admin",
+                      "anonymous_access_level_override": "admin",
+                      "access_source": "creator"
                   },
                   "folder_parent_id": "test-value",
                   "dependent_agents": [
@@ -66,6 +68,7 @@ class KnowledgeBaseWireTest extends TestCase
                           ],
                           "id": "test-value",
                           "name": "test-value",
+                          "type": "available",
                           "created_at_unix_secs": 1,
                           "access_level": "admin"
                       }
@@ -133,7 +136,7 @@ class KnowledgeBaseWireTest extends TestCase
 
     $getOrCreateRagIndexRequestModel = new \ElevenLabs\Types\GetOrCreateRagIndexRequestModel([
       'documentId' => 'document_id',
-      'createIfMissing' => false,
+      'createIfMissing' => true,
       'model' => $embeddingModelEnum
     ]);
 
@@ -178,7 +181,9 @@ class KnowledgeBaseWireTest extends TestCase
                           "is_creator": true,
                           "creator_name": "test-value",
                           "creator_email": "test-value",
-                          "role": "admin"
+                          "role": "admin",
+                          "anonymous_access_level_override": "admin",
+                          "access_source": "creator"
                       },
                       "folder_parent_id": "test-value",
                       "dependent_agents": [
@@ -188,6 +193,7 @@ class KnowledgeBaseWireTest extends TestCase
                               ],
                               "id": "test-value",
                               "name": "test-value",
+                              "type": "available",
                               "created_at_unix_secs": 1,
                               "access_level": "admin"
                           }

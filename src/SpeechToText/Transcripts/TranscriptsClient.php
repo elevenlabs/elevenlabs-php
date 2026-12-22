@@ -9,6 +9,8 @@ use ElevenLabs\Core\Json\JsonApiRequest;
 use ElevenLabs\Core\Client\HttpMethod;
 use ElevenLabs\Utils\Serializer;
 
+use ElevenLabs\Exceptions\HttpValidationErrorException;
+
 /**
  * Service class containing API endpoint methods.
  *
@@ -69,20 +71,27 @@ class TranscriptsClient extends BaseService
     ?array $options = null
   ): \ElevenLabs\Types\SpeechToTextChunkResponseModel|\ElevenLabs\Types\MultichannelSpeechToTextResponseModel|null {
     $resolvedConfig = $this->getResolvedConfig($this->getConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/speech-to-text/transcripts/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($transcriptionId),
-        method: HttpMethod::GET
-      ),
+
+    $response = $this->sendRequest(
+      'get',
+      '/v1/speech-to-text/transcripts/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($transcriptionId),
+      array_merge([], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = \ElevenLabs\Core\Json\JsonDeserializer::deserializeUnion(
-        $this->decodeJson($data),
+        $this->decodeJson($body),
         new \ElevenLabs\Core\Types\Union(
           \ElevenLabs\Types\SpeechToTextChunkResponseModel::class,
           \ElevenLabs\Types\MultichannelSpeechToTextResponseModel::class
@@ -116,19 +125,26 @@ class TranscriptsClient extends BaseService
   public function delete(string $transcriptionId, ?array $options = null): mixed
   {
     $resolvedConfig = $this->getResolvedConfig($this->deleteConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/speech-to-text/transcripts/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($transcriptionId),
-        method: HttpMethod::DELETE
-      ),
+
+    $response = $this->sendRequest(
+      'delete',
+      '/v1/speech-to-text/transcripts/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($transcriptionId),
+      array_merge([], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = $this->decodeJson($data);
+      $result = $this->decodeJson($body);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",

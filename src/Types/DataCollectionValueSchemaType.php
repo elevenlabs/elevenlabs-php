@@ -42,8 +42,8 @@ class DataCollectionValueSchemaType extends JsonSerializableType
   {
     $mappedValues = [];
     foreach ($values as $value) {
-      if ($value instanceof \ElevenLabs\Types\Type13) {
-        $mappedValues['type13'] = $value;
+      if ($value instanceof \ElevenLabs\Types\Type14) {
+        $mappedValues['type14'] = $value;
       }
       if (is_array($value) && array_is_list($value)) {
         $mappedValues['array'] = $value;
@@ -54,11 +54,11 @@ class DataCollectionValueSchemaType extends JsonSerializableType
 
   // Check presence methods
   /**
-   * Check if this DataCollectionValueSchemaType contains a \ElevenLabs\Types\Type13
+   * Check if this DataCollectionValueSchemaType contains a \ElevenLabs\Types\Type14
    */
-  public function hasType13(): bool
+  public function hasType14(): bool
   {
-    return isset($this->values['type13']);
+    return isset($this->values['type14']);
   }
 
   /**
@@ -71,12 +71,12 @@ class DataCollectionValueSchemaType extends JsonSerializableType
 
   // Getter methods
   /**
-   * Get the \ElevenLabs\Types\Type13 value if present
-   * @return \ElevenLabs\Types\Type13|null
+   * Get the \ElevenLabs\Types\Type14 value if present
+   * @return \ElevenLabs\Types\Type14|null
    */
-  public function getType13(): ?\ElevenLabs\Types\Type13
+  public function getType14(): ?\ElevenLabs\Types\Type14
   {
-    return $this->values['type13'] ?? null;
+    return $this->values['type14'] ?? null;
   }
 
   /**
@@ -110,9 +110,9 @@ class DataCollectionValueSchemaType extends JsonSerializableType
     // Try each type and collect successful matches
     if (
       (is_string($data) || is_int($data)) &&
-      ($enumValue = \ElevenLabs\Types\Type13::tryFrom($data)) !== null
+      ($enumValue = \ElevenLabs\Types\Type14::tryFrom($data)) !== null
     ) {
-      $matches['type13'] = $enumValue;
+      $matches['type14'] = $enumValue;
     }
 
     if (is_array($data) && array_is_list($data)) {

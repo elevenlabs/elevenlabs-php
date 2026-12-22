@@ -10,6 +10,8 @@ use ElevenLabs\Core\Client\HttpMethod;
 use ElevenLabs\Utils\Serializer;
 use ElevenLabs\Utils\Validator;
 
+use ElevenLabs\Exceptions\HttpValidationErrorException;
+
 /**
  * Service class containing API endpoint methods.
  *
@@ -149,24 +151,35 @@ class PhoneNumbersClient extends BaseService
     $branchId = $request->branchId;
 
     $resolvedConfig = $this->getResolvedConfig($this->listConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/phone-numbers',
-        method: HttpMethod::GET,
-        query: [
-          'provider' => $provider,
-          'agent_id' => $agentId,
-          'branch_id' => $branchId
-        ]
+
+    $response = $this->sendRequest(
+      'get',
+      '/v1/convai/phone-numbers',
+      array_merge(
+        [
+          'query' => [
+            'provider' => $provider,
+            'agent_id' => $agentId,
+            'branch_id' => $branchId
+          ]
+        ],
+        ['http_errors' => false]
       ),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
+        $body,
         \ElevenLabs\Agents\PhoneNumbers\Types\ListPhoneNumbersResponseItem::class . '[]'
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
@@ -199,20 +212,26 @@ class PhoneNumbersClient extends BaseService
     ?array $options = null
   ): ?\ElevenLabs\Types\CreatePhoneNumberResponseModel {
     $resolvedConfig = $this->getResolvedConfig($this->createConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/phone-numbers',
-        method: HttpMethod::POST,
-        body: $request
-      ),
+
+    $response = $this->sendRequest(
+      'post',
+      '/v1/convai/phone-numbers',
+      array_merge(['json' => $request], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
+        $body,
         \ElevenLabs\Types\CreatePhoneNumberResponseModel::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
@@ -245,20 +264,27 @@ class PhoneNumbersClient extends BaseService
     ?array $options = null
   ): ?\ElevenLabs\Agents\PhoneNumbers\Types\GetPhoneNumbersResponse {
     $resolvedConfig = $this->getResolvedConfig($this->getConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/phone-numbers/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($phoneNumberId),
-        method: HttpMethod::GET
-      ),
+
+    $response = $this->sendRequest(
+      'get',
+      '/v1/convai/phone-numbers/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($phoneNumberId),
+      array_merge([], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = \ElevenLabs\Agents\PhoneNumbers\Types\GetPhoneNumbersResponse::fromArray(
-        $this->decodeJson($data)
+        $this->decodeJson($body)
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
@@ -294,21 +320,27 @@ class PhoneNumbersClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->updateConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/phone-numbers/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($phoneNumberId),
-        method: HttpMethod::PATCH,
-        body: $request
-      ),
+
+    $response = $this->sendRequest(
+      'patch',
+      '/v1/convai/phone-numbers/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($phoneNumberId),
+      array_merge(['json' => $request], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = \ElevenLabs\Agents\PhoneNumbers\Types\UpdatePhoneNumbersResponse::fromArray(
-        $this->decodeJson($data)
+        $this->decodeJson($body)
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
@@ -338,19 +370,26 @@ class PhoneNumbersClient extends BaseService
   public function delete(string $phoneNumberId, ?array $options = null): mixed
   {
     $resolvedConfig = $this->getResolvedConfig($this->deleteConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/phone-numbers/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($phoneNumberId),
-        method: HttpMethod::DELETE
-      ),
+
+    $response = $this->sendRequest(
+      'delete',
+      '/v1/convai/phone-numbers/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($phoneNumberId),
+      array_merge([], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = $this->decodeJson($data);
+      $result = $this->decodeJson($body);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -398,32 +437,43 @@ class PhoneNumbersClient extends BaseService
     Validator::validateString($phoneNumber, 'phone_number', maxLength: 100);
 
     $resolvedConfig = $this->getResolvedConfig($this->listV2Config, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/v2/phone-numbers',
-        method: HttpMethod::GET,
-        query: [
-          'page_size' => $pageSize,
-          'search' => $search,
-          'label' => $label,
-          'phone_number' => $phoneNumber,
-          'provider' => $provider,
-          'supports_outbound' => $supportsOutbound,
-          'agent_id' => $agentId,
-          'branch_id' => $branchId,
-          'sort_by' => $sortBy,
-          'sort_direction' => $sortDirection,
-          'cursor' => $cursor
-        ]
+
+    $response = $this->sendRequest(
+      'get',
+      '/v1/convai/v2/phone-numbers',
+      array_merge(
+        [
+          'query' => [
+            'page_size' => $pageSize,
+            'search' => $search,
+            'label' => $label,
+            'phone_number' => $phoneNumber,
+            'provider' => $provider,
+            'supports_outbound' => $supportsOutbound,
+            'agent_id' => $agentId,
+            'branch_id' => $branchId,
+            'sort_by' => $sortBy,
+            'sort_direction' => $sortDirection,
+            'cursor' => $cursor
+          ]
+        ],
+        ['http_errors' => false]
       ),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
+        $body,
         \ElevenLabs\Types\GetPhoneNumbersPageResponseModel::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
@@ -463,24 +513,35 @@ class PhoneNumbersClient extends BaseService
     Validator::validateNumber($pageSize, 'page_size', min: 1, max: 20);
 
     $resolvedConfig = $this->getResolvedConfig($this->getSipMessagesConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/phone-numbers/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($phoneNumberId) .
-          '/sip-messages',
-        method: HttpMethod::GET,
-        query: [
-          'page_size' => $pageSize,
-          'cursor' => $cursor
-        ]
+
+    $response = $this->sendRequest(
+      'get',
+      '/v1/convai/phone-numbers/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($phoneNumberId) .
+        '/sip-messages',
+      array_merge(
+        [
+          'query' => [
+            'page_size' => $pageSize,
+            'cursor' => $cursor
+          ]
+        ],
+        ['http_errors' => false]
       ),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\GetSipLogMessagesResponse::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\GetSipLogMessagesResponse::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",

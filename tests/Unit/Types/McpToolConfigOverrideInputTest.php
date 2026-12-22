@@ -37,6 +37,7 @@ class McpToolConfigOverrideInputTest extends TestCase
         ],
         "input_overrides": {
             "key": {
+                "source": "constant",
                 "constant_value": "test-value"
             }
         },

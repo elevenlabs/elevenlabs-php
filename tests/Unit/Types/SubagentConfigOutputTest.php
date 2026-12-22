@@ -26,6 +26,7 @@ class SubagentConfigOutputTest extends TestCase
                         "key": "test-value"
                     },
                     "is_omitted": true,
+                    "type": "object",
                     "required": [
                         "test-value"
                     ]

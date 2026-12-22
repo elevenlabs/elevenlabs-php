@@ -9,6 +9,8 @@ use ElevenLabs\Core\Json\JsonApiRequest;
 use ElevenLabs\Core\Client\HttpMethod;
 use ElevenLabs\Utils\Serializer;
 
+use ElevenLabs\Exceptions\HttpValidationErrorException;
+
 /**
  * Service class containing API endpoint methods.
  *
@@ -67,19 +69,26 @@ class CaptchaClient extends BaseService
   public function get(string $voiceId, ?array $options = null): \Psr\Http\Message\StreamInterface
   {
     $resolvedConfig = $this->getResolvedConfig($this->getConfig, $options);
-    $response = $this->sendBinaryStreamJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/voices/pvc/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($voiceId) .
-          '/captcha',
-        method: HttpMethod::GET
-      ),
+
+    $response = $this->sendBinaryStreamRequest(
+      'get',
+      '/v1/voices/pvc/' . \ElevenLabs\Core\Client\RawClient::encodePathParam($voiceId) . '/captcha',
+      array_merge([], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody();
 
-    return $data;
+    $body = $response->getBody();
+
+    if ($response->getStatusCode() >= 300) {
+      $this->handleErrorResponse($response, $body->getContents(), [
+        422 => [
+          'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+          'exceptionClass' => HttpValidationErrorException::class
+        ]
+      ]);
+    }
+
+    return $body;
   }
 
   /**
@@ -107,17 +116,26 @@ class CaptchaClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->verifyConfig, $options);
+
     $response = $this->sendRequest(
       'post',
       '/v1/voices/pvc/' . \ElevenLabs\Core\Client\RawClient::encodePathParam($voiceId) . '/captcha',
-      ['multipart' => $request->toMultipart()],
+      array_merge(['multipart' => $request->toMultipart()], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
+        $body,
         \ElevenLabs\Types\VerifyPvcVoiceCaptchaResponseModel::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {

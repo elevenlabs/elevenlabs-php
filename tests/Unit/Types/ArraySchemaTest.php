@@ -18,6 +18,7 @@ class ArraySchemaTest extends TestCase
         "items": {
             "title": "test-value",
             "description": "test-value",
+            "type": "string",
             "enum": [
                 "test-value"
             ]

@@ -9,6 +9,8 @@ use ElevenLabs\Core\Json\JsonApiRequest;
 use ElevenLabs\Core\Client\HttpMethod;
 use ElevenLabs\Utils\Serializer;
 
+use ElevenLabs\Exceptions\HttpValidationErrorException;
+
 /**
  * Service class containing API endpoint methods.
  *
@@ -99,20 +101,27 @@ class SnapshotsClient extends BaseService
     ?array $options = null
   ): ?\ElevenLabs\Types\ProjectSnapshotsResponse {
     $resolvedConfig = $this->getResolvedConfig($this->listConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/studio/projects/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($projectId) .
-          '/snapshots',
-        method: HttpMethod::GET
-      ),
+
+    $response = $this->sendRequest(
+      'get',
+      '/v1/studio/projects/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($projectId) .
+        '/snapshots',
+      array_merge([], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\ProjectSnapshotsResponse::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\ProjectSnapshotsResponse::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -145,22 +154,29 @@ class SnapshotsClient extends BaseService
     ?array $options = null
   ): ?\ElevenLabs\Types\ProjectSnapshotExtendedResponseModel {
     $resolvedConfig = $this->getResolvedConfig($this->getConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/studio/projects/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($projectId) .
-          '/snapshots/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($projectSnapshotId),
-        method: HttpMethod::GET
-      ),
+
+    $response = $this->sendRequest(
+      'get',
+      '/v1/studio/projects/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($projectId) .
+        '/snapshots/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($projectSnapshotId),
+      array_merge([], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
+        $body,
         \ElevenLabs\Types\ProjectSnapshotExtendedResponseModel::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
@@ -199,22 +215,30 @@ class SnapshotsClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->streamConfig, $options);
-    $response = $this->sendBinaryStreamJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/studio/projects/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($projectId) .
-          '/snapshots/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($projectSnapshotId) .
-          '/stream',
-        method: HttpMethod::POST,
-        body: $request
-      ),
+
+    $response = $this->sendBinaryStreamRequest(
+      'post',
+      '/v1/studio/projects/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($projectId) .
+        '/snapshots/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($projectSnapshotId) .
+        '/stream',
+      array_merge(['json' => $request], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody();
 
-    return $data;
+    $body = $response->getBody();
+
+    if ($response->getStatusCode() >= 300) {
+      $this->handleErrorResponse($response, $body->getContents(), [
+        422 => [
+          'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+          'exceptionClass' => HttpValidationErrorException::class
+        ]
+      ]);
+    }
+
+    return $body;
   }
 
   /**
@@ -240,20 +264,29 @@ class SnapshotsClient extends BaseService
     ?array $options = null
   ): \Psr\Http\Message\StreamInterface {
     $resolvedConfig = $this->getResolvedConfig($this->streamArchiveConfig, $options);
-    $response = $this->sendBinaryStreamJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/studio/projects/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($projectId) .
-          '/snapshots/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($projectSnapshotId) .
-          '/archive',
-        method: HttpMethod::POST
-      ),
+
+    $response = $this->sendBinaryStreamRequest(
+      'post',
+      '/v1/studio/projects/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($projectId) .
+        '/snapshots/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($projectSnapshotId) .
+        '/archive',
+      array_merge([], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody();
 
-    return $data;
+    $body = $response->getBody();
+
+    if ($response->getStatusCode() >= 300) {
+      $this->handleErrorResponse($response, $body->getContents(), [
+        422 => [
+          'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+          'exceptionClass' => HttpValidationErrorException::class
+        ]
+      ]);
+    }
+
+    return $body;
   }
 }

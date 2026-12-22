@@ -32,6 +32,7 @@ class SubmitCampaignRecipientTest extends TestCase
             },
             "user_id": "test-value",
             "source_info": {
+                "source": "unknown",
                 "version": "test-value"
             },
             "branch_id": "test-value",

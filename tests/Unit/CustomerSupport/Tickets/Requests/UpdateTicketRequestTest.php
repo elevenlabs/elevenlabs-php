@@ -21,9 +21,11 @@ class UpdateTicketRequestTest extends TestCase
             "test-value"
         ],
         "assignee": {
+            "type": "ai_agent",
             "id": "test-value"
         },
         "secondary_assignee": {
+            "type": "ai_agent",
             "id": "test-value"
         },
         "subscribers": [

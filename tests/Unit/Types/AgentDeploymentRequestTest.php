@@ -16,6 +16,7 @@ class AgentDeploymentRequestTest extends TestCase
             {
                 "branch_id": "test-value",
                 "deployment_strategy": {
+                    "type": "percentage",
                     "traffic_percentage": 0
                 }
             }

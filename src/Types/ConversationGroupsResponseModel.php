@@ -15,16 +15,16 @@ use ElevenLabs\Core\Types\ArrayType;
  *
  * @phpstan-consistent-constructor
  */
-class RealtimeConversationGroupsResponseModel extends JsonSerializableType
+class ConversationGroupsResponseModel extends JsonSerializableType
 {
   use ReflectiveSerialization;
 
   /**
-   * @var \ElevenLabs\Types\RealtimeConversationGroupResponseModel[]
+   * @var \ElevenLabs\Types\ConversationGroupResponseModel[]
    */
   #[
     JsonProperty('conversation_groups', required: true),
-    ArrayType([\ElevenLabs\Types\RealtimeConversationGroupResponseModel::class])
+    ArrayType([\ElevenLabs\Types\ConversationGroupResponseModel::class])
   ]
   public array $conversationGroups;
 
@@ -42,7 +42,7 @@ class RealtimeConversationGroupsResponseModel extends JsonSerializableType
 
   /**
    * @param array{
-   *   conversationGroups: \ElevenLabs\Types\RealtimeConversationGroupResponseModel[],
+   *   conversationGroups: \ElevenLabs\Types\ConversationGroupResponseModel[],
    *   nextCursor?: ?string,
    *   hasMore?: ?bool,
    * } $values

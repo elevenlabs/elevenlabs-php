@@ -18,6 +18,9 @@ class CustomGuardrailOutputTest extends TestCase
                     "is_enabled": true,
                     "name": "test-value",
                     "prompt": "test-value",
+                    "execution_mode": "streaming",
+                    "model": "gemini-2.5-flash-lite",
+                    "service_tier": "standard",
                     "history_message_count": 0,
                     "include_rationale": true,
                     "evaluate_full_response_only": true

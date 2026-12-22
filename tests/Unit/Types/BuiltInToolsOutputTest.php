@@ -23,6 +23,7 @@ class BuiltInToolsOutputTest extends TestCase
             "pre_tool_speech": "auto",
             "assignments": [
                 {
+                    "source": "response",
                     "dynamic_variable": "test-value",
                     "value_path": "test-value",
                     "sanitize": true,
@@ -52,6 +53,7 @@ class BuiltInToolsOutputTest extends TestCase
             "pre_tool_speech": "auto",
             "assignments": [
                 {
+                    "source": "response",
                     "dynamic_variable": "test-value",
                     "value_path": "test-value",
                     "sanitize": true,
@@ -81,6 +83,7 @@ class BuiltInToolsOutputTest extends TestCase
             "pre_tool_speech": "auto",
             "assignments": [
                 {
+                    "source": "response",
                     "dynamic_variable": "test-value",
                     "value_path": "test-value",
                     "sanitize": true,
@@ -110,6 +113,7 @@ class BuiltInToolsOutputTest extends TestCase
             "pre_tool_speech": "auto",
             "assignments": [
                 {
+                    "source": "response",
                     "dynamic_variable": "test-value",
                     "value_path": "test-value",
                     "sanitize": true,
@@ -139,6 +143,7 @@ class BuiltInToolsOutputTest extends TestCase
             "pre_tool_speech": "auto",
             "assignments": [
                 {
+                    "source": "response",
                     "dynamic_variable": "test-value",
                     "value_path": "test-value",
                     "sanitize": true,
@@ -168,6 +173,7 @@ class BuiltInToolsOutputTest extends TestCase
             "pre_tool_speech": "auto",
             "assignments": [
                 {
+                    "source": "response",
                     "dynamic_variable": "test-value",
                     "value_path": "test-value",
                     "sanitize": true,
@@ -197,6 +203,7 @@ class BuiltInToolsOutputTest extends TestCase
             "pre_tool_speech": "auto",
             "assignments": [
                 {
+                    "source": "response",
                     "dynamic_variable": "test-value",
                     "value_path": "test-value",
                     "sanitize": true,
@@ -226,6 +233,7 @@ class BuiltInToolsOutputTest extends TestCase
             "pre_tool_speech": "auto",
             "assignments": [
                 {
+                    "source": "response",
                     "dynamic_variable": "test-value",
                     "value_path": "test-value",
                     "sanitize": true,

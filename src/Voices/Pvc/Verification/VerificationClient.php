@@ -7,6 +7,8 @@ namespace ElevenLabs\Voices\Pvc\Verification;
 use ElevenLabs\Services\BaseService;
 use ElevenLabs\Utils\Serializer;
 
+use ElevenLabs\Exceptions\HttpValidationErrorException;
+
 use ElevenLabs\Voices\Pvc\Verification\Captcha\CaptchaClient;
 
 /**
@@ -66,19 +68,28 @@ class VerificationClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->requestConfig, $options);
+
     $response = $this->sendRequest(
       'post',
       '/v1/voices/pvc/' .
         \ElevenLabs\Core\Client\RawClient::encodePathParam($voiceId) .
         '/verification',
-      ['multipart' => $request->toMultipart()],
+      array_merge(['multipart' => $request->toMultipart()], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
+        $body,
         \ElevenLabs\Types\RequestPvcManualVerificationResponseModel::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {

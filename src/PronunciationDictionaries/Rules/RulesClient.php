@@ -9,6 +9,8 @@ use ElevenLabs\Core\Json\JsonApiRequest;
 use ElevenLabs\Core\Client\HttpMethod;
 use ElevenLabs\Utils\Serializer;
 
+use ElevenLabs\Exceptions\HttpValidationErrorException;
+
 /**
  * Service class containing API endpoint methods.
  *
@@ -88,22 +90,28 @@ class RulesClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->setConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/pronunciation-dictionaries/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($pronunciationDictionaryId) .
-          '/set-rules',
-        method: HttpMethod::POST,
-        body: $request
-      ),
+
+    $response = $this->sendRequest(
+      'post',
+      '/v1/pronunciation-dictionaries/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($pronunciationDictionaryId) .
+        '/set-rules',
+      array_merge(['json' => $request], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
+        $body,
         \ElevenLabs\Types\PronunciationDictionaryRulesResponseModel::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
@@ -140,22 +148,28 @@ class RulesClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->addConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/pronunciation-dictionaries/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($pronunciationDictionaryId) .
-          '/add-rules',
-        method: HttpMethod::POST,
-        body: $request
-      ),
+
+    $response = $this->sendRequest(
+      'post',
+      '/v1/pronunciation-dictionaries/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($pronunciationDictionaryId) .
+        '/add-rules',
+      array_merge(['json' => $request], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
+        $body,
         \ElevenLabs\Types\PronunciationDictionaryRulesResponseModel::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
@@ -192,22 +206,28 @@ class RulesClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->removeConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/pronunciation-dictionaries/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($pronunciationDictionaryId) .
-          '/remove-rules',
-        method: HttpMethod::POST,
-        body: $request
-      ),
+
+    $response = $this->sendRequest(
+      'post',
+      '/v1/pronunciation-dictionaries/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($pronunciationDictionaryId) .
+        '/remove-rules',
+      array_merge(['json' => $request], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
+        $body,
         \ElevenLabs\Types\PronunciationDictionaryRulesResponseModel::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {

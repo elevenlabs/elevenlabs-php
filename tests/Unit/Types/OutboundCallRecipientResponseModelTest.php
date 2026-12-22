@@ -32,6 +32,7 @@ class OutboundCallRecipientResponseModelTest extends TestCase
             },
             "user_id": "test-value",
             "source_info": {
+                "source": "unknown",
                 "version": "test-value"
             },
             "branch_id": "test-value",
@@ -47,6 +48,8 @@ class OutboundCallRecipientResponseModelTest extends TestCase
                 "key": "test-value"
             },
             "tool_mock_config": {
+                "mocking_strategy": "all",
+                "fallback_strategy": "call_real_tool",
                 "mocked_tool_names": [
                     "test-value"
                 ]

@@ -28,6 +28,7 @@ class SecretsWireTest extends TestCase
                           {
                               "id": "test-value",
                               "name": "test-value",
+                              "type": "available",
                               "created_at_unix_secs": 1,
                               "access_level": "admin"
                           }
@@ -40,6 +41,7 @@ class SecretsWireTest extends TestCase
                               ],
                               "id": "test-value",
                               "name": "test-value",
+                              "type": "available",
                               "created_at_unix_secs": 1,
                               "access_level": "admin"
                           }
@@ -59,8 +61,8 @@ class SecretsWireTest extends TestCase
     $sdk = new ElevenLabs(options: ['client' => $transport]);
     $sdk->agents->secrets->list(
       request: new \ElevenLabs\Agents\Secrets\Requests\ListSecretsRequest([
-        'pageSize' => 33,
-        'dependencyLimit' => 41,
+        'pageSize' => 62,
+        'dependencyLimit' => 24,
         'search' => 'search',
         'includeDependencies' => true,
         'cursor' => 'cursor'
@@ -124,6 +126,7 @@ class SecretsWireTest extends TestCase
                   {
                       "id": "test-value",
                       "name": "test-value",
+                      "type": "available",
                       "created_at_unix_secs": 1,
                       "access_level": "admin"
                   }
@@ -136,6 +139,7 @@ class SecretsWireTest extends TestCase
                       ],
                       "id": "test-value",
                       "name": "test-value",
+                      "type": "available",
                       "created_at_unix_secs": 1,
                       "access_level": "admin"
                   }
@@ -154,6 +158,7 @@ class SecretsWireTest extends TestCase
                   {
                       "id": "test-value",
                       "name": "test-value",
+                      "type": "available",
                       "created_at_unix_secs": 1,
                       "access_level": "admin"
                   }
@@ -236,6 +241,7 @@ class SecretsWireTest extends TestCase
               {
                   "id": "test-value",
                   "name": "test-value",
+                  "type": "available",
                   "created_at_unix_secs": 1,
                   "access_level": "admin"
               }

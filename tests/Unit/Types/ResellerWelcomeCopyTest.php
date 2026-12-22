@@ -16,11 +16,13 @@ class ResellerWelcomeCopyTest extends TestCase
             {
                 "label": [
                     {
+                        "type": "text",
                         "value": "test-value"
                     }
                 ],
                 "value": [
                     {
+                        "type": "text",
                         "value": "test-value"
                     }
                 ]
@@ -28,36 +30,43 @@ class ResellerWelcomeCopyTest extends TestCase
         ],
         "subject": [
             {
+                "type": "text",
                 "value": "test-value"
             }
         ],
         "heading": [
             {
+                "type": "text",
                 "value": "test-value"
             }
         ],
         "greeting": [
             {
+                "type": "text",
                 "value": "test-value"
             }
         ],
         "intro": [
             {
+                "type": "text",
                 "value": "test-value"
             }
         ],
         "body": [
             {
+                "type": "text",
                 "value": "test-value"
             }
         ],
         "cta_label": [
             {
+                "type": "text",
                 "value": "test-value"
             }
         ],
         "closing": [
             {
+                "type": "text",
                 "value": "test-value"
             }
         ]

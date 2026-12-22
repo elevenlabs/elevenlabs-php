@@ -10,6 +10,8 @@ use ElevenLabs\Core\Client\HttpMethod;
 use ElevenLabs\Utils\Serializer;
 use ElevenLabs\Utils\Validator;
 
+use ElevenLabs\Exceptions\HttpValidationErrorException;
+
 /**
  * Service class containing API endpoint methods.
  *
@@ -65,28 +67,39 @@ class AuditLogsClient extends BaseService
     Validator::validateNumber($limit, 'limit', min: 1, max: 100);
 
     $resolvedConfig = $this->getResolvedConfig($this->listConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/workspace/audit-logs',
-        method: HttpMethod::GET,
-        query: [
-          'limit' => $limit,
-          'cursor' => $cursor,
-          'time_from_unix_ms' => $timeFromUnixMs,
-          'time_to_unix_ms' => $timeToUnixMs,
-          'actor_uid' => $actorUid,
-          'class_name' => $className,
-          'activity_name' => $activityName
-        ]
+
+    $response = $this->sendRequest(
+      'get',
+      '/v1/workspace/audit-logs',
+      array_merge(
+        [
+          'query' => [
+            'limit' => $limit,
+            'cursor' => $cursor,
+            'time_from_unix_ms' => $timeFromUnixMs,
+            'time_to_unix_ms' => $timeToUnixMs,
+            'actor_uid' => $actorUid,
+            'class_name' => $className,
+            'activity_name' => $activityName
+          ]
+        ],
+        ['http_errors' => false]
       ),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
+        $body,
         \ElevenLabs\Types\WorkspaceAuditLogsPageResponse::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {

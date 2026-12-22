@@ -38,6 +38,7 @@ class ConversationHistoryTranscriptCommonModelInputTest extends TestCase
                 "params_as_json": "test-value",
                 "tool_has_been_called": true,
                 "tool_details": {
+                    "type": "webhook",
                     "method": "test-value",
                     "url": "test-value",
                     "headers": {
@@ -64,7 +65,8 @@ class ConversationHistoryTranscriptCommonModelInputTest extends TestCase
                 "tool_has_been_called": true,
                 "tool_latency_secs": 1,
                 "error_type": "test-value",
-                "raw_error_message": "test-value"
+                "raw_error_message": "test-value",
+                "type": "client"
             }
         ],
         "feedback": {
@@ -135,6 +137,7 @@ class ConversationHistoryTranscriptCommonModelInputTest extends TestCase
                 "guardrail_name": "test-value",
                 "execution_mode": "streaming",
                 "guardrail_details": {
+                    "type": "llm",
                     "rationale": "test-value"
                 }
             }

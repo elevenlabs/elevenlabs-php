@@ -64,7 +64,7 @@ class ProductsWireTest extends TestCase
     $sdk->reception->products->list(
       request: new \ElevenLabs\Reception\Products\Requests\ListProductsRequest([
         'group' => 'group',
-        'isActive' => true,
+        'isActive' => false,
         'xiWorkspaceId' => 'xi-workspace-id'
       ])
     );
@@ -131,16 +131,16 @@ class ProductsWireTest extends TestCase
 
     $receptionIntakeQuestion = new \ElevenLabs\Types\ReceptionIntakeQuestion([
       'id' => 'intakeq_4801jx8k3m5n7p9q2r4s6t8v0w2y',
-      'label' => 'sedreprehend',
+      'label' => 'do tempor v',
       'kind' => $intakeQuestionKind,
       'options' => [],
-      'required' => false,
+      'required' => true,
       'isActive' => true
     ]);
 
     $receptionGroupMembership = new \ElevenLabs\Types\ReceptionGroupMembership([
-      'label' => 'tempor reprehen',
-      'rank' => 0
+      'label' => 'dolor offici',
+      'rank' => 4
     ]);
 
     $orderFulfillmentType = \ElevenLabs\Types\OrderFulfillmentType::Pickup->value;
@@ -150,10 +150,10 @@ class ProductsWireTest extends TestCase
       'pricingMode' => $pricingMode,
       'intakeQuestions' => [],
       'groups' => [],
-      'ungroupedRank' => 2,
-      'name' => 'cupidata',
-      'description' => 'laboris',
-      'price' => 7.94,
+      'ungroupedRank' => 4,
+      'name' => 'proident eiusm',
+      'description' => 'adDuis',
+      'price' => 6.81,
       'isActive' => true,
       'orderable' => true,
       'allowedFulfillmentTypes' => [],
@@ -289,16 +289,16 @@ class ProductsWireTest extends TestCase
 
     $receptionIntakeQuestion = new \ElevenLabs\Types\ReceptionIntakeQuestion([
       'id' => 'intakeq_4801jx8k3m5n7p9q2r4s6t8v0w2y',
-      'label' => 'sedreprehend',
+      'label' => 'do tempor v',
       'kind' => $intakeQuestionKind,
       'options' => [],
-      'required' => false,
+      'required' => true,
       'isActive' => true
     ]);
 
     $receptionGroupMembership = new \ElevenLabs\Types\ReceptionGroupMembership([
-      'label' => 'tempor reprehen',
-      'rank' => 0
+      'label' => 'dolor offici',
+      'rank' => 4
     ]);
 
     $orderFulfillmentType = \ElevenLabs\Types\OrderFulfillmentType::Pickup->value;
@@ -308,12 +308,12 @@ class ProductsWireTest extends TestCase
       'pricingMode' => $pricingMode,
       'intakeQuestions' => [],
       'groups' => [],
-      'ungroupedRank' => 5,
-      'name' => 'Excepte',
-      'description' => 'nisi ad ',
-      'price' => 6.41,
-      'isActive' => true,
-      'orderable' => true,
+      'ungroupedRank' => 9,
+      'name' => 'ex al',
+      'description' => 'sit ea in d',
+      'price' => 2.63,
+      'isActive' => false,
+      'orderable' => false,
       'allowedFulfillmentTypes' => [],
       'locationIds' => [],
       'trackQuantity' => true

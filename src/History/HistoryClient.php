@@ -9,6 +9,10 @@ use ElevenLabs\Core\Json\JsonApiRequest;
 use ElevenLabs\Core\Client\HttpMethod;
 use ElevenLabs\Utils\Serializer;
 
+use ElevenLabs\Exceptions\HttpValidationErrorException;
+
+use ElevenLabs\Exceptions\DownloadBadRequestResponseException;
+
 /**
  * Service class containing API endpoint methods.
  *
@@ -125,30 +129,41 @@ class HistoryClient extends BaseService
     $sources = $request->sources;
 
     $resolvedConfig = $this->getResolvedConfig($this->listConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/history',
-        method: HttpMethod::GET,
-        query: [
-          'page_size' => $pageSize,
-          'start_after_history_item_id' => $startAfterHistoryItemId,
-          'voice_id' => $voiceId,
-          'model_id' => $modelId,
-          'date_before_unix' => $dateBeforeUnix,
-          'date_after_unix' => $dateAfterUnix,
-          'sort_direction' => $sortDirection,
-          'search' => $search,
-          'source' => $source,
-          'sources' => $sources
-        ]
+
+    $response = $this->sendRequest(
+      'get',
+      '/v1/history',
+      array_merge(
+        [
+          'query' => [
+            'page_size' => $pageSize,
+            'start_after_history_item_id' => $startAfterHistoryItemId,
+            'voice_id' => $voiceId,
+            'model_id' => $modelId,
+            'date_before_unix' => $dateBeforeUnix,
+            'date_after_unix' => $dateAfterUnix,
+            'sort_direction' => $sortDirection,
+            'search' => $search,
+            'source' => $source,
+            'sources' => $sources
+          ]
+        ],
+        ['http_errors' => false]
       ),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\GetSpeechHistoryResponse::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\GetSpeechHistoryResponse::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -179,18 +194,25 @@ class HistoryClient extends BaseService
     ?array $options = null
   ): ?\ElevenLabs\Types\SpeechHistoryItemResponse {
     $resolvedConfig = $this->getResolvedConfig($this->getConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/history/' . \ElevenLabs\Core\Client\RawClient::encodePathParam($historyItemId),
-        method: HttpMethod::GET
-      ),
+
+    $response = $this->sendRequest(
+      'get',
+      '/v1/history/' . \ElevenLabs\Core\Client\RawClient::encodePathParam($historyItemId),
+      array_merge([], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\SpeechHistoryItemResponse::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\SpeechHistoryItemResponse::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -221,18 +243,25 @@ class HistoryClient extends BaseService
     ?array $options = null
   ): ?\ElevenLabs\Types\DeleteHistoryItemResponse {
     $resolvedConfig = $this->getResolvedConfig($this->deleteConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/history/' . \ElevenLabs\Core\Client\RawClient::encodePathParam($historyItemId),
-        method: HttpMethod::DELETE
-      ),
+
+    $response = $this->sendRequest(
+      'delete',
+      '/v1/history/' . \ElevenLabs\Core\Client\RawClient::encodePathParam($historyItemId),
+      array_merge([], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\DeleteHistoryItemResponse::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\DeleteHistoryItemResponse::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -263,19 +292,28 @@ class HistoryClient extends BaseService
     ?array $options = null
   ): \Psr\Http\Message\StreamInterface {
     $resolvedConfig = $this->getResolvedConfig($this->getAudioConfig, $options);
-    $response = $this->sendBinaryStreamJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/history/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($historyItemId) .
-          '/audio',
-        method: HttpMethod::GET
-      ),
+
+    $response = $this->sendBinaryStreamRequest(
+      'get',
+      '/v1/history/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($historyItemId) .
+        '/audio',
+      array_merge([], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody();
 
-    return $data;
+    $body = $response->getBody();
+
+    if ($response->getStatusCode() >= 300) {
+      $this->handleErrorResponse($response, $body->getContents(), [
+        422 => [
+          'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+          'exceptionClass' => HttpValidationErrorException::class
+        ]
+      ]);
+    }
+
+    return $body;
   }
 
   /**
@@ -301,17 +339,30 @@ class HistoryClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->downloadConfig, $options);
-    $response = $this->sendBinaryStreamJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/history/download',
-        method: HttpMethod::POST,
-        body: $request
-      ),
+
+    $response = $this->sendBinaryStreamRequest(
+      'post',
+      '/v1/history/download',
+      array_merge(['json' => $request], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody();
 
-    return $data;
+    $body = $response->getBody();
+
+    if ($response->getStatusCode() >= 300) {
+      $this->handleErrorResponse($response, $body->getContents(), [
+        400 => [
+          'modelClass' => \ElevenLabs\History\Types\DownloadBadRequestResponse::class,
+          'exceptionClass' => DownloadBadRequestResponseException::class
+        ],
+
+        422 => [
+          'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+          'exceptionClass' => HttpValidationErrorException::class
+        ]
+      ]);
+    }
+
+    return $body;
   }
 }

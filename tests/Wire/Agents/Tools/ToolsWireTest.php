@@ -22,13 +22,22 @@ class ToolsWireTest extends TestCase
               {
                   "id": "test-value",
                   "tool_config": {
+                      "type": "webhook",
                       "name": "test-value",
                       "description": "test-value",
                       "response_timeout_secs": 5,
                       "disable_interruptions": true,
+                      "interruption_mode": "allow",
                       "force_pre_tool_speech": true,
+                      "pre_tool_speech": "auto",
+                      "tool_call_sound": "typing",
+                      "tool_call_sound_behavior": "auto",
+                      "tool_error_handling_mode": "auto",
+                      "execution_mode": "immediate",
                       "api_schema": {
                           "url": "test-value",
+                          "method": "GET",
+                          "content_type": "application/json",
                           "auth_resolved_params": [
                               "test-value"
                           ]
@@ -42,7 +51,9 @@ class ToolsWireTest extends TestCase
                       "is_creator": true,
                       "creator_name": "test-value",
                       "creator_email": "test-value",
-                      "role": "admin"
+                      "role": "admin",
+                      "anonymous_access_level_override": "admin",
+                      "access_source": "creator"
                   },
                   "usage_stats": {
                       "total_calls": 1,
@@ -67,7 +78,7 @@ class ToolsWireTest extends TestCase
     $sdk->agents->tools->list(
       request: new \ElevenLabs\Agents\Tools\Requests\ListToolsRequest([
         'search' => 'search',
-        'pageSize' => 77,
+        'pageSize' => 62,
         'showOnlyOwnedDocuments' => true,
         'createdByUserId' => 'created_by_user_id',
         'types' => [],
@@ -95,13 +106,22 @@ class ToolsWireTest extends TestCase
       {
           "id": "test-value",
           "tool_config": {
+              "type": "webhook",
               "name": "test-value",
               "description": "test-value",
               "response_timeout_secs": 5,
               "disable_interruptions": true,
+              "interruption_mode": "allow",
               "force_pre_tool_speech": true,
+              "pre_tool_speech": "auto",
+              "tool_call_sound": "typing",
+              "tool_call_sound_behavior": "auto",
+              "tool_error_handling_mode": "auto",
+              "execution_mode": "immediate",
               "api_schema": {
                   "url": "test-value",
+                  "method": "GET",
+                  "content_type": "application/json",
                   "auth_resolved_params": [
                       "test-value"
                   ]
@@ -156,7 +176,7 @@ class ToolsWireTest extends TestCase
       'dynamicVariable' => 'dynamic_variable',
       'valuePath' => 'value_path',
       'sanitize' => true,
-      'preserveNativeType' => true
+      'preserveNativeType' => false
     ]);
 
     $toolCallSoundType = \ElevenLabs\Types\ToolCallSoundType::Typing->value;
@@ -167,8 +187,8 @@ class ToolsWireTest extends TestCase
 
     $largeResultHandling = new \ElevenLabs\Types\LargeResultHandling([
       'enabled' => false,
-      'maxTextResultLength' => 194144,
-      'maxVoiceResultLength' => 70199
+      'maxTextResultLength' => 244537,
+      'maxVoiceResultLength' => 244626
     ]);
 
     $dynamicVariablesConfig = new \ElevenLabs\Types\DynamicVariablesConfig([
@@ -186,14 +206,14 @@ class ToolsWireTest extends TestCase
     $webhookToolApiSchemaConfigInputMethod =
       \ElevenLabs\Types\WebhookToolApiSchemaConfigInputMethod::Get->value;
 
-    $literalJsonSchemaPropertyType = \ElevenLabs\Types\Type11::Boolean->value;
+    $literalJsonSchemaPropertyType = \ElevenLabs\Types\Type12::Boolean->value;
 
     $allowedValues = new \ElevenLabs\Types\AllowedValues([
       'dynamicVariable' => 'dynamic_variable',
       'skipIfMissing' => false
     ]);
 
-    $literalJsonSchemaPropertyConstantValue = 'aliquip in';
+    $literalJsonSchemaPropertyConstantValue = 'reprehenderit';
 
     $literalJsonSchemaProperty = new \ElevenLabs\Types\LiteralJsonSchemaProperty([
       'type' => $literalJsonSchemaPropertyType,
@@ -204,7 +224,7 @@ class ToolsWireTest extends TestCase
       'allowedValues' => $allowedValues,
       'allowedValuesDynamicVariable' => 'allowed_values_dynamic_variable',
       'constantValue' => $literalJsonSchemaPropertyConstantValue,
-      'isOmitted' => false
+      'isOmitted' => true
     ]);
 
     $queryParamsJsonSchemaInputPropertiesValue = new \ElevenLabs\Types\LiteralJsonSchemaProperty([
@@ -216,7 +236,7 @@ class ToolsWireTest extends TestCase
       'allowedValues' => $allowedValues,
       'allowedValuesDynamicVariable' => 'allowed_values_dynamic_variable',
       'constantValue' => $literalJsonSchemaPropertyConstantValue,
-      'isOmitted' => false
+      'isOmitted' => true
     ]);
 
     $queryParamsJsonSchemaInput = new \ElevenLabs\Types\QueryParamsJsonSchemaInput([
@@ -240,7 +260,7 @@ class ToolsWireTest extends TestCase
         'allowedValues' => $allowedValues,
         'allowedValuesDynamicVariable' => 'allowed_values_dynamic_variable',
         'constantValue' => $literalJsonSchemaPropertyConstantValue,
-        'isOmitted' => false
+        'isOmitted' => true
       ]
     );
 
@@ -263,7 +283,7 @@ class ToolsWireTest extends TestCase
         'allowedValues' => $allowedValues,
         'allowedValuesDynamicVariable' => 'allowed_values_dynamic_variable',
         'constantValue' => $literalJsonSchemaPropertyConstantValue,
-        'isOmitted' => false
+        'isOmitted' => true
       ]
     );
 
@@ -272,7 +292,7 @@ class ToolsWireTest extends TestCase
       'description' => 'description',
       'dynamicVariable' => 'dynamic_variable',
       'constantValue' => [],
-      'isOmitted' => false,
+      'isOmitted' => true,
       'type' => $objectJsonSchemaPropertyInputType,
       'required' => [],
       'properties' => [],
@@ -329,7 +349,7 @@ class ToolsWireTest extends TestCase
       'dynamicVariables' => $dynamicVariablesConfig,
       'executionMode' => $toolExecutionMode,
       'apiSchema' => $webhookToolApiSchemaConfigInput,
-      'followRedirects' => false,
+      'followRedirects' => true,
       'followRedirectsAllowedDomains' => []
     ]);
     $toolRequestModelToolConfig = \ElevenLabs\Types\ToolRequestModelToolConfig::webhook(
@@ -383,13 +403,22 @@ class ToolsWireTest extends TestCase
       {
           "id": "test-value",
           "tool_config": {
+              "type": "webhook",
               "name": "test-value",
               "description": "test-value",
               "response_timeout_secs": 5,
               "disable_interruptions": true,
+              "interruption_mode": "allow",
               "force_pre_tool_speech": true,
+              "pre_tool_speech": "auto",
+              "tool_call_sound": "typing",
+              "tool_call_sound_behavior": "auto",
+              "tool_error_handling_mode": "auto",
+              "execution_mode": "immediate",
               "api_schema": {
                   "url": "test-value",
+                  "method": "GET",
+                  "content_type": "application/json",
                   "auth_resolved_params": [
                       "test-value"
                   ]
@@ -454,13 +483,22 @@ class ToolsWireTest extends TestCase
       {
           "id": "test-value",
           "tool_config": {
+              "type": "webhook",
               "name": "test-value",
               "description": "test-value",
               "response_timeout_secs": 5,
               "disable_interruptions": true,
+              "interruption_mode": "allow",
               "force_pre_tool_speech": true,
+              "pre_tool_speech": "auto",
+              "tool_call_sound": "typing",
+              "tool_call_sound_behavior": "auto",
+              "tool_error_handling_mode": "auto",
+              "execution_mode": "immediate",
               "api_schema": {
                   "url": "test-value",
+                  "method": "GET",
+                  "content_type": "application/json",
                   "auth_resolved_params": [
                       "test-value"
                   ]
@@ -515,7 +553,7 @@ class ToolsWireTest extends TestCase
       'dynamicVariable' => 'dynamic_variable',
       'valuePath' => 'value_path',
       'sanitize' => true,
-      'preserveNativeType' => true
+      'preserveNativeType' => false
     ]);
 
     $toolCallSoundType = \ElevenLabs\Types\ToolCallSoundType::Typing->value;
@@ -526,8 +564,8 @@ class ToolsWireTest extends TestCase
 
     $largeResultHandling = new \ElevenLabs\Types\LargeResultHandling([
       'enabled' => false,
-      'maxTextResultLength' => 194144,
-      'maxVoiceResultLength' => 70199
+      'maxTextResultLength' => 244537,
+      'maxVoiceResultLength' => 244626
     ]);
 
     $dynamicVariablesConfig = new \ElevenLabs\Types\DynamicVariablesConfig([
@@ -545,14 +583,14 @@ class ToolsWireTest extends TestCase
     $webhookToolApiSchemaConfigInputMethod =
       \ElevenLabs\Types\WebhookToolApiSchemaConfigInputMethod::Get->value;
 
-    $literalJsonSchemaPropertyType = \ElevenLabs\Types\Type11::Boolean->value;
+    $literalJsonSchemaPropertyType = \ElevenLabs\Types\Type12::Boolean->value;
 
     $allowedValues = new \ElevenLabs\Types\AllowedValues([
       'dynamicVariable' => 'dynamic_variable',
       'skipIfMissing' => false
     ]);
 
-    $literalJsonSchemaPropertyConstantValue = 'aliquip in';
+    $literalJsonSchemaPropertyConstantValue = 'reprehenderit';
 
     $literalJsonSchemaProperty = new \ElevenLabs\Types\LiteralJsonSchemaProperty([
       'type' => $literalJsonSchemaPropertyType,
@@ -563,7 +601,7 @@ class ToolsWireTest extends TestCase
       'allowedValues' => $allowedValues,
       'allowedValuesDynamicVariable' => 'allowed_values_dynamic_variable',
       'constantValue' => $literalJsonSchemaPropertyConstantValue,
-      'isOmitted' => false
+      'isOmitted' => true
     ]);
 
     $queryParamsJsonSchemaInputPropertiesValue = new \ElevenLabs\Types\LiteralJsonSchemaProperty([
@@ -575,7 +613,7 @@ class ToolsWireTest extends TestCase
       'allowedValues' => $allowedValues,
       'allowedValuesDynamicVariable' => 'allowed_values_dynamic_variable',
       'constantValue' => $literalJsonSchemaPropertyConstantValue,
-      'isOmitted' => false
+      'isOmitted' => true
     ]);
 
     $queryParamsJsonSchemaInput = new \ElevenLabs\Types\QueryParamsJsonSchemaInput([
@@ -599,7 +637,7 @@ class ToolsWireTest extends TestCase
         'allowedValues' => $allowedValues,
         'allowedValuesDynamicVariable' => 'allowed_values_dynamic_variable',
         'constantValue' => $literalJsonSchemaPropertyConstantValue,
-        'isOmitted' => false
+        'isOmitted' => true
       ]
     );
 
@@ -622,7 +660,7 @@ class ToolsWireTest extends TestCase
         'allowedValues' => $allowedValues,
         'allowedValuesDynamicVariable' => 'allowed_values_dynamic_variable',
         'constantValue' => $literalJsonSchemaPropertyConstantValue,
-        'isOmitted' => false
+        'isOmitted' => true
       ]
     );
 
@@ -631,7 +669,7 @@ class ToolsWireTest extends TestCase
       'description' => 'description',
       'dynamicVariable' => 'dynamic_variable',
       'constantValue' => [],
-      'isOmitted' => false,
+      'isOmitted' => true,
       'type' => $objectJsonSchemaPropertyInputType,
       'required' => [],
       'properties' => [],
@@ -688,7 +726,7 @@ class ToolsWireTest extends TestCase
       'dynamicVariables' => $dynamicVariablesConfig,
       'executionMode' => $toolExecutionMode,
       'apiSchema' => $webhookToolApiSchemaConfigInput,
-      'followRedirects' => false,
+      'followRedirects' => true,
       'followRedirectsAllowedDomains' => []
     ]);
     $toolRequestModelToolConfig = \ElevenLabs\Types\ToolRequestModelToolConfig::webhook(
@@ -772,6 +810,7 @@ class ToolsWireTest extends TestCase
                   ],
                   "id": "test-value",
                   "name": "test-value",
+                  "type": "available",
                   "created_at_unix_secs": 1,
                   "access_level": "admin"
               }

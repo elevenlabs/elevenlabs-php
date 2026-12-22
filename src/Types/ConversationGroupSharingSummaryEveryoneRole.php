@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace ElevenLabs\Types;
 
-enum RealtimeConversationGroupSharingSummaryEveryoneRole: string
+enum ConversationGroupSharingSummaryEveryoneRole: string
 {
   case Admin = 'admin';
   case Editor = 'editor';

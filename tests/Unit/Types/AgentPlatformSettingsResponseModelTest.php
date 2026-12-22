@@ -17,8 +17,12 @@ class AgentPlatformSettingsResponseModelTest extends TestCase
                 {
                     "id": "test-value",
                     "name": "test-value",
+                    "type": "prompt",
                     "conversation_goal_prompt": "test-value",
                     "use_knowledge_base": true,
+                    "scope": "conversation",
+                    "llm": "gpt-4o-mini",
+                    "scoring_mode": "binary",
                     "max_score": 1,
                     "score_instructions": "test-value"
                 }
@@ -29,6 +33,7 @@ class AgentPlatformSettingsResponseModelTest extends TestCase
             "placement": "top-left",
             "expandable": "never",
             "avatar": {
+                "type": "orb",
                 "color_1": "test-value",
                 "color_2": "test-value"
             },
@@ -233,6 +238,7 @@ class AgentPlatformSettingsResponseModelTest extends TestCase
                     "additional_version_ids": [
                         "test-value"
                     ],
+                    "scope": "conversation",
                     "weight": 1
                 }
             ],
@@ -240,7 +246,8 @@ class AgentPlatformSettingsResponseModelTest extends TestCase
                 {
                     "source": "user",
                     "analysis_item_id": "test-value",
-                    "version_id": "test-value"
+                    "version_id": "test-value",
+                    "scope": "conversation"
                 }
             ]
         },
@@ -264,6 +271,10 @@ class AgentPlatformSettingsResponseModelTest extends TestCase
             },
             "webhooks": {
                 "post_call_webhook_id": "test-value",
+                "events": [
+                    "transcript"
+                ],
+                "transcript_format": "json",
                 "include_envelope": true,
                 "exclude_transcript": true,
                 "lite_payload": true,
@@ -304,6 +315,9 @@ class AgentPlatformSettingsResponseModelTest extends TestCase
                             "is_enabled": true,
                             "name": "test-value",
                             "prompt": "test-value",
+                            "execution_mode": "streaming",
+                            "model": "gemini-2.5-flash-lite",
+                            "service_tier": "standard",
                             "history_message_count": 0,
                             "include_rationale": true,
                             "evaluate_full_response_only": true
@@ -349,12 +363,16 @@ class AgentPlatformSettingsResponseModelTest extends TestCase
             "zero_retention_mode": true,
             "conversation_history_redaction": {
                 "enabled": true,
+                "entities": [
+                    "name"
+                ],
                 "excluded_data_collection_ids": [
                     "test-value"
                 ]
             },
             "user_memory": {
-                "enabled": true
+                "enabled": true,
+                "scale": "minimal"
             }
         },
         "trust_context": "unknown",
@@ -378,6 +396,7 @@ class AgentPlatformSettingsResponseModelTest extends TestCase
             ],
             "notifiers": [
                 {
+                    "type": "webhook",
                     "webhook_id": "test-value"
                 }
             ]

@@ -64,7 +64,7 @@ class ConversationsWireTest extends TestCase
         'branchId' => 'branch_id',
         'versionId' => 'version_id',
         'environment' => 'environment',
-        'debugEventsRequest' => true
+        'debugEventsRequest' => false
       ])
     );
 
@@ -157,13 +157,13 @@ class ConversationsWireTest extends TestCase
         'visitedAgentBranchIds' => [],
         'triggeredProcedureIds' => [],
         'callSuccessful' => $callSuccessful->value,
-        'callStartBeforeUnix' => 7,
-        'callStartAfterUnix' => 3,
-        'callDurationMinSecs' => 0,
-        'callDurationMaxSecs' => 8,
-        'ratingMax' => 3,
+        'callStartBeforeUnix' => 0,
+        'callStartAfterUnix' => 4,
+        'callDurationMinSecs' => 8,
+        'callDurationMaxSecs' => 5,
+        'ratingMax' => 2,
         'ratingMin' => 2,
-        'hasFeedbackComment' => false,
+        'hasFeedbackComment' => true,
         'userId' => 'user_id',
         'evaluationParams' => [],
         'dataCollectionParams' => [],
@@ -178,7 +178,7 @@ class ConversationsWireTest extends TestCase
         'toolIds' => [],
         'toolIdsSuccessful' => [],
         'toolIdsErrored' => [],
-        'includeInvalidToolCalls' => false,
+        'includeInvalidToolCalls' => true,
         'mainLanguages' => [],
         'phoneNumberIds' => [],
         'whatsappPhoneNumberIds' => [],
@@ -186,7 +186,7 @@ class ConversationsWireTest extends TestCase
         'summaryMode' => $summaryMode->value,
         'search' => 'search',
         'conversationInitiationSource' => $conversationInitiationSource->value,
-        'textOnly' => false,
+        'textOnly' => true,
         'conversationProductType' => $conversationProductType->value,
         'branchId' => 'branch_id',
         'versionId' => 'version_id',
@@ -292,6 +292,8 @@ class ConversationsWireTest extends TestCase
                   "delete_audio": true
               },
               "feedback": {
+                  "type": "thumbs",
+                  "overall_score": "like",
                   "likes": 1,
                   "dislikes": 1,
                   "rating": 1,
@@ -316,6 +318,7 @@ class ConversationsWireTest extends TestCase
                   "phone_number_id": "test-value",
                   "agent_number": "test-value",
                   "external_number": "test-value",
+                  "call_result": "answered",
                   "type": "twilio",
                   "stream_sid": "test-value",
                   "call_sid": "test-value"
@@ -327,7 +330,8 @@ class ConversationsWireTest extends TestCase
               "campaign": {
                   "campaign_id": "test-value",
                   "campaign_lead_id": "test-value",
-                  "cold_attempt": 1
+                  "cold_attempt": 1,
+                  "conversation_type": "initial"
               },
               "termination_reason": "test-value",
               "error": {
@@ -368,9 +372,11 @@ class ConversationsWireTest extends TestCase
                   "integration_trigger_id": "test-value"
               },
               "whatsapp": {
+                  "direction": "inbound",
                   "whatsapp_phone_number_id": "test-value",
                   "whatsapp_user_id": "test-value",
-                  "awaiting_first_user_message": true
+                  "awaiting_first_user_message": true,
+                  "call_result": "answered"
               },
               "sms": {
                   "direction": "inbound",
@@ -402,8 +408,10 @@ class ConversationsWireTest extends TestCase
               "evaluation_criteria_results": {
                   "key": {
                       "criteria_id": "test-value",
+                      "name": "test-value",
                       "result": "success",
                       "rationale": "test-value",
+                      "scoring_mode": "binary",
                       "score": 1,
                       "max_score": 1
                   }
@@ -419,8 +427,10 @@ class ConversationsWireTest extends TestCase
               "evaluation_criteria_results_list": [
                   {
                       "criteria_id": "test-value",
+                      "name": "test-value",
                       "result": "success",
                       "rationale": "test-value",
+                      "scoring_mode": "binary",
                       "score": 1,
                       "max_score": 1
                   }
@@ -468,6 +478,7 @@ class ConversationsWireTest extends TestCase
               },
               "user_id": "test-value",
               "source_info": {
+                  "source": "unknown",
                   "version": "test-value"
               },
               "branch_id": "test-value",
@@ -510,6 +521,7 @@ class ConversationsWireTest extends TestCase
                   },
                   "tool_calls": [
                       {
+                          "type": "system",
                           "request_id": "test-value",
                           "tool_name": "test-value",
                           "tool_id": "test-value",
@@ -528,7 +540,8 @@ class ConversationsWireTest extends TestCase
                           "tool_has_been_called": true,
                           "tool_latency_secs": 1,
                           "error_type": "test-value",
-                          "raw_error_message": "test-value"
+                          "raw_error_message": "test-value",
+                          "type": "client"
                       }
                   ],
                   "feedback": {
@@ -591,7 +604,8 @@ class ConversationsWireTest extends TestCase
                   "triggered_guardrails": [
                       {
                           "guardrail_type": "custom",
-                          "guardrail_name": "test-value"
+                          "guardrail_name": "test-value",
+                          "execution_mode": "streaming"
                       }
                   ],
                   "file_input": {
@@ -672,6 +686,8 @@ class ConversationsWireTest extends TestCase
                   "delete_audio": true
               },
               "feedback": {
+                  "type": "thumbs",
+                  "overall_score": "like",
                   "likes": 1,
                   "dislikes": 1,
                   "rating": 1,
@@ -696,6 +712,7 @@ class ConversationsWireTest extends TestCase
                   "phone_number_id": "test-value",
                   "agent_number": "test-value",
                   "external_number": "test-value",
+                  "call_result": "answered",
                   "type": "twilio",
                   "stream_sid": "test-value",
                   "call_sid": "test-value"
@@ -707,7 +724,8 @@ class ConversationsWireTest extends TestCase
               "campaign": {
                   "campaign_id": "test-value",
                   "campaign_lead_id": "test-value",
-                  "cold_attempt": 1
+                  "cold_attempt": 1,
+                  "conversation_type": "initial"
               },
               "termination_reason": "test-value",
               "error": {
@@ -748,9 +766,11 @@ class ConversationsWireTest extends TestCase
                   "integration_trigger_id": "test-value"
               },
               "whatsapp": {
+                  "direction": "inbound",
                   "whatsapp_phone_number_id": "test-value",
                   "whatsapp_user_id": "test-value",
-                  "awaiting_first_user_message": true
+                  "awaiting_first_user_message": true,
+                  "call_result": "answered"
               },
               "sms": {
                   "direction": "inbound",
@@ -782,8 +802,10 @@ class ConversationsWireTest extends TestCase
               "evaluation_criteria_results": {
                   "key": {
                       "criteria_id": "test-value",
+                      "name": "test-value",
                       "result": "success",
                       "rationale": "test-value",
+                      "scoring_mode": "binary",
                       "score": 1,
                       "max_score": 1
                   }
@@ -799,8 +821,10 @@ class ConversationsWireTest extends TestCase
               "evaluation_criteria_results_list": [
                   {
                       "criteria_id": "test-value",
+                      "name": "test-value",
                       "result": "success",
                       "rationale": "test-value",
+                      "scoring_mode": "binary",
                       "score": 1,
                       "max_score": 1
                   }
@@ -848,6 +872,7 @@ class ConversationsWireTest extends TestCase
               },
               "user_id": "test-value",
               "source_info": {
+                  "source": "unknown",
                   "version": "test-value"
               },
               "branch_id": "test-value",
@@ -890,6 +915,7 @@ class ConversationsWireTest extends TestCase
                   },
                   "tool_calls": [
                       {
+                          "type": "system",
                           "request_id": "test-value",
                           "tool_name": "test-value",
                           "tool_id": "test-value",
@@ -908,7 +934,8 @@ class ConversationsWireTest extends TestCase
                           "tool_has_been_called": true,
                           "tool_latency_secs": 1,
                           "error_type": "test-value",
-                          "raw_error_message": "test-value"
+                          "raw_error_message": "test-value",
+                          "type": "client"
                       }
                   ],
                   "feedback": {
@@ -971,7 +998,8 @@ class ConversationsWireTest extends TestCase
                   "triggered_guardrails": [
                       {
                           "guardrail_type": "custom",
-                          "guardrail_name": "test-value"
+                          "guardrail_name": "test-value",
+                          "execution_mode": "streaming"
                       }
                   ],
                   "file_input": {
@@ -1238,7 +1266,7 @@ class ConversationsWireTest extends TestCase
       JSON
     );
     $sdk = new ElevenLabs(options: ['client' => $transport]);
-    $sdk->agents->conversations->getTurn(conversationId: 'conversation_id', turnId: '6411339748');
+    $sdk->agents->conversations->getTurn(conversationId: 'conversation_id', turnId: '321856');
 
     $this->assertCount(1, $transport->requests);
     $sent = $transport->requests[0];
@@ -1288,7 +1316,7 @@ class ConversationsWireTest extends TestCase
     $sdk = new ElevenLabs(options: ['client' => $transport]);
 
     $request = new \ElevenLabs\Types\StopConversationTurnRequest([
-      'turnId' => '8'
+      'turnId' => '80246295'
     ]);
     $sdk->agents->conversations->stopTurn(request: $request, conversationId: 'conversation_id');
 

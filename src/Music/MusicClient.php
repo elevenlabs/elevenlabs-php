@@ -11,6 +11,8 @@ use ElevenLabs\Utils\Serializer;
 
 use ElevenLabs\Core\Client\JsonStream;
 
+use ElevenLabs\Exceptions\HttpValidationErrorException;
+
 use ElevenLabs\Music\CompositionPlan\CompositionPlanClient;
 use ElevenLabs\Music\Finetunes\FinetunesClient;
 
@@ -207,22 +209,35 @@ class MusicClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->composeConfig, $options);
-    $response = $this->sendBinaryStreamJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/music',
-        method: HttpMethod::POST,
-        query: [
-          'output_format' => $outputFormat,
-          'enable_logging' => $enableLogging
+
+    $response = $this->sendBinaryStreamRequest(
+      'post',
+      '/v1/music',
+      array_merge(
+        [
+          'json' => $request,
+          'query' => [
+            'output_format' => $outputFormat,
+            'enable_logging' => $enableLogging
+          ]
         ],
-        body: $request
+        ['http_errors' => false]
       ),
       $resolvedConfig
     );
-    $data = $response->getBody();
 
-    return $data;
+    $body = $response->getBody();
+
+    if ($response->getStatusCode() >= 300) {
+      $this->handleErrorResponse($response, $body->getContents(), [
+        422 => [
+          'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+          'exceptionClass' => HttpValidationErrorException::class
+        ]
+      ]);
+    }
+
+    return $body;
   }
 
   /**
@@ -251,22 +266,35 @@ class MusicClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->composeDetailedConfig, $options);
-    $response = $this->sendBinaryStreamJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/music/detailed',
-        method: HttpMethod::POST,
-        query: [
-          'output_format' => $outputFormat,
-          'enable_logging' => $enableLogging
+
+    $response = $this->sendBinaryStreamRequest(
+      'post',
+      '/v1/music/detailed',
+      array_merge(
+        [
+          'json' => $request,
+          'query' => [
+            'output_format' => $outputFormat,
+            'enable_logging' => $enableLogging
+          ]
         ],
-        body: $request
+        ['http_errors' => false]
       ),
       $resolvedConfig
     );
-    $data = $response->getBody();
 
-    return $data;
+    $body = $response->getBody();
+
+    if ($response->getStatusCode() >= 300) {
+      $this->handleErrorResponse($response, $body->getContents(), [
+        422 => [
+          'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+          'exceptionClass' => HttpValidationErrorException::class
+        ]
+      ]);
+    }
+
+    return $body;
   }
 
   /**
@@ -339,22 +367,35 @@ class MusicClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->streamConfig, $options);
-    $response = $this->sendBinaryStreamJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/music/stream',
-        method: HttpMethod::POST,
-        query: [
-          'output_format' => $outputFormat,
-          'enable_logging' => $enableLogging
+
+    $response = $this->sendBinaryStreamRequest(
+      'post',
+      '/v1/music/stream',
+      array_merge(
+        [
+          'json' => $request,
+          'query' => [
+            'output_format' => $outputFormat,
+            'enable_logging' => $enableLogging
+          ]
         ],
-        body: $request
+        ['http_errors' => false]
       ),
       $resolvedConfig
     );
-    $data = $response->getBody();
 
-    return $data;
+    $body = $response->getBody();
+
+    if ($response->getStatusCode() >= 300) {
+      $this->handleErrorResponse($response, $body->getContents(), [
+        422 => [
+          'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+          'exceptionClass' => HttpValidationErrorException::class
+        ]
+      ]);
+    }
+
+    return $body;
   }
 
   /**
@@ -380,16 +421,25 @@ class MusicClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->uploadConfig, $options);
+
     $response = $this->sendRequest(
       'post',
       '/v1/music/upload',
-      ['multipart' => $request->toMultipart()],
+      array_merge(['multipart' => $request->toMultipart()], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\MusicUploadResponse::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\MusicUploadResponse::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -425,20 +475,34 @@ class MusicClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->separateStemsConfig, $options);
+
     $response = $this->sendBinaryStreamRequest(
       'post',
       '/v1/music/stem-separation',
-      [
-        'multipart' => $request->toMultipart(),
-        'query' => [
-          'output_format' => $outputFormat,
-          'enable_logging' => $enableLogging
-        ]
-      ],
+      array_merge(
+        [
+          'multipart' => $request->toMultipart(),
+          'query' => [
+            'output_format' => $outputFormat,
+            'enable_logging' => $enableLogging
+          ]
+        ],
+        ['http_errors' => false]
+      ),
       $resolvedConfig
     );
-    $data = $response->getBody();
 
-    return $data;
+    $body = $response->getBody();
+
+    if ($response->getStatusCode() >= 300) {
+      $this->handleErrorResponse($response, $body->getContents(), [
+        422 => [
+          'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+          'exceptionClass' => HttpValidationErrorException::class
+        ]
+      ]);
+    }
+
+    return $body;
   }
 }

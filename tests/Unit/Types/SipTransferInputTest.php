@@ -15,8 +15,10 @@ class SipTransferInputTest extends TestCase
         "type": "sip_trunk",
         "config": {
             "transfer_destination": {
-                "destination": "test-value"
-            }
+                "destination": "test-value",
+                "type": "phone"
+            },
+            "type": "sip_cold_conference_transfer"
         }
     }
     JSON;

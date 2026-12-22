@@ -6,7 +6,7 @@ namespace ElevenLabs\Tests\Unit\Types;
 
 use PHPUnit\Framework\TestCase;
 
-class RealtimeConversationGroupsResponseModelTest extends TestCase
+class ConversationGroupsResponseModelTest extends TestCase
 {
   public function testFullyPopulatedRoundTrip(): void
   {
@@ -21,11 +21,14 @@ class RealtimeConversationGroupsResponseModelTest extends TestCase
                     "is_creator": true,
                     "creator_name": "test-value",
                     "creator_email": "test-value",
-                    "role": "admin"
+                    "role": "admin",
+                    "anonymous_access_level_override": "admin",
+                    "access_source": "creator"
                 },
                 "sharing": {
                     "people_count": 1,
-                    "shared_with_everyone": true
+                    "shared_with_everyone": true,
+                    "everyone_role": "admin"
                 },
                 "created_at_unix_secs": 1
             }
@@ -35,7 +38,7 @@ class RealtimeConversationGroupsResponseModelTest extends TestCase
     }
     JSON;
 
-    $instance = \ElevenLabs\Types\RealtimeConversationGroupsResponseModel::fromArray(
+    $instance = \ElevenLabs\Types\ConversationGroupsResponseModel::fromArray(
       json_decode($json, true)
     );
 

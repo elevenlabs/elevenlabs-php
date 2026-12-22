@@ -30,7 +30,7 @@ class DeliverablesWireTest extends TestCase
       JSON
     );
     $sdk = new ElevenLabs(options: ['client' => $transport]);
-    $sdk->productions->orders->deliverables->list(orderId: 'prodorder_6tq1b0ew3akekfliya7i8264ur');
+    $sdk->productions->orders->deliverables->list(orderId: 'prodorder_g3zckcye116u2cq36n1hb505ak');
 
     $this->assertCount(1, $transport->requests);
     $sent = $transport->requests[0];

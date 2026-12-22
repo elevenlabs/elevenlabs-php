@@ -10,6 +10,8 @@ use ElevenLabs\Core\Client\HttpMethod;
 use ElevenLabs\Utils\Serializer;
 use ElevenLabs\Utils\Validator;
 
+use ElevenLabs\Exceptions\HttpValidationErrorException;
+
 use ElevenLabs\Agents\OutboundCampaigns\Config\ConfigClient;
 use ElevenLabs\Agents\OutboundCampaigns\Leads\LeadsClient;
 use ElevenLabs\Agents\OutboundCampaigns\Calls\CallsClient;
@@ -220,27 +222,38 @@ class OutboundCampaignsClient extends BaseService
     Validator::validateString($search, 'search', maxLength: 256);
 
     $resolvedConfig = $this->getResolvedConfig($this->listConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/outbound-campaigns/campaigns',
-        method: HttpMethod::GET,
-        query: [
-          'page_size' => $pageSize,
-          'status' => $status,
-          'agent_id' => $agentId,
-          'channel' => $channel,
-          'mode' => $mode,
-          'search' => $search,
-          'cursor' => $cursor
-        ]
+
+    $response = $this->sendRequest(
+      'get',
+      '/v1/convai/outbound-campaigns/campaigns',
+      array_merge(
+        [
+          'query' => [
+            'page_size' => $pageSize,
+            'status' => $status,
+            'agent_id' => $agentId,
+            'channel' => $channel,
+            'mode' => $mode,
+            'search' => $search,
+            'cursor' => $cursor
+          ]
+        ],
+        ['http_errors' => false]
       ),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\CampaignPageResponse::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\CampaignPageResponse::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -268,18 +281,25 @@ class OutboundCampaignsClient extends BaseService
   public function pauseAll(?array $options = null): ?\ElevenLabs\Types\PauseAllCampaignsResponse
   {
     $resolvedConfig = $this->getResolvedConfig($this->pauseAllConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/outbound-campaigns/campaigns/pause-all',
-        method: HttpMethod::POST
-      ),
+
+    $response = $this->sendRequest(
+      'post',
+      '/v1/convai/outbound-campaigns/campaigns/pause-all',
+      array_merge([], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\PauseAllCampaignsResponse::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\PauseAllCampaignsResponse::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -307,18 +327,25 @@ class OutboundCampaignsClient extends BaseService
   public function stopAll(?array $options = null): ?\ElevenLabs\Types\StopAllCampaignsResponse
   {
     $resolvedConfig = $this->getResolvedConfig($this->stopAllConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/outbound-campaigns/campaigns/stop-all',
-        method: HttpMethod::POST
-      ),
+
+    $response = $this->sendRequest(
+      'post',
+      '/v1/convai/outbound-campaigns/campaigns/stop-all',
+      array_merge([], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\StopAllCampaignsResponse::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\StopAllCampaignsResponse::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -351,19 +378,25 @@ class OutboundCampaignsClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->createConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/outbound-campaigns/campaigns/submit',
-        method: HttpMethod::POST,
-        body: $request
-      ),
+
+    $response = $this->sendRequest(
+      'post',
+      '/v1/convai/outbound-campaigns/campaigns/submit',
+      array_merge(['json' => $request], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\SubmitCampaignResponse::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\SubmitCampaignResponse::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -394,19 +427,26 @@ class OutboundCampaignsClient extends BaseService
     ?array $options = null
   ): ?\ElevenLabs\Types\CampaignResponse {
     $resolvedConfig = $this->getResolvedConfig($this->getConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/outbound-campaigns/campaigns/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($campaignId),
-        method: HttpMethod::GET
-      ),
+
+    $response = $this->sendRequest(
+      'get',
+      '/v1/convai/outbound-campaigns/campaigns/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($campaignId),
+      array_merge([], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\CampaignResponse::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\CampaignResponse::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -437,20 +477,27 @@ class OutboundCampaignsClient extends BaseService
     ?array $options = null
   ): ?\ElevenLabs\Types\CampaignProgressResponse {
     $resolvedConfig = $this->getResolvedConfig($this->getProgressConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/outbound-campaigns/campaigns/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($campaignId) .
-          '/progress',
-        method: HttpMethod::GET
-      ),
+
+    $response = $this->sendRequest(
+      'get',
+      '/v1/convai/outbound-campaigns/campaigns/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($campaignId) .
+        '/progress',
+      array_merge([], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\CampaignProgressResponse::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\CampaignProgressResponse::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -481,21 +528,28 @@ class OutboundCampaignsClient extends BaseService
     ?array $options = null
   ): ?\ElevenLabs\Types\CampaignFollowUpRequestsResponse {
     $resolvedConfig = $this->getResolvedConfig($this->getFollowUpRequestsConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/outbound-campaigns/campaigns/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($campaignId) .
-          '/follow-up-requests',
-        method: HttpMethod::GET
-      ),
+
+    $response = $this->sendRequest(
+      'get',
+      '/v1/convai/outbound-campaigns/campaigns/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($campaignId) .
+        '/follow-up-requests',
+      array_merge([], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
+        $body,
         \ElevenLabs\Types\CampaignFollowUpRequestsResponse::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
@@ -528,20 +582,27 @@ class OutboundCampaignsClient extends BaseService
     ?array $options = null
   ): ?\ElevenLabs\Types\CampaignResponse {
     $resolvedConfig = $this->getResolvedConfig($this->pauseConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/outbound-campaigns/campaigns/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($campaignId) .
-          '/pause',
-        method: HttpMethod::POST
-      ),
+
+    $response = $this->sendRequest(
+      'post',
+      '/v1/convai/outbound-campaigns/campaigns/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($campaignId) .
+        '/pause',
+      array_merge([], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\CampaignResponse::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\CampaignResponse::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -572,20 +633,27 @@ class OutboundCampaignsClient extends BaseService
     ?array $options = null
   ): ?\ElevenLabs\Types\CampaignResponse {
     $resolvedConfig = $this->getResolvedConfig($this->resumeConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/outbound-campaigns/campaigns/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($campaignId) .
-          '/resume',
-        method: HttpMethod::POST
-      ),
+
+    $response = $this->sendRequest(
+      'post',
+      '/v1/convai/outbound-campaigns/campaigns/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($campaignId) .
+        '/resume',
+      array_merge([], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\CampaignResponse::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\CampaignResponse::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -616,20 +684,27 @@ class OutboundCampaignsClient extends BaseService
     ?array $options = null
   ): ?\ElevenLabs\Types\CampaignResponse {
     $resolvedConfig = $this->getResolvedConfig($this->stopConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/convai/outbound-campaigns/campaigns/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($campaignId) .
-          '/stop',
-        method: HttpMethod::POST
-      ),
+
+    $response = $this->sendRequest(
+      'post',
+      '/v1/convai/outbound-campaigns/campaigns/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($campaignId) .
+        '/stop',
+      array_merge([], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\CampaignResponse::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\CampaignResponse::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",

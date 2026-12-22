@@ -9,6 +9,8 @@ use ElevenLabs\Core\Json\JsonApiRequest;
 use ElevenLabs\Core\Client\HttpMethod;
 use ElevenLabs\Utils\Serializer;
 
+use ElevenLabs\Exceptions\HttpValidationErrorException;
+
 /**
  * Service class containing API endpoint methods.
  *
@@ -58,23 +60,33 @@ class SingleUseClient extends BaseService
     $maxSessionDurationSeconds = $request->maxSessionDurationSeconds;
 
     $resolvedConfig = $this->getResolvedConfig($this->createConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/single-use-token/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($tokenType),
-        method: HttpMethod::POST,
-        query: [
-          'max_session_duration_seconds' => $maxSessionDurationSeconds
-        ]
+
+    $response = $this->sendRequest(
+      'post',
+      '/v1/single-use-token/' . \ElevenLabs\Core\Client\RawClient::encodePathParam($tokenType),
+      array_merge(
+        [
+          'query' => [
+            'max_session_duration_seconds' => $maxSessionDurationSeconds
+          ]
+        ],
+        ['http_errors' => false]
       ),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
+        $body,
         \ElevenLabs\Types\SingleUseTokenResponseModel::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {

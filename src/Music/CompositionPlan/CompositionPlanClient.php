@@ -9,6 +9,8 @@ use ElevenLabs\Core\Json\JsonApiRequest;
 use ElevenLabs\Core\Client\HttpMethod;
 use ElevenLabs\Utils\Serializer;
 
+use ElevenLabs\Exceptions\HttpValidationErrorException;
+
 /**
  * Service class containing API endpoint methods.
  *
@@ -58,23 +60,34 @@ class CompositionPlanClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->createConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/music/plan',
-        method: HttpMethod::POST,
-        query: [
-          'enable_logging' => $enableLogging
+
+    $response = $this->sendRequest(
+      'post',
+      '/v1/music/plan',
+      array_merge(
+        [
+          'json' => $request,
+          'query' => [
+            'enable_logging' => $enableLogging
+          ]
         ],
-        body: $request
+        ['http_errors' => false]
       ),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = \ElevenLabs\Core\Json\JsonDeserializer::deserializeUnion(
-        $this->decodeJson($data),
+        $this->decodeJson($body),
         new \ElevenLabs\Core\Types\Union(
           \ElevenLabs\Types\MusicPrompt::class,
           \ElevenLabs\Types\CompositionPlan::class

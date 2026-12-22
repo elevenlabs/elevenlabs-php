@@ -11,6 +11,8 @@ use ElevenLabs\Utils\Serializer;
 use ElevenLabs\Utils\Validator;
 
 
+use ElevenLabs\Exceptions\HttpValidationErrorException;
+
 
 /**
  * Service class containing API endpoint methods.
@@ -101,22 +103,31 @@ class TagsClient extends BaseService
 
         
         $resolvedConfig = $this->getResolvedConfig($this->listConfig, $options);
-        $response = $this->sendJsonRequest(new JsonApiRequest(
-                baseUrl: $this->getBaseUrl($resolvedConfig),
-                path: "/v1/support/tags",
-                method: HttpMethod::GET,
-                query: [
+        
+        $response = $this->sendRequest('get', "/v1/support/tags", array_merge(['query' => [
 				'ids' => $ids,
 				'include_archived' => $includeArchived,
 				'page_size' => $pageSize,
 				'cursor' => $cursor
-			]
-        ), $resolvedConfig);
-        $data = $response->getBody()->getContents();
+			]], ['http_errors' => false]), $resolvedConfig);
+        
+        
+        $body = $response->getBody()->getContents();
+        
+        
+        
+        $this->handleErrorResponse($response, $body, [
+            
+            422 => ['modelClass' => \ElevenLabs\Types\HttpValidationError::class, 'exceptionClass' => HttpValidationErrorException::class],
+            
+        ]);
+        
+        
+        
         
         try {
         
-        $result = Serializer::deserialize($data, \ElevenLabs\Types\PaginatedResultTicketTagResponse::class);
+        $result = Serializer::deserialize($body, \ElevenLabs\Types\PaginatedResultTicketTagResponse::class);
         
         } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
             throw new \ElevenLabs\Exceptions\ElevenlabsException(
@@ -125,6 +136,7 @@ class TagsClient extends BaseService
             );
         }
         return $result;
+        
         
         
     }
@@ -152,17 +164,26 @@ class TagsClient extends BaseService
 
         
         $resolvedConfig = $this->getResolvedConfig($this->createConfig, $options);
-        $response = $this->sendJsonRequest(new JsonApiRequest(
-                baseUrl: $this->getBaseUrl($resolvedConfig),
-                path: "/v1/support/tags",
-                method: HttpMethod::POST,
-                body: $request
-        ), $resolvedConfig);
-        $data = $response->getBody()->getContents();
+        
+        $response = $this->sendRequest('post', "/v1/support/tags", array_merge(['json' => $request], ['http_errors' => false]), $resolvedConfig);
+        
+        
+        $body = $response->getBody()->getContents();
+        
+        
+        
+        $this->handleErrorResponse($response, $body, [
+            
+            422 => ['modelClass' => \ElevenLabs\Types\HttpValidationError::class, 'exceptionClass' => HttpValidationErrorException::class],
+            
+        ]);
+        
+        
+        
         
         try {
         
-        $result = Serializer::deserialize($data, \ElevenLabs\Types\TicketTagResponse::class);
+        $result = Serializer::deserialize($body, \ElevenLabs\Types\TicketTagResponse::class);
         
         } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
             throw new \ElevenLabs\Exceptions\ElevenlabsException(
@@ -171,6 +192,7 @@ class TagsClient extends BaseService
             );
         }
         return $result;
+        
         
         
     }
@@ -199,17 +221,26 @@ class TagsClient extends BaseService
 
         
         $resolvedConfig = $this->getResolvedConfig($this->updateConfig, $options);
-        $response = $this->sendJsonRequest(new JsonApiRequest(
-                baseUrl: $this->getBaseUrl($resolvedConfig),
-                path: "/v1/support/tags/" . \ElevenLabs\Core\Client\RawClient::encodePathParam($tagId),
-                method: HttpMethod::PATCH,
-                body: $request
-        ), $resolvedConfig);
-        $data = $response->getBody()->getContents();
+        
+        $response = $this->sendRequest('patch', "/v1/support/tags/" . \ElevenLabs\Core\Client\RawClient::encodePathParam($tagId), array_merge(['json' => $request], ['http_errors' => false]), $resolvedConfig);
+        
+        
+        $body = $response->getBody()->getContents();
+        
+        
+        
+        $this->handleErrorResponse($response, $body, [
+            
+            422 => ['modelClass' => \ElevenLabs\Types\HttpValidationError::class, 'exceptionClass' => HttpValidationErrorException::class],
+            
+        ]);
+        
+        
+        
         
         try {
         
-        $result = Serializer::deserialize($data, \ElevenLabs\Types\TicketTagResponse::class);
+        $result = Serializer::deserialize($body, \ElevenLabs\Types\TicketTagResponse::class);
         
         } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
             throw new \ElevenLabs\Exceptions\ElevenlabsException(
@@ -218,6 +249,7 @@ class TagsClient extends BaseService
             );
         }
         return $result;
+        
         
         
     }

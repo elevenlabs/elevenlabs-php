@@ -10,6 +10,8 @@ use ElevenLabs\Core\Client\HttpMethod;
 use ElevenLabs\Utils\Serializer;
 use ElevenLabs\Utils\Validator;
 
+use ElevenLabs\Exceptions\HttpValidationErrorException;
+
 /**
  * Service class containing API endpoint methods.
  *
@@ -79,25 +81,36 @@ class BillingPeriodsClient extends BaseService
     Validator::validateNumber($pageSize, 'page_size', min: 1, max: 100);
 
     $resolvedConfig = $this->getResolvedConfig($this->listConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/reception/reseller/workspaces/billing-periods',
-        method: HttpMethod::GET,
-        query: [
-          'periods' => $periods,
-          'ended_after_unix' => $endedAfterUnix,
-          'cursor' => $cursor,
-          'page_size' => $pageSize
-        ]
+
+    $response = $this->sendRequest(
+      'get',
+      '/v1/reception/reseller/workspaces/billing-periods',
+      array_merge(
+        [
+          'query' => [
+            'periods' => $periods,
+            'ended_after_unix' => $endedAfterUnix,
+            'cursor' => $cursor,
+            'page_size' => $pageSize
+          ]
+        ],
+        ['http_errors' => false]
       ),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
+        $body,
         \ElevenLabs\Types\ReceptionResellerWorkspacesBillingPeriodsResponse::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
@@ -138,25 +151,36 @@ class BillingPeriodsClient extends BaseService
     Validator::validateNumber($endedAfterUnix, 'ended_after_unix', min: 0);
 
     $resolvedConfig = $this->getResolvedConfig($this->getConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/reception/reseller/workspaces/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($workspaceId) .
-          '/billing-periods',
-        method: HttpMethod::GET,
-        query: [
-          'periods' => $periods,
-          'ended_after_unix' => $endedAfterUnix
-        ]
+
+    $response = $this->sendRequest(
+      'get',
+      '/v1/reception/reseller/workspaces/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($workspaceId) .
+        '/billing-periods',
+      array_merge(
+        [
+          'query' => [
+            'periods' => $periods,
+            'ended_after_unix' => $endedAfterUnix
+          ]
+        ],
+        ['http_errors' => false]
       ),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
+        $body,
         \ElevenLabs\Types\ReceptionResellerWorkspaceBillingPeriods::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {

@@ -9,7 +9,10 @@ use ElevenLabs\Core\Json\JsonApiRequest;
 use ElevenLabs\Core\Client\HttpMethod;
 use ElevenLabs\Utils\Serializer;
 
+use ElevenLabs\Exceptions\HttpValidationErrorException;
+
 use ElevenLabs\Reception\Receptionists\Rules\RulesClient;
+use ElevenLabs\Reception\Receptionists\Conversations\ConversationsClient;
 use ElevenLabs\Reception\Receptionists\Procedures\ProceduresClient;
 use ElevenLabs\Reception\Receptionists\TransferRules\TransferRulesClient;
 
@@ -23,6 +26,7 @@ use ElevenLabs\Reception\Receptionists\TransferRules\TransferRulesClient;
 class ReceptionistsClient extends BaseService
 {
   public RulesClient $rules;
+  public ConversationsClient $conversations;
   public ProceduresClient $procedures;
   public TransferRulesClient $transferRules;
 
@@ -30,6 +34,7 @@ class ReceptionistsClient extends BaseService
   {
     parent::__construct($client, $options);
     $this->rules = new RulesClient($client, $options);
+    $this->conversations = new ConversationsClient($client, $options);
     $this->procedures = new ProceduresClient($client, $options);
     $this->transferRules = new TransferRulesClient($client, $options);
   }
@@ -102,22 +107,33 @@ class ReceptionistsClient extends BaseService
     $xiWorkspaceId = $request->xiWorkspaceId;
 
     $resolvedConfig = $this->getResolvedConfig($this->listConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/reception/customer-facing-agents',
-        method: HttpMethod::GET,
-        headers: [
-          'xi-workspace-id' => $xiWorkspaceId
-        ]
+
+    $response = $this->sendRequest(
+      'get',
+      '/v1/reception/customer-facing-agents',
+      array_merge(
+        [
+          'headers' => [
+            'xi-workspace-id' => $xiWorkspaceId
+          ]
+        ],
+        ['http_errors' => false]
       ),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
+        $body,
         \ElevenLabs\Types\ReceptionCustomerFacingAgentResponse::class . '[]'
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
@@ -156,24 +172,35 @@ class ReceptionistsClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->updateConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/reception/customer-facing-agents/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($agentId),
-        method: HttpMethod::PATCH,
-        headers: [
-          'xi-workspace-id' => $xiWorkspaceId
+
+    $response = $this->sendRequest(
+      'patch',
+      '/v1/reception/customer-facing-agents/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($agentId),
+      array_merge(
+        [
+          'json' => $request,
+          'headers' => [
+            'xi-workspace-id' => $xiWorkspaceId
+          ]
         ],
-        body: $request
+        ['http_errors' => false]
       ),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
+        $body,
         \ElevenLabs\Types\ReceptionCustomerFacingAgentResponse::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
@@ -210,24 +237,35 @@ class ReceptionistsClient extends BaseService
     $xiWorkspaceId = $request->xiWorkspaceId;
 
     $resolvedConfig = $this->getResolvedConfig($this->activateConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/reception/customer-facing-agents/' .
-          \ElevenLabs\Core\Client\RawClient::encodePathParam($agentId) .
-          '/activate',
-        method: HttpMethod::POST,
-        headers: [
-          'xi-workspace-id' => $xiWorkspaceId
-        ]
+
+    $response = $this->sendRequest(
+      'post',
+      '/v1/reception/customer-facing-agents/' .
+        \ElevenLabs\Core\Client\RawClient::encodePathParam($agentId) .
+        '/activate',
+      array_merge(
+        [
+          'headers' => [
+            'xi-workspace-id' => $xiWorkspaceId
+          ]
+        ],
+        ['http_errors' => false]
       ),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
+        $body,
         \ElevenLabs\Types\ReceptionCustomerFacingAgentResponse::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {

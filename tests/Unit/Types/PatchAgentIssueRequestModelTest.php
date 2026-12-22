@@ -16,7 +16,10 @@ class PatchAgentIssueRequestModelTest extends TestCase
         "qa_comment": "test-value",
         "status": "open",
         "assignee_user_id": "test-value",
-        "priority": "low"
+        "priority": "low",
+        "labels": [
+            "test-value"
+        ]
     }
     JSON;
 

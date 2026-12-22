@@ -40,6 +40,8 @@ class AnalysisWireTest extends TestCase
                   "delete_audio": true
               },
               "feedback": {
+                  "type": "thumbs",
+                  "overall_score": "like",
                   "likes": 1,
                   "dislikes": 1,
                   "rating": 1,
@@ -64,6 +66,7 @@ class AnalysisWireTest extends TestCase
                   "phone_number_id": "test-value",
                   "agent_number": "test-value",
                   "external_number": "test-value",
+                  "call_result": "answered",
                   "type": "twilio",
                   "stream_sid": "test-value",
                   "call_sid": "test-value"
@@ -75,7 +78,8 @@ class AnalysisWireTest extends TestCase
               "campaign": {
                   "campaign_id": "test-value",
                   "campaign_lead_id": "test-value",
-                  "cold_attempt": 1
+                  "cold_attempt": 1,
+                  "conversation_type": "initial"
               },
               "termination_reason": "test-value",
               "error": {
@@ -116,9 +120,11 @@ class AnalysisWireTest extends TestCase
                   "integration_trigger_id": "test-value"
               },
               "whatsapp": {
+                  "direction": "inbound",
                   "whatsapp_phone_number_id": "test-value",
                   "whatsapp_user_id": "test-value",
-                  "awaiting_first_user_message": true
+                  "awaiting_first_user_message": true,
+                  "call_result": "answered"
               },
               "sms": {
                   "direction": "inbound",
@@ -150,8 +156,10 @@ class AnalysisWireTest extends TestCase
               "evaluation_criteria_results": {
                   "key": {
                       "criteria_id": "test-value",
+                      "name": "test-value",
                       "result": "success",
                       "rationale": "test-value",
+                      "scoring_mode": "binary",
                       "score": 1,
                       "max_score": 1
                   }
@@ -167,8 +175,10 @@ class AnalysisWireTest extends TestCase
               "evaluation_criteria_results_list": [
                   {
                       "criteria_id": "test-value",
+                      "name": "test-value",
                       "result": "success",
                       "rationale": "test-value",
+                      "scoring_mode": "binary",
                       "score": 1,
                       "max_score": 1
                   }
@@ -216,6 +226,7 @@ class AnalysisWireTest extends TestCase
               },
               "user_id": "test-value",
               "source_info": {
+                  "source": "unknown",
                   "version": "test-value"
               },
               "branch_id": "test-value",
@@ -258,6 +269,7 @@ class AnalysisWireTest extends TestCase
                   },
                   "tool_calls": [
                       {
+                          "type": "system",
                           "request_id": "test-value",
                           "tool_name": "test-value",
                           "tool_id": "test-value",
@@ -276,7 +288,8 @@ class AnalysisWireTest extends TestCase
                           "tool_has_been_called": true,
                           "tool_latency_secs": 1,
                           "error_type": "test-value",
-                          "raw_error_message": "test-value"
+                          "raw_error_message": "test-value",
+                          "type": "client"
                       }
                   ],
                   "feedback": {
@@ -339,7 +352,8 @@ class AnalysisWireTest extends TestCase
                   "triggered_guardrails": [
                       {
                           "guardrail_type": "custom",
-                          "guardrail_name": "test-value"
+                          "guardrail_name": "test-value",
+                          "execution_mode": "streaming"
                       }
                   ],
                   "file_input": {
@@ -412,6 +426,8 @@ class AnalysisWireTest extends TestCase
                   "delete_audio": true
               },
               "feedback": {
+                  "type": "thumbs",
+                  "overall_score": "like",
                   "likes": 1,
                   "dislikes": 1,
                   "rating": 1,
@@ -436,6 +452,7 @@ class AnalysisWireTest extends TestCase
                   "phone_number_id": "test-value",
                   "agent_number": "test-value",
                   "external_number": "test-value",
+                  "call_result": "answered",
                   "type": "twilio",
                   "stream_sid": "test-value",
                   "call_sid": "test-value"
@@ -447,7 +464,8 @@ class AnalysisWireTest extends TestCase
               "campaign": {
                   "campaign_id": "test-value",
                   "campaign_lead_id": "test-value",
-                  "cold_attempt": 1
+                  "cold_attempt": 1,
+                  "conversation_type": "initial"
               },
               "termination_reason": "test-value",
               "error": {
@@ -488,9 +506,11 @@ class AnalysisWireTest extends TestCase
                   "integration_trigger_id": "test-value"
               },
               "whatsapp": {
+                  "direction": "inbound",
                   "whatsapp_phone_number_id": "test-value",
                   "whatsapp_user_id": "test-value",
-                  "awaiting_first_user_message": true
+                  "awaiting_first_user_message": true,
+                  "call_result": "answered"
               },
               "sms": {
                   "direction": "inbound",
@@ -522,8 +542,10 @@ class AnalysisWireTest extends TestCase
               "evaluation_criteria_results": {
                   "key": {
                       "criteria_id": "test-value",
+                      "name": "test-value",
                       "result": "success",
                       "rationale": "test-value",
+                      "scoring_mode": "binary",
                       "score": 1,
                       "max_score": 1
                   }
@@ -539,8 +561,10 @@ class AnalysisWireTest extends TestCase
               "evaluation_criteria_results_list": [
                   {
                       "criteria_id": "test-value",
+                      "name": "test-value",
                       "result": "success",
                       "rationale": "test-value",
+                      "scoring_mode": "binary",
                       "score": 1,
                       "max_score": 1
                   }
@@ -588,6 +612,7 @@ class AnalysisWireTest extends TestCase
               },
               "user_id": "test-value",
               "source_info": {
+                  "source": "unknown",
                   "version": "test-value"
               },
               "branch_id": "test-value",
@@ -630,6 +655,7 @@ class AnalysisWireTest extends TestCase
                   },
                   "tool_calls": [
                       {
+                          "type": "system",
                           "request_id": "test-value",
                           "tool_name": "test-value",
                           "tool_id": "test-value",
@@ -648,7 +674,8 @@ class AnalysisWireTest extends TestCase
                           "tool_has_been_called": true,
                           "tool_latency_secs": 1,
                           "error_type": "test-value",
-                          "raw_error_message": "test-value"
+                          "raw_error_message": "test-value",
+                          "type": "client"
                       }
                   ],
                   "feedback": {
@@ -711,7 +738,8 @@ class AnalysisWireTest extends TestCase
                   "triggered_guardrails": [
                       {
                           "guardrail_type": "custom",
-                          "guardrail_name": "test-value"
+                          "guardrail_name": "test-value",
+                          "execution_mode": "streaming"
                       }
                   ],
                   "file_input": {

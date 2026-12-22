@@ -28,7 +28,7 @@ class LipsyncResponse extends JsonSerializableType
 
   /**
    * @var value-of<\ElevenLabs\Types\LipsyncResponseStatus>
-   * `processing` while the media is being prepared and lipsynced, `completed` once the lipsynced video is ready, or `failed`.
+   * `preparing` while the media is fetched and prepared, `queued` while it waits for a lipsync worker, `processing` while it is lipsynced, `completed` once the lipsynced video is ready, `rejected` when the source can't be lipsynced (too long, no audio, unreadable), or `failed`.
    */
   #[JsonProperty('status', required: true)]
   public string $status;
@@ -46,19 +46,19 @@ class LipsyncResponse extends JsonSerializableType
   public ?string $reference;
 
   /**
-   * Duration of the source video, in seconds; null until the video has been processed.
+   * Duration of the source video, in seconds; `null` until the video has been processed.
    */
   #[JsonProperty('duration_s')]
   public ?float $durationS;
 
   /**
-   * Signed output URLs; null unless `status` is `completed`.
+   * Signed output URLs; `null` unless `status` is `completed`.
    */
   #[JsonProperty('outputs')]
   public ?\ElevenLabs\Types\LipsyncOutputs $outputs;
 
   /**
-   * Why the job failed; null unless `status` is `failed`.
+   * Why the job failed; `null` unless `status` is `failed` or `rejected`.
    */
   #[JsonProperty('error')]
   public ?\ElevenLabs\Types\DubbingErrorResponse $error;
@@ -70,13 +70,13 @@ class LipsyncResponse extends JsonSerializableType
   public DateTime $createdAt;
 
   /**
-   * When the job completed or failed; null while it is in progress.
+   * When the job completed or failed; `null` while it is in progress.
    */
   #[JsonProperty('completed_at'), Date(Date::TYPE_DATETIME)]
   public ?DateTime $completedAt;
 
   /**
-   * When the job and its output are scheduled for deletion; null while it is in progress.
+   * When the job and its output are scheduled for deletion; from then on the job can no longer be fetched. `null` while it is in progress.
    */
   #[JsonProperty('expires_at'), Date(Date::TYPE_DATETIME)]
   public ?DateTime $expiresAt;

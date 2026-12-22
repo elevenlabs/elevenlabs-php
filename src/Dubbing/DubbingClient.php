@@ -10,6 +10,8 @@ use ElevenLabs\Core\Client\HttpMethod;
 use ElevenLabs\Utils\Serializer;
 use ElevenLabs\Utils\Validator;
 
+use ElevenLabs\Exceptions\HttpValidationErrorException;
+
 use ElevenLabs\Dubbing\Audio\AudioClient;
 use ElevenLabs\Dubbing\Project\ProjectClient;
 use ElevenLabs\Dubbing\Transcripts\TranscriptsClient;
@@ -129,31 +131,42 @@ class DubbingClient extends BaseService
     Validator::validateNumber($pageSize, 'page_size', min: 1, max: 200);
 
     $resolvedConfig = $this->getResolvedConfig($this->listConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/dubbing',
-        method: HttpMethod::GET,
-        query: [
-          'cursor' => $cursor,
-          'page_size' => $pageSize,
-          'dubbing_status' => $dubbingStatus,
-          'dubbing_statuses' => $dubbingStatuses,
-          'dubbing_models' => $dubbingModels,
-          'target_language_codes' => $targetLanguageCodes,
-          'creation_sources' => $creationSources,
-          'filter_by_creator' => $filterByCreator,
-          'order_by' => $orderBy,
-          'order_direction' => $orderDirection
-        ]
+
+    $response = $this->sendRequest(
+      'get',
+      '/v1/dubbing',
+      array_merge(
+        [
+          'query' => [
+            'cursor' => $cursor,
+            'page_size' => $pageSize,
+            'dubbing_status' => $dubbingStatus,
+            'dubbing_statuses' => $dubbingStatuses,
+            'dubbing_models' => $dubbingModels,
+            'target_language_codes' => $targetLanguageCodes,
+            'creation_sources' => $creationSources,
+            'filter_by_creator' => $filterByCreator,
+            'order_by' => $orderBy,
+            'order_direction' => $orderDirection
+          ]
+        ],
+        ['http_errors' => false]
       ),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
       $result = Serializer::deserialize(
-        $data,
+        $body,
         \ElevenLabs\Types\DubbingMetadataPageResponseModel::class
       );
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
@@ -188,16 +201,25 @@ class DubbingClient extends BaseService
     $request->validate();
 
     $resolvedConfig = $this->getResolvedConfig($this->createConfig, $options);
+
     $response = $this->sendRequest(
       'post',
       '/v1/dubbing',
-      ['multipart' => $request->toMultipart()],
+      array_merge(['multipart' => $request->toMultipart()], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\DoDubbingResponse::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\DoDubbingResponse::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -228,18 +250,25 @@ class DubbingClient extends BaseService
     ?array $options = null
   ): ?\ElevenLabs\Types\DubbingMetadataResponse {
     $resolvedConfig = $this->getResolvedConfig($this->getConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/dubbing/' . \ElevenLabs\Core\Client\RawClient::encodePathParam($dubbingId),
-        method: HttpMethod::GET
-      ),
+
+    $response = $this->sendRequest(
+      'get',
+      '/v1/dubbing/' . \ElevenLabs\Core\Client\RawClient::encodePathParam($dubbingId),
+      array_merge([], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\DubbingMetadataResponse::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\DubbingMetadataResponse::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",
@@ -270,18 +299,25 @@ class DubbingClient extends BaseService
     ?array $options = null
   ): ?\ElevenLabs\Types\DeleteDubbingResponseModel {
     $resolvedConfig = $this->getResolvedConfig($this->deleteConfig, $options);
-    $response = $this->sendJsonRequest(
-      new JsonApiRequest(
-        baseUrl: $this->getBaseUrl($resolvedConfig),
-        path: '/v1/dubbing/' . \ElevenLabs\Core\Client\RawClient::encodePathParam($dubbingId),
-        method: HttpMethod::DELETE
-      ),
+
+    $response = $this->sendRequest(
+      'delete',
+      '/v1/dubbing/' . \ElevenLabs\Core\Client\RawClient::encodePathParam($dubbingId),
+      array_merge([], ['http_errors' => false]),
       $resolvedConfig
     );
-    $data = $response->getBody()->getContents();
+
+    $body = $response->getBody()->getContents();
+
+    $this->handleErrorResponse($response, $body, [
+      422 => [
+        'modelClass' => \ElevenLabs\Types\HttpValidationError::class,
+        'exceptionClass' => HttpValidationErrorException::class
+      ]
+    ]);
 
     try {
-      $result = Serializer::deserialize($data, \ElevenLabs\Types\DeleteDubbingResponseModel::class);
+      $result = Serializer::deserialize($body, \ElevenLabs\Types\DeleteDubbingResponseModel::class);
     } catch (\JsonException | \TypeError | \InvalidArgumentException $e) {
       throw new \ElevenLabs\Exceptions\ElevenlabsException(
         message: "Failed to deserialize the response: {$e->getMessage()}",

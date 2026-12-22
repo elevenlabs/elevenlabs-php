@@ -37,7 +37,9 @@ class BodySimulatesAConversationStreamV1ConvaiAgentsAgentIdSimulateConversationS
                     "time_in_call_secs": 1,
                     "interrupted": true,
                     "ignored_as_backchannel": true,
+                    "platform_event": "user_turn_timeout",
                     "original_message": "test-value",
+                    "source_medium": "audio",
                     "source_event_id": 1,
                     "used_static_kb_document_ids": [
                         "test-value"

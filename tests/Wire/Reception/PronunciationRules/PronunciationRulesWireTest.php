@@ -61,8 +61,8 @@ class PronunciationRulesWireTest extends TestCase
     $sdk = new ElevenLabs(options: ['client' => $transport]);
 
     $receptionPronunciationRule = new \ElevenLabs\Types\ReceptionPronunciationRule([
-      'word' => 'non d',
-      'pronunciation' => 'in fugiat '
+      'word' => 'exnon aute co',
+      'pronunciation' => 'laboris'
     ]);
 
     $request = new \ElevenLabs\Reception\PronunciationRules\Requests\ReceptionSetPronunciationRulesRequest(

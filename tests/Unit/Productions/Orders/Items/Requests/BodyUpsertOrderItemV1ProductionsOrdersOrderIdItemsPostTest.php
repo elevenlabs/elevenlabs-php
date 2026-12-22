@@ -14,6 +14,7 @@ class BodyUpsertOrderItemV1ProductionsOrdersOrderIdItemsPostTest extends TestCas
     {
         "request": {
             "item": {
+                "kind": "dub",
                 "media_id": "test-value",
                 "source_language": "test-value",
                 "destination_languages": [

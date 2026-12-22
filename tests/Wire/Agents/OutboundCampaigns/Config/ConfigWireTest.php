@@ -81,16 +81,16 @@ class ConfigWireTest extends TestCase
       'maxRedirects' => 2,
       'intervalPlacement' => $intervalPlacement,
       'rotateStepSeconds' => 900,
-      'maxConsecutiveFailuresPerNumber' => 11
+      'maxConsecutiveFailuresPerNumber' => 12
     ]);
 
     $callingIntervalPolicy = new \ElevenLabs\Types\CallingIntervalPolicy([
-      'start' => '22:52',
-      'end' => '20:25'
+      'start' => '10:25',
+      'end' => '24:00'
     ]);
 
     $callingPeriod = new \ElevenLabs\Types\CallingPeriod([
-      'weekdays' => [1],
+      'weekdays' => [5],
       'intervals' => [$callingIntervalPolicy]
     ]);
 
