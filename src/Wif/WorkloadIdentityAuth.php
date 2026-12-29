@@ -21,10 +21,15 @@ final class WorkloadIdentityAuth
   /** @var array<string, WorkloadIdentityCredentials> Credentials read from ELEVENLABS_WIF_CONFIG, by file and content. */
   private static array $fromEnvironment = [];
 
+  /** @var array<string, TokenManager> Token caches for the ElevenLabs environment hosts, created on first use. */
+  private array $environmentManagers = [];
+
   private function __construct(
     public readonly WorkloadIdentityCredentials $credentials,
     public readonly string $baseUrl,
-    public readonly TokenManager $manager
+    public readonly TokenManager $manager,
+    private readonly ExchangeTransport $transport,
+    private readonly WifLogger $logger
   ) {
   }
 
@@ -89,17 +94,34 @@ final class WorkloadIdentityAuth
       $known[$key] = new self(
         $credentials,
         $baseUrl,
-        new TokenManager(new Exchanger($baseUrl, $credentials, $transport), $logger)
+        new TokenManager(new Exchanger($baseUrl, $credentials, $transport), $logger),
+        $transport,
+        $logger
       );
       self::$shared[$credentials] = $known;
     }
     return $known[$key];
   }
 
-  /** The token cache for requests to $url's origin; null for any other origin, which gets no token. */
+  /**
+   * The token cache for requests to $url's origin: the client's base URL, or one of the ElevenLabs environment
+   * hosts, since ElevenLabs::setBaseUrl() moves the services without telling the transport. Each host has its
+   * own cache and exchange. Null for any other origin, which gets no token.
+   */
   public function managerFor(string $url): ?TokenManager
   {
-    return Urls::sameOrigin($url, $this->baseUrl) ? $this->manager : null;
+    if (Urls::sameOrigin($url, $this->baseUrl)) {
+      return $this->manager;
+    }
+    foreach (Environments::cases() as $environment) {
+      if (Urls::sameOrigin($url, $environment->value)) {
+        return $this->environmentManagers[$environment->value] ??= new TokenManager(
+          new Exchanger($environment->value, $this->credentials, $this->transport),
+          $this->logger
+        );
+      }
+    }
+    return null;
   }
 
   /**

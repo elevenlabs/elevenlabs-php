@@ -6,6 +6,7 @@ namespace ElevenLabs\Tests\Wif;
 
 use ElevenLabs\Core\WebSocket\WebSocketFrame;
 use ElevenLabs\ElevenLabs;
+use ElevenLabs\Environments;
 use ElevenLabs\Exceptions\ElevenlabsApiException;
 use ElevenLabs\SpeechToText\Requests\V1SpeechToTextRealtimeRequest;
 use ElevenLabs\Wif\TokenSources;
@@ -165,6 +166,33 @@ final class WorkloadIdentityClientTest extends WifTestCase
     $this->assertCount(0, $this->api->exchanges());
   }
 
+  public function testSetBaseUrlToAnotherEnvironmentKeepsTheToken(): void
+  {
+    $client = $this->client(options: ['baseUrl' => Environments::Production]);
+    $client->models->list();
+    $client->setBaseUrl(Environments::ProductionUs->value);
+    $client->models->list();
+    self::realtime($client);
+    $exchanges = $this->api->exchanges();
+    $this->assertCount(2, $exchanges);
+    $this->assertSame('https://api.us.elevenlabs.io/v1/oidc/token', $exchanges[1]['url']);
+    $call = $this->api->apiCalls()[1];
+    $this->assertStringStartsWith('https://api.us.elevenlabs.io/', $call['url']);
+    $this->assertSame('Bearer tok-2', $call['headers']['authorization']);
+    $this->assertSame('Bearer tok-2', $this->handshakes[0]['headers']['Authorization']);
+  }
+
+  public function testSetBaseUrlToACustomHostGetsNoCredential(): void
+  {
+    $client = $this->client();
+    $client->setBaseUrl('https://proxy.example.test');
+    $client->models->list();
+    $call = $this->api->apiCalls()[0];
+    $this->assertArrayNotHasKey('authorization', $call['headers']);
+    $this->assertArrayNotHasKey('xi-api-key', $call['headers']);
+    $this->assertCount(0, $this->api->exchanges());
+  }
+
   public function testAPlainHttpBaseUrlOffLoopbackIsConfigInvalid(): void
   {
     $e = self::wifError(fn() => $this->client(options: ['baseUrl' => 'http://api.example.test']));
@@ -297,6 +325,16 @@ final class WorkloadIdentityClientTest extends WifTestCase
     self::realtime($client);
     $this->assertCount(1, $this->api->exchanges());
     $this->assertSame('Bearer tok-1', $this->handshakes[0]['headers']['Authorization']);
+  }
+
+  public function testWithoutALoggerHttpAndWebSocketStillShareOneToken(): void
+  {
+    $client = $this->client(options: ['logger' => null]);
+    $client->models->list();
+    self::realtime($client);
+    self::realtime($client);
+    $this->assertCount(1, $this->api->exchanges());
+    $this->assertSame('Bearer tok-1', $this->handshakes[1]['headers']['Authorization']);
   }
 
   public function testClientsWorkWithoutPsrLog(): void

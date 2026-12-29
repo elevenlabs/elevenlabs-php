@@ -394,7 +394,9 @@ $client = new ElevenLabs(options: [
 ```
 
 The client exchanges the source token on first use, caches the access token in memory and refreshes it before it
-expires. It sends `Authorization: Bearer <token>`, never `xi-api-key`, and only to the client's `baseUrl`.
+expires. It sends `Authorization: Bearer <token>`, never `xi-api-key`, and only to the client's `baseUrl` or one of the
+`Environments` hosts (so `setBaseUrl()` to another environment keeps working, with its own token). Any other host,
+such as a custom `setBaseUrl()` or a per-call `baseUrl`, gets no credential; create a new client for it.
 
 Token sources:
 
