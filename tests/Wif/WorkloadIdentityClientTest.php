@@ -299,6 +299,14 @@ final class WorkloadIdentityClientTest extends WifTestCase
     $this->assertSame('Bearer tok-1', $this->handshakes[0]['headers']['Authorization']);
   }
 
+  public function testClientsWorkWithoutPsrLog(): void
+  {
+    $command = [PHP_BINARY, __DIR__ . '/no-psr-log.php', $this->sourceFile()];
+    exec(implode(' ', array_map('escapeshellarg', $command)) . ' 2>&1', $output, $status);
+    $this->assertSame(0, $status, implode("\n", $output));
+    $this->assertSame(['1 2'], $output);
+  }
+
   private function writeConfig(): string
   {
     $path = $this->dir . '/wif.json';

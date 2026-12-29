@@ -7,8 +7,6 @@ namespace ElevenLabs\Wif;
 use ElevenLabs\Core\Client\HttpClientBuilder;
 use ElevenLabs\Environments;
 use Psr\Http\Client\ClientInterface;
-use Psr\Log\LoggerInterface;
-use Psr\Log\NullLogger;
 
 /**
  * @internal Wires workload identity federation into a client; the client's HTTP transport and WebSocket connector
@@ -39,7 +37,7 @@ final class WorkloadIdentityAuth
    */
   public static function fromOptions(array $options, bool $log = true): ?self
   {
-    $logger = ($options['logger'] ?? null) instanceof LoggerInterface ? $options['logger'] : new NullLogger();
+    $logger = WifLogger::from($options['logger'] ?? null);
     $credentials = $options['workloadIdentity'] ?? null;
     if ($credentials !== null && !$credentials instanceof WorkloadIdentityCredentials) {
       throw WorkloadIdentityException::configInvalid(
@@ -81,7 +79,7 @@ final class WorkloadIdentityAuth
     $log && $logger->debug('ElevenLabs credentials: ' . $credentials->origin . ' (pool ' . $credentials->pool . ')');
 
     $client = ($options['client'] ?? null) instanceof ClientInterface ? $options['client'] : null;
-    $key = $baseUrl . '|' . ($client === null ? '-' : spl_object_id($client)) . '|' . spl_object_id($logger);
+    $key = $baseUrl . '|' . ($client === null ? '-' : spl_object_id($client)) . '|' . $logger->id();
     self::$shared ??= new \WeakMap();
     $known = self::$shared[$credentials] ?? [];
     if (!isset($known[$key])) {

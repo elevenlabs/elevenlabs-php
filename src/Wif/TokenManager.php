@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace ElevenLabs\Wif;
 
-use Psr\Log\LoggerInterface;
-
 /** @internal Holds one base URL's access token in memory and refreshes it lazily. */
 final class TokenManager
 {
@@ -17,7 +15,7 @@ final class TokenManager
   private float $lifetime = 0.0;
   private bool $testClockWarned = false;
 
-  public function __construct(public readonly Exchanger $exchanger, private readonly LoggerInterface $logger)
+  public function __construct(public readonly Exchanger $exchanger, private readonly WifLogger $logger)
   {
   }
 
