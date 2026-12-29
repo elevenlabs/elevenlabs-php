@@ -35,6 +35,22 @@ final class WebSocketConnector
       }
     }
 
+    // DIVERGES FROM FERN: under workload identity federation the handshake carries the WIF token, never the API
+    // key, and an auth_error message drops that token.
+    $watch = null;
+    $workloadIdentity = \ElevenLabs\Wif\WorkloadIdentityAuth::fromOptions($clientOptions, false);
+    if ($workloadIdentity !== null) {
+      [$headers, $watch] = \ElevenLabs\Wif\WorkloadIdentityHandshake::authorize($workloadIdentity, $url, $headers);
+    }
+    return \ElevenLabs\Wif\WorkloadIdentityHandshake::watch(
+      self::open($url, $headers, $clientOptions, $resolvedConfig),
+      $watch
+    );
+  }
+
+  /** @param array<string, string> $headers */
+  private static function open(string $url, array $headers, array $clientOptions, array $resolvedConfig): WebSocketConnection
+  {
     $factory = $clientOptions['websocketClient'] ?? null;
     if ($factory === null) {
       $timeout = $resolvedConfig['timeout'] ?? null;

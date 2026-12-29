@@ -373,6 +373,72 @@ Available environments:
 - `Environments::ProductionIndia`
 - `Environments::ProductionSingapore`
 
+## Workload identity federation
+
+Instead of storing an API key, a workload running on GitHub Actions, AWS, Google Cloud, Azure or Kubernetes can
+exchange its own identity token for a short-lived ElevenLabs access token. Set up a workload identity pool for the
+API key first, then pass the pool, the API key's resource name and a token source:
+
+```php
+use ElevenLabs\ElevenLabs;
+use ElevenLabs\Wif\TokenSources;
+use ElevenLabs\Wif\WorkloadIdentityCredentials;
+
+$client = new ElevenLabs(options: [
+    'workloadIdentity' => new WorkloadIdentityCredentials(
+        pool: 'urn:elevenlabs-xi:workload_identity_federation:<pool id>',
+        resource: 'urn:elevenlabs-xi:api_key:<api key id>',
+        tokenSource: TokenSources::githubActions(),
+    ),
+]);
+```
+
+The client exchanges the source token on first use, caches the access token in memory and refreshes it before it
+expires. It sends `Authorization: Bearer <token>`, never `xi-api-key`, and only to the client's `baseUrl`.
+
+Token sources:
+
+- `TokenSources::file($path)` and `TokenSources::jsonFile($path, $field)`: a token file, read on every exchange,
+  such as a Kubernetes projected service account token.
+- `TokenSources::env($name)`: an environment variable.
+- `TokenSources::githubActions()`: the job's OIDC token (needs `permissions: id-token: write`).
+- `TokenSources::aws()`: STS `GetWebIdentityToken`, signed with the workload's AWS credentials (env keys, ECS or EKS
+  Pod Identity, or EC2 instance metadata).
+- `TokenSources::gcp()`: the attached service account's ID token from the GCE metadata server.
+- `TokenSources::azure($audience, $clientId)`: a managed identity token from Azure VM IMDS.
+- `TokenSources::callback(fn() => ...)`, or any `TokenSource` implementation: anything else. PHP can't interrupt a
+  running callback, so give it its own timeouts.
+
+Built-in sources request a token for the pool unless you pass an audience. Multiple scopes go in one
+space-separated `scope` string and narrow the token to some of the API key's permissions.
+
+The same settings can live in a config file:
+
+```json
+{
+  "type": "elevenlabs_workload_identity_federation",
+  "version": 1,
+  "pool": "urn:elevenlabs-xi:workload_identity_federation:<pool id>",
+  "resource": "urn:elevenlabs-xi:api_key:<api key id>",
+  "token_source": { "type": "file", "path": "/var/run/secrets/tokens/elevenlabs" }
+}
+```
+
+Load it with `WorkloadIdentityCredentials::fromFile($path)`, or set `ELEVENLABS_WIF_CONFIG` to its path and create
+the client without credentials. An API key passed to the client or in `ELEVENLABS_API_KEY` takes precedence over
+`ELEVENLABS_WIF_CONFIG`; passing both an API key and `workloadIdentity` is an error. A relative `path` is resolved
+against the config file's directory. The other `token_source` types are `env` (`name`), `github_actions`, `aws`,
+`gcp` and `azure` (each with an optional `audience`; `azure` also takes `client_id`).
+
+Failures throw `ElevenLabs\Wif\WorkloadIdentityException`; branch on `category()`, never on the message:
+`config_invalid`, `source_token_unavailable`, `exchange_rejected`, `exchange_unavailable` or `token_rejected`.
+Pass a PSR-3 logger as the `logger` option to see which credentials the client uses and when it exchanges.
+
+The SDK's own requests for workload identity (the exchange, GitHub, STS and the metadata servers) need the `curl`
+extension and never follow redirects. When you pass your own `client`, the exchange goes through it, so its proxy
+and TLS settings apply; redirects are turned off for Guzzle and Symfony clients, while other PSR-18 clients follow
+their own redirect settings.
+
 ## Exception Handling
 
 When the API returns a non-success status code (4xx or 5xx response), an exception will be thrown.

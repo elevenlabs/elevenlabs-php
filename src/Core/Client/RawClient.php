@@ -57,10 +57,15 @@ class RawClient
    */
   public function __construct(public readonly ?array $options = null)
   {
-    $this->client = HttpClientBuilder::build(
-      $this->options['client'] ?? null,
-      $this->options['maxRetries'] ?? 2
-    );
+    // DIVERGES FROM FERN: workload identity federation sends a short-lived token instead of the API key.
+    $workloadIdentity = \ElevenLabs\Wif\WorkloadIdentityAuth::fromOptions($this->options ?? []);
+    $this->client = $workloadIdentity === null
+      ? HttpClientBuilder::build($this->options['client'] ?? null, $this->options['maxRetries'] ?? 2)
+      : new \ElevenLabs\Wif\WorkloadIdentityHttpClient(
+        $workloadIdentity,
+        HttpClientBuilder::baseClient($this->options['client'] ?? null),
+        $this->options['maxRetries'] ?? 2
+      );
     $this->requestFactory = HttpClientBuilder::requestFactory();
     $this->streamFactory = HttpClientBuilder::streamFactory();
     $this->headers = $this->options['headers'] ?? [];

@@ -58,3 +58,11 @@ tests/Music/Detailed/
 src/AgentsAsCode/
 tests/AgentsAsCode/
 tests/fixtures/agents_as_code/
+
+# Hand-written workload identity federation (WIF): sends a short-lived token instead of the API key. The library
+# and its tests are hand-written; RawClient and WebSocketConnector are generated files frozen for the hooks
+# (marked DIVERGES FROM FERN). The root client changes on most regenerations, so it stays generated.
+src/Wif/
+tests/Wif/
+src/Core/Client/RawClient.php
+src/Core/WebSocket/WebSocketConnector.php
