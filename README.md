@@ -437,7 +437,7 @@ Failures throw `ElevenLabs\Wif\WorkloadIdentityException`; branch on `category()
 Pass a PSR-3 logger as the `logger` option to see which credentials the client uses and when it exchanges.
 
 The SDK's own requests for workload identity (the exchange, GitHub, STS and the metadata servers) need the `curl`
-extension and never follow redirects. When you pass your own `client`, the exchange goes through it, so its proxy
+extension (the `aws` source also needs `xmlreader`) and never follow redirects. When you pass your own `client`, the exchange goes through it, so its proxy
 and TLS settings apply; redirects are turned off for Guzzle and Symfony clients, while other PSR-18 clients follow
 their own redirect settings.
 

@@ -327,6 +327,23 @@ final class WorkloadIdentityInternalTest extends WifTestCase
     $this->assertSame('session', $request['headers']['x-amz-security-token']);
   }
 
+  public function testAwsSourceWithoutXmlReaderIsConfigInvalidBeforeAnyRequest(): void
+  {
+    self::$server->answer([]);
+    $this->setEnv('AWS_ACCESS_KEY_ID', 'AKIDEXAMPLE');
+    $this->setEnv('AWS_SECRET_ACCESS_KEY', 'secret');
+    $this->setEnv('AWS_REGION', 'eu-west-1');
+    $this->setEnv('AWS_ENDPOINT_URL_STS', self::$server->url . '/');
+    AwsSource::$extensionLoaded = static fn(string $name): bool => $name !== 'xmlreader';
+    try {
+      $e = self::wifError(fn() => TokenSources::aws('aud')->token());
+    } finally {
+      AwsSource::$extensionLoaded = null;
+    }
+    $this->assertSame('ElevenLabs WIF config_invalid: the aws source needs the xmlreader extension', $e->getMessage());
+    $this->assertSame([], self::$server->requests());
+  }
+
   public function testAwsSourceRules(): void
   {
     $this->setEnv('AWS_WEB_IDENTITY_TOKEN_FILE', '/var/run/token');

@@ -18,6 +18,8 @@ final class AwsSource extends BuiltInSource
   private const CONTAINER_HOSTS = ['169.254.170.2', '169.254.170.23', '[fd00:ec2::23]'];
 
   private ?string $imdsToken = null;
+  /** @var ?\Closure(string): bool Whether an extension is loaded; tests replace it. */
+  public static ?\Closure $extensionLoaded = null;
 
   public function __construct(public readonly ?string $audience)
   {
@@ -35,6 +37,10 @@ final class AwsSource extends BuiltInSource
 
   protected function fetch(): string
   {
+    // Checked before any request: the STS answer is XML.
+    if (!(self::$extensionLoaded ?? extension_loaded(...))('xmlreader')) {
+      throw WorkloadIdentityException::configInvalid('the aws source needs the xmlreader extension');
+    }
     self::rejectIrsa();
     $this->imdsToken = null;
     $imds = rtrim((string) Env::getOr('AWS_EC2_METADATA_SERVICE_ENDPOINT', self::IMDS_DEFAULT), '/') . '/latest/';
