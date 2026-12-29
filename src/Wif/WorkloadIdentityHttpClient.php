@@ -8,7 +8,6 @@ use ElevenLabs\Core\Client\RetryDecoratingClient;
 use Psr\Http\Client\ClientInterface;
 use Psr\Http\Message\RequestInterface;
 use Psr\Http\Message\ResponseInterface;
-use Psr\Http\Message\StreamInterface;
 
 /**
  * @internal The client's transport under WIF: sends the token, never xi-api-key, and retries once with a fresh
@@ -92,26 +91,10 @@ final class WorkloadIdentityHttpClient extends RetryDecoratingClient
     if ($body->isSeekable()) {
       $body->rewind();
     } else {
-      $response = $response->withBody(self::rebuilt($prefix, $body));
+      $response = $response->withBody(new PrefixedStream($prefix, $body));
     }
     $fields = SourceHttp::decode($prefix);
     $status = is_array($fields) && is_array($fields['detail'] ?? null) ? ($fields['detail']['status'] ?? null) : null;
     return [$status === self::INVALID_WIF_TOKEN, $response];
-  }
-
-  /** A readable stream of $prefix followed by the rest of $rest. */
-  private static function rebuilt(string $prefix, StreamInterface $rest): StreamInterface
-  {
-    $copy = fopen('php://temp', 'w+b');
-    fwrite($copy, $prefix);
-    while (!$rest->eof()) {
-      $chunk = $rest->read(8192);
-      if ($chunk === '') {
-        break;
-      }
-      fwrite($copy, $chunk);
-    }
-    rewind($copy);
-    return \ElevenLabs\Core\Client\HttpClientBuilder::streamFactory()->createStreamFromResource($copy);
   }
 }

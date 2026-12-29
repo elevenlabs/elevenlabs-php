@@ -440,6 +440,18 @@ final class WorkloadIdentityInternalTest extends WifTestCase
     $this->assertSame('{"detail":"nope"}', (string) $response->getBody());
   }
 
+  public function testAnEndless401BodyIsReadOnlyUpToThePeekLimit(): void
+  {
+    $api = new FakeApi();
+    $endless = new EndlessStream('{"detail":"nope"}' . str_repeat(' ', 70 * 1024));
+    $api->apiAnswers = [new \Nyholm\Psr7\Response(401, [], $endless)];
+    $response = $this->transport($api)->sendRequest(new Request('GET', 'https://api.example.test/v1/user'));
+    $this->assertSame(401, $response->getStatusCode());
+    $this->assertLessThanOrEqual(64 * 1024, $endless->served, 'the 401 body was read past the peek limit');
+    $this->assertStringStartsWith('{"detail":"nope"}', $response->getBody()->read(17));
+    $this->assertSame(17, $response->getBody()->tell());
+  }
+
   public function testAReplayableBodyIsSentAgainInFull(): void
   {
     $api = new FakeApi();
