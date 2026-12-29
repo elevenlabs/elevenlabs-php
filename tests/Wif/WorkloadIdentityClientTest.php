@@ -337,6 +337,39 @@ final class WorkloadIdentityClientTest extends WifTestCase
     $this->assertSame('Bearer tok-1', $this->handshakes[1]['headers']['Authorization']);
   }
 
+  public function testClientsMadePerJobDoNotPileUp(): void
+  {
+    $credentials = $this->credentials();
+    $released = [];
+    for ($i = 0; $i < 20; $i++) {
+      $api = new FakeApi();
+      $logger = new RecordingLogger();
+      $client = new ElevenLabs(null, ['baseUrl' => 'https://api.example.test', 'client' => $api, 'logger' => $logger, 'workloadIdentity' => $credentials]);
+      $client->models->list();
+      $released[] = \WeakReference::create($api);
+      $released[] = \WeakReference::create($logger);
+      unset($api, $logger, $client);
+    }
+    gc_collect_cycles();
+    $this->assertSame([], array_filter($released, static fn(\WeakReference $r) => $r->get() !== null), 'a cache holds dropped clients\' HTTP clients or loggers');
+    $client = $this->client($credentials);
+    $client->models->list();
+    $bindings = (new \ReflectionProperty($credentials, 'bindings'))->getValue($credentials);
+    $this->assertCount(1, $bindings);
+  }
+
+  public function testDroppedCredentialsAndClientsAreCollected(): void
+  {
+    $credentials = $this->credentials();
+    $client = $this->client($credentials);
+    $client->models->list();
+    self::realtime($client);
+    $ref = \WeakReference::create($credentials);
+    unset($credentials, $client);
+    gc_collect_cycles();
+    $this->assertNull($ref->get());
+  }
+
   public function testClientsWorkWithoutPsrLog(): void
   {
     $command = [PHP_BINARY, __DIR__ . '/no-psr-log.php', $this->sourceFile()];

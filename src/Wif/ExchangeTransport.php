@@ -15,11 +15,15 @@ use Psr\Http\Message\StreamFactoryInterface;
  */
 final class ExchangeTransport
 {
+  /** Weak: a cached token manager must not keep a dropped client's HTTP client alive. */
+  private readonly ?\WeakReference $client;
+
   public function __construct(
-    private readonly ?ClientInterface $client = null,
+    ?ClientInterface $client = null,
     private readonly ?RequestFactoryInterface $requestFactory = null,
     private readonly ?StreamFactoryInterface $streamFactory = null
   ) {
+    $this->client = $client === null ? null : \WeakReference::create($client);
   }
 
   /**
@@ -32,6 +36,10 @@ final class ExchangeTransport
     if ($this->client === null || $this->requestFactory === null || $this->streamFactory === null) {
       return Http::send('POST', $url, $headers, $form, $timeout, $maxBytes, false);
     }
+    $client = $this->client->get();
+    if (!$client instanceof ClientInterface) {
+      throw new HttpFailure('request failed'); // only after every client using it was dropped
+    }
     $request = $this->requestFactory->createRequest('POST', $url)
       ->withBody($this->streamFactory->createStream($form));
     foreach ($headers as $name => $value) {
@@ -39,7 +47,7 @@ final class ExchangeTransport
     }
     $started = microtime(true);
     try {
-      $guzzle = self::guzzle($this->client);
+      $guzzle = self::guzzle($client);
       if ($guzzle !== null) {
         $response = $guzzle->send($request, [
           'allow_redirects' => false,
@@ -51,13 +59,13 @@ final class ExchangeTransport
         ]);
       } elseif (
         class_exists('Symfony\Component\HttpClient\Psr18Client') &&
-        $this->client instanceof \Symfony\Component\HttpClient\Psr18Client
+        $client instanceof \Symfony\Component\HttpClient\Psr18Client
       ) {
-        $response = $this->client
+        $response = $client
           ->withOptions(['max_redirects' => 0, 'timeout' => $timeout, 'max_duration' => $timeout])
           ->sendRequest($request);
       } else {
-        $response = $this->client->sendRequest($request);
+        $response = $client->sendRequest($request);
       }
       $body = $response->getBody();
       $data = '';

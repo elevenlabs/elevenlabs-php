@@ -123,8 +123,12 @@ final class WorkloadIdentityInternalTest extends WifTestCase
   /** @var list<float> The exchanger's sleeps. */
   private array $waits = [];
 
+  /** @var list<FakeApi> The transport holds its HTTP client weakly, as a client's RawClient owns it; this owns them here. */
+  public array $owners = [];
+
   private function exchanger(FakeApi $api, ?\ElevenLabs\Wif\TokenSource $source = null): Exchanger
   {
+    $this->owners[] = $api;
     $credentials = new WorkloadIdentityCredentials(self::POOL, self::RESOURCE, $source ?? TokenSources::file($this->sourceFile()));
     $exchanger = new Exchanger(
       'https://api.example.test',

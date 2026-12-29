@@ -40,6 +40,8 @@ final class WorkloadIdentityCredentials
   public readonly TokenSource $tokenSource;
   /** @internal Where the credentials came from, for the debug log. */
   public readonly string $origin;
+  /** @var list<array{0: string, 1: ?\WeakReference, 2: ?\WeakReference, 3: object}> Token caches, per client setup. */
+  private array $bindings = [];
 
   /**
    * @param TokenSource|\Closure(): string $tokenSource A closure becomes a callback source.
@@ -66,6 +68,32 @@ final class WorkloadIdentityCredentials
     // A built-in source without an audience gets a copy with the pool; the caller's object is left alone.
     $this->tokenSource = $tokenSource instanceof BuiltInSource ? $tokenSource->withDefaultAudience($pool) : $tokenSource;
     $this->origin = $origin;
+  }
+
+  /**
+   * @internal The token cache for one client setup (base URL, HTTP client, logger), created by $create on first use.
+   * Client and logger are held weakly; entries whose client or logger is gone are dropped.
+   */
+  public function binding(string $baseUrl, ?object $client, ?object $logger, \Closure $create): object
+  {
+    $alive = static fn(?\WeakReference $ref): bool => $ref === null || $ref->get() !== null;
+    $this->bindings = array_values(array_filter(
+      $this->bindings,
+      static fn(array $b): bool => $alive($b[1]) && $alive($b[2])
+    ));
+    foreach ($this->bindings as [$base, $clientRef, $loggerRef, $auth]) {
+      if ($base === $baseUrl && $clientRef?->get() === $client && $loggerRef?->get() === $logger) {
+        return $auth;
+      }
+    }
+    $auth = $create();
+    $this->bindings[] = [
+      $baseUrl,
+      $client === null ? null : \WeakReference::create($client),
+      $logger === null ? null : \WeakReference::create($logger),
+      $auth,
+    ];
+    return $auth;
   }
 
   public function __toString(): string

@@ -10,8 +10,12 @@ namespace ElevenLabs\Wif;
  */
 final class WifLogger
 {
-  private function __construct(private readonly ?object $logger)
+  /** Weak: a cached token manager must not keep a dropped client's logger alive. */
+  private readonly ?\WeakReference $logger;
+
+  private function __construct(?object $logger)
   {
+    $this->logger = $logger === null ? null : \WeakReference::create($logger);
   }
 
   /** The 'logger' option when it is a PSR-3 logger (its interface is then loaded already); otherwise a logger that drops everything. */
@@ -22,17 +26,17 @@ final class WifLogger
 
   public function debug(string $message): void
   {
-    $this->logger?->debug($message);
+    $this->logger?->get()?->debug($message);
   }
 
   public function warning(string $message): void
   {
-    $this->logger?->warning($message);
+    $this->logger?->get()?->warning($message);
   }
 
-  /** Identifies the wrapped logger, so clients with different loggers get their own token cache. */
-  public function id(): int
+  /** The wrapped logger, so clients with different loggers get their own token cache; null when none. */
+  public function target(): ?object
   {
-    return $this->logger === null ? 0 : spl_object_id($this->logger);
+    return $this->logger?->get();
   }
 }

@@ -16,8 +16,6 @@ final class WorkloadIdentityAuth
 {
   public const API_KEY_ENV = 'ELEVENLABS_API_KEY';
 
-  /** @var ?\WeakMap<WorkloadIdentityCredentials, array<string, self>> One token cache per credentials and client setup. */
-  private static ?\WeakMap $shared = null;
   /** @var array<string, WorkloadIdentityCredentials> Credentials read from ELEVENLABS_WIF_CONFIG, by file and content. */
   private static array $fromEnvironment = [];
 
@@ -84,23 +82,21 @@ final class WorkloadIdentityAuth
     $log && $logger->debug('ElevenLabs credentials: ' . $credentials->origin . ' (pool ' . $credentials->pool . ')');
 
     $client = ($options['client'] ?? null) instanceof ClientInterface ? $options['client'] : null;
-    $key = $baseUrl . '|' . ($client === null ? '-' : spl_object_id($client)) . '|' . $logger->id();
-    self::$shared ??= new \WeakMap();
-    $known = self::$shared[$credentials] ?? [];
-    if (!isset($known[$key])) {
+    // The credentials own their token caches, so these go when the credentials and the clients using them do.
+    $auth = $credentials->binding($baseUrl, $client, $logger->target(), static function () use ($credentials, $baseUrl, $client, $logger): self {
       $transport = $client === null
         ? new ExchangeTransport()
         : new ExchangeTransport($client, HttpClientBuilder::requestFactory(), HttpClientBuilder::streamFactory());
-      $known[$key] = new self(
+      return new self(
         $credentials,
         $baseUrl,
         new TokenManager(new Exchanger($baseUrl, $credentials, $transport), $logger),
         $transport,
         $logger
       );
-      self::$shared[$credentials] = $known;
-    }
-    return $known[$key];
+    });
+    assert($auth instanceof self);
+    return $auth;
   }
 
   /**
@@ -153,7 +149,6 @@ final class WorkloadIdentityAuth
   /** Forgets shared token caches; tests only. */
   public static function reset(): void
   {
-    self::$shared = null;
     self::$fromEnvironment = [];
   }
 }
